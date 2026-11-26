@@ -1,0 +1,175 @@
+---
+import { Picture } from "astro:assets";
+import ledgerImg from "@images/Entradas/Contabilidad/Reportes-LibroMayor.png";
+import trialBalanceImg from "@images/Entradas/Contabilidad/Reportes-BalanzaComprobacion.png";
+import incomeStatementImg from "@images/Entradas/Contabilidad/Reportes-EstadosResultados.png";
+import financialPositionImg from "@images/Entradas/Contabilidad/Reportes-EstadoSituacionFinanciera.png";
+import ledgerIcon from "@icons/report-ledger.svg?raw";
+import trialBalanceIcon from "@icons/report-trial-balance.svg?raw";
+import incomeStatementIcon from "@icons/report-income-statement.svg?raw";
+import financialPositionIcon from "@icons/report-financial-position.svg?raw";
+import { getLocale } from "@i18n/index";
+import { getContabilidadCopy } from "@i18n/contabilidad";
+
+const copy = getContabilidadCopy(getLocale(Astro.currentLocale));
+
+const reports = [
+  { title: copy.reports.items[0].title, text: copy.reports.items[0].text, image: ledgerImg, icon: ledgerIcon, alt: copy.reports.items[0].alt },
+  { title: copy.reports.items[1].title, text: copy.reports.items[1].text, image: trialBalanceImg, icon: trialBalanceIcon, alt: copy.reports.items[1].alt },
+  { title: copy.reports.items[2].title, text: copy.reports.items[2].text, image: incomeStatementImg, icon: incomeStatementIcon, alt: copy.reports.items[2].alt },
+  { title: copy.reports.items[3].title, text: copy.reports.items[3].text, image: financialPositionImg, icon: financialPositionIcon, alt: copy.reports.items[3].alt }
+];
+---
+
+<section class="accounting-reports-section relative isolate overflow-hidden" aria-labelledby="accounting-reports-title" data-accounting-reports>
+  <div class="accounting-reports-glow accounting-reports-glow-one" aria-hidden="true"></div>
+  <div class="accounting-reports-glow accounting-reports-glow-two" aria-hidden="true"></div>
+
+  <div class="accounting-reports-inner pb-16 pt-10 sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-14">
+    <header class="mx-auto max-w-3xl px-4 text-center sm:px-6" data-reports-heading>
+      <h2 id="accounting-reports-title" class="text-balance text-3xl font-black leading-tight tracking-tight text-black sm:text-4xl lg:whitespace-nowrap lg:text-[2.7rem]">{copy.reports.titlePrefix} <span class="ta-title-accent">{copy.reports.titleAccent}</span></h2>
+      <p class="mx-auto mt-2 max-w-2xl text-pretty text-base leading-8 text-slate-600 sm:text-lg">{copy.reports.description}</p>
+    </header>
+
+    <div class="accounting-reports-viewport mt-4" data-reports-viewport>
+      <div class="accounting-reports-track" data-reports-track>
+        {reports.map((report, index) => (
+          <article class="accounting-report-card" data-report-card data-index={index}>
+            <div class="accounting-report-surface">
+              <div class="accounting-report-image">
+                <Picture src={report.image} alt={report.alt} formats={["avif", "webp"]} fallbackFormat="png" widths={[640, 828, 1080, 1280, 1536]} sizes="(min-width: 1024px) 52vw, (min-width: 768px) 70vw, 90vw" quality={78} loading="lazy" decoding="async" class="block h-full w-full object-cover object-center" />
+              </div>
+              <div class="accounting-report-copy">
+                <h3><span aria-hidden="true" set:html={report.icon}></span>{report.title}</h3>
+                <p>{report.text}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const initAccountingReports = () => {
+    document.querySelectorAll<HTMLElement>("[data-accounting-reports]").forEach((section) => {
+      if (section.dataset.reportsReady === "true") return;
+      section.dataset.reportsReady = "true";
+
+      const track = section.querySelector<HTMLElement>("[data-reports-track]");
+      const viewport = section.querySelector<HTMLElement>("[data-reports-viewport]");
+      const cards = Array.from(section.querySelectorAll<HTMLElement>("[data-report-card]"));
+      const heading = section.querySelector<HTMLElement>("[data-reports-heading]");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const desktop = window.matchMedia("(min-width: 768px)");
+      let cleanup: (() => void) | undefined;
+
+      const setup = async () => {
+        cleanup?.();
+        if (!track || !viewport || !heading || !desktop.matches || reducedMotion.matches) return;
+        const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+        if (!desktop.matches || reducedMotion.matches) return;
+        gsap.registerPlugin(ScrollTrigger);
+        const getScrollAmount = () => Math.max(0, track.scrollWidth - window.innerWidth);
+        const updateCoverflow = () => {
+          const viewportCenter = window.innerWidth / 2;
+          cards.forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            const distance = rect.left + rect.width / 2 - viewportCenter;
+            const rotation = gsap.utils.clamp(-34, 34, (distance / (window.innerWidth * 0.5)) * 34);
+            const scale = Math.max(0.76, 1 - Math.abs(distance) / (window.innerWidth * 1.95));
+            gsap.set(card, { rotationY: rotation, scale, z: -Math.abs(distance) * 0.26, transformPerspective: 1200, transformOrigin: "center center" });
+          });
+        };
+        let tickerActive = false;
+        const startCoverflow = () => {
+          if (tickerActive) return;
+          tickerActive = true;
+          gsap.ticker.add(updateCoverflow);
+        };
+        const stopCoverflow = () => {
+          if (!tickerActive) return;
+          tickerActive = false;
+          gsap.ticker.remove(updateCoverflow);
+        };
+
+        const resetInitialCard = () => {
+          stopCoverflow();
+          gsap.set(track, { x: 0 });
+          gsap.set(cards, { rotationY: 0, scale: 1, z: 0, transformPerspective: 1200, transformOrigin: "center center" });
+          updateCoverflow();
+        };
+        const lockFinalCard = () => {
+          const finalCard = cards[cards.length - 1];
+          if (!finalCard) return;
+          gsap.set(finalCard, { rotationY: 0, scale: 1, z: 0, transformPerspective: 1200, transformOrigin: "center center" });
+        };
+        resetInitialCard();
+        const holdProgress = 0.09;
+        const tween = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top 7rem",
+            end: () => `+=${getScrollAmount() + Math.max(140, window.innerHeight * 0.14)}`,
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            scrub: 1,
+            invalidateOnRefresh: true,
+            onLeave: () => { lockFinalCard(); stopCoverflow(); },
+            onLeaveBack: () => { resetInitialCard(); stopCoverflow(); },
+            onUpdate: (self) => {
+              const spacer = section.parentElement;
+              if (spacer?.classList.contains("pin-spacer")) spacer.style.background = "var(--ta-surface-accounting-reports)";
+              if (self.progress >= 0.998) { lockFinalCard(); stopCoverflow(); return; }
+              if (self.progress <= holdProgress) { updateCoverflow(); return; }
+              startCoverflow();
+              updateCoverflow();
+            },
+            onRefreshInit: resetInitialCard,
+            onRefresh: (self) => {
+              const spacer = section.parentElement;
+              if (spacer?.classList.contains("pin-spacer")) spacer.style.background = "var(--ta-surface-accounting-reports)";
+              resetInitialCard();
+            }
+          }
+        });
+        tween.to(track, { x: 0, duration: holdProgress, ease: "none" }).to(track, { x: () => -getScrollAmount(), duration: 1, ease: "none" });
+        cleanup = () => {
+          stopCoverflow();
+          tween.kill();
+          gsap.set(track, { clearProps: "transform" });
+          gsap.set(cards, { clearProps: "transform" });
+        };
+      };
+
+      setup();
+      desktop.addEventListener("change", setup);
+      reducedMotion.addEventListener("change", setup);
+    });
+  };
+
+  document.addEventListener("astro:page-load", initAccountingReports);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAccountingReports, { once: true }); else initAccountingReports();
+</script>
+
+<style>
+  .accounting-reports-section { background:var(--ta-surface-accounting-reports); }
+  .accounting-reports-glow { position:absolute; z-index:-1; width:28rem; height:28rem; border-radius:999px; filter:blur(100px); opacity:.26; pointer-events:none; }
+  .accounting-reports-glow-one { top:-16rem; left:-10rem; background:#7dd3fc; }
+  .accounting-reports-glow-two { right:-12rem; bottom:-16rem; background:#c4b5fd; }
+  .accounting-reports-viewport { width:100%; overflow-x:auto; overflow-y:hidden; perspective:1200px; scrollbar-width:none; scroll-snap-type:x mandatory; -webkit-mask-image:linear-gradient(90deg,transparent,black 5%,black 95%,transparent); mask-image:linear-gradient(90deg,transparent,black 5%,black 95%,transparent); }
+  .accounting-reports-viewport::-webkit-scrollbar { display:none; }
+  .accounting-reports-track { display:flex; align-items:center; gap:1.25rem; width:max-content; padding:1rem 9vw .5rem; transform-style:preserve-3d; }
+  .accounting-report-card { width:min(88vw,32rem); flex:0 0 min(88vw,32rem); scroll-snap-align:center; transform-style:preserve-3d; }
+  .accounting-report-surface { position:relative; overflow:hidden; border:1px solid rgba(39,94,139,.14); border-radius:1.65rem; background:rgba(255,255,255,.82); box-shadow:0 2px 5px rgba(34,74,112,.08),0 10px 20px -10px rgba(34,74,112,.28); }
+  .accounting-report-image { aspect-ratio:4 / 3; overflow:hidden; background:#eaf2f8; }
+  .accounting-report-copy { position:absolute; inset:auto 0 0; padding:3.7rem 1.35rem 1.35rem; color:#fff; background:linear-gradient(180deg,transparent 0%,rgba(8,80,128,.1) 18%,rgba(6,43,94,.84) 100%); backdrop-filter:blur(2px); }
+  .accounting-report-copy h3 { display:flex; align-items:center; gap:.65rem; color:#fff; font-size:1.55rem; font-weight:900; letter-spacing:-.035em; line-height:1.1; }
+  .accounting-report-copy h3 span { display:inline-flex; height:1.4rem; width:1.4rem; flex:none; align-items:center; justify-content:center; color:#7dd3fc; }
+  .accounting-report-copy h3 :global(svg) { height:100%; width:100%; stroke-width:2; }
+  .accounting-report-copy > p:last-child { margin-top:.8rem; color:#e2eef9; font-size:.95rem; line-height:1.6; }
+  @media (min-width:768px) { .accounting-reports-section { min-height:100vh; } .accounting-reports-viewport { height:auto; min-height:0; max-height:none; display:block; overflow:hidden; } .accounting-reports-track { gap:3.1rem; padding:1rem calc(50vw - min(36vw,28rem)) .5rem; } .accounting-report-card { width:min(72vw,56rem); flex-basis:min(72vw,56rem); } .accounting-report-image { aspect-ratio:5 / 4; } .accounting-report-copy { padding:4.4rem 1.7rem 1.65rem; } }
+  @media (prefers-reduced-motion:reduce) { .accounting-reports-viewport { scroll-behavior:auto; } }
+</style>

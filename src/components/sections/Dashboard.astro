@@ -1,0 +1,301 @@
+---
+import { Picture } from "astro:assets";
+import dashboardGeneralImg from "@images/Dashboard/Dashboard-TallerAlpha-scaled.webp";
+import dashboardVistaImg from "@images/Dashboard/DashboardVistaGeneral.png";
+import dashboardMecanicosImg from "@images/Dashboard/DashboardMecanicos.png";
+import dashboardFinanzasImg from "@images/Dashboard/DashboardFinanzas.png";
+import dashboardCitasImg from "@images/Dashboard/DashboardCitas.png";
+import { getLocale } from "@i18n/index";
+import { getHomeSection } from "@i18n/home";
+import { localizeSolutionProps } from "@i18n/solutionPage";
+
+const slides = [
+  {
+    image: dashboardGeneralImg
+  },
+  {
+    image: dashboardVistaImg
+  },
+  {
+    image: dashboardMecanicosImg
+  },
+  {
+    image: dashboardFinanzasImg
+  },
+  {
+    image: dashboardCitasImg
+  }
+] as const;
+
+const locale = getLocale(Astro.currentLocale);
+const localizedCopy = getHomeSection(locale, "dashboard");
+const solutionProps = localizeSolutionProps(locale, Astro.url.pathname, "dashboard", Astro.props);
+const {
+  slides: customSlides,
+  titlePrefix = localizedCopy.titlePrefix,
+  titleAccent = localizedCopy.titleAccent,
+  description = localizedCopy.description
+} = solutionProps;
+
+const surfaceClass = solutionProps.surfaceClass ?? "ta-surface-apple-gray";
+const surfaceTextClass = solutionProps.surfaceTextClass ?? "ta-surface-light";
+const glowClass = solutionProps.glowClass ?? "bg-cyan-400/10";
+const slidesData = customSlides ?? slides.map((item, index) => ({ ...item, ...localizedCopy.slides[index] }));
+---
+
+<section
+  id="dashboard"
+  class:list={["section-dashboard", surfaceClass, surfaceTextClass, "relative isolate w-full overflow-hidden py-12 text-white sm:py-14 lg:py-16"]}
+  aria-labelledby="dashboard-title"
+>
+  <div class:list={["pointer-events-none absolute left-[6%] top-[48%] -z-10 h-[190px] w-[190px] -translate-y-1/2 blur-[85px] sm:h-[260px] sm:w-[260px]", glowClass]}></div>
+  <div class:list={["pointer-events-none absolute right-[7%] top-[56%] -z-10 h-[210px] w-[210px] -translate-y-1/2 blur-[90px] sm:h-[280px] sm:w-[280px]", glowClass]}></div>
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <h2
+        id="dashboard-title"
+        class="ta-display-2xl max-w-6xl text-2xl font-extrabold leading-tight tracking-normal text-white drop-shadow-xl sm:text-3xl md:text-[2rem] lg:text-[2.2rem] xl:text-[2.45rem]"
+      >
+        <span class="animate-text" style="--base-delay: 100ms;">{titlePrefix} </span>
+        <span class="ta-title-accent animate-block inline-block" style="--base-delay: 520ms;">
+          {titleAccent}
+        </span>
+      </h2>
+
+      <p
+        class="animate-block mt-4 max-w-4xl text-sm leading-7 text-slate-200 sm:text-base md:text-lg"
+        style="--base-delay: 260ms;"
+      >
+        {description}
+      </p>
+    </div>
+  </div>
+
+  <div
+    class="animate-block relative z-10 mt-9 w-full pb-2 sm:mt-12"
+    data-manual-slider
+    style="--base-delay: 350ms;"
+  >
+    <div class="overflow-hidden">
+      <ul
+        class="manual-slider-track dashboard-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2 sm:gap-6"
+        data-manual-slider-track
+        aria-label={localizedCopy.sliderAriaLabel}
+      >
+        {slidesData.map((slide, index) => (
+          <li
+            class="dashboard-slide-card relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 sm:min-h-[33rem]"
+            data-manual-slider-slide
+            data-index={index}
+          >
+            <span class="dashboard-feature-badge">{slide.badge}</span>
+
+            <Picture
+              src={slide.image}
+              alt={slide.alt}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              class="h-full w-full object-cover object-center pointer-events-none"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority="auto"
+              widths={[480, 640, 828, 1080, 1280, 1440]}
+              sizes="(min-width: 1280px) 62rem, (min-width: 1024px) 76vw, 84vw"
+              quality={74}
+              decoding="async"
+            />
+
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-left sm:p-8 md:p-10">
+              <div class="max-w-3xl">
+                <p class="mb-2 max-w-2xl text-xs font-extrabold uppercase tracking-[0.08em] text-slate-200">
+                  {slide.eyebrow}
+                </p>
+                <h3 class="max-w-3xl text-lg font-bold leading-snug text-white sm:text-xl md:text-2xl" set:html={slide.titleHtml}></h3>
+                <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-200 sm:text-base">{slide.text}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center px-4 pb-1">
+      <ul
+        class="flex max-w-[calc(100vw-2rem)] list-none items-center justify-center gap-1.5 rounded-full px-3 py-2 sm:h-12 sm:gap-3 sm:px-5 sm:py-0"
+        aria-label={localizedCopy.dotsAriaLabel}
+      >
+        {slidesData.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={["dashboard-dotnav-button", index === 0 && "is-active"]}
+              data-manual-slider-dot
+              aria-label={locale === "en" ? `View dashboard ${index + 1}` : `Ver vista ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  import { initManualScrollSliders } from "../../utils/manualSlider";
+
+  const initDashboard = () => {
+    initRevealAnimations();
+    initManualScrollSliders();
+  };
+
+  document.addEventListener("astro:page-load", initDashboard);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDashboard, { once: true });
+  } else {
+    initDashboard();
+  }
+</script>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .dashboard-slider-track {
+    padding-left: calc(50vw - min(42vw, 34rem));
+    padding-right: calc(50vw - min(42vw, 34rem));
+  }
+
+  .dashboard-title-accent {
+    background-image: linear-gradient(45deg, #21d4fd, #007bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+
+  .dashboard-feature-badge {
+    position: absolute;
+    display: inline-flex;
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #000000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .dashboard-feature-badge::before {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    z-index: -2;
+    background: conic-gradient(transparent 70%, #38bdf8 90%, #60a5fa 100%);
+  }
+
+  .dashboard-feature-badge::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  :global(.dash-highlight) {
+    background: linear-gradient(45deg, #21d4fd, #007bff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+
+  .dashboard-dotnav-button {
+    width: 6px;
+    height: 6px;
+    border: 0;
+    border-radius: 9999px;
+    background: #86868b;
+    transition: width 0.3s ease, border-radius 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;
+  }
+
+  .dashboard-dotnav-button.is-active {
+    width: 24px;
+    border-radius: 4px;
+    background: #ffffff;
+  }
+
+  @keyframes rotateDashboardBadge {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .dashboard-slider-track {
+      padding-left: calc(50vw - min(40vw, 38rem));
+      padding-right: calc(50vw - min(40vw, 38rem));
+    }
+  }
+
+  @keyframes dashboard-p1 {
+    from {
+      transform: translate(0, 0);
+    }
+
+    to {
+      transform: translate(-200px, -200px);
+    }
+  }
+
+  @keyframes dashboard-p2 {
+    from {
+      transform: translate(0, 0);
+    }
+
+    to {
+      transform: translate(200px, 200px);
+    }
+  }
+
+  @keyframes dashboard-p3 {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-300px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dashboard-feature-badge::before {
+      animation: none;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .dashboard-slider-track {
+      padding-left: calc(50vw - min(38vw, 43rem));
+      padding-right: calc(50vw - min(38vw, 43rem));
+    }
+  }
+</style>

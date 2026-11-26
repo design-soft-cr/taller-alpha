@@ -1,0 +1,18 @@
+---
+import AssignSection from "@components/ia/AssignSection.astro";
+import ComboSection from "@components/ia/ComboSection.astro";
+import DiagnosticSection from "@components/ia/DiagnosticSection.astro";
+import Hero from "@components/ia/Hero.astro";
+import PlanSection from "@components/ia/PlanSection.astro";
+import VideoSection from "@components/ia/VideoSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import { getLocale, localeMetadata, translatePath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+import { getIaCopy } from "@i18n/ia";
+const locale = getLocale(Astro.currentLocale); const copy = getIaCopy(locale); const pagePath = translatePath("/taller-alpha-ia/", locale); const breadcrumbs = [{ name: getCommonCopy(locale).footer.links["/"], item: localeMetadata[locale].href }, { name: copy.seo.breadcrumb, item: pagePath }];
+import heroBg from "@images/Entradas/IA/IA-BG.png";
+---
+
+<MainLayout title={copy.seo.title} description={copy.seo.description} canonical={pagePath} ogImage={heroBg.src} breadcrumbs={breadcrumbs}>
+  <Hero /><VideoSection /><DiagnosticSection /><ComboSection /><AssignSection /><PlanSection />
+</MainLayout>

@@ -1,0 +1,42 @@
+---
+import ReportesSection from "@components/sections/Reportes.astro";
+import reporteMecanicosImg from "@images/Reportes/Reportes-Mecanicos-TallerAlpha-Banner.webp";
+import reporteDetalladoImg from "@images/Reportes/Reporte-Mecanico-Detallado-BG-TA.webp";
+import reporteVehiculoImg from "@images/Reportes/Reporte-Vehiculo-TallerAlpha.webp";
+
+const slides = [
+  {
+    image: reporteMecanicosImg,
+    alt: "Reportes comerciales y operativos para concesionarios",
+    badge: "Visión comercial",
+    eyebrow: "Indicadores del negocio",
+    titleHtml: 'Mide desempeño con <span class="rep-highlight">más claridad comercial</span>',
+    text:
+      "Consulta productividad, ventas y comportamiento operativo para entender mejor qué impulsa resultados dentro del concesionario."
+  },
+  {
+    image: reporteDetalladoImg,
+    alt: "Reporte detallado de órdenes y servicios para concesionarios",
+    badge: "Análisis por servicio",
+    eyebrow: "Detalle operativo",
+    titleHtml: 'Analiza postventa con <span class="rep-highlight">más profundidad</span>',
+    text:
+      "Revisa tiempos, repuestos y tareas ejecutadas para sostener una postventa más rentable y mejor controlada."
+  },
+  {
+    image: reporteVehiculoImg,
+    alt: "Reportes por vehículo y cliente para concesionarios",
+    badge: "Reporte para el cliente",
+    eyebrow: "Transparencia del servicio",
+    titleHtml: 'Entrega información por vehículo <span class="rep-highlight">más profesional</span>',
+    text:
+      "Genera reportes claros para explicar trabajos, repuestos o servicios realizados y fortalecer la confianza del cliente."
+  }
+] as const;
+---
+
+<ReportesSection
+  titlePrefix="Software de"
+  titleAccent="Reportes para Concesionarios"
+  slides={slides}
+/>

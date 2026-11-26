@@ -1,0 +1,13 @@
+---
+import PuntoVentaSection from "@components/sections/PuntoVenta.astro";
+import posGeneralImg from "@images/PuntoVenta/SistemaPos-TA.webp";
+import posMovilImg from "@images/PuntoVenta/SistemaPos-Web-app.webp";
+import posDesktopVideo from "@videos/TallerAlpha-PuntoVentaWeb.mp4";
+import posMobileVideo from "@videos/TallerAlpha-PuntoVenta.mp4";
+import { getLocale } from "@i18n/index";
+import { getCrmCopy } from "@i18n/crm";
+const copy = getCrmCopy(getLocale(Astro.currentLocale)).pos;
+const media = [{ type: "image", image: posGeneralImg }, { type: "image", image: posMovilImg }, { type: "video", desktopVideo: posDesktopVideo, mobileVideo: posMobileVideo }] as const;
+const slides = copy.slides.map((slide, index) => ({ ...media[index]!, ...slide }));
+---
+<PuntoVentaSection titlePrefix={copy.titlePrefix} titleAccent={copy.titleAccent} surfaceClass="ta-surface-gray-slate" slides={slides} />

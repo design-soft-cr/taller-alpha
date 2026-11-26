@@ -1,0 +1,1104 @@
+---
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+import taCromoLogo from "@images/logo-ta-cromo-trans.png";
+
+const enterpriseWhatsappNumber = "50664387319";
+const enterpriseWhatsappMessage =
+  "Hola, vi la oferta de Taller Alpha y me gustaría recibir información del Plan Enterprise para mi taller.";
+const enterpriseWhatsappHref = `https://wa.me/${enterpriseWhatsappNumber}?text=${encodeURIComponent(enterpriseWhatsappMessage)}`;
+
+const offerPlans = [
+  {
+    id: "basico",
+    name: "Plan Básico",
+    monthlyPrice: "$47.50",
+    annualPrice: "$425",
+    monthlyOriginalPrice: "$50",
+    annualOriginalPrice: "$500",
+    monthlySavings: "$2.50",
+    annualSavings: "$75",
+    monthlyPeriod: "/mes",
+    annualPeriod: "/año",
+    users: "1 usuario",
+    access: "App móvil + Sistema web",
+    description: "Recepción, ventas y operación diaria.",
+    href: "/checkout?plan=oferta-basico&source=oferta",
+    ctaLabel: "Canjear oferta",
+    groups: [
+      {
+        title: "Facturación y Ventas",
+        items: ["Punto de venta y facturación", "Facturación Electrónica", "Cotizaciones"]
+      },
+      {
+        title: "Gestión de Taller",
+        items: ["Módulo de Gestión de taller", "Control de Citas", "Órdenes Online", "Seguimiento WhatsApp + Correo"]
+      },
+      {
+        title: "Servicios y reportes",
+        items: ["Módulo Lavacar", "Módulo de compras", "Módulo de Gastos", "5 reportes por cada área"]
+      }
+    ]
+  },
+  {
+    id: "pro",
+    name: "Plan PRO",
+    monthlyPrice: "$63",
+    annualPrice: "$560",
+    monthlyOriginalPrice: "$70",
+    annualOriginalPrice: "$700",
+    monthlySavings: "$7",
+    annualSavings: "$140",
+    monthlyPeriod: "/mes",
+    annualPeriod: "/año",
+    users: "5 usuarios",
+    access: "App móvil + Sistema web",
+    description: "Más control operativo y procesos avanzados.",
+    href: "/checkout?plan=oferta-pro&source=oferta",
+    ctaLabel: "Canjear oferta",
+    groups: [
+      {
+        title: "Incluye Plan Básico, más:",
+        items: ["Facturación OFFLINE en app móvil", "Módulo de Bancos", "Recordatorios de mantenimientos"]
+      },
+      {
+        title: "Gestión Avanzada",
+        items: ["Despacho de órdenes", "Gestión de Taller Avanzado", "Islas de trabajo dinámicas", "Pago de mano de obra"]
+      },
+      {
+        title: "Administración y reportes",
+        items: ["Importar cuentas por cobrar y pagar", "Encuestas", "Fidelidad de clientes", "15 reportes por cada área"]
+      }
+    ]
+  },
+  {
+    id: "premium",
+    name: "Plan Premium",
+    monthlyPrice: "$79.20",
+    annualPrice: "$693",
+    monthlyOriginalPrice: "$99",
+    annualOriginalPrice: "$990",
+    monthlySavings: "$19.80",
+    annualSavings: "$297",
+    monthlyPeriod: "/mes",
+    annualPeriod: "/año",
+    users: "Usuarios ilimitados",
+    access: "App móvil + Sistema web",
+    description: "Automatización, reportes y control avanzado.",
+    href: "/checkout?plan=oferta-premium&source=oferta",
+    ctaLabel: "Canjear oferta",
+    popular: true,
+    groups: [
+      {
+        title: "Incluye Plan PRO, más:",
+        items: ["Facturación masiva por Excel", "Despacho de Bodega", "Lista de cobros"]
+      },
+      {
+        title: "Funciones Avanzadas",
+        items: ["Diagnóstico con listas sugeridas", "Enderezado y pintura", "Kanban personalizable"]
+      },
+      {
+        title: "Reportes e integración",
+        items: ["Carga automática de Facturas XML", "Más de 30 reportes por cada área", "Marketing y ruteo"]
+      }
+    ]
+  },
+  {
+    id: "enterprise",
+    name: "Plan Enterprise",
+    users: "Usuarios ilimitados",
+    access: "App móvil + Sistema web",
+    description: "Solución a medida para talleres con múltiples áreas.",
+    href: enterpriseWhatsappHref,
+    ctaLabel: "Contactar a Ventas",
+    external: true,
+    groups: [
+      {
+        title: "Incluye Plan Premium, más:",
+        items: ["Módulo de marcadas", "Recursos Humanos", "Contabilidad", "Tienda en línea"]
+      },
+      {
+        title: "Acompañamiento",
+        items: ["Revisión comercial", "Alcance a medida", "Soporte para requerimientos avanzados"]
+      }
+    ]
+  }
+];
+
+---
+
+<section
+  id="oferta2026"
+  class="offer-pricing-section relative isolate overflow-hidden px-4 py-12 text-white sm:px-6 sm:py-14 lg:px-8 lg:py-16"
+  data-offer-pricing
+  data-offer-period="mensual"
+>
+  <div class="offer-pricing-top-glow absolute inset-x-0 top-0 -z-10 h-px" aria-hidden="true"></div>
+  <div class="offer-pricing-bg absolute inset-0 -z-10"></div>
+  <div class="offer-pricing-orbs absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="mx-auto w-full max-w-[96rem]" data-offer-plans-reveal>
+    <div class="mx-auto max-w-5xl text-center">
+      <h2 class="mx-auto text-2xl font-extrabold leading-[1.08] tracking-normal text-white sm:text-3xl lg:text-[2.15rem]">
+        Oferta EXCLUSIVA <span class="offer-pricing-title-accent">2026</span>
+      </h2>
+
+      <div class="mt-3 flex justify-center">
+        <p class="inline-flex max-w-full items-center justify-center rounded-2xl border border-emerald-300/20 bg-emerald-400/10 px-5 py-3 text-sm font-extrabold text-emerald-100 sm:text-base">
+          <span>Válido hasta el&nbsp;</span>
+          <span data-offer-valid-until class="text-white">31 de Julio 2026</span>
+        </p>
+      </div>
+
+      <div class="mt-6 flex justify-center">
+        <div
+          class="offer-pricing-toggle relative inline-flex items-center justify-center overflow-hidden rounded-full p-[6px]"
+          role="group"
+          aria-label="Seleccionar período de pago"
+        >
+          <span data-offer-billing-indicator class="offer-pricing-toggle-indicator"></span>
+          <button
+            type="button"
+            data-offer-billing-option="mensual"
+            aria-pressed="true"
+            class="offer-pricing-toggle-option is-active"
+          >
+            Mensual
+          </button>
+          <button
+            type="button"
+            data-offer-billing-option="anual"
+            aria-pressed="false"
+            class="offer-pricing-toggle-option"
+          >
+            Anual <span class="offer-pricing-discount-badge">MAYOR AHORRO</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="offer-pricing-desktop-grid mt-12 hidden gap-7 lg:grid lg:grid-cols-4">
+      {offerPlans.map((plan, index) => (
+        <article
+          class:list={[
+            "offer-plan-card relative flex h-full flex-col overflow-hidden rounded-[22px] border p-6 transition-[transform,border-color,box-shadow] duration-300 xl:p-7",
+            `offer-plan-card-${plan.id}`,
+            plan.popular && "offer-plan-card-popular"
+          ]}
+          data-offer-card
+          data-monthly-price={plan.monthlyPrice}
+          data-annual-price={plan.annualPrice}
+          data-monthly-original-price={plan.monthlyOriginalPrice}
+          data-annual-original-price={plan.annualOriginalPrice}
+          data-monthly-savings={plan.monthlySavings}
+          data-annual-savings={plan.annualSavings}
+          data-monthly-period={plan.monthlyPeriod}
+          data-annual-period={plan.annualPeriod}
+          style={`--base-delay: ${420 + index * 90}ms;`}
+        >
+          <div class="offer-plan-overlay absolute inset-0" aria-hidden="true"></div>
+
+          {plan.popular && (
+            <div class="offer-plan-popular-badge">
+              <span>Recomendado</span>
+            </div>
+          )}
+
+          <div class="relative z-10 flex h-full flex-col">
+            <div class="flex items-center gap-3">
+              <span class="offer-plan-logo-shell">
+                <img src={taCromoLogo.src} alt="" class="h-full w-full object-contain p-1" loading="lazy" decoding="async" />
+              </span>
+              <h3 class="m-0 text-[1.55rem] font-extrabold leading-tight text-white">{plan.name}</h3>
+            </div>
+
+            <p class="mt-4 min-h-[3rem] text-[0.96rem] leading-6 text-slate-300">{plan.description}</p>
+
+            {plan.external ? (
+              <div class="mt-5 min-h-[5.6rem]">
+                <p class="text-3xl font-extrabold text-white">A medida</p>
+                <p class="mt-2 text-sm font-bold text-sky-200">Cotiza según tu operación</p>
+              </div>
+            ) : (
+              <div class="mt-5 min-h-[6.2rem]">
+                <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.08em] text-slate-400">
+                  <span>Antes</span>
+                  <span data-offer-original-price class="text-lg font-black text-slate-200 line-through decoration-red-400 decoration-[3px] sm:text-xl">{plan.monthlyOriginalPrice}</span>
+                </div>
+                <div class="mt-1 flex items-baseline">
+                  <span data-offer-price class="text-[3.35rem] font-black leading-none text-white sm:text-[3.55rem]">{plan.monthlyPrice}</span>
+                  <span data-offer-period class="ml-2 text-lg font-bold text-sky-200">{plan.monthlyPeriod}</span>
+                </div>
+                <div class="mt-2 inline-flex rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3 py-1 text-xs font-black text-emerald-100">
+                  Ahorras <span data-offer-savings class="ml-1">{plan.monthlySavings}</span>
+                </div>
+              </div>
+            )}
+
+            <div class="mt-4">
+              <p class="text-xs font-bold uppercase tracking-[0.04em] text-slate-300">{plan.users}</p>
+              <p class="mt-1 text-sm font-extrabold text-white">{plan.access}</p>
+            </div>
+
+            <div class="offer-plan-separator my-5 h-px w-full"></div>
+
+            <div class="offer-plan-scroll-area">
+              <div class="space-y-0">
+                {plan.groups.map((group) => (
+                  <details class="offer-feature-group" open>
+                    <summary class="offer-feature-summary">
+                      <span class:list={["offer-feature-title", group.title.startsWith("Incluye") && "offer-feature-title-accent"]}>
+                        {group.title}
+                      </span>
+                      <svg class="offer-feature-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                      </svg>
+                    </summary>
+
+                    <ul class="mt-3 space-y-2.5">
+                      {group.items.map((item) => (
+                        <li class="offer-feature-row">
+                          <span class="offer-feature-dash">-</span>
+                          <span class="min-w-0">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ))}
+              </div>
+            </div>
+
+            <div class="mt-auto pt-7">
+              <a
+                href={plan.href}
+                data-offer-cta={plan.external ? undefined : true}
+                data-offer-checkout-base={plan.external ? undefined : plan.href}
+                data-astro-prefetch={plan.external ? undefined : ""}
+                class:list={["offer-plan-cta inline-flex w-full items-center justify-center gap-2", plan.external && "offer-plan-cta-sales"]}
+                target={plan.external ? "_blank" : undefined}
+                rel={plan.external ? "noopener noreferrer nofollow" : undefined}
+              >
+                {plan.external && (
+                  <span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full" set:html={whatsappIcon}></span>
+                )}
+                <span>{plan.ctaLabel}</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="offer-pricing-mobile-shell mt-10 lg:hidden">
+      <div class="offer-pricing-mobile-header">Escoge tu oferta</div>
+
+      <div class="offer-pricing-mobile-list">
+        {offerPlans.map((plan, index) => (
+          <article
+            class:list={["offer-pricing-mobile-row", plan.popular && "offer-pricing-mobile-row-popular"]}
+            data-offer-mobile-row
+            data-monthly-price={plan.monthlyPrice}
+            data-annual-price={plan.annualPrice}
+            data-monthly-period={plan.monthlyPeriod}
+            data-annual-period={plan.annualPeriod}
+            data-monthly-original-price={plan.monthlyOriginalPrice}
+            data-annual-original-price={plan.annualOriginalPrice}
+            data-monthly-savings={plan.monthlySavings}
+            data-annual-savings={plan.annualSavings}
+          >
+            <div class="offer-pricing-mobile-row-header">
+              <label class="offer-pricing-mobile-radio" aria-label={`Seleccionar ${plan.name}`}>
+                <input
+                  type="radio"
+                  name="offer_mobile_plan_selection"
+                  value={plan.id}
+                  checked={index === 0}
+                  data-offer-mobile-option
+                  data-external-plan={plan.external ? "true" : undefined}
+                  data-checkout-base={plan.href}
+                  data-plan-label={plan.ctaLabel}
+                  data-plan-name={plan.name}
+                />
+                <span class="offer-pricing-mobile-radio-dot"></span>
+              </label>
+
+              <div class="offer-pricing-mobile-title-col">
+                <span class="offer-pricing-mobile-plan-name">{plan.name}</span>
+                <button
+                  type="button"
+                  class="offer-pricing-mobile-toggle"
+                  data-offer-mobile-toggle
+                  aria-expanded="false"
+                >
+                  Ver detalles
+                  <svg class="offer-pricing-mobile-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </button>
+              </div>
+
+              {plan.external ? (
+                <div class="offer-pricing-mobile-price-col">
+                  <span class="offer-pricing-mobile-price">A medida</span>
+                </div>
+              ) : (
+                <div class="offer-pricing-mobile-price-col">
+                  <span class="offer-pricing-mobile-original" data-offer-mobile-original-price>{plan.monthlyOriginalPrice}</span>
+                  <span class="offer-pricing-mobile-price">
+                    <span data-offer-mobile-price>{plan.monthlyPrice}</span>
+                    <span data-offer-mobile-period class="sr-only">{plan.monthlyPeriod}</span>
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div class="offer-pricing-mobile-details" data-offer-mobile-details>
+              {!plan.external && (
+                <p class="offer-pricing-mobile-saving">
+                  Ahorras <span data-offer-mobile-savings>{plan.monthlySavings}</span>
+                </p>
+              )}
+              <ul class="offer-pricing-mobile-feature-list">
+                <li><span aria-hidden="true">-</span> {plan.users}</li>
+                <li><span aria-hidden="true">-</span> {plan.access}</li>
+                <li><span aria-hidden="true">-</span> {plan.description}</li>
+                {plan.groups.map((group) => (
+                  <>
+                    <li class:list={["offer-pricing-mobile-cat-title", group.title.startsWith("Incluye") && "offer-pricing-mobile-cat-title-highlight"]}>
+                      {group.title}
+                    </li>
+                    {group.items.map((item) => (
+                      <li><span aria-hidden="true">-</span> {item}</li>
+                    ))}
+                  </>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="offer-pricing-mobile-cta-wrapper">
+        <a
+          href={offerPlans[0]?.href ?? "/checkout?source=oferta"}
+          data-offer-mobile-submit
+          data-astro-prefetch
+          class="offer-pricing-mobile-submit"
+        >
+          {offerPlans[0]?.ctaLabel ?? "Canjear oferta"}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const updateOfferCheckoutUrl = (baseHref, period) => {
+    const url = new URL(baseHref, window.location.origin);
+    url.searchParams.set("period", period);
+    return `${url.pathname}${url.search}${url.hash}`;
+  };
+
+  const initOfferPricing = () => {
+    const root = document.querySelector("[data-offer-pricing]");
+    if (!(root instanceof HTMLElement) || root.dataset.offerPricingReady === "true") return;
+    root.dataset.offerPricingReady = "true";
+
+    const options = Array.from(root.querySelectorAll("[data-offer-billing-option]"));
+    const indicator = root.querySelector("[data-offer-billing-indicator]");
+    const validUntil = root.querySelector("[data-offer-valid-until]");
+    const mobileSubmit = root.querySelector("[data-offer-mobile-submit]");
+
+    if (validUntil instanceof HTMLElement) {
+      const now = new Date();
+      let year = now.getFullYear();
+      const deadline = new Date(year, 6, 31, 23, 59, 59);
+      if (now > deadline) year += 1;
+      validUntil.textContent = `31 de Julio ${year}`;
+    }
+
+    const setIndicator = (activeOption) => {
+      if (!(indicator instanceof HTMLElement) || !(activeOption instanceof HTMLElement)) return;
+      indicator.style.width = `${activeOption.offsetWidth}px`;
+      indicator.style.transform = `translateX(${activeOption.offsetLeft}px)`;
+    };
+
+    const applyPeriod = (period) => {
+      root.dataset.offerPeriod = period;
+
+      options.forEach((option) => {
+        if (!(option instanceof HTMLButtonElement)) return;
+        const isActive = option.dataset.offerBillingOption === period;
+        option.setAttribute("aria-pressed", isActive ? "true" : "false");
+        option.classList.toggle("is-active", isActive);
+        if (isActive) setIndicator(option);
+      });
+
+      root.querySelectorAll("[data-offer-card]").forEach((card) => {
+        if (!(card instanceof HTMLElement)) return;
+
+        const price = period === "anual" ? card.dataset.annualPrice : card.dataset.monthlyPrice;
+        const original = period === "anual" ? card.dataset.annualOriginalPrice : card.dataset.monthlyOriginalPrice;
+        const savings = period === "anual" ? card.dataset.annualSavings : card.dataset.monthlySavings;
+        const pricePeriod = period === "anual" ? card.dataset.annualPeriod : card.dataset.monthlyPeriod;
+
+        const priceEl = card.querySelector("[data-offer-price]");
+        const originalEl = card.querySelector("[data-offer-original-price]");
+        const savingsEl = card.querySelector("[data-offer-savings]");
+        const periodEl = card.querySelector("[data-offer-period]");
+        const cta = card.querySelector("[data-offer-cta]");
+
+        if (priceEl instanceof HTMLElement && price) priceEl.textContent = price;
+        if (originalEl instanceof HTMLElement && original) originalEl.textContent = original;
+        if (savingsEl instanceof HTMLElement && savings) savingsEl.textContent = savings;
+        if (periodEl instanceof HTMLElement && pricePeriod) periodEl.textContent = pricePeriod;
+        if (cta instanceof HTMLAnchorElement && cta.dataset.offerCheckoutBase) {
+          cta.href = updateOfferCheckoutUrl(cta.dataset.offerCheckoutBase, period);
+        }
+      });
+
+      root.querySelectorAll("[data-offer-mobile-row]").forEach((row) => {
+        if (!(row instanceof HTMLElement)) return;
+
+        const price = period === "anual" ? row.dataset.annualPrice : row.dataset.monthlyPrice;
+        const original = period === "anual" ? row.dataset.annualOriginalPrice : row.dataset.monthlyOriginalPrice;
+        const savings = period === "anual" ? row.dataset.annualSavings : row.dataset.monthlySavings;
+        const pricePeriod = period === "anual" ? row.dataset.annualPeriod : row.dataset.monthlyPeriod;
+
+        const priceEl = row.querySelector("[data-offer-mobile-price]");
+        const originalEl = row.querySelector("[data-offer-mobile-original-price]");
+        const savingsEl = row.querySelector("[data-offer-mobile-savings]");
+        const periodEl = row.querySelector("[data-offer-mobile-period]");
+
+        if (priceEl instanceof HTMLElement && price) priceEl.textContent = price;
+        if (originalEl instanceof HTMLElement && original) originalEl.textContent = original;
+        if (savingsEl instanceof HTMLElement && savings) savingsEl.textContent = savings;
+        if (periodEl instanceof HTMLElement && pricePeriod) periodEl.textContent = pricePeriod;
+      });
+
+      updateMobileSubmit(period);
+    };
+
+    const updateMobileSubmit = (period = root.dataset.offerPeriod ?? "mensual") => {
+      if (!(mobileSubmit instanceof HTMLAnchorElement)) return;
+
+      const selected = root.querySelector("[data-offer-mobile-option]:checked");
+      if (!(selected instanceof HTMLInputElement)) return;
+
+      const isExternal = selected.dataset.externalPlan === "true";
+      const baseHref = selected.dataset.checkoutBase ?? "";
+      const label = selected.dataset.planLabel ?? "Canjear oferta";
+
+      mobileSubmit.textContent = label;
+      mobileSubmit.href = isExternal ? baseHref : updateOfferCheckoutUrl(baseHref, period);
+      mobileSubmit.classList.toggle("offer-pricing-mobile-submit-sales", isExternal);
+
+      if (isExternal) {
+        mobileSubmit.removeAttribute("data-astro-prefetch");
+        mobileSubmit.target = "_blank";
+        mobileSubmit.rel = "noopener noreferrer nofollow";
+      } else {
+        mobileSubmit.setAttribute("data-astro-prefetch", "");
+        mobileSubmit.removeAttribute("target");
+        mobileSubmit.removeAttribute("rel");
+      }
+    };
+
+    options.forEach((option) => {
+      if (!(option instanceof HTMLButtonElement)) return;
+      option.addEventListener("click", () => {
+        applyPeriod(option.dataset.offerBillingOption ?? "mensual");
+      });
+    });
+
+    root.querySelectorAll("[data-offer-mobile-option]").forEach((option) => {
+      if (!(option instanceof HTMLInputElement)) return;
+      option.addEventListener("change", () => updateMobileSubmit());
+    });
+
+    root.querySelectorAll("[data-offer-mobile-toggle]").forEach((toggle) => {
+      if (!(toggle instanceof HTMLButtonElement)) return;
+      toggle.addEventListener("click", () => {
+        const row = toggle.closest("[data-offer-mobile-row]");
+        if (!(row instanceof HTMLElement)) return;
+        const open = row.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      const active = options.find((option) => option instanceof HTMLButtonElement && option.classList.contains("is-active"));
+      if (active instanceof HTMLElement) setIndicator(active);
+    });
+
+    applyPeriod(root.dataset.offerPeriod ?? "mensual");
+  };
+
+  document.addEventListener("astro:page-load", initOfferPricing);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initOfferPricing, { once: true });
+  } else {
+    initOfferPricing();
+  }
+</script>
+
+<style>
+  .offer-pricing-section {
+    scroll-margin-top: 5rem;
+    background:
+      radial-gradient(1200px 700px at 50% -10%, rgba(0, 122, 255, 0.28), transparent 55%),
+      radial-gradient(900px 600px at 90% 20%, rgba(0, 86, 255, 0.16), transparent 60%),
+      radial-gradient(1000px 600px at 10% 80%, rgba(0, 60, 255, 0.12), transparent 60%),
+      linear-gradient(180deg, #000a25 0%, #00081f 35%, #001244 100%);
+  }
+
+  .offer-pricing-top-glow {
+    background: linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.82) 50%, transparent 100%);
+  }
+
+  .offer-pricing-bg {
+    background:
+      radial-gradient(circle at 24% 24%, rgba(96, 165, 250, 0.16) 0, transparent 18%),
+      radial-gradient(circle at 76% 28%, rgba(59, 130, 246, 0.12) 0, transparent 20%);
+  }
+
+  .offer-pricing-orbs {
+    background:
+      radial-gradient(ellipse 50% 40% at 20% 30%, rgba(37, 99, 235, 0.14), transparent),
+      radial-gradient(ellipse 40% 30% at 80% 70%, rgba(59, 130, 246, 0.08), transparent);
+    filter: blur(80px);
+  }
+
+  .offer-pricing-title-accent {
+    color: #60a5fa;
+  }
+
+  .offer-pricing-toggle {
+    background: linear-gradient(145deg, rgba(4, 18, 52, 0.96), rgba(4, 10, 31, 0.96));
+    box-shadow:
+      inset 0 0 15px rgba(96, 165, 250, 0.35),
+      0 12px 32px rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .offer-pricing-toggle::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 9999px;
+    padding: 1.5px;
+    background: conic-gradient(from var(--offer-pricing-border-angle, 0deg), #60a5fa, transparent 20%, transparent 80%, #60a5fa);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: offerPricingToggleBorder 4s linear infinite;
+  }
+
+  .offer-pricing-toggle-indicator {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    z-index: 10;
+    height: calc(100% - 10px);
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+    box-shadow: 0 4px 18px rgba(37, 99, 235, 0.35);
+    transition: all 0.3s ease;
+  }
+
+  .offer-pricing-toggle-option {
+    position: relative;
+    z-index: 20;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    padding: 10px 24px;
+    color: #cbd5e1;
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  .offer-pricing-toggle-option.is-active {
+    color: #ffffff;
+  }
+
+  .offer-pricing-discount-badge {
+    margin-left: 0.35rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fef08a 0%, #facc15 100%);
+    padding: 4px 9px;
+    color: #422006;
+    font-size: 0.78em;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .offer-plan-card {
+    border-color: rgba(96, 165, 250, 0.18);
+    background: linear-gradient(145deg, #0a1438 0%, #030b22 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 18px 40px rgba(0, 0, 0, 0.28);
+    min-height: 0;
+  }
+
+  .offer-plan-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(96, 165, 250, 0.42);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 24px 52px rgba(29, 78, 216, 0.18);
+  }
+
+  .offer-plan-overlay {
+    background:
+      radial-gradient(circle at top right, rgba(255, 255, 255, 0.05), transparent 36%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, transparent 100%);
+  }
+
+  .offer-plan-card-pro {
+    background: linear-gradient(145deg, #0b1a4a 0%, #00081f 100%);
+  }
+
+  .offer-plan-card-premium {
+    background: linear-gradient(145deg, #08163d 0%, #021127 100%);
+  }
+
+  .offer-plan-card-enterprise {
+    background: linear-gradient(145deg, #081834 0%, #06101f 100%);
+  }
+
+  .offer-plan-card-popular {
+    border-color: rgba(96, 165, 250, 0.55);
+    box-shadow:
+      0 0 0 1px rgba(96, 165, 250, 0.08),
+      0 24px 58px rgba(29, 78, 216, 0.22);
+  }
+
+  .offer-plan-card-popular::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    padding: 1px;
+    background: linear-gradient(180deg, rgba(147, 197, 253, 0.65), rgba(59, 130, 246, 0.1));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .offer-plan-popular-badge {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    z-index: 5;
+  }
+
+  .offer-plan-popular-badge span {
+    position: relative;
+    display: inline-flex;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(74, 222, 128, 0.5);
+    background: linear-gradient(135deg, rgba(22, 163, 74, 0.9), rgba(34, 197, 94, 0.82));
+    padding: 0.4rem 0.82rem;
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 25px 60px -25px rgba(34, 197, 94, 0.6);
+  }
+
+  .offer-plan-logo-shell {
+    display: inline-flex;
+    height: 3rem;
+    width: 3rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(147, 197, 253, 0.22);
+    background: linear-gradient(135deg, rgba(96, 165, 250, 0.2), rgba(59, 130, 246, 0.2));
+  }
+
+  .offer-plan-separator {
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.45), transparent);
+  }
+
+  .offer-plan-scroll-area {
+    max-height: 25rem;
+    min-height: 18rem;
+    overflow: auto;
+    padding-right: 0.625rem;
+    text-align: left;
+  }
+
+  .offer-plan-scroll-area::-webkit-scrollbar {
+    width: 0.375rem;
+  }
+
+  .offer-plan-scroll-area::-webkit-scrollbar-track {
+    background: rgba(51, 65, 85, 0.1);
+    border-radius: 9999px;
+  }
+
+  .offer-plan-scroll-area::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.3);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+  }
+
+  .offer-feature-group {
+    margin-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+    padding-bottom: 0.5rem;
+  }
+
+  .offer-feature-group summary {
+    list-style: none;
+  }
+
+  .offer-feature-group summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .offer-feature-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    cursor: pointer;
+    padding: 0 0 0.25rem;
+  }
+
+  .offer-feature-title {
+    margin: 0;
+    color: #e2e8f0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .offer-feature-title-accent {
+    background: linear-gradient(90deg, #60a5fa, #93c5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-weight: 700;
+  }
+
+  .offer-feature-chevron {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    color: #60a5fa;
+    transition: transform 0.2s ease;
+  }
+
+  .offer-feature-group:not([open]) .offer-feature-chevron {
+    transform: rotate(-90deg);
+  }
+
+  .offer-feature-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    color: #cbd5e1;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .offer-feature-dash {
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+    color: #60a5fa;
+    font-weight: 800;
+  }
+
+  .offer-plan-cta {
+    border-radius: 12px;
+    padding: 0.95rem 1rem;
+    background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+  }
+
+  .offer-plan-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.38);
+    filter: brightness(1.05);
+  }
+
+  .offer-plan-cta-sales {
+    gap: 0.5rem;
+    background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
+    box-shadow: 0 10px 30px -12px rgba(16, 185, 129, 0.5);
+  }
+
+  .offer-pricing-mobile-shell {
+    overflow: hidden;
+    border: 1px solid rgba(96, 165, 250, 0.18);
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(7, 20, 56, 0.88) 0%, rgba(3, 11, 34, 0.88) 100%);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.24);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .offer-pricing-mobile-header {
+    padding: 1.25rem 1.25rem 0;
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .offer-pricing-mobile-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.15rem 1.2rem;
+  }
+
+  .offer-pricing-mobile-row:last-child {
+    border-bottom: 0;
+  }
+
+  .offer-pricing-mobile-row-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .offer-pricing-mobile-radio {
+    position: relative;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .offer-pricing-mobile-radio input {
+    display: none;
+  }
+
+  .offer-pricing-mobile-radio-dot {
+    position: absolute;
+    inset: 0;
+    border: 2px solid #64748b;
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+  }
+
+  .offer-pricing-mobile-radio input:checked + .offer-pricing-mobile-radio-dot {
+    border-color: #2563eb;
+    background-color: #2563eb;
+    box-shadow: inset 0 0 0 4px #071438;
+  }
+
+  .offer-pricing-mobile-title-col {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .offer-pricing-mobile-plan-name {
+    color: #ffffff;
+    font-size: 1.06rem;
+    font-weight: 800;
+  }
+
+  .offer-pricing-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border: 0;
+    background: transparent;
+    color: #60a5fa;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .offer-pricing-mobile-chev {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.3s ease;
+  }
+
+  .offer-pricing-mobile-price-col {
+    display: flex;
+    min-width: 5.85rem;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .offer-pricing-mobile-original {
+    color: #cbd5e1;
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-decoration: line-through;
+    text-decoration-color: #f87171;
+    text-decoration-thickness: 2px;
+  }
+
+  .offer-pricing-mobile-price {
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .offer-pricing-mobile-details {
+    display: none;
+    padding-top: 0.95rem;
+    padding-left: 2.35rem;
+    animation: offerPricingMobileFade 0.28s ease;
+  }
+
+  .offer-pricing-mobile-row.is-open .offer-pricing-mobile-details {
+    display: block;
+  }
+
+  .offer-pricing-mobile-row.is-open .offer-pricing-mobile-chev {
+    transform: rotate(180deg);
+  }
+
+  .offer-pricing-mobile-saving {
+    display: inline-flex;
+    margin: 0 0 0.85rem;
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    border-radius: 9999px;
+    background: rgba(74, 222, 128, 0.1);
+    padding: 0.35rem 0.7rem;
+    color: #bbf7d0;
+    font-size: 0.76rem;
+    font-weight: 900;
+  }
+
+  .offer-pricing-mobile-feature-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .offer-pricing-mobile-feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .offer-pricing-mobile-feature-list li > span[aria-hidden="true"] {
+    margin-top: 0.16rem;
+    color: #60a5fa;
+    font-size: 0.78rem;
+    font-weight: 900;
+  }
+
+  .offer-pricing-mobile-cat-title {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 0.65rem;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .offer-pricing-mobile-cat-title-highlight {
+    color: #93c5fd;
+  }
+
+  .offer-pricing-mobile-cta-wrapper {
+    padding: 1.2rem;
+  }
+
+  .offer-pricing-mobile-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    color: #ffffff;
+    font-size: 1.02rem;
+    font-weight: 800;
+    padding: 1rem;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .offer-pricing-mobile-submit-sales {
+    background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
+    box-shadow: 0 10px 30px -12px rgba(16, 185, 129, 0.5);
+  }
+
+  @media (max-width: 640px) {
+    .offer-pricing-toggle {
+      width: auto;
+      max-width: calc(100vw - 2rem);
+    }
+
+    .offer-pricing-toggle-option {
+      flex: 1 1 auto;
+      padding-inline: 18px;
+      font-size: 0.92rem;
+    }
+
+    .offer-pricing-discount-badge {
+      display: inline-block;
+      margin-left: 5px;
+      margin-top: 0;
+      padding: 3px 7px;
+      font-size: 0.68em;
+    }
+  }
+
+  @keyframes offerPricingToggleBorder {
+    to {
+      --offer-pricing-border-angle: 360deg;
+    }
+  }
+
+  @keyframes offerPricingMobileFade {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .offer-plan-card:hover,
+    .offer-plan-cta:hover {
+      transform: none;
+    }
+  }
+</style>

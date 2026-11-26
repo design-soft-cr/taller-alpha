@@ -1,0 +1,93 @@
+---
+import BestSoftwareVideoSection from "@components/oferta/BestSoftwareVideoSection.astro";
+import FeatureLibrarySection from "@components/oferta/FeatureLibrarySection.astro";
+import Hero from "@components/oferta/Hero.astro";
+import OfertaPricingPlans from "@components/oferta/OfertaPricingPlans.astro";
+import PremiumModulesSection from "@components/oferta/PremiumModulesSection.astro";
+import RRHHHighlightSection from "@components/oferta/RRHHHighlightSection.astro";
+import ControlAsistencia from "@components/sections/ControlAsistencia.astro";
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import FlujoOperativo from "@components/sections/FlujoOperativo.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import PersonalizaFlujo from "@components/sections/PersonalizaFlujo.astro";
+import TiendaLinea from "@components/sections/TiendaLinea.astro";
+import navidadImg from "@images/TallerAlpha-NavidadOffer.webp";
+
+const navidadSchema = {
+  "@context": "https://schema.org",
+  "@type": "Offer",
+  name: "Oferta Navidad Taller Alpha",
+  url: "https://talleralpha.com/navidad/",
+  availability: "https://schema.org/InStock",
+  priceCurrency: "USD",
+  itemOffered: {
+    "@type": "SoftwareApplication",
+    name: "Taller Alpha",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web, iOS, Android",
+    description:
+      "Oferta navidena de Taller Alpha para talleres automotrices que quieren cerrar el año con recepcion vehicular, inventario, facturacion, reportes y app movil."
+  },
+  seller: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  }
+};
+---
+
+<MainLayout
+  title="Oferta Navidad Taller Alpha | Software para Talleres"
+  description="Oferta navidena de Taller Alpha para cerrar el año con recepcion vehicular, inventario, facturacion, reportes, RRHH, tienda en linea y app movil."
+  keywords="navidad taller alpha, oferta navidad software para talleres, descuento software taller mecanico, promocion navidena taller automotriz, software para taller navidad"
+  canonical="/navidad/"
+  ogImage="/og/ThumnailTA.png"
+  ogImageAlt="Taller Alpha, sistema para talleres mecánicos con inteligencia artificial"
+  noindex={true}
+  structuredData={navidadSchema}
+>
+  <Hero
+    sectionId="navidad-hero"
+    promoImage={navidadImg}
+    promoAlt="Oferta Navidad Taller Alpha"
+    badgePrefix="Navidad"
+    titleHtml='Regala orden a tu taller esta <span>Navidad</span>'
+    subtitle="Cierra el año con un taller mas organizado: recepcion vehicular, inventario, facturacion, reportes y app movil conectados en Taller Alpha."
+    timerTitle="Tiempo restante para activar tu oferta de Navidad:"
+    whatsappText="Hola, vengo de la oferta de Navidad de Taller Alpha y quiero agendar una demo gratis."
+    trustText="Oferta navidena por tiempo limitado. Implementacion acompanada por Taller Alpha."
+    plansHref="#oferta2026"
+  />
+  <FlujoOperativo
+    titlePrefix="Automatiza tu"
+    titleAccent="taller para cerrar el año"
+    sliderAriaLabel="Flujo operativo para talleres en oferta navidena Taller Alpha"
+    dotsAriaLabel="Navegacion del flujo operativo Navidad"
+  />
+  <PersonalizaFlujo
+    titlePrefix="Personaliza el"
+    titleAccent="flujo de trabajo de tu taller"
+    sliderAriaLabel="Personalizacion del flujo de trabajo en oferta navidena Taller Alpha"
+    dotsAriaLabel="Navegacion de personalizacion Navidad"
+  />
+  <BestSoftwareVideoSection />
+  <FeatureLibrarySection />
+  <PremiumModulesSection />
+  <OfertaPricingPlans />
+  <RRHHHighlightSection />
+  <ControlAsistencia
+    titlePrefix="Ordena tu equipo con"
+    titleAccent="marcadas y control de asistencia"
+    description="Controla entradas, salidas, horas extras y asistencia del personal para iniciar la temporada con datos claros y menos trabajo manual."
+  />
+  <TiendaLinea
+    titlePrefix="Abre ventas con"
+    titleAccent="tienda en linea para talleres"
+    description="Publica repuestos y servicios para vender en linea durante la temporada, conectado a la operacion diaria de tu taller."
+  />
+  <DescargaApp
+    titlePrefix="Gestiona tu taller"
+    titleAccent="desde la app movil"
+    description="Lleva ordenes, clientes, inventario, reportes y seguimiento del equipo en el celular o desde el navegador web."
+  />
+</MainLayout>

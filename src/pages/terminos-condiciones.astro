@@ -1,0 +1,17 @@
+---
+import MainLayout from "@layouts/MainLayout.astro";
+import termsSource from "../legal/terms-source.html?raw";
+
+const termsHtml = termsSource
+  .replaceAll("https://www.talleralpha.com/wp-content/uploads/2025/11/TALLER-ALPHA.png", "/logos/talleralpha_bg.png")
+  .replaceAll("Design and Software Development S.A", "Taller Alpha")
+  .replaceAll("DesignSoft", "Taller Alpha");
+---
+
+<MainLayout
+  title="Términos y Condiciones | Taller Alpha"
+  description="Términos y condiciones de uso de Taller Alpha."
+  canonical="/terminos-condiciones/"
+>
+  <Fragment set:html={termsHtml} />
+</MainLayout>

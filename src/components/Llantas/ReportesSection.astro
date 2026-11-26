@@ -1,0 +1,43 @@
+---
+import ReportesSection from "@components/sections/Reportes.astro";
+import reporteMecanicosImg from "@images/Reportes/Reportes-Mecanicos-TallerAlpha-Banner.webp";
+import reporteDetalladoImg from "@images/Reportes/Reporte-Mecanico-Detallado-BG-TA.webp";
+import reporteVehiculoImg from "@images/Reportes/Reporte-Vehiculo-TallerAlpha.webp";
+
+const slides = [
+  {
+    image: reporteMecanicosImg,
+    alt: "Reportes para taller de llantas con productividad por técnico",
+    badge: "Productividad",
+    eyebrow: "Reportes para llanteras",
+    titleHtml: 'Mide técnicos, ventas y servicios con <span class="rep-highlight">más claridad</span>',
+    text:
+      "Consulta desempeño por técnico, órdenes atendidas y aporte a ventas para mejorar operación y rentabilidad."
+  },
+  {
+    image: reporteDetalladoImg,
+    alt: "Reporte detallado de servicios de llantas, alineamiento y balanceo",
+    badge: "Análisis detallado",
+    eyebrow: "Control por orden",
+    titleHtml: 'Analiza cada venta y servicio con <span class="rep-highlight">más profundidad</span>',
+    text:
+      "Revisa llantas vendidas, servicios aplicados, tiempos y productos utilizados para entender qué mueve más ingresos."
+  },
+  {
+    image: reporteVehiculoImg,
+    alt: "Reporte PDF para servicios realizados en taller de llantas",
+    badge: "Reporte en PDF",
+    eyebrow: "Transparencia para el cliente",
+    titleHtml: 'Entrega servicios documentados <span class="rep-highlight">con mejor respaldo</span>',
+    text:
+      "Genera reportes PDF con productos instalados, servicios realizados y observaciones para respaldar recomendaciones y cobros."
+  }
+] as const;
+---
+
+<ReportesSection
+  titlePrefix="Software de"
+  titleAccent="Reportes para Taller de Llantas"
+  description="Usa reportes para taller de llantas que te ayuden a medir ventas, técnicos, servicios realizados, productos instalados y rentabilidad de alineamiento, balanceo y cambio de neumáticos."
+  slides={slides}
+/>

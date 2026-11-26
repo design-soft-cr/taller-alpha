@@ -1,0 +1,15 @@
+---
+import DescargaAppSection from "@components/tiendaEnLinea/DescargaAppSection.astro";
+import ControlSection from "@components/tiendaEnLinea/ControlSection.astro";
+import Hero from "@components/tiendaEnLinea/Hero.astro";
+import InventarioSection from "@components/tiendaEnLinea/InventarioSection.astro";
+import PuntoVentaSection from "@components/tiendaEnLinea/PuntoVentaSection.astro";
+import ReportesSection from "@components/tiendaEnLinea/ReportesSection.astro";
+import StoreSection from "@components/tiendaEnLinea/StoreSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/TiendaLinea/Banner-Tienda-Linea-Taller.webp";
+---
+
+<MainLayout title="Online Auto Parts Store Software | Taller Alpha" description="Online auto parts store software that connects catalog activity, parts inventory, customer requests, sales workflows, and reporting." keywords="online auto parts store software, auto parts ecommerce software, automotive parts inventory software, parts sales management software" canonical="/en/online-auto-parts-store/" ogImage={heroBg.src} ogImageAlt="Online auto parts store software by Taller Alpha" breadcrumbs={[{ name: "Home", item: "/en/" }, { name: "Online Auto Parts Store", item: "/en/online-auto-parts-store/" }]}>
+  <Hero /><StoreSection /><ControlSection /><InventarioSection /><PuntoVentaSection /><ReportesSection /><DescargaAppSection />
+</MainLayout>

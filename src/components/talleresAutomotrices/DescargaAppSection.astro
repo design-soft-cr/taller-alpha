@@ -1,0 +1,14 @@
+---
+import DescargaAppSection from "@components/sections/DescargaApp.astro";
+import appleSlideImg from "@images/DescargaApp-Apple.png";
+import googleSlideImg from "@images/DescargaApp-Google.png";
+import webSlideImg from "@images/VistaWebTA.png";
+
+const slides = [
+  { image: appleSlideImg, alt: "App de Taller Alpha para talleres automotrices en iPhone", badge: "App Store", eyebrow: "Operación automotriz en iPhone", titleHtml: 'Supervisa el taller <span class="download-highlight">desde iPhone</span>', text: "Consulta órdenes, clientes y estado de vehículos desde App Store para dar seguimiento al taller automotriz sin depender de una sola estación.", position: "object-center", type: "apple" },
+  { image: googleSlideImg, alt: "App de Taller Alpha para talleres automotrices en Android", badge: "Google Play", eyebrow: "Movilidad en Android", titleHtml: 'Lleva la operación <span class="download-highlight">en Android</span>', text: "Revisa ingresos, vehículos en proceso y consultas del cliente desde Android para responder rápido cuando el taller está en movimiento.", position: "object-center", type: "google" },
+  { image: webSlideImg, alt: "Acceso web de Taller Alpha para talleres automotrices", badge: "Acceso web", eyebrow: "Web para escritorio", titleHtml: 'Gestiona tu operación <span class="download-highlight">desde la web</span>', text: "Accede desde navegador para coordinar recepción, facturación, inventario y reportes del taller automotriz con una vista más amplia.", position: "object-center", type: "web" }
+] as const;
+---
+
+<DescargaAppSection titlePrefix="Descarga la" titleAccent="App para Talleres Automotrices" slides={slides} />

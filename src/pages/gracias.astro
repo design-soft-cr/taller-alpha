@@ -1,0 +1,18 @@
+---
+import GraciasSuccess from "@components/GraciasSuccess.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import { getGraciasCopy } from "@i18n/gracias";
+import { getLocale } from "@i18n/index";
+
+const copy = getGraciasCopy(getLocale(Astro.currentLocale)).seo;
+---
+
+<MainLayout
+  title={copy.title}
+  description={copy.description}
+  keywords={copy.keywords}
+  canonical="/gracias/"
+  noindex={true}
+>
+  <GraciasSuccess />
+</MainLayout>

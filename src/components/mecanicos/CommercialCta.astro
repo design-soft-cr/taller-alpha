@@ -1,0 +1,38 @@
+---
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+import { whatsappNumber } from "@components/layout/navbar";
+import { getLocale, getLocalizedPath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+import { getSolutionExtras } from "@i18n/solutionPage";
+
+const locale = getLocale(Astro.currentLocale);
+const copy = getSolutionExtras(locale).mechanicExtras.cta;
+const common = getCommonCopy(locale);
+const demoWhatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(common.actions.demoMessage)}`;
+const pricingHref = getLocalizedPath("/precios/", locale) ?? "/precios/";
+---
+
+<section class="ta-surface-white relative isolate overflow-hidden px-4 py-14 text-slate-950 sm:px-6 sm:py-16 lg:px-12" aria-labelledby="mecanicos-cta-title">
+  <div class="mx-auto max-w-7xl border-y border-slate-200 py-11 text-center sm:py-14">
+    <p class="animate-block text-xs font-extrabold uppercase tracking-[.18em] text-slate-600" style="--base-delay: 60ms;">{copy.eyebrow}</p>
+    <h2 id="mecanicos-cta-title" class="ta-display-2xl mx-auto mt-3 max-w-5xl text-2xl font-extrabold leading-tight sm:text-3xl lg:text-[2.35rem]" style="--base-delay: 120ms;"><span class="animate-text">{copy.titlePrefix}</span><span class="animate-block inline-block text-slate-950">{copy.titleAccent}</span></h2>
+    <p class="animate-block mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base" style="--base-delay: 260ms;">{copy.description}</p>
+    <a href={demoWhatsappUrl} target="_blank" rel="noopener noreferrer" class="animate-block mt-7 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 py-3 text-sm font-extrabold text-white shadow-[0_12px_28px_rgba(37,211,102,.22)] transition hover:-translate-y-0.5 hover:bg-[#20bd5a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5cf18f]" style="--base-delay: 380ms;" aria-label={copy.buttonAria}>
+      <span class="h-5 w-5 [&>svg]:block [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" aria-hidden="true" set:html={whatsappIcon}></span>
+      {copy.button}
+    </a>
+    <div class="animate-block mt-5" style="--base-delay: 460ms;">
+      <a href={pricingHref} data-astro-prefetch class="inline-flex items-center gap-2 text-sm font-extrabold text-slate-700 underline decoration-slate-400 underline-offset-4 transition hover:text-slate-950 hover:decoration-slate-950">
+        {copy.pricing}<span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  const initMecanicosCta = () => initRevealAnimations();
+  document.addEventListener("astro:page-load", initMecanicosCta);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initMecanicosCta, { once: true });
+  else initMecanicosCta();
+</script>

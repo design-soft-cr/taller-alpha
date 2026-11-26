@@ -1,0 +1,69 @@
+---
+import ContabilidadSection from "@components/reparaciones/ContabilidadSection.astro";
+import CRMSection from "@components/reparaciones/CRMSection.astro";
+import DescargaAppSection from "@components/reparaciones/DescargaAppSection.astro";
+import FlujoOperativoSection from "@components/reparaciones/FlujoOperativoSection.astro";
+import Hero from "@components/reparaciones/Hero.astro";
+import InventarioSection from "@components/reparaciones/InventarioSection.astro";
+import PersonalizaFlujoSection from "@components/reparaciones/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/reparaciones/PuntoVentaSection.astro";
+import ReportesSection from "@components/reparaciones/ReportesSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Reparaciones/Taller-Reparacion-Hero.png";
+
+const breadcrumbs = [
+  { name: "Inicio", item: "/" },
+  { name: "Software para Talleres de Reparación", item: "/software-para-talleres-de-reparacion/" }
+];
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Software para Talleres de Reparación Automotriz | Taller Alpha",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Software para talleres de reparación automotriz",
+  operatingSystem: "Web",
+  url: "https://talleralpha.com/software-para-talleres-de-reparacion/",
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: "https://talleralpha.com/precios/"
+  },
+  featureList: [
+    "Flujo operativo automatizado",
+    "Flujo de trabajo personalizable",
+    "Punto de venta para reparaciones",
+    "Inventario y repuestos",
+    "CRM y contabilidad",
+    "Reportes operativos",
+    "App móvil para el taller"
+  ],
+  description:
+    "Software para talleres de reparación automotriz con flujo operativo, punto de venta, inventario, reportes y app móvil en una sola plataforma."
+};
+---
+
+<MainLayout
+  title="Software para Talleres de Reparación Automotriz | Taller Alpha"
+  description="Software para talleres de reparación automotriz con diagnósticos, cotizaciones, inventario, cobro y seguimiento en una sola plataforma."
+  keywords="software para talleres de reparación automotriz, sistema para taller de reparación automotriz, diagnósticos y órdenes de reparación, inventario para reparaciones automotrices, taller alpha"
+  canonical="/software-para-talleres-de-reparacion/"
+  ogImage={heroBg.src}
+  ogImageAlt="Software para talleres de reparación con Taller Alpha"
+  breadcrumbs={breadcrumbs}
+  structuredData={pageSchema}
+>
+  <Hero />
+  <FlujoOperativoSection />
+  <PersonalizaFlujoSection />
+  <PuntoVentaSection />
+  <InventarioSection />
+  <ReportesSection />
+  <CRMSection />
+  <ContabilidadSection />
+  <DescargaAppSection />
+</MainLayout>

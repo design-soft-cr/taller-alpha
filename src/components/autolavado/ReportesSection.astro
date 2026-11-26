@@ -1,0 +1,42 @@
+---
+import ReportesSection from "@components/sections/Reportes.astro";
+import reporteMecanicosImg from "@images/Reportes/Reportes-Mecanicos-TallerAlpha-Banner.webp";
+import reporteDetalladoImg from "@images/Reportes/Reporte-Mecanico-Detallado-BG-TA.webp";
+import reporteVehiculoImg from "@images/Reportes/Reporte-Vehiculo-TallerAlpha.webp";
+
+const slides = [
+  {
+    image: reporteMecanicosImg,
+    alt: "Reportes de productividad para autolavados",
+    badge: "Productividad",
+    eyebrow: "Servicios por jornada",
+    titleHtml: 'Mide rendimiento con <span class="rep-highlight">más visión operativa</span>',
+    text:
+      "Consulta servicios atendidos, tiempos por jornada y rendimiento del equipo para entender mejor la productividad del autolavado."
+  },
+  {
+    image: reporteDetalladoImg,
+    alt: "Reportes detallados de ventas y servicios para autolavados",
+    badge: "Detalle del servicio",
+    eyebrow: "Paquetes y extras",
+    titleHtml: 'Analiza ventas y extras con <span class="rep-highlight">más claridad</span>',
+    text:
+      "Revisa qué paquetes, detallados y extras se venden mejor para tomar mejores decisiones comerciales dentro del car wash."
+  },
+  {
+    image: reporteVehiculoImg,
+    alt: "Historial por vehículo y cliente en autolavados",
+    badge: "Seguimiento del cliente",
+    eyebrow: "Historial más útil",
+    titleHtml: 'Entrega historial por vehículo <span class="rep-highlight">más profesional</span>',
+    text:
+      "Genera reportes claros del servicio realizado para fortalecer la confianza del cliente y favorecer futuras visitas al autolavado."
+  }
+] as const;
+---
+
+<ReportesSection
+  titlePrefix="Software de"
+  titleAccent="Reportes para Autolavados"
+  slides={slides}
+/>

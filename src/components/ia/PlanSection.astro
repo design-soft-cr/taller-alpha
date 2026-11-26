@@ -1,0 +1,22 @@
+---
+import planImage from "@images/Entradas/IA/AplicaPlanTrabajoTAIA.png";
+import ImageFeatureSection from "./ImageFeatureSection.astro";
+import { getLocale } from "@i18n/index";
+import { getIaCopy } from "@i18n/ia";
+
+const copy = getIaCopy(getLocale(Astro.currentLocale));
+---
+
+<ImageFeatureSection
+  id="ia-plan-trabajo"
+  badge={copy.plan.badge}
+  title={copy.plan.title}
+  highlight={copy.plan.highlight}
+  summary={copy.plan.summary}
+  cardTitle={copy.plan.cardTitle}
+  cardText={copy.plan.cardText}
+  image={planImage}
+  imageAlt={copy.plan.imageAlt}
+  reverse={true}
+  surfaceClass="ta-surface-cyan-edge-right"
+/>

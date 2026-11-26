@@ -1,0 +1,183 @@
+---
+import { Image } from "astro:assets";
+import adaLogo from "@images/ClientesTA/ADA-Automotriz-Logo.png";
+import autoClinicLogo from "@images/ClientesTA/auto-clinic-logo.png";
+import autoCrLogo from "@images/ClientesTA/autocr-logo-1.png";
+import automotricesMskLogo from "@images/ClientesTA/Automotrices-MSK-Logo.png";
+import carMansLogo from "@images/ClientesTA/car-mans-taller-logo.png";
+import centroLlanteroSurLogo from "@images/ClientesTA/Centro-Llantero-Sur-Logo.png";
+import evLabLogo from "@images/ClientesTA/evlab-taller-logo.png";
+import gasPaintLogo from "@images/ClientesTA/gaspaint-logo.png";
+import autoglassLogo from "@images/ClientesTA/Logo-Autoglass.png";
+import luxuryCarLogo from "@images/ClientesTA/LuxuryCar.png";
+import mrAutomotrizLogo from "@images/ClientesTA/MR-AutomotrizTaller.png";
+import mymTallerLogo from "@images/ClientesTA/mym-taller.png";
+import okCarLogo from "@images/ClientesTA/OkCar-Logo.png";
+import rlSolutionsLogo from "@images/ClientesTA/RL-Solutions-Logo.png";
+import tallerSysLogo from "@images/ClientesTA/taller-SYS.png";
+
+const clientLogos = [
+  { image: adaLogo, alt: "Logo de ADA Automotriz, cliente de Taller Alpha" },
+  { image: autoClinicLogo, alt: "Logo de Auto Clinic, cliente de Taller Alpha" },
+  { image: autoCrLogo, alt: "Logo de Auto CR, cliente de Taller Alpha" },
+  { image: automotricesMskLogo, alt: "Logo de Automotrices MSK, cliente de Taller Alpha" },
+  { image: carMansLogo, alt: "Logo de Car Mans, cliente de Taller Alpha" },
+  { image: centroLlanteroSurLogo, alt: "Logo de Centro Llantero Sur, cliente de Taller Alpha" },
+  { image: evLabLogo, alt: "Logo de EV Lab, cliente de Taller Alpha" },
+  { image: gasPaintLogo, alt: "Logo de Gas Paint, cliente de Taller Alpha" },
+  { image: autoglassLogo, alt: "Logo de Autoglass, cliente de Taller Alpha" },
+  { image: luxuryCarLogo, alt: "Logo de Luxury Car, cliente de Taller Alpha" },
+  { image: mrAutomotrizLogo, alt: "Logo de MR Automotriz, cliente de Taller Alpha" },
+  { image: mymTallerLogo, alt: "Logo de MYM Taller, cliente de Taller Alpha" },
+  { image: okCarLogo, alt: "Logo de Ok Car, cliente de Taller Alpha" },
+  { image: rlSolutionsLogo, alt: "Logo de RL Solutions, cliente de Taller Alpha" },
+  { image: tallerSysLogo, alt: "Logo de Taller SYS, cliente de Taller Alpha" }
+] as const;
+
+const marqueeLogos = [...clientLogos, ...clientLogos].map((logo, index) => ({
+  ...logo,
+  isClone: index >= clientLogos.length
+}));
+---
+
+<section class="clients-marquee" aria-labelledby="clients-marquee-title">
+  <p id="clients-marquee-title" class="clients-marquee-heading">
+    Más de <span class="ta-title-accent">5.000 talleres</span> en <span class="ta-title-accent">Latinoamérica</span> ya trabajan con Taller Alpha
+  </p>
+
+  <div class="clients-marquee-viewport">
+    <ul class="clients-marquee-track">
+      {marqueeLogos.map((logo) => (
+        <li class="clients-marquee-item" aria-hidden={logo.isClone ? "true" : undefined}>
+          <Image
+            src={logo.image}
+            alt={logo.isClone ? "" : logo.alt}
+            widths={[180, 240, 360, 480]}
+            sizes="(min-width: 640px) 192px, 136px"
+            format="webp"
+            quality={74}
+            loading="lazy"
+            decoding="async"
+            class="clients-marquee-logo"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .clients-marquee {
+    position: relative;
+    z-index: 1;
+    background: var(--ta-surface-white);
+    margin-top: -2px;
+    padding: 4rem 0 4.25rem;
+  }
+
+  .clients-marquee-heading {
+    margin: 0 auto 2.5rem;
+    padding-inline: 1.25rem;
+    text-align: center;
+    font-size: clamp(1.08rem, 2.8vw, 1.85rem);
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+    color: #11141d;
+  }
+
+  @media (min-width: 640px) {
+    .clients-marquee-heading {
+      white-space: nowrap;
+    }
+  }
+
+  .clients-marquee-heading .ta-title-accent {
+    font-weight: 800;
+  }
+
+  .clients-marquee-viewport {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  }
+
+  .clients-marquee-track {
+    display: flex;
+    width: max-content;
+    flex-shrink: 0;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: clients-marquee-scroll 38s linear infinite;
+  }
+
+  .clients-marquee-viewport:hover .clients-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .clients-marquee-item {
+    display: flex;
+    height: 4.25rem;
+    width: 8.5rem;
+    flex: 0 0 auto;
+    margin-right: 2rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (min-width: 640px) {
+    .clients-marquee-item {
+      height: 5.5rem;
+      width: 12rem;
+      margin-right: 3.5rem;
+    }
+  }
+
+  .clients-marquee-logo {
+    max-height: 3.25rem;
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.78;
+    filter: brightness(0);
+    transition: opacity 0.25s ease;
+  }
+
+  .clients-marquee-logo:hover {
+    opacity: 1;
+  }
+
+  @media (min-width: 640px) {
+    .clients-marquee-logo {
+      max-height: 4.25rem;
+    }
+  }
+
+  @keyframes clients-marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .clients-marquee-viewport {
+      overflow-x: auto;
+    }
+
+    .clients-marquee-track {
+      animation: none;
+    }
+
+    .clients-marquee-logo {
+      transition: none;
+    }
+  }
+</style>

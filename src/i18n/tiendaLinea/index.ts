@@ -1,0 +1,1 @@
+import type {Dictionary,Locale} from "../index"; import es,{type TiendaLineaCopy} from "./es"; import en from "./en"; const dictionaries:Dictionary<TiendaLineaCopy>={es,en}; export const getTiendaLineaCopy=(locale:Locale)=>dictionaries[locale];

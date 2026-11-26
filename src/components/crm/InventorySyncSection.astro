@@ -1,0 +1,14 @@
+---
+import inventarioVentasImg from "@images/Entradas/CRM/InventarioVentas.webp";
+import FeatureSection from "./FeatureSection.astro";
+import { getLocale } from "@i18n/index";
+import { getCrmCopy } from "@i18n/crm";
+const copy = getCrmCopy(getLocale(Astro.currentLocale)).inventorySync;
+---
+
+<FeatureSection
+  {...copy}
+  image={inventarioVentasImg}
+  imageLeft={true}
+  surfaceClass="ta-surface-gray-gradient"
+/>

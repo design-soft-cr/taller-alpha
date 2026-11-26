@@ -1,0 +1,35 @@
+---
+import { getLocale } from "@i18n/index";
+import { getHomeCopy } from "@i18n/home";
+
+const locale = getLocale(Astro.currentLocale);
+const copy = getHomeCopy(locale).summary;
+---
+
+<section class="home-summary-section ta-surface-gray-gradient ta-surface-light relative isolate overflow-hidden px-4 py-10 text-white sm:px-6 sm:py-12 lg:px-12">
+  <div class="mx-auto max-w-7xl">
+    <div class="max-w-4xl">
+      <p class="ta-surface-kicker animate-block text-sm font-bold uppercase tracking-[0.16em]" style="--base-delay: 60ms;">{copy.eyebrow}</p>
+      <h2 class="ta-display-2xl mt-3 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{copy.title}{" "}<span class="summary-title-accent">{copy.accent}</span></h2>
+      <p class="animate-block mt-4 max-w-4xl leading-7 text-slate-700" style="--base-delay: 240ms;">{copy.description}</p>
+      <p class="animate-block mt-3 max-w-4xl text-sm leading-7 text-slate-700" style="--base-delay: 280ms;">{copy.managementPrefix} <a class="ta-surface-link font-semibold underline underline-offset-4 transition" href="/software-gestion-taller/" data-astro-prefetch>{copy.managementLink}</a>.</p>
+    </div>
+    <ul class="animate-block mt-7 grid gap-x-10 gap-y-4 text-sm leading-6 text-slate-700 sm:grid-cols-2 lg:grid-cols-4" style="--base-delay: 360ms;" aria-label={copy.capabilitiesLabel}>
+      {copy.capabilities.map(([label, text], index) => (
+        <li><a class:list={["font-semibold text-[#0066cc] underline decoration-sky-500/60 underline-offset-4 transition hover:text-[#004d99]", index === 6 && "ta-ia-animated"]} href={["/software-para-recepcion-vehicular/", "/modulo-kanban-para-talleres/", "/sistema-de-inventario-para-talleres/", "/facturacion-electronica-para-talleres/", "/punto-venta-talleres-mecanicos/", "/sistema-de-reportes-para-talleres-mecanicos/", "/taller-alpha-ia/", "#descarga-app"][index]} data-astro-prefetch>{label}</a>: {text}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  const initSoftwareSummary = () => initRevealAnimations();
+  document.addEventListener("astro:page-load", initSoftwareSummary);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initSoftwareSummary, { once: true });
+  else initSoftwareSummary();
+</script>
+
+<style>
+  .summary-title-accent { background: linear-gradient(45deg, #21d4fd, #007bff); background-clip: text; -webkit-background-clip: text; color: transparent; }
+</style>

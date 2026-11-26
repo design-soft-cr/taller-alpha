@@ -1,0 +1,47 @@
+---
+import PersonalizaFlujoSection from "@components/sections/PersonalizaFlujo.astro";
+import configuracionImg from "@images/PersonalizaFlujo/RV-Configuracion.webp";
+import permisoRolImg from "@images/PersonalizaFlujo/RV-Configuracion-PermisoRol.webp";
+import notificacionOrdenesImg from "@images/PersonalizaFlujo/Notificacion-Ordenes.webp";
+
+const slides = [
+  {
+    image: configuracionImg,
+    alt: "Configuración del flujo de trabajo para talleres de motos",
+    badge: "Flujo adaptable",
+    eyebrow: "Configuración del taller",
+    titleHtml: 'Ajusta procesos de motos con <span class="config-highlight">más flexibilidad</span>',
+    text:
+      "Define etapas para mantenimientos, diagnósticos o reparaciones y adapta la plataforma al ritmo real de tu taller de motos.",
+    position: "object-center"
+  },
+  {
+    image: permisoRolImg,
+    alt: "Permisos por rol para talleres de motos",
+    badge: "Roles del equipo",
+    eyebrow: "Acceso controlado",
+    titleHtml: 'Organiza permisos por puesto con <span class="config-highlight">más claridad</span>',
+    text:
+      "Asigna accesos distintos a recepción, técnicos o administración para proteger información y ordenar mejor la operación diaria.",
+    position: "object-center"
+  },
+  {
+    image: notificacionOrdenesImg,
+    alt: "Alertas automáticas para órdenes de motos",
+    badge: "Avisos automáticos",
+    eyebrow: "Seguimiento del servicio",
+    titleHtml: 'Recibe alertas del taller en <span class="config-highlight">tiempo real</span>',
+    text:
+      "Notifica cambios de estado y tareas pendientes para mantener al equipo alineado cuando la operación de motos acelera.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<PersonalizaFlujoSection
+  titlePrefix="Personaliza tu"
+  titleAccent="Flujo de Trabajo para Motos"
+  sliderAriaLabel="Personalización del flujo operativo para talleres de motos"
+  dotsAriaLabel="Navegación de personalización para talleres de motos"
+  slides={slides}
+/>

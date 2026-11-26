@@ -1,0 +1,60 @@
+---
+import PersonalizaFlujoSection from "@components/sections/PersonalizaFlujo.astro";
+import configuracionImg from "@images/PersonalizaFlujo/RV-Configuracion.webp";
+import flujoTrabajoImg from "@images/PersonalizaFlujo/RV-Configuracion-FlujoTrabajo.webp";
+import permisoRolImg from "@images/PersonalizaFlujo/RV-Configuracion-PermisoRol.webp";
+import adminNotificacionesImg from "@images/PersonalizaFlujo/RV-Configuracion-AdminNotificaciones.webp";
+
+const slides = [
+  {
+    image: configuracionImg,
+    alt: "Configuración del flujo de trabajo para taller de camiones",
+    badge: "Configuración del taller",
+    eyebrow: "Procesos para equipo pesado",
+    titleHtml: 'Adapta el sistema a tu <span class="config-highlight">taller de camiones</span>',
+    text:
+      "Define cómo entra, se diagnostica, se cotiza, se repara y se entrega cada unidad para que Taller Alpha refleje la operación real de tu taller diésel.",
+    position: "object-center"
+  },
+  {
+    image: flujoTrabajoImg,
+    alt: "Flujo de trabajo personalizable para camiones, flotas y equipo pesado",
+    badge: "Etapas personalizadas",
+    eyebrow: "Control operativo",
+    titleHtml: 'Diseña etapas para flotas con <span class="config-highlight">más precisión</span>',
+    text:
+      "Organiza recepción, diagnóstico, espera de repuestos, reparación, prueba de ruta, control de calidad y entrega según el tipo de servicio o cliente corporativo.",
+    position: "object-center"
+  },
+  {
+    image: permisoRolImg,
+    alt: "Permisos por rol para mecánicos, bodega y administradores de taller de camiones",
+    badge: "Roles y permisos",
+    eyebrow: "Acceso controlado",
+    titleHtml: 'Controla permisos por área con <span class="config-highlight">más seguridad</span>',
+    text:
+      "Asigna accesos a recepción, mecánicos diésel, jefes de taller, bodega, caja y administración para proteger información de órdenes, repuestos y facturación.",
+    position: "object-center"
+  },
+  {
+    image: adminNotificacionesImg,
+    alt: "Notificaciones automáticas para órdenes de taller de camiones",
+    badge: "Alertas automáticas",
+    eyebrow: "Seguimiento de flotas",
+    titleHtml: 'Configura avisos para mantener <span class="config-highlight">flotas informadas</span>',
+    text:
+      "Activa alertas por cambio de etapa, atrasos, aprobación de presupuesto o repuesto pendiente para coordinar mejor con el equipo y con administradores de flota.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<PersonalizaFlujoSection
+  titlePrefix="Personaliza el"
+  titleAccent="Flujo de Trabajo para Camiones"
+  sliderAriaLabel="Personalización del flujo operativo para talleres de camiones"
+  dotsAriaLabel="Navegación de personalización para talleres de camiones"
+  surfaceClass="ta-surface-gray-slate"
+  glowClass="bg-slate-400/14"
+  slides={slides}
+/>

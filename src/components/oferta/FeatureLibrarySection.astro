@@ -1,0 +1,421 @@
+---
+import { Image } from "astro:assets";
+import launchIcon from "@icons/launch.svg?raw";
+import posBannerImg from "@images/GestionaTaller/PUNTO-VENTA-BANNER-1.webp";
+import kanbanHomeImg from "@images/Tablero-Kanban-TallerAlpha-Home.webp";
+import kanbanBlackImg from "@images/TallerKanban-Black.webp";
+import enderezadoImg from "@images/Enderezado-Pintura-TallerAlpha-Modulo.webp";
+import recepcionOrdenesVideo from "@videos/FUNCIONES-DE-LAS-ORDENES-DE-TALLER-EN-TALLER-ALPHA-GUIA-COMPLETA.mp4";
+import recepcionVideo from "@videos/Taller-AlphaRecepcion.mp4";
+import mecanicoRecepcionVideo from "@videos/Mecanico-Recepcion-Taller-Alpha.mp4";
+import kanbanVideo from "@videos/COMO-USAR-Y-PERSONALIZAR-EL-TABLERO-KANBAN.mp4";
+import enderezadoVideo from "@videos/Agiliza-por-completo-tu-Taller-de-Enderezado-y-Pintura-APP-Y-SISTEMA-Tutorial.mp4";
+import puntoVentaWebVideo from "@videos/PuntoVenta-Web-TallerAlpha.mp4";
+import puntoVentaTabletVideo from "@videos/TallerAlpha-PuntoVentaTablet.mp4";
+
+const demoUrl = "https://demo.talleralpha.com/demo/demoHome";
+
+const sections = [
+  {
+    number: "01",
+    title: "Recepción Vehicular",
+    text: "Agiliza la operación diaria y reduce tiempos de espera",
+    items: [
+      { type: "video", src: recepcionOrdenesVideo, sourceUrl: recepcionOrdenesVideo, label: "Funciones de órdenes de taller" },
+      { type: "video", src: recepcionVideo, sourceUrl: recepcionVideo, label: "Recepción digital Taller Alpha" },
+      { type: "video", src: mecanicoRecepcionVideo, sourceUrl: mecanicoRecepcionVideo, label: "Recepción para mecánicos" }
+    ]
+  },
+  {
+    number: "02",
+    title: "Tablero Kanban",
+    text: "Visualiza el flujo de trabajo y controla el estado de cada reparación",
+    items: [
+      { type: "video", src: kanbanVideo, sourceUrl: kanbanVideo, label: "Cómo usar y personalizar el tablero Kanban" },
+      { type: "image", src: kanbanHomeImg, sourceUrl: kanbanHomeImg.src, label: "Tablero Kanban Taller Alpha" },
+      { type: "image", src: kanbanBlackImg, sourceUrl: kanbanBlackImg.src, label: "Vista Kanban para taller" }
+    ]
+  },
+  {
+    number: "03",
+    title: "Enderezado y Pintura",
+    text: "Gestión especializada para procesos de carrocería y detallado",
+    items: [
+      { type: "video", src: enderezadoVideo, sourceUrl: enderezadoVideo, label: "Agiliza tu taller de enderezado y pintura" },
+      { type: "image", src: enderezadoImg, sourceUrl: enderezadoImg.src, label: "Módulo de enderezado y pintura" }
+    ]
+  },
+  {
+    number: "04",
+    title: "Punto de Venta",
+    text: "Gestiona ventas, repuestos y servicios de forma ágil e integrada",
+    items: [
+      { type: "video", src: puntoVentaWebVideo, sourceUrl: puntoVentaWebVideo, label: "Punto de venta web para talleres" },
+      { type: "video", src: puntoVentaTabletVideo, sourceUrl: puntoVentaTabletVideo, label: "Punto de venta en tablet" }
+    ]
+  }
+];
+---
+
+<section
+  id="funcionalidades-taller-alpha"
+  class="offer-feature-library relative isolate py-14 text-white sm:py-16 lg:py-20"
+  aria-labelledby="funcionalidades-taller-alpha-title"
+>
+  <div class="feature-library-bg absolute inset-0 -z-10"></div>
+  <div class="pointer-events-none absolute left-[6%] top-[36%] -z-10 h-[190px] w-[190px] rounded-full bg-cyan-400/10 blur-[85px] sm:h-[260px] sm:w-[260px]"></div>
+  <div class="pointer-events-none absolute right-[8%] top-[64%] -z-10 h-[210px] w-[210px] rounded-full bg-sky-500/10 blur-[90px] sm:h-[280px] sm:w-[280px]"></div>
+
+  <div class="mx-auto grid w-full max-w-7xl min-w-0 gap-8 px-4 sm:px-6 md:px-12 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-12">
+    <aside class="feature-sticky-wrapper relative min-w-0">
+      <div class="feature-sticky-card">
+        <div class="overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(7,17,38,0.9),rgba(8,21,49,0.82))] shadow-[0_28px_80px_rgba(0,0,0,0.32)]">
+          <div class="relative h-48 overflow-hidden sm:h-72 lg:h-48">
+            <Image
+              src={posBannerImg}
+              alt="Sistema de punto de venta Taller Alpha para talleres"
+              class="h-full w-full object-cover"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent"></div>
+          </div>
+
+          <div class="p-6 text-left">
+            <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-sky-200">
+              Soluciones para talleres
+            </p>
+            <h2 class="mt-2 text-2xl font-black leading-tight text-white">
+              Optimiza tu taller y dispara tus ventas
+            </h2>
+            <a
+              href={demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[linear-gradient(90deg,#007aff_0%,#00d4ff_100%)] px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_14px_34px_rgba(0,122,255,0.26)] transition hover:-translate-y-0.5 hover:brightness-105"
+            >
+              <span class="h-4 w-4 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={launchIcon}></span>
+              <span>Pruébalo ahora gratis</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="min-w-0">
+      <header class="mb-10">
+        <h2
+          id="funcionalidades-taller-alpha-title"
+          class="max-w-3xl text-3xl font-black leading-tight text-white sm:text-4xl"
+        >
+          Funcionalidades clave para el <span class="feature-library-accent">taller moderno</span>
+        </h2>
+      </header>
+
+      <div class="space-y-12">
+        {sections.map((section) => (
+          <section class="feature-group" aria-label={section.title}>
+            <div class="mb-4 px-1">
+              <h3 class="flex items-center gap-2 text-xl font-black text-white">
+                <span class="feature-library-accent font-mono text-2xl">{section.number}</span>
+                <span>{section.title}</span>
+              </h3>
+              <p class="mt-1 text-sm leading-6 text-slate-300">{section.text}</p>
+            </div>
+
+            <div class="feature-cards-scroll no-scrollbar flex max-w-full snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-4">
+              {section.items.map((item) => (
+                <button
+                  type="button"
+                  class="feature-media-card group relative h-[220px] w-[min(85vw,22.5rem)] shrink-0 snap-start overflow-hidden rounded-xl border border-white/10 bg-slate-950 p-0 text-left transition hover:border-sky-300/70"
+                  data-feature-modal-trigger
+                  data-media-type={item.type}
+                  data-media-source={item.sourceUrl}
+                  aria-label={`Ver ${item.label}`}
+                >
+                  {item.type === "video" ? (
+                    <video
+                      class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      data-feature-lazy-video
+                    >
+                      <source src={item.src} type="video/mp4" />
+                    </video>
+                  ) : (
+                    <Image
+                      src={item.src}
+                      alt={item.label}
+                      class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  )}
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                </button>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </main>
+  </div>
+
+  <div id="offer-feature-modal" class="offer-feature-modal" aria-hidden="true">
+    <button type="button" class="offer-feature-close" aria-label="Cerrar vista previa">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <div class="offer-feature-modal-content" id="offer-feature-modal-content"></div>
+  </div>
+</section>
+
+<script>
+  const initOfferFeatureLibrary = () => {
+    const root = document.getElementById("funcionalidades-taller-alpha");
+    if (!root || root.dataset.bound === "true") return;
+    root.dataset.bound = "true";
+
+    const videos = Array.from(root.querySelectorAll<HTMLVideoElement>("[data-feature-lazy-video]"));
+    const modal = root.querySelector<HTMLElement>("#offer-feature-modal");
+    const modalContent = root.querySelector<HTMLElement>("#offer-feature-modal-content");
+    const closeButton = root.querySelector<HTMLButtonElement>(".offer-feature-close");
+    const triggers = Array.from(root.querySelectorAll<HTMLElement>("[data-feature-modal-trigger]"));
+
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) {
+            void video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    videos.forEach((video) => videoObserver.observe(video));
+
+    const openModal = (type: string, source: string) => {
+      if (!modal || !modalContent || !source) return;
+      modalContent.innerHTML = "";
+      let mediaElement: HTMLVideoElement | HTMLImageElement;
+
+      if (type === "video") {
+        mediaElement = document.createElement("video");
+        mediaElement.src = source;
+        mediaElement.controls = true;
+        mediaElement.autoplay = true;
+        mediaElement.playsInline = true;
+      } else {
+        mediaElement = document.createElement("img");
+        mediaElement.src = source;
+        mediaElement.alt = "Vista previa de funcionalidad Taller Alpha";
+      }
+
+      modalContent.appendChild(mediaElement);
+      modal.classList.add("is-active");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    };
+
+    const closeModal = () => {
+      if (!modal || !modalContent) return;
+      modal.classList.remove("is-active");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      window.setTimeout(() => {
+        modalContent.innerHTML = "";
+      }, 250);
+    };
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        openModal(trigger.dataset.mediaType || "", trigger.dataset.mediaSource || "");
+      });
+    });
+
+    closeButton?.addEventListener("click", closeModal);
+    modal?.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    const handleKeydown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && modal?.classList.contains("is-active")) closeModal();
+    };
+    document.addEventListener("keydown", handleKeydown);
+
+    const globalState = globalThis as typeof globalThis & {
+      __offerFeatureLibraryCleanups?: WeakMap<Element, () => void>;
+    };
+    const cleanups = globalState.__offerFeatureLibraryCleanups ??= new WeakMap();
+
+    cleanups.set(root, () => {
+      videoObserver.disconnect();
+      videos.forEach((video) => video.pause());
+      document.removeEventListener("keydown", handleKeydown);
+      closeModal();
+      cleanups.delete(root);
+      root.dataset.bound = "false";
+    });
+  };
+
+  const cleanupOfferFeatureLibrary = () => {
+    const globalState = globalThis as typeof globalThis & {
+      __offerFeatureLibraryCleanups?: WeakMap<Element, () => void>;
+    };
+    const cleanups = globalState.__offerFeatureLibraryCleanups;
+    if (!cleanups) return;
+
+    document.querySelectorAll("#funcionalidades-taller-alpha").forEach((root) => {
+      cleanups.get(root)?.();
+    });
+  };
+
+  document.addEventListener("astro:page-load", initOfferFeatureLibrary);
+  document.addEventListener("astro:before-swap", cleanupOfferFeatureLibrary);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initOfferFeatureLibrary, { once: true });
+  } else {
+    initOfferFeatureLibrary();
+  }
+</script>
+
+<style>
+  .offer-feature-library {
+    background: #001f4d;
+    max-width: 100%;
+  }
+
+  .feature-cards-scroll {
+    min-width: 0;
+  }
+
+  .feature-sticky-card {
+    position: relative;
+  }
+
+  .feature-library-bg {
+    background: linear-gradient(180deg, #001f4d 0%, #00285f 48%, #001f4d 100%);
+  }
+
+  .feature-library-accent {
+    background-image: linear-gradient(90deg, #38bdf8 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .offer-feature-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    background: rgba(0, 0, 0, 0.94);
+    opacity: 0;
+    backdrop-filter: blur(10px);
+    transition:
+      opacity 220ms ease,
+      visibility 220ms ease;
+  }
+
+  .offer-feature-modal.is-active {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .offer-feature-close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    z-index: 1;
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+  }
+
+  .offer-feature-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .offer-feature-modal-content {
+    display: flex;
+    width: min(90vw, 1000px);
+    max-height: 85vh;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .offer-feature-modal-content :global(video),
+  .offer-feature-modal-content :global(img) {
+    width: 100%;
+    max-height: 85vh;
+    border-radius: 12px;
+    object-fit: contain;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+
+  @media (min-width: 1024px) {
+    .feature-sticky-wrapper {
+      align-self: stretch;
+    }
+
+    .feature-sticky-card {
+      position: sticky;
+      top: 40px;
+      max-height: calc(100vh - 100px);
+    }
+  }
+
+  @keyframes feature-library-p1 {
+    from {
+      background-position: 0 0;
+    }
+
+    to {
+      background-position: -200px -200px;
+    }
+  }
+
+  @keyframes feature-library-p2 {
+    from {
+      background-position: 0 0;
+    }
+
+    to {
+      background-position: 200px 200px;
+    }
+  }
+
+  @keyframes feature-library-p3 {
+    from {
+      background-position: 0 0;
+    }
+
+    to {
+      background-position: 0 -300px;
+    }
+  }
+</style>

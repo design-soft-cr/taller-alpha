@@ -1,0 +1,203 @@
+---
+import sectionVideo from "@videos/TallerAlpha-Recepcion-Vehicular.mp4";
+import { getLocale } from "@i18n/index";
+import { getRecepcionCopy } from "@i18n/recepcion";
+
+const copy = getRecepcionCopy(getLocale(Astro.currentLocale));
+---
+
+<section
+  id="recepcion-vehicular-video"
+  class="recep-video-section relative isolate overflow-hidden py-14 text-slate-950 sm:py-16 lg:py-20"
+  aria-labelledby="recepcion-vehicular-video-title"
+>
+  <div class="recep-video-bg absolute inset-0 -z-10"></div>
+  <div class="pointer-events-none absolute left-[6%] top-[48%] -z-10 h-[190px] w-[190px] -translate-y-1/2 rounded-full bg-cyan-400/10 blur-[85px] sm:h-[260px] sm:w-[260px]"></div>
+  <div class="pointer-events-none absolute right-[7%] top-[56%] -z-10 h-[210px] w-[210px] -translate-y-1/2 rounded-full bg-sky-500/10 blur-[90px] sm:h-[280px] sm:w-[280px]"></div>
+
+  <div class="mx-auto grid w-full max-w-[90rem] gap-8 px-4 sm:px-6 md:px-12 lg:grid-cols-[0.62fr_1.38fr] lg:items-center lg:gap-16">
+    <div class="max-w-2xl">
+      <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-sky-700">
+        {copy.video.kicker}
+      </p>
+      <h2
+        id="recepcion-vehicular-video-title"
+        class="mt-3 text-3xl font-black leading-tight text-slate-950 sm:text-4xl lg:text-[2.8rem]"
+      >
+        {copy.video.titlePrefix}
+        <span class="recep-video-accent"> {copy.video.titleAccent}</span>
+      </h2>
+      <p class="mt-5 text-base leading-7 text-slate-700 sm:text-lg sm:leading-8">
+        {copy.video.description}
+      </p>
+
+      <ul class="mt-6 space-y-3">
+        <li class="flex gap-3 text-sm leading-7 text-slate-700 sm:text-[0.96rem]">
+          <span class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-cyan-300"></span>
+          <span>{copy.video.bullets[0]}</span>
+        </li>
+        <li class="flex gap-3 text-sm leading-7 text-slate-700 sm:text-[0.96rem]">
+          <span class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-cyan-300"></span>
+          <span>{copy.video.bullets[1]}</span>
+        </li>
+        <li class="flex gap-3 text-sm leading-7 text-slate-700 sm:text-[0.96rem]">
+          <span class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-cyan-300"></span>
+          <span>{copy.video.bullets[2]}</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="relative lg:pl-2">
+      <div class="overflow-hidden rounded-[32px] border border-white/10 bg-[linear-gradient(180deg,rgba(7,17,38,0.86),rgba(8,21,49,0.8))] shadow-[0_28px_90px_rgba(0,0,0,0.3)]">
+        <div class="relative aspect-[16/10.6] sm:aspect-[16/10] lg:aspect-[16/9.2] xl:aspect-[16/8.8]" data-recep-video-card>
+          <video
+            class="h-full w-full object-contain bg-[#040b16]"
+            controls
+            muted
+            loop
+            playsinline
+            preload="none"
+            data-recep-video
+            disablepictureinpicture
+          >
+            <source src={sectionVideo} type="video/mp4" />
+          </video>
+
+          <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.02)_0%,rgba(2,6,23,0.12)_100%)]"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const initRecepcionVideoSection = () => {
+    const card = document.querySelector<HTMLElement>("[data-recep-video-card]");
+    if (!card || card.dataset.bound === "true") return;
+    card.dataset.bound = "true";
+
+    const video = card.querySelector<HTMLVideoElement>("[data-recep-video]");
+    if (!video) return;
+
+    const ensureLoaded = () => {
+      if (video.dataset.loaded === "true") return;
+      video.load();
+      video.dataset.loaded = "true";
+    };
+
+    const playIfAllowed = () => {
+      ensureLoaded();
+      void video.play().catch(() => {});
+    };
+
+    const pauseVideo = () => {
+      video.pause();
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            playIfAllowed();
+          } else {
+            pauseVideo();
+          }
+        });
+      },
+      {
+        threshold: 0.45
+      }
+    );
+
+    observer.observe(card);
+
+    const globalState = globalThis as typeof globalThis & {
+      __recepVideoCleanups?: WeakMap<Element, () => void>;
+    };
+    const cleanups = globalState.__recepVideoCleanups ??= new WeakMap();
+
+    cleanups.set(card, () => {
+      observer.disconnect();
+      video.pause();
+      cleanups.delete(card);
+    });
+  };
+
+  const cleanupRecepcionVideoSection = () => {
+    const globalState = globalThis as typeof globalThis & {
+      __recepVideoCleanups?: WeakMap<Element, () => void>;
+    };
+    const cleanups = globalState.__recepVideoCleanups;
+    if (!cleanups) return;
+
+    document.querySelectorAll("[data-recep-video-card]").forEach((card) => {
+      cleanups.get(card)?.();
+    });
+  };
+
+  document.addEventListener("astro:page-load", initRecepcionVideoSection);
+  document.addEventListener("astro:before-swap", cleanupRecepcionVideoSection);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRecepcionVideoSection, { once: true });
+  } else {
+    initRecepcionVideoSection();
+  }
+</script>
+
+<style>
+  .recep-video-section {
+    background: var(--ta-surface-cyan-edge-left);
+  }
+
+  .recep-video-bg {
+    background: var(--ta-surface-cyan-edge-left);
+  }
+
+  .recep-video-accent {
+    background-image: linear-gradient(90deg, #38bdf8 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (min-width: 1024px) {
+  }
+
+  @media (min-width: 1280px) {
+    #recepcion-vehicular-video {
+      padding-top: 5.5rem;
+      padding-bottom: 5.5rem;
+    }
+  }
+
+  @keyframes recep-video-p1 {
+    from {
+      transform: translate(0, 0);
+    }
+
+    to {
+      transform: translate(-200px, -200px);
+    }
+  }
+
+  @keyframes recep-video-p2 {
+    from {
+      transform: translate(0, 0);
+    }
+
+    to {
+      transform: translate(200px, 200px);
+    }
+  }
+
+  @keyframes recep-video-p3 {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-300px);
+    }
+  }
+</style>

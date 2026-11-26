@@ -1,0 +1,45 @@
+---
+import TiendaLineaSection from "@components/sections/TiendaLinea.astro";
+import tiendaGeneralImg from "@images/TiendaLinea/TiendaLinea-TA.png";
+import tiendaSyncImg from "@images/TiendaLinea/Banner-Tienda-Linea-Taller.webp";
+import tiendaMovilImg from "@images/TiendaLinea/TiendaLineaWebMovil.png";
+
+const slides = [
+  {
+    image: tiendaGeneralImg,
+    alt: "Tienda en línea para taller de camiones con catálogo de repuestos diésel",
+    badge: "Tienda en línea",
+    eyebrow: "Venta digital para flotas",
+    titleHtml: 'Vende repuestos diésel y servicios <span class="store-highlight">también en línea</span>',
+    text:
+      "Convierte filtros, aceites, repuestos pesados y servicios de mantenimiento en un catálogo digital para recibir solicitudes y pedidos de empresas de transporte."
+  },
+  {
+    image: tiendaSyncImg,
+    alt: "Tienda en línea conectada con inventario para repuestos de camiones",
+    badge: "Inventario sincronizado",
+    eyebrow: "Stock conectado",
+    titleHtml: 'Mantén precios y existencias <span class="store-highlight">alineados con bodega</span>',
+    text:
+      "Sincroniza repuestos, stock y ventas para evitar sobreventas, responder más rápido a flotas y reducir tareas manuales entre mostrador, bodega y web."
+  },
+  {
+    image: tiendaMovilImg,
+    alt: "Tienda en línea móvil para comprar repuestos de camiones desde celular",
+    badge: "Experiencia móvil",
+    eyebrow: "Pedidos desde celular",
+    titleHtml: 'Facilita pedidos desde móvil para <span class="store-highlight">clientes de flota</span>',
+    text:
+      "Permite que clientes consulten productos, agreguen repuestos al carrito y envíen pedidos desde el celular, incluso fuera del horario del taller."
+  }
+] as const;
+---
+
+<TiendaLineaSection
+  titlePrefix="Software de"
+  titleAccent="Tienda en Línea para Taller de Camiones"
+  description="Publica repuestos diésel, filtros, aceites, servicios y productos para camiones en una tienda en línea conectada con tu inventario, pensada para atender flotas y clientes corporativos con más rapidez."
+  surfaceClass="ta-surface-gray-gradient"
+  glowClass="bg-slate-400/14"
+  slides={slides}
+/>

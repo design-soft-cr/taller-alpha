@@ -1,0 +1,194 @@
+:root {
+  --ta-section-title-1920: clamp(2rem, 3.6vw, 3.5rem);
+  --ta-display-2xl: clamp(3.75rem, 3.5vw, 4.5rem);
+  --ta-title-accent-gradient: linear-gradient(45deg, #21d4fd, #007bff);
+  --ta-surface-brand: radial-gradient(ellipse 56% 52% at 50% 50%, rgba(14, 116, 190, .3), transparent 72%), linear-gradient(180deg, #001f4d 0%, #00285f 54%, #001f4d 100%);
+  --ta-surface-graphite: radial-gradient(ellipse 55% 54% at 50% 50%, rgba(125, 211, 252, .12), transparent 72%), linear-gradient(180deg, #4b5966 0%, #36424e 100%);
+  /* Neutros claros: conservan luminosidad, con un poco más de cuerpo que blanco puro. */
+  --ta-surface-white: #f8fafb;
+  --ta-surface-apple-gray: #eef1f3;
+  --ta-surface-apple-card: #f5f5f7;
+  --ta-surface-accounting-cyan: radial-gradient(ellipse 56% 48% at 12% 8%, rgba(125, 211, 252, .34), transparent 72%), linear-gradient(180deg, #e7f4ff 0%, #cce7fa 100%);
+  --ta-surface-accounting-cyan-glass: linear-gradient(135deg, rgba(231, 244, 255, .86), rgba(204, 231, 250, .74));
+  --ta-surface-accounting-workflow: radial-gradient(ellipse 56% 46% at 50% 45%, rgba(125, 211, 252, .3), transparent 72%), linear-gradient(180deg, #f8fcff 0%, #e7f3fb 100%);
+  --ta-surface-accounting-assets: radial-gradient(ellipse 55% 48% at 8% 16%, rgba(125, 211, 252, .24), transparent 72%), linear-gradient(180deg, #edf4f8 0%, #dfeaf1 100%);
+  --ta-surface-accounting-pos: radial-gradient(ellipse 56% 46% at 50% 45%, rgba(191, 219, 254, .34), transparent 72%), linear-gradient(180deg, #f9fafb 0%, #edf2f6 100%);
+  --ta-surface-accounting-documents: radial-gradient(ellipse 56% 46% at 50% 45%, rgba(125, 211, 252, .28), transparent 72%), linear-gradient(180deg, #e0e8ef 0%, #cbd8e4 100%);
+  --ta-surface-accounting-inventory: radial-gradient(ellipse 56% 46% at 50% 45%, rgba(203, 213, 225, .34), transparent 72%), linear-gradient(180deg, #fafbfd 0%, #edf1f5 100%);
+  --ta-surface-accounting-reports: linear-gradient(180deg, #f7fafc 0%, #e8f0f7 100%);
+  --ta-surface-accounting-download: radial-gradient(ellipse 56% 46% at 50% 45%, rgba(125, 211, 252, .25), transparent 72%), linear-gradient(180deg, #dce7ef 0%, #c6d6e2 100%);
+  --ta-surface-download-deep: radial-gradient(ellipse 52% 44% at 50% 42%, rgba(125, 211, 252, .2), transparent 72%), linear-gradient(180deg, #cddbe6 0%, #b7c9d8 100%);
+  --ta-surface-gray-gradient: radial-gradient(ellipse 42% 48% at 84% 20%, rgba(203, 213, 225, .3), transparent 72%), linear-gradient(180deg, #f1f4f6 0%, #dde4e9 100%);
+  --ta-surface-silver: radial-gradient(ellipse 40% 46% at 14% 74%, rgba(203, 213, 225, .24), transparent 72%), linear-gradient(180deg, #fafbfd 0%, #e9eef2 100%);
+  /* Celeste suave con brillo discreto a la derecha. */
+  --ta-surface-cyan-mist: radial-gradient(ellipse 46% 46% at 84% 24%, rgba(125, 211, 252, .26), transparent 72%), linear-gradient(180deg, #f6fbff 0%, #dceefa 100%);
+  /* Celeste claro con glow lateral izquierdo; pensado para secciones de texto oscuro. */
+  --ta-surface-cyan-edge-left: radial-gradient(ellipse 28% 38% at 4% 52%, rgba(56, 189, 248, .24), transparent 74%), linear-gradient(180deg, #f4fbff 0%, #d9effb 100%);
+  /* Celeste claro con glow lateral derecho; variante complementaria del anterior. */
+  --ta-surface-cyan-edge-right: radial-gradient(ellipse 28% 38% at 96% 48%, rgba(56, 189, 248, .24), transparent 74%), linear-gradient(180deg, #f5fbff 0%, #dceffa 100%);
+  /* Gris degradado con brillo sutil en los bordes, sin usar azul oscuro. */
+  --ta-surface-gray-edge: radial-gradient(ellipse 22% 34% at 4% 50%, rgba(148, 163, 184, .18), transparent 74%), radial-gradient(ellipse 22% 34% at 96% 50%, rgba(203, 213, 225, .24), transparent 74%), linear-gradient(180deg, #f4f6f8 0%, #dfe6eb 100%);
+  /* Gris medio: un paso más profundo que gray-edge, para alternar secciones claras. */
+  --ta-surface-gray-slate: radial-gradient(ellipse 26% 38% at 88% 24%, rgba(148, 163, 184, .2), transparent 74%), linear-gradient(180deg, #eaf0f3 0%, #d3dee5 100%);
+  /* Footer base y variante más clara: azul noche sobrio sin perder contraste. */
+  --ta-surface-footer: linear-gradient(100deg, #010309 0%, #020710 48%, #031624 100%);
+  --ta-surface-footer-light: linear-gradient(100deg, #07111c 0%, #0a1826 48%, #0d2a3b 100%);
+  --ta-surface-footer-lighter: linear-gradient(100deg, #0d1d2b 0%, #132b3a 48%, #184257 100%);
+  --ta-surface-navbar: radial-gradient(120% 180% at 100% 0%, rgba(87, 181, 226, .18) 0%, transparent 52%), linear-gradient(105deg, #102a43 0%, #153f63 52%, #1c587f 100%);
+  --ta-surface-navbar-glass: var(--ta-surface-navbar);
+  /* SubmenÃºs del navbar: gris mÃ¡s oscuro para diferenciar el panel desplegable. */
+  --ta-surface-navbar-menu: #cbd5e1;
+  /* Footer claro: conserva el matiz azul grisáceo del footer original con mucho más brillo. */
+  --ta-surface-footer-soft: linear-gradient(100deg, #2d4658 0%, #38586b 48%, #477187 100%);
+  --ta-surface-steel: radial-gradient(ellipse 48% 50% at 16% 18%, rgba(125, 211, 252, .14), transparent 72%), linear-gradient(180deg, #5d7180 0%, #425563 100%);
+  --ta-surface-steel-soft: radial-gradient(ellipse 48% 50% at 16% 18%, rgba(125, 211, 252, .16), transparent 72%), linear-gradient(180deg, #718694 0%, #586f7e 100%);
+  --ta-surface-gray-deep: radial-gradient(ellipse 42% 48% at 84% 20%, rgba(148, 163, 184, .26), transparent 72%), linear-gradient(180deg, #e1e8ed 0%, #c9d5de 100%);
+  --ta-surface-heading: #000000;
+  --ta-surface-copy: #000000;
+  --ta-surface-blue: rgb(0, 102, 204);
+  --ta-home-subtitle-color: #4c5566;
+  --ta-home-subtitle-font: "Poppins", Arial, sans-serif;
+  --ta-home-subtitle-size: 1rem;
+  --ta-home-subtitle-size-desktop: 1.25rem;
+}
+
+@media (min-width: 1920px) and (max-width: 2499px) {
+  .ta-display-2xl {
+    max-width: none;
+    font-size: var(--ta-section-title-1920);
+    line-height: 1.06;
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 2500px) {
+  .ta-display-2xl {
+    max-width: none;
+    font-family: "Poppins", "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: var(--ta-display-2xl);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+  }
+}
+
+/* Global surface utilities: use any of these classes on any page or section. */
+.ta-surface-brand { background: var(--ta-surface-brand); }
+.ta-surface-graphite { background: var(--ta-surface-graphite); }
+.ta-surface-white { background: var(--ta-surface-white); }
+.ta-surface-apple-gray { background: var(--ta-surface-apple-gray); }
+.ta-surface-accounting-cyan { background: var(--ta-surface-accounting-cyan); }
+.ta-surface-accounting-workflow { background: var(--ta-surface-accounting-workflow); }
+.ta-surface-accounting-assets { background: var(--ta-surface-accounting-assets); }
+.ta-surface-accounting-pos { background: var(--ta-surface-accounting-pos); }
+.ta-surface-accounting-documents { background: var(--ta-surface-accounting-documents); }
+.ta-surface-accounting-inventory { background: var(--ta-surface-accounting-inventory); }
+.ta-surface-accounting-reports { background: var(--ta-surface-accounting-reports); }
+.ta-surface-accounting-download { background: var(--ta-surface-accounting-download); }
+.ta-surface-download-deep { background: var(--ta-surface-download-deep); }
+.ta-surface-gray-gradient { background: var(--ta-surface-gray-gradient); }
+.ta-surface-silver { background: var(--ta-surface-silver); }
+.ta-surface-cyan-mist { background: var(--ta-surface-cyan-mist); }
+.ta-surface-cyan-edge-left { background: var(--ta-surface-cyan-edge-left); }
+.ta-surface-cyan-edge-right { background: var(--ta-surface-cyan-edge-right); }
+.ta-surface-gray-edge { background: var(--ta-surface-gray-edge); }
+.ta-surface-gray-slate { background: var(--ta-surface-gray-slate); }
+.ta-surface-footer { background: var(--ta-surface-footer); }
+.ta-surface-footer-light { background: var(--ta-surface-footer-light); }
+.ta-surface-footer-lighter { background: var(--ta-surface-footer-lighter); }
+.ta-surface-navbar-glass { background: var(--ta-surface-navbar-glass); }
+.ta-surface-navbar-menu { background: var(--ta-surface-navbar-menu); }
+.ta-surface-footer-soft { background: var(--ta-surface-footer-soft); }
+.ta-surface-steel { background: var(--ta-surface-steel); }
+.ta-surface-steel-soft { background: var(--ta-surface-steel-soft); }
+.ta-surface-gray-deep { background: var(--ta-surface-gray-deep); }
+
+.ta-surface-light > .container > div > :is(h2, p),
+.ta-surface-light > .mx-auto > :is(h2, p),
+.ta-surface-light > .mx-auto > :is(div, nav) > :is(h2, h3, p) {
+  color: var(--ta-surface-heading);
+}
+
+.ta-surface-light > .container > div > p,
+.ta-surface-light > .mx-auto > p,
+.ta-surface-light > .mx-auto > :is(div, nav) > p,
+.ta-surface-copy { color: var(--ta-surface-copy); }
+
+.ta-surface-heading { color: var(--ta-surface-heading); }
+
+.ta-home-subtitle,
+.ta-surface-light > .container > div > p.ta-home-subtitle {
+  color: var(--ta-home-subtitle-color);
+  font-family: var(--ta-home-subtitle-font);
+  font-size: var(--ta-home-subtitle-size);
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .ta-home-subtitle,
+  .ta-surface-light > .container > div > p.ta-home-subtitle {
+    font-size: var(--ta-home-subtitle-size-desktop);
+  }
+}
+.ta-surface-kicker { color: var(--ta-surface-blue); }
+
+.ta-surface-link {
+  color: var(--ta-surface-blue);
+  text-decoration-color: color-mix(in srgb, var(--ta-surface-blue) 42%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.ta-surface-link:hover { color: #000000; }
+
+.ta-glass-card {
+  border-color: rgba(0, 0, 0, .12);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .52));
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .08), inset 0 1px 0 rgba(255, 255, 255, .9);
+  backdrop-filter: blur(14px);
+}
+
+.ta-glass-card strong { color: var(--ta-surface-heading); }
+.ta-glass-card > span > span:first-child,
+.ta-glass-card > span:last-child { color: var(--ta-surface-blue); }
+
+.ta-title-accent {
+  background: var(--ta-title-accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+ul:has([data-manual-slider-dot]) {
+  border: 1px solid rgba(255, 255, 255, .08);
+  background: #2c2c2e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 22px rgba(15, 23, 42, .18);
+}
+
+[data-manual-slider-dot] { background: #94a3b8; }
+[data-manual-slider-dot].is-active { background: #ffffff; }
+
+.ta-ia-animated {
+  display: inline-block;
+  background: linear-gradient(90deg, #075985 0%, #0284c7 28%, #2563eb 58%, #0f172a 78%, #075985 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: ta-ia-text-shimmer 3.2s linear infinite;
+}
+
+/* Los títulos ya incluyen el espacio en el texto previo al span destacado. */
+.animate-block.ml-2.inline-block { margin-left: 0; }
+
+@keyframes ta-ia-text-shimmer {
+  to { background-position: 220% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ta-ia-animated { animation: none; }
+}

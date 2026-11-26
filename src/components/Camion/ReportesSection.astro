@@ -1,0 +1,44 @@
+---
+import ReportesSection from "@components/sections/Reportes.astro";
+import reporteMecanicosImg from "@images/Reportes/Reportes-Mecanicos-TallerAlpha-Banner.webp";
+import reporteDetalladoImg from "@images/Reportes/Reporte-Mecanico-Detallado-BG-TA.webp";
+import reporteVehiculoImg from "@images/Reportes/Reporte-Vehiculo-TallerAlpha.webp";
+
+const slides = [
+  {
+    image: reporteMecanicosImg,
+    alt: "Reportes para taller de camiones con desempeño por mecánico diésel",
+    badge: "Desempeño técnico",
+    eyebrow: "Reportes para taller de camiones",
+    titleHtml: 'Mide productividad de mecánicos diésel con <span class="rep-highlight">más claridad</span>',
+    text:
+      "Consulta órdenes atendidas, tiempos, aporte económico y carga de trabajo por mecánico para mejorar la operación de tu taller de camiones."
+  },
+  {
+    image: reporteDetalladoImg,
+    alt: "Reporte detallado de órdenes, repuestos y tiempos en taller de camiones",
+    badge: "Análisis detallado",
+    eyebrow: "Control por orden",
+    titleHtml: 'Analiza reparaciones de flota con <span class="rep-highlight">más profundidad</span>',
+    text:
+      "Revisa qué trabajos se realizaron, qué repuestos se usaron y cuánto tiempo tomó cada etapa para entender costos, demoras y rentabilidad por unidad."
+  },
+  {
+    image: reporteVehiculoImg,
+    alt: "Reporte PDF para servicios realizados a camiones y flotas",
+    badge: "Reporte en PDF",
+    eyebrow: "Transparencia para flotas",
+    titleHtml: 'Entrega reportes de servicio <span class="rep-highlight">para empresas de transporte</span>',
+    text:
+      "Genera reportes PDF con servicios realizados, repuestos instalados y observaciones técnicas para respaldar cobros y mejorar la confianza del cliente corporativo."
+  }
+] as const;
+---
+
+<ReportesSection
+  titlePrefix="Software de"
+  titleAccent="Reportes para Taller de Camiones"
+  description="Usa reportes para taller de camiones que te ayuden a medir productividad de mecánicos diésel, costos por orden, repuestos utilizados, tiempos de reparación y servicios realizados para empresas de transporte."
+  surfaceClass="ta-surface-silver"
+  slides={slides}
+/>

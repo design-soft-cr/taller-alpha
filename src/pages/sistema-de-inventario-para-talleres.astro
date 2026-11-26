@@ -1,0 +1,70 @@
+---
+import Hero from "@components/inventario/Hero.astro";
+import SoftwareSection from "@components/inventario/SoftwareSection.astro";
+import PerfilProductoSection from "@components/inventario/PerfilProductoSection.astro";
+import AdministracionProductosSection from "@components/inventario/AdministracionProductosSection.astro";
+import PuntoVentaSection from "@components/inventario/PuntoVentaSection.astro";
+import ReportesSection from "@components/inventario/ReportesSection.astro";
+import DescargaAppSection from "@components/inventario/DescargaAppSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Inventario/TA-Inventario-scaled.webp";
+import { getLocale, localeMetadata, translatePath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+import { getInventarioCopy } from "@i18n/inventario";
+
+const locale = getLocale(Astro.currentLocale);
+const copy = getInventarioCopy(locale);
+const pagePath = translatePath("/sistema-de-inventario-para-talleres/", locale);
+
+const inventarioBreadcrumbs = [
+  { name: getCommonCopy(locale).footer.links["/"], item: localeMetadata[locale].href },
+  { name: copy.seo.breadcrumb, item: pagePath }
+];
+
+const inventarioPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: copy.seo.title,
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: copy.seo.schemaSubcategory,
+  operatingSystem: "Web",
+  url: `https://talleralpha.com${pagePath}`,
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: `https://talleralpha.com${translatePath("/precios/", locale)}`
+  },
+  featureList: [
+    copy.seo.features[0],
+    copy.seo.features[1],
+    copy.seo.features[2],
+    copy.seo.features[3],
+    copy.seo.features[4],
+    copy.seo.features[5]
+  ],
+  description:
+    copy.seo.description
+};
+---
+
+<MainLayout
+  title={copy.seo.title}
+  description={copy.seo.description}
+  keywords={copy.seo.keywords}
+  ogImage={heroBg.src}
+  ogImageAlt={copy.seo.ogImageAlt}
+  breadcrumbs={inventarioBreadcrumbs}
+  structuredData={inventarioPageSchema}
+>
+  <Hero />
+  <SoftwareSection />
+  <PerfilProductoSection />
+  <AdministracionProductosSection />
+  <PuntoVentaSection />
+  <ReportesSection />
+  <DescargaAppSection />
+</MainLayout>

@@ -1,0 +1,19 @@
+---
+import Hero from "@components/facturacion/Hero.astro";
+import ClientesSection from "@components/facturacion/ClientesSection.astro";
+import DescargaAppSection from "@components/facturacion/DescargaAppSection.astro";
+import EnderezadoPinturaSection from "@components/facturacion/EnderezadoPinturaSection.astro";
+import InventarioSection from "@components/facturacion/InventarioSection.astro";
+import PuntoVentaSection from "@components/facturacion/PuntoVentaSection.astro";
+import ReportesSection from "@components/facturacion/ReportesSection.astro";
+import TributarioSection from "@components/facturacion/TributarioSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import { getLocale, localeMetadata, translatePath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+import { getFacturacionCopy } from "@i18n/facturacion";
+const locale = getLocale(Astro.currentLocale); const copy = getFacturacionCopy(locale); const pagePath = translatePath("/facturacion-electronica-para-talleres/", locale); const breadcrumbs = [{ name: getCommonCopy(locale).footer.links["/"], item: localeMetadata[locale].href }, { name: copy.seo.breadcrumb, item: pagePath }];
+---
+
+<MainLayout title={copy.seo.metaTitle} description={copy.seo.description} keywords={copy.seo.keywords} canonical={pagePath} ogImageAlt={copy.seo.ogImageAlt} breadcrumbs={breadcrumbs}>
+  <Hero /><TributarioSection /><PuntoVentaSection /><InventarioSection /><EnderezadoPinturaSection /><ReportesSection /><DescargaAppSection /><ClientesSection />
+</MainLayout>

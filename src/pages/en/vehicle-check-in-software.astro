@@ -1,0 +1,18 @@
+---
+import DescargaAppSection from "@components/recepcion/DescargaAppSection.astro";
+import Hero from "@components/recepcion/Hero.astro";
+import InventarioSection from "@components/recepcion/InventarioSection.astro";
+import ManualSliderSection from "@components/recepcion/ManualSliderSection.astro";
+import PuntoVentaSection from "@components/recepcion/PuntoVentaSection.astro";
+import ReportesSection from "@components/recepcion/ReportesSection.astro";
+import VideoSection from "@components/recepcion/VideoSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import { getLocale, localeMetadata, translatePath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+import { getRecepcionCopy } from "@i18n/recepcion";
+const locale = getLocale(Astro.currentLocale); const copy = getRecepcionCopy(locale); const pagePath = translatePath("/software-para-recepcion-vehicular/", locale); const breadcrumbs = [{ name: getCommonCopy(locale).footer.links["/"], item: localeMetadata[locale].href }, { name: copy.seo.breadcrumb, item: pagePath }];
+---
+
+<MainLayout title={copy.seo.title} description={copy.seo.description} keywords={copy.seo.keywords} canonical={pagePath} ogImageAlt={copy.seo.ogImageAlt} breadcrumbs={breadcrumbs}>
+  <Hero /><ManualSliderSection /><VideoSection /><PuntoVentaSection /><InventarioSection /><ReportesSection /><DescargaAppSection />
+</MainLayout>

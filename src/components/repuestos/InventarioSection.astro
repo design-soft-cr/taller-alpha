@@ -1,0 +1,52 @@
+---
+import InventarioSection from "@components/sections/Inventario.astro";
+import inventarioMovilImg from "@images/Inventario/Inventario-TA-scaled.webp";
+import inventarioGeneralImg from "@images/Inventario/TallerAlpha-Inventario-scaled.webp";
+import stockAlertasImg from "@images/Inventario/TA-Inventario-scaled.webp";
+import tomaFisicaImg from "@images/Inventario/TallerAlpha-Inventario-Tomafisica.webp";
+
+const slides = [
+  {
+    image: inventarioMovilImg,
+    alt: "Consulta móvil de inventario para tiendas de repuestos",
+    badge: "Consulta rápida",
+    eyebrow: "Bodega y mostrador",
+    titleHtml: 'Revisa existencias con <span class="inv-highlight">más rapidez</span>',
+    text:
+      "Consulta disponibilidad de repuestos desde el celular para responder mejor en mostrador, en bodega o mientras atiendes pedidos de clientes."
+  },
+  {
+    image: inventarioGeneralImg,
+    alt: "Inventario de repuestos con control de existencias, costos y movimientos",
+    badge: "Control de productos",
+    eyebrow: "Inventario comercial",
+    titleHtml: 'Ordena productos y movimientos con <span class="inv-highlight">más control</span>',
+    text:
+      "Supervisa existencias, costos y movimientos de piezas, lubricantes y accesorios desde una vista más clara para reducir desorden y mejorar rotación."
+  },
+  {
+    image: stockAlertasImg,
+    alt: "Alertas de stock para tiendas de repuestos",
+    badge: "Reposición inteligente",
+    eyebrow: "Stock y alertas",
+    titleHtml: 'Anticipa faltantes con <span class="inv-highlight">alertas oportunas</span>',
+    text:
+      "Detecta productos críticos antes de quedarte sin stock y toma mejores decisiones de compra para no perder ventas por faltantes evitables."
+  },
+  {
+    image: tomaFisicaImg,
+    alt: "Toma física de inventario para una tienda de repuestos",
+    badge: "Conteo físico",
+    eyebrow: "Inventario más preciso",
+    titleHtml: 'Actualiza inventario con <span class="inv-highlight">conteos más confiables</span>',
+    text:
+      "Haz toma física, corrige diferencias y mantén una bodega más precisa para vender con mayor seguridad tanto en mostrador como en línea."
+  }
+] as const;
+---
+
+<InventarioSection
+  titlePrefix="Software de"
+  titleAccent="Inventario para Tienda de Repuestos"
+  slides={slides}
+/>

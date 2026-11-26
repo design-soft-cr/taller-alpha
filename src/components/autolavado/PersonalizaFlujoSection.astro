@@ -1,0 +1,58 @@
+---
+import PersonalizaFlujoSection from "@components/sections/PersonalizaFlujo.astro";
+import configuracionImg from "@images/PersonalizaFlujo/RV-Configuracion.webp";
+import flujoTrabajoImg from "@images/PersonalizaFlujo/RV-Configuracion-FlujoTrabajo.webp";
+import adminNotificacionesImg from "@images/PersonalizaFlujo/RV-Configuracion-AdminNotificaciones.webp";
+import citasImg from "@images/GestionTaller/dashboard-citas.png";
+
+const slides = [
+  {
+    image: configuracionImg,
+    alt: "Configuración operativa para autolavados",
+    badge: "Configuración del servicio",
+    eyebrow: "Ajustes del negocio",
+    titleHtml: 'Configura tu autolavado con <span class="config-highlight">más flexibilidad</span>',
+    text:
+      "Define reglas, servicios, tiempos y acciones para que la plataforma se adapte mejor a la realidad de tu car wash.",
+    position: "object-center"
+  },
+  {
+    image: flujoTrabajoImg,
+    alt: "Flujo de trabajo personalizable para autolavados",
+    badge: "Proceso claro",
+    eyebrow: "Lavado y entrega",
+    titleHtml: 'Diseña un flujo de atención <span class="config-highlight">más eficiente</span>',
+    text:
+      "Ordena recepción, lavado, detallado, cobro y entrega con un recorrido claro para reducir cuellos de botella en el servicio.",
+    position: "object-center"
+  },
+  {
+    image: citasImg,
+    alt: "Agenda de citas y vehículos esperados para un autolavado",
+    badge: "Agenda de citas",
+    eyebrow: "Planificación diaria",
+    titleHtml: 'Organiza citas y servicios <span class="config-highlight">antes de recibirlos</span>',
+    text:
+      "Consulta las citas y los vehículos esperados para preparar la jornada, distribuir prioridades y ordenar la atención desde el inicio.",
+    position: "object-top"
+  },
+  {
+    image: adminNotificacionesImg,
+    alt: "Notificaciones automáticas para autolavados",
+    badge: "Avisos automáticos",
+    eyebrow: "Coordinación interna",
+    titleHtml: 'Activa alertas del equipo con <span class="config-highlight">mejor seguimiento</span>',
+    text:
+      "Configura alertas por servicio listo, retrasos o tareas asignadas para que el equipo responda más rápido durante la operación.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<PersonalizaFlujoSection
+  titlePrefix="Personaliza la"
+  titleAccent="Operación de tu Autolavado"
+  sliderAriaLabel="Personalización del flujo operativo para autolavados"
+  dotsAriaLabel="Navegación de personalización para autolavados"
+  slides={slides}
+/>

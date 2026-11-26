@@ -1,0 +1,47 @@
+---
+import PuntoVentaSection from "@components/sections/PuntoVenta.astro";
+import posGeneralImg from "@images/PuntoVenta/SistemaPos-TA.webp";
+import posMovilImg from "@images/PuntoVenta/SistemaPos-Web-app.webp";
+import posDesktopVideo from "@videos/TallerAlpha-PuntoVentaWeb.mp4";
+import posMobileVideo from "@videos/TallerAlpha-PuntoVenta.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: posGeneralImg,
+    alt: "Punto de venta para talleres mecánicos con cobro de mano de obra y repuestos",
+    badge: "Cobro del servicio",
+    eyebrow: "Caja para taller mecánico",
+    titleHtml: 'Cobra mano de obra y repuestos con <span class="pos-highlight">más orden</span>',
+    text:
+      "Factura servicios mecánicos, repuestos y abonos desde una sola pantalla para acelerar el cobro y evitar errores al cerrar la orden."
+  },
+  {
+    type: "image",
+    image: posMovilImg,
+    alt: "Punto de venta móvil para talleres mecánicos",
+    badge: "Web y móvil",
+    eyebrow: "Cobro flexible",
+    titleHtml: 'Consulta saldos y cobra <span class="pos-highlight">desde cualquier punto</span>',
+    text:
+      "Usa web o móvil para revisar pagos, cobrar servicios y mantener continuidad en la atención cuando el taller está lleno de vehículos."
+  },
+  {
+    type: "video",
+    desktopVideo: posDesktopVideo,
+    mobileVideo: posMobileVideo,
+    badge: "Cierre de orden",
+    eyebrow: "Facturación mecánica",
+    titleHtml: 'Convierte el trabajo realizado en <span class="pos-highlight">factura lista</span>',
+    text:
+      "Finaliza la orden, aplica el método de pago y entrega el comprobante en menos pasos para que el cobro no frene la operación mecánica."
+  }
+] as const;
+---
+
+<PuntoVentaSection
+    surfaceClass="ta-surface-cyan-mist"
+    titlePrefix="Punto de venta"
+    titleAccent="conectado al taller"
+    slides={slides}
+/>

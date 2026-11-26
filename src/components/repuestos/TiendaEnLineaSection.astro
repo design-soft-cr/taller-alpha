@@ -1,0 +1,53 @@
+---
+import TiendaLineaSection from "@components/sections/TiendaLinea.astro";
+import tiendaGeneralImg from "@images/TiendaLinea/TiendaLinea-TA.png";
+import tiendaSyncImg from "@images/TiendaLinea/Banner-Tienda-Linea-Taller.webp";
+import tiendaMovilImg from "@images/TiendaLinea/TiendaLineaWebMovil.png";
+import tiendaTabletImg from "@images/TiendaLinea/TiendaLinea-WebTablet.png";
+
+const slides = [
+  {
+    image: tiendaGeneralImg,
+    alt: "Tienda en línea para venta de repuestos con catálogo digital",
+    badge: "Catálogo online",
+    eyebrow: "Venta digital de repuestos",
+    titleHtml: 'Publica tu catálogo con <span class="store-highlight">más alcance</span>',
+    text:
+      "Muestra repuestos, accesorios y promociones en una tienda en línea profesional para recibir pedidos más allá del mostrador."
+  },
+  {
+    image: tiendaSyncImg,
+    alt: "Tienda en línea conectada con inventario y precios para una tienda de repuestos",
+    badge: "Stock sincronizado",
+    eyebrow: "Operación conectada",
+    titleHtml: 'Sincroniza stock y precios con <span class="store-highlight">menos errores manuales</span>',
+    text:
+      "Mantén catálogo, existencias y precios alineados para evitar sobreventas y responder mejor a pedidos web de clientes y talleres."
+  },
+  {
+    image: tiendaMovilImg,
+    alt: "Compra móvil de repuestos desde una tienda en línea",
+    badge: "Compra desde celular",
+    eyebrow: "Experiencia móvil",
+    titleHtml: 'Facilita pedidos desde <span class="store-highlight">smartphone</span>',
+    text:
+      "Ayuda a tus clientes a encontrar productos, agregar repuestos al carrito y completar compras con una experiencia más cómoda desde el teléfono."
+  },
+  {
+    image: tiendaTabletImg,
+    alt: "Catálogo web de repuestos en tablet y escritorio",
+    badge: "Tablet y escritorio",
+    eyebrow: "Venta multidispositivo",
+    titleHtml: 'Muestra repuestos con <span class="store-highlight">más detalle visual</span>',
+    text:
+      "Ofrece una navegación más clara para comparar productos, revisar información y vender mejor desde tablet, escritorio o equipos de venta."
+  }
+] as const;
+---
+
+<TiendaLineaSection
+  titlePrefix="Software de"
+  titleAccent="Tienda en Línea para Repuestos"
+  description="Convierte tu tienda de repuestos en una operación omnicanal con catálogo digital, pedidos web e inventario sincronizado para vender con más orden en mostrador y online."
+  slides={slides}
+/>

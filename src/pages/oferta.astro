@@ -1,0 +1,115 @@
+---
+import BestSoftwareVideoSection from "@components/oferta/BestSoftwareVideoSection.astro";
+import FeatureLibrarySection from "@components/oferta/FeatureLibrarySection.astro";
+import Hero from "@components/oferta/Hero.astro";
+import OfertaPricingPlans from "@components/oferta/OfertaPricingPlans.astro";
+import PremiumModulesSection from "@components/oferta/PremiumModulesSection.astro";
+import RRHHHighlightSection from "@components/oferta/RRHHHighlightSection.astro";
+import ControlAsistencia from "@components/sections/ControlAsistencia.astro";
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import FlujoOperativo from "@components/sections/FlujoOperativo.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import PersonalizaFlujo from "@components/sections/PersonalizaFlujo.astro";
+import TiendaLinea from "@components/sections/TiendaLinea.astro";
+import offerImg from "@images/Banner-Oferta.webp";
+
+const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || import.meta.env.TURNSTILE_SITE_KEY || "";
+
+const offerBreadcrumbs = [
+  { name: "Inicio", item: "/" },
+  { name: "Oferta Taller Alpha", item: "/oferta/" }
+];
+
+const currentYear = new Date().getFullYear();
+const offerDeadlineDate = new Date(currentYear, 6, 31, 23, 59, 59);
+const offerDeadlineYear = new Date() > offerDeadlineDate ? currentYear + 1 : currentYear;
+const offerPriceValidUntil = `${offerDeadlineYear}-07-31`;
+
+const offerPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "Offer",
+  name: "Oferta Taller Alpha",
+  url: "https://talleralpha.com/oferta/",
+  availability: "https://schema.org/InStock",
+  priceCurrency: "USD",
+  price: "47.50",
+  priceValidUntil: offerPriceValidUntil,
+  itemOffered: {
+    "@type": "SoftwareApplication",
+    name: "Taller Alpha",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web, iOS, Android",
+    featureList: [
+      "Recepcion vehicular digital",
+      "Flujo operativo automatizado",
+      "Personalizacion del flujo de trabajo",
+      "Inventario y repuestos",
+      "Facturacion para talleres",
+      "Recursos humanos para talleres",
+      "Control de asistencia y marcadas",
+      "Tienda en linea para talleres",
+      "Reportes y app movil"
+    ],
+    description:
+      "Software para taller mecanico y automotriz con recepcion vehicular, inventario, facturacion, repuestos, reportes y app movil."
+  },
+  seller: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  }
+};
+---
+
+<MainLayout
+  title="Oferta Taller Alpha | Software para Talleres"
+  description="Oferta especial de Taller Alpha para automatizar tu taller con recepcion vehicular, flujo operativo, inventario, facturacion, repuestos, reportes y app movil desde una sola plataforma."
+  keywords="oferta taller alpha, oferta software para talleres, descuento software taller mecanico, software para taller automotriz oferta, automatizar taller mecanico, flujo operativo para talleres"
+  canonical="/oferta/"
+  ogImage="/og/ThumnailTA.png"
+  ogImageAlt="Taller Alpha, sistema para talleres mecánicos con inteligencia artificial"
+  breadcrumbs={offerBreadcrumbs}
+  noindex={true}
+  structuredData={offerPageSchema}
+>
+  {TURNSTILE_SITE_KEY && (
+    <Fragment slot="head">
+      <link rel="preconnect" href="https://challenges.cloudflare.com" />
+      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    </Fragment>
+  )}
+
+  <Hero />
+  <FlujoOperativo
+    titlePrefix="Automatiza el"
+    titleAccent="flujo operativo de tu taller mecanico"
+    sliderAriaLabel="Flujo operativo automatizado para talleres mecanicos en la oferta de Taller Alpha"
+    dotsAriaLabel="Navegacion del flujo operativo de la oferta"
+  />
+  <PersonalizaFlujo
+    titlePrefix="Personaliza el"
+    titleAccent="flujo de trabajo de tu taller"
+    sliderAriaLabel="Personalizacion del flujo de trabajo para talleres con Taller Alpha"
+    dotsAriaLabel="Navegacion de personalizacion del flujo en la oferta"
+  />
+  <BestSoftwareVideoSection />
+  <FeatureLibrarySection />
+  <PremiumModulesSection />
+  <OfertaPricingPlans />
+  <RRHHHighlightSection />
+  <ControlAsistencia
+    titlePrefix="Modulo de"
+    titleAccent="Marcadas y Control de Asistencia"
+    description="Controla entradas, salidas, horas extras y asistencia del personal del taller con reconocimiento facial, historial detallado y datos listos para recursos humanos."
+  />
+  <TiendaLinea
+    titlePrefix="Software de"
+    titleAccent="Tienda en Linea"
+    description="Publica repuestos y servicios con una tienda en linea conectada a tu operacion para vender mas, responder rapido y dar una experiencia profesional en web, movil y tablet."
+  />
+  <DescargaApp
+    titlePrefix="Descarga la"
+    titleAccent="App Taller Alpha"
+    description="Lleva la operacion del taller en el celular: consulta ordenes, clientes, inventario, reportes y seguimiento del equipo desde la app o desde el navegador web."
+  />
+</MainLayout>

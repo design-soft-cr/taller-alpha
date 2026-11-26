@@ -1,0 +1,46 @@
+---
+import PuntoVentaSection from "@components/sections/PuntoVenta.astro";
+import posGeneralImg from "@images/PuntoVenta/SistemaPos-TA.webp";
+import posTabletImg from "@images/PuntoVenta/SistemaPos-Web-AppTablet.webp";
+import posDesktopVideo from "@videos/TallerAlpha-PuntoVentaWeb.mp4";
+import posMobileVideo from "@videos/TallerAlpha-PuntoVenta.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: posGeneralImg,
+    alt: "Punto de venta conectado con tienda en línea para talleres",
+    badge: "Caja y tienda",
+    eyebrow: "Venta unificada",
+    titleHtml: 'Conecta mostrador y web con <span class="pos-highlight">más orden comercial</span>',
+    text:
+      "Cobra ventas presenciales y coordina mejor los pedidos online desde una operación más clara entre tienda en línea y punto de venta."
+  },
+  {
+    type: "image",
+    image: posTabletImg,
+    alt: "Punto de venta en tablet para pedidos de tienda en línea",
+    badge: "Recepción y mostrador",
+    eyebrow: "Atención más ágil",
+    titleHtml: 'Revisa pedidos y cobros desde <span class="pos-highlight">tablet o escritorio</span>',
+    text:
+      "Consulta pedidos, pagos y productos desde distintos dispositivos para responder más rápido cuando la tienda online empieza a vender más."
+  },
+  {
+    type: "video",
+    desktopVideo: posDesktopVideo,
+    mobileVideo: posMobileVideo,
+    badge: "Cierre del pedido",
+    eyebrow: "Cobro y facturación",
+    titleHtml: 'Convierte pedidos en <span class="pos-highlight">cobro listo</span>',
+    text:
+      "Finaliza ventas con un flujo más simple para mantener control sobre cobros, entrega y comprobantes del negocio."
+  }
+] as const;
+---
+
+<PuntoVentaSection
+  titlePrefix="Software de"
+  titleAccent="Punto de Venta para Tienda en Línea"
+  slides={slides}
+/>

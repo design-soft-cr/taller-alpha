@@ -1,0 +1,1186 @@
+---
+import { getLocale } from "@i18n/index";
+
+const locale = getLocale(Astro.currentLocale);
+const isEnglish = locale === "en";
+const iconMap = {
+  star: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.7 2.77 5.61 6.2.9-4.48 4.36 1.06 6.17L12 16.8l-5.55 2.92 1.06-6.17L3.03 9.2l6.2-.9L12 2.7Z"/></svg>`,
+  mobile: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>`,
+  desktop: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>`,
+  search: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+  play: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></svg>`,
+  support: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8v3.2a2 2 0 0 0 1.21 1.84l2.34 1.01a1.8 1.8 0 0 0 2.51-1.65v-3.24a1.8 1.8 0 0 0-1.8-1.8H6a6 6 0 0 1 12 0h-2.26a1.8 1.8 0 0 0-1.8 1.8v3.24a1.8 1.8 0 0 0 2.51 1.65l2.34-1.01A2 2 0 0 0 20 13.2V10a8 8 0 0 0-8-8Z"/><path d="M12 18v2"/><path d="M8.5 22h7"/></svg>`,
+  sales: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>`,
+  followup: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6"/><path d="M15 12h6"/><path d="M12 3v6"/><path d="M12 15v6"/><circle cx="12" cy="12" r="2.5"/></svg>`,
+  billing: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/><path d="M5 3h14a2 2 0 0 1 2 2v14l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5V5a2 2 0 0 1 2-2Z"/></svg>`,
+  phone: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v2a2 2 0 0 1-2.18 2 19.78 19.78 0 0 1-8.63-3.07 19.36 19.36 0 0 1-6-6A19.78 19.78 0 0 1 2.12 3.18 2 2 0 0 1 4.11 1h2a2 2 0 0 1 2 1.72c.12.9.35 1.78.68 2.61a2 2 0 0 1-.45 2.11L7.1 8.7a16 16 0 0 0 6.2 6.2l1.26-1.24a2 2 0 0 1 2.1-.45c.84.33 1.72.56 2.62.68A2 2 0 0 1 22 16.92Z"/></svg>`,
+  mail: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>`,
+  pos: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l1 5H6l1-5Z"/><path d="M6 9h12v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9Z"/><path d="M10 13h4"/></svg>`,
+  car: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 1.4-4.1A2 2 0 0 1 8.29 6.5h7.42a2 2 0 0 1 1.89 1.4L19 12"/><path d="M4 12h16v5a2 2 0 0 1-2 2h-1v-2H7v2H6a2 2 0 0 1-2-2v-5Z"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/></svg>`,
+  shopping: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M3 4h2l2.4 10.2A2 2 0 0 0 9.35 16H18a2 2 0 0 0 1.95-1.55L21 8H7"/></svg>`,
+  contacts: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4"/><circle cx="12" cy="8" r="4"/></svg>`,
+  chart: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20v-3"/></svg>`,
+  boxes: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"/><path d="M4 7.5V16.5L12 21l8-4.5V7.5"/><path d="M12 12v9"/></svg>`,
+  file: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z"/><path d="M14 2v5h5"/></svg>`,
+  settings: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M12 18v3"/><path d="m4.93 4.93 2.12 2.12"/><path d="m16.95 16.95 2.12 2.12"/><path d="M3 12h3"/><path d="M18 12h3"/><path d="m4.93 19.07 2.12-2.12"/><path d="m16.95 7.05 2.12-2.12"/><circle cx="12" cy="12" r="4"/></svg>`,
+  question: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 1 1 5.8 1c0 2-2.9 2.2-2.9 4"/><path d="M12 17h.01"/></svg>`
+} as const;
+
+type VideoItem = {
+  title: string;
+  url: string;
+  tag?: string;
+};
+
+type VideoCategory = {
+  title: string;
+  icon: keyof typeof iconMap;
+  videos: VideoItem[];
+};
+
+const helpCopy = isEnglish
+  ? {
+      badge: "Taller Alpha Help Center", title: "Learn Taller Alpha at Your Own Pace", intro: "Find tutorials, updates, and direct support channels to use your auto repair shop management software with more clarity and less friction.", available: "tutorials available", platforms: "Mobile app and web platform", departments: "Department-based support", browse: "Browse by Category", browseDescription: "Mobile app, web platform, and updates", tabsAria: "Help content types", search: "Search tutorials, modules, or help topics...", clear: "Clear", searchHint: "Search by module, workflow, or keyword, such as invoicing, inventory, vehicle check-in, Kanban, or customers.", updatesKicker: "Updates and recent changes", updatesTitle: "Important Updates", updatesDescription: "Review key Taller Alpha updates, invoicing improvements, and recent changes to keep your shop operations up to date.", appKicker: "Mobile app tutorials", appTitle: "Learn from Your Mobile Device", appDescription: "Find videos to configure workflows and manage vehicle check-in, inventory, appointments, and more from the mobile app.", webKicker: "Web platform tutorials", webTitle: "Master Your Shop Operations", webDescription: "Explore videos about point of sale, vehicle check-in, inventory, sales, settings, and electronic invoicing from the web platform.", supportTitle: "How Can We Help?", supportDescription: "If you need support, sales follow-up, or payment assistance, choose the right channel and we will respond faster.", directCall: "Call Directly", call: "Call", supportEmail: "Support Email", write: "Write", closeVideo: "Close video", videoTitle: "Taller Alpha tutorial video"
+    }
+  : {
+      badge: "Centro de Ayuda Taller Alpha", title: "Domina Taller Alpha a tu ritmo", intro: "Encuentra tutoriales, novedades y canales directos de soporte para aprender a usar tu software para taller mecánico y automotriz con más claridad y menos fricción.", available: "tutoriales disponibles", platforms: "App móvil y plataforma web", departments: "Soporte por departamentos", browse: "Explora por categoría", browseDescription: "App móvil, plataforma web y novedades", tabsAria: "Tipos de ayuda", search: "Buscar tutoriales, módulos o temas de ayuda...", clear: "Limpiar", searchHint: "Puedes buscar por módulo, proceso o palabra clave, por ejemplo: facturación, inventario, recepción, Kanban o clientes.", updatesKicker: "Novedades y cambios recientes", updatesTitle: "Actualizaciones importantes", updatesDescription: "Revisa cambios clave de Taller Alpha, mejoras de facturación y ajustes recientes para mantener tu operación al día.", appKicker: "Tutoriales de la app", appTitle: "Aprende desde el celular", appDescription: "Encuentra videos para configurar procesos, trabajar con recepción, inventario, citas y más desde la aplicación móvil.", webKicker: "Tutoriales de la plataforma web", webTitle: "Domina la operación completa", webDescription: "Explora videos de punto de venta, recepción vehicular, inventario, ventas, configuración y factura electrónica desde la versión web.", supportTitle: "¿Cómo podemos ayudarte?", supportDescription: "Si necesitas soporte, seguimiento comercial o ayuda con pagos, elige el canal correcto y te respondemos más rápido.", directCall: "Llamada directa", call: "Llamar", supportEmail: "Correo de atención", write: "Escribir", closeVideo: "Cerrar video", videoTitle: "Video tutorial de Taller Alpha"
+    };
+
+const translations: Record<string, string> = {
+  "Novedades": "Updates", "Tutoriales App Móvil": "Mobile App Tutorials", "Tutoriales Plataforma Web": "Web Platform Tutorials", "Gestión de Taller": "Shop Management", "Gestión de Citas": "Appointment Management", "Inventario": "Inventory", "Contactos": "Contacts", "Configuración": "Settings", "Punto de venta y facturación": "Point of Sale & Invoicing", "Recepción Vehicular": "Vehicle Check-In", "Gestión de Compras": "Purchasing", "Gestión de Contactos": "Contact Management", "Gestión de Ventas": "Sales Management", "Inventario Avanzado": "Advanced Inventory", "Factura Electrónica": "Electronic Invoicing", "Configuración Avanzada": "Advanced Settings", "Preguntas Frecuentes": "Frequently Asked Questions", "Novedad": "New", "Actualización": "Update",
+  "Factura Electrónica versión App móvil": "Electronic Invoicing in the Mobile App", "Factura Electrónica 4.4": "Electronic Invoicing 4.4", "Configurar la recepción vehicular": "Set up vehicle check-in", "Usar cada paso de la recepción": "Use each vehicle check-in step", "Crear una recepción": "Create a vehicle check-in", "Crear servicios": "Create services", "Configurar rol de usuario": "Set up a user role", "Personalizar el tablero Kanban": "Customize the Kanban board", "Recorrido por la app": "Mobile app walkthrough", "Crear una cita": "Create an appointment", "Crear productos": "Create products", "Crear clientes": "Create customers", "Configurar impresoras": "Set up printers", "Generar un PIN": "Generate a PIN", "Módulo de punto de venta y facturación": "Point of sale and invoicing module", "Apertura y cierre de caja": "Cash drawer opening and closing", "Crear facturas desde Excel": "Create invoices from Excel", "Cómo facturar": "How to invoice", "Módulo de fidelidad de clientes": "Customer loyalty module", "Funciones de la recepción vehicular": "Vehicle check-in features", "Reporte de órdenes": "Repair order report", "Configurar servicios de reparación": "Set up repair services", "Ingresar compras": "Enter purchases", "Cargar clientes de forma masiva": "Bulk import customers", "Cargar proveedores": "Import suppliers", "Funciones del módulo de ventas": "Sales module features", "Facturas a crédito y abonos": "Credit invoices and payments", "Aplicar devoluciones": "Process returns", "Aplicar notas de crédito y débito": "Apply credit and debit notes", "Anular facturas": "Void invoices", "Reportar productos dañados": "Report damaged products", "Crear combos de productos": "Create product bundles", "Realizar una toma física": "Perform a physical inventory count", "Edición rápida de productos": "Quick product editing", "Crear un producto individual": "Create an individual product", "Recepción de facturas por XML": "Receive invoices by XML", "Reporte de facturas emitidas": "Issued invoices report", "Panel de control": "Control panel", "Personalizar datos de la compañía": "Customize company information", "Configuración de impuestos": "Tax settings", "Creación de roles": "Create roles", "Creación de usuarios": "Create users", "Configuración de IMAP": "IMAP settings", "Configuración del SMTP": "SMTP settings", "Configuración de la impresora": "Printer settings", "¿Por qué no llegan las facturas a mis clientes?": "Why are invoices not reaching my customers?"
+};
+const translate = (text: string) => isEnglish ? translations[text] ?? text : text;
+
+const normalizeText = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, "")
+    .trim();
+
+const getYouTubeId = (url: string) => {
+  const match = url.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([A-Za-z0-9_-]{11})/);
+  return match?.[1] ?? "";
+};
+
+const novedadesVideos: VideoItem[] = [
+  { title: "Factura Electrónica versión App móvil", url: "https://youtu.be/8YXKeRYpmbk", tag: "Novedad" },
+  { title: "Factura Electrónica 4.4", url: "https://youtu.be/2QfHJqHw-Wg", tag: "Actualización" }
+];
+
+const appCategories: VideoCategory[] = [
+  {
+    title: "Gestión de Taller",
+    icon: "car",
+    videos: [
+      { title: "Configurar la recepción vehicular", url: "https://youtu.be/w7q9ZI2PcAg" },
+      { title: "Usar cada paso de la recepción", url: "https://youtu.be/ulV1QQAWa6g" },
+      { title: "Crear una recepción", url: "https://youtu.be/BgucOZ2eGJA" },
+      { title: "Crear servicios", url: "https://youtu.be/LhVb9RFQ3hE" },
+      { title: "Configurar rol de usuario", url: "https://youtu.be/3IjZ8fcBfd0" },
+      { title: "Personalizar el tablero Kanban", url: "https://youtu.be/2iwhKBx0dog" },
+      { title: "Recorrido por la app", url: "https://youtu.be/WBiUdH1ezfg" }
+    ]
+  },
+  {
+    title: "Gestión de Citas",
+    icon: "question",
+    videos: [{ title: "Crear una cita", url: "https://youtu.be/nTmXyolND0w" }]
+  },
+  {
+    title: "Inventario",
+    icon: "boxes",
+    videos: [{ title: "Crear productos", url: "https://youtu.be/57TxVJpXCd0" }]
+  },
+  {
+    title: "Contactos",
+    icon: "contacts",
+    videos: [{ title: "Crear clientes", url: "https://youtu.be/nxKPJ6olG_I" }]
+  },
+  {
+    title: "Configuración",
+    icon: "settings",
+    videos: [
+      { title: "Configurar impresoras", url: "https://youtu.be/GBWtKlmsYX0" },
+      { title: "Generar un PIN", url: "https://youtu.be/AZ25ky6iqGM" }
+    ]
+  }
+];
+
+const webCategories: VideoCategory[] = [
+  {
+    title: "Punto de venta y facturación",
+    icon: "pos",
+    videos: [
+      { title: "Módulo de punto de venta y facturación", url: "https://youtu.be/MTxBA-UNi2E" },
+      { title: "Apertura y cierre de caja", url: "https://youtu.be/MTxBA-UNi2E" },
+      { title: "Crear facturas desde Excel", url: "https://youtu.be/b2Ti5Gmtuug" },
+      { title: "Cómo facturar", url: "https://youtu.be/c8EvMKiW6c0" },
+      { title: "Módulo de fidelidad de clientes", url: "https://youtu.be/5cCPvSSq2Lg" }
+    ]
+  },
+  {
+    title: "Recepción Vehicular",
+    icon: "car",
+    videos: [
+      { title: "Configurar la recepción vehicular", url: "https://youtu.be/pv1hMTMsm3M" },
+      { title: "Funciones de la recepción vehicular", url: "https://youtu.be/TKG5UgXsEyA" },
+      { title: "Reporte de órdenes", url: "https://youtu.be/JyTj5xuI-EE" },
+      { title: "Configurar servicios de reparación", url: "https://youtu.be/1LJ1l0aw1Cg" }
+    ]
+  },
+  {
+    title: "Gestión de Compras",
+    icon: "shopping",
+    videos: [{ title: "Ingresar compras", url: "https://youtu.be/iDT6WNjp-N8" }]
+  },
+  {
+    title: "Gestión de Contactos",
+    icon: "contacts",
+    videos: [
+      { title: "Cargar clientes de forma masiva", url: "https://youtu.be/3UnTbFL0VuA" },
+      { title: "Cargar proveedores", url: "https://youtu.be/EazsMvxzRwk" }
+    ]
+  },
+  {
+    title: "Gestión de Ventas",
+    icon: "chart",
+    videos: [
+      { title: "Funciones del módulo de ventas", url: "https://youtu.be/KEP246Htask" },
+      { title: "Facturas a crédito y abonos", url: "https://youtu.be/_u9w5Ya8iHQ" },
+      { title: "Aplicar devoluciones", url: "https://youtu.be/WN0bTerVGSY" },
+      { title: "Aplicar notas de crédito y débito", url: "https://youtu.be/gP7nCDVQ0h4" },
+      { title: "Anular facturas", url: "https://youtu.be/vAZ9kEFxk0s" }
+    ]
+  },
+  {
+    title: "Inventario Avanzado",
+    icon: "boxes",
+    videos: [
+      { title: "Reportar productos dañados", url: "https://youtu.be/n9_zStBvSHo" },
+      { title: "Crear combos de productos", url: "https://youtu.be/XACjTVFoEj0" },
+      { title: "Realizar una toma física", url: "https://youtu.be/j2S8QJSG0go" },
+      { title: "Edición rápida de productos", url: "https://youtu.be/fEIs4fh1ZKY" },
+      { title: "Crear un producto individual", url: "https://youtu.be/6aYLRVY6g3w" }
+    ]
+  },
+  {
+    title: "Factura Electrónica",
+    icon: "file",
+    videos: [
+      { title: "Recepción de facturas por XML", url: "https://youtu.be/2QfHJqHw-Wg" },
+      { title: "Reporte de facturas emitidas", url: "https://youtu.be/8YXKeRYpmbk" }
+    ]
+  },
+  {
+    title: "Configuración Avanzada",
+    icon: "settings",
+    videos: [
+      { title: "Panel de control", url: "https://youtu.be/Opz3gxY4wHE" },
+      { title: "Personalizar datos de la compañía", url: "https://youtu.be/187OEaIMTdg" },
+      { title: "Configuración de impuestos", url: "https://youtu.be/AO-VCkd2ayw" },
+      { title: "Creación de roles", url: "https://youtu.be/qD-LJat5vnM" },
+      { title: "Creación de usuarios", url: "https://youtu.be/D1eOVRxuc1s" },
+      { title: "Configuración de IMAP", url: "https://youtu.be/i6phEge9O1g" },
+      { title: "Configuración del SMTP", url: "https://youtu.be/x5soeCvnPjs" },
+      { title: "Configuración de la impresora", url: "https://youtu.be/StJB69ckeTo" }
+    ]
+  },
+  {
+    title: "Preguntas Frecuentes",
+    icon: "question",
+    videos: [
+      { title: "¿Por qué no llegan las facturas a mis clientes?", url: "https://youtu.be/Y1rTB-wSVKo" },
+      { title: "Solución al rechazo: cliente exento no actualizado según nueva forma", url: "https://www.youtube.com/watch?v=wYkuarehvSo" },
+      { title: "Solución al rechazo: el IVA del Cabys no coincide con el impuesto del producto", url: "https://www.youtube.com/watch?v=xr28FMMQkXo" },
+      { title: "Solución al rechazo: plazo o fecha de vencimiento incorrecta en factura a crédito", url: "https://www.youtube.com/watch?v=Gqo3UWnFEA8" },
+      { title: "Rechazo: los Cabys no están en el documento de exoneración y la exoneración está mal aplicada", url: "https://www.youtube.com/watch?v=zwbJ3ucOTqA" }
+    ]
+  }
+];
+
+const englishVideoTitles: Record<string, string> = {
+  wYkuarehvSo: "Fix rejected invoice: exempt customer not updated under the new format",
+  xr28FMMQkXo: "Fix rejected invoice: CABYS VAT does not match the product tax",
+  Gqo3UWnFEA8: "Fix rejected invoice: incorrect term or due date on a credit invoice",
+  zwbJ3ucOTqA: "Fix rejected invoice: CABYS codes are missing from the exemption document or the exemption is applied incorrectly"
+};
+
+const sanitizeVideo = (video: VideoItem) => {
+  const videoId = getYouTubeId(video.url);
+  if (!videoId) return null;
+
+  const title = isEnglish ? englishVideoTitles[videoId] ?? translate(video.title) : video.title;
+  const tag = video.tag ? translate(video.tag) : undefined;
+
+  return {
+    ...video,
+    title,
+    tag,
+    videoId,
+    thumbnail: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+    searchText: normalizeText(`${title} ${tag ?? ""}`)
+  };
+};
+
+const sanitizedNovedades = novedadesVideos.map(sanitizeVideo).filter(Boolean);
+const sanitizedAppCategories = appCategories
+  .map((category) => ({
+    ...category,
+    title: translate(category.title),
+    videos: category.videos.map(sanitizeVideo).filter(Boolean)
+  }))
+  .filter((category) => category.videos.length > 0);
+const sanitizedWebCategories = webCategories
+  .map((category) => ({
+    ...category,
+    title: translate(category.title),
+    videos: category.videos.map(sanitizeVideo).filter(Boolean)
+  }))
+  .filter((category) => category.videos.length > 0);
+
+const totalVideos =
+  sanitizedNovedades.length +
+  sanitizedAppCategories.reduce((sum, category) => sum + category.videos.length, 0) +
+  sanitizedWebCategories.reduce((sum, category) => sum + category.videos.length, 0);
+
+const tabs = [
+  { id: "novedades", label: translate("Novedades"), icon: "star", tone: "indigo" },
+  { id: "app", label: translate("Tutoriales App Móvil"), icon: "mobile", tone: "sky" },
+  { id: "web", label: translate("Tutoriales Plataforma Web"), icon: "desktop", tone: "emerald" }
+] as const;
+
+const contactCards = [
+  {
+    title: "Soporte Técnico",
+    description: "Ayuda operativa y consultas técnicas sobre el uso diario de la plataforma.",
+    cta: "Contactar soporte",
+    href: "https://wa.me/50683041303?text=Hola%2C%20necesito%20ayuda%20o%20soporte%20t%C3%A9cnico%20con%20Taller%20Alpha.",
+    icon: "support",
+    accent: "emerald"
+  },
+  {
+    title: "Ventas y Demos",
+    description: "Conoce módulos, precios y agenda una demostración para tu taller automotriz.",
+    cta: "Hablar con ventas",
+    href: "https://wa.me/50670243401?text=Hola%2C%20quiero%20informaci%C3%B3n%20comercial%20y%20una%20demo%20de%20Taller%20Alpha.",
+    icon: "sales",
+    accent: "sky"
+  },
+  {
+    title: "Seguimiento",
+    description: "Consulta avances de implementaciones, solicitudes y procesos que ya están en curso.",
+    cta: "Dar seguimiento",
+    href: "https://wa.me/50662899281?text=Hola%2C%20quiero%20dar%20seguimiento%20a%20mi%20caso%20o%20solicitud%20en%20Taller%20Alpha.",
+    icon: "followup",
+    accent: "violet"
+  },
+  {
+    title: "Cobros",
+    description: "Resuelve dudas sobre facturas, pagos pendientes y estado de cuenta.",
+    cta: "Consultar cobros",
+    href: "https://wa.me/50670243401?text=Hola%2C%20quiero%20comunicarme%20con%20el%20%C3%A1rea%20de%20cobros%20de%20Taller%20Alpha.",
+    icon: "billing",
+    accent: "amber"
+  }
+] as const;
+
+const englishContactCards = [
+  { title: "Technical Support", description: "Operational help and technical questions about everyday platform use.", cta: "Contact Support" },
+  { title: "Sales and Demos", description: "Explore modules, pricing, and schedule a demo for your auto repair shop.", cta: "Chat with Sales" },
+  { title: "Follow-Up", description: "Check the progress of implementations, requests, and in-progress processes.", cta: "Follow Up" },
+  { title: "Billing", description: "Get help with invoices, outstanding payments, and account status.", cta: "Ask About Billing" }
+] as const;
+
+const localizedContactCards = contactCards.map((card, index) =>
+  isEnglish ? { ...card, ...englishContactCards[index] } : card
+);
+---
+
+<section id="centro-ayuda" class="help-section ta-surface-graphite relative isolate overflow-hidden py-16 text-white sm:py-20 lg:py-24">
+  <div class="help-bg-base absolute inset-0 -z-10"></div>
+  <div class="pointer-events-none absolute left-[6%] top-[22%] -z-10 h-[220px] w-[220px] rounded-full bg-cyan-400/12 blur-[90px] sm:h-[280px] sm:w-[280px]"></div>
+  <div class="pointer-events-none absolute right-[8%] top-[48%] -z-10 h-[260px] w-[260px] rounded-full bg-sky-500/10 blur-[110px] sm:h-[320px] sm:w-[320px]"></div>
+
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-12" data-help-root>
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center gap-2 rounded-full border border-sky-300/18 bg-white/8 px-3 py-1 text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-sky-100 backdrop-blur-md">
+        <span class="h-4 w-4 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={iconMap.support}></span>
+        {helpCopy.badge}
+      </span>
+
+      <h1 class="mt-5 text-balance text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+        {isEnglish
+          ? <>Learn <span class="help-title-accent">Taller Alpha</span> at Your Own Pace</>
+          : <>Domina <span class="help-title-accent">Taller Alpha</span> a tu ritmo</>}
+      </h1>
+
+      <p class="mx-auto mt-5 max-w-3xl text-pretty text-base leading-7 text-slate-200 sm:text-lg sm:leading-8">
+        {helpCopy.intro}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-sm font-medium text-slate-200">
+        <span class="inline-flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-cyan-300"></span>
+          {totalVideos} {helpCopy.available}
+        </span>
+        <span class="hidden text-white/30 md:inline">•</span>
+        <span class="inline-flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-cyan-300"></span>
+          {helpCopy.platforms}
+        </span>
+        <span class="hidden text-white/30 md:inline">•</span>
+        <span class="inline-flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-cyan-300"></span>
+          {helpCopy.departments}
+        </span>
+      </div>
+    </div>
+
+    <div class="mt-12 rounded-[28px] border border-white/10 bg-white/6 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.22)] backdrop-blur-xl sm:p-5 lg:p-6">
+      <div class="mb-3 flex items-center justify-between gap-3">
+        <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-400">{helpCopy.browse}</p>
+        <p class="hidden text-sm text-slate-500 sm:block">{helpCopy.browseDescription}</p>
+      </div>
+
+      <div class="flex gap-3 overflow-x-auto pb-2 help-scrollbar" role="tablist" aria-label={helpCopy.tabsAria}>
+        {tabs.map((tab, index) => (
+          <button
+            type="button"
+            class:list={["help-tab-button inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-3 text-sm font-bold transition", index === 2 && "is-active"]}
+            role="tab"
+            aria-selected={index === 2 ? "true" : "false"}
+            data-help-tab={tab.id}
+            data-tone={tab.tone}
+          >
+            <span class="h-4 w-4 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current [&>svg]:[fill:currentColor]" set:html={iconMap[tab.icon]}></span>
+            <span>{tab.label}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="help-search-shell mt-5">
+        <span class="help-search-icon-shell pointer-events-none shrink-0">
+          <span class="help-search-icon h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current" set:html={iconMap.search}></span>
+        </span>
+        <input
+          id="help-search"
+          type="search"
+          class="help-search-input w-full text-white outline-none transition"
+          placeholder={helpCopy.search}
+          autocomplete="off"
+          data-help-search
+        />
+        <button
+          type="button"
+          class="help-search-clear"
+          data-help-clear
+          hidden
+        >
+          {helpCopy.clear}
+        </button>
+      </div>
+
+      <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-sm text-slate-400">
+          {helpCopy.searchHint}
+        </p>
+        <p class="text-sm font-medium text-sky-200/90" data-help-status></p>
+      </div>
+    </div>
+
+    <div class="mt-8 space-y-8">
+      <section class="space-y-6" data-help-panel="novedades" hidden>
+        <div class="flex flex-col gap-3 rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(11,24,52,0.84),rgba(7,16,32,0.88))] p-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-400">{helpCopy.updatesKicker}</p>
+            <h2 class="mt-2 text-2xl font-black text-white sm:text-3xl">{helpCopy.updatesTitle}</h2>
+          </div>
+          <p class="max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+            {helpCopy.updatesDescription}
+          </p>
+        </div>
+
+        <div class="help-video-grid">
+          {sanitizedNovedades.map((video) => (
+            <button
+              type="button"
+              class="help-video-card group text-left"
+              data-help-card
+              data-video-id={video.videoId}
+              data-search-text={video.searchText}
+            >
+              <div class="help-video-thumb">
+                <img src={video.thumbnail} alt={video.title} loading="lazy" class="h-full w-full object-cover" />
+                <span class="help-video-play">
+                  <span class="h-6 w-6 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={iconMap.play}></span>
+                </span>
+              </div>
+              <div class="help-video-content">
+                <h3 class="help-video-title">{video.title}</h3>
+                {video.tag && <span class="help-video-tag bg-sky-400/12 text-sky-200">{video.tag}</span>}
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section class="space-y-6" data-help-panel="app" hidden>
+        <div class="flex flex-col gap-3 rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(11,24,52,0.84),rgba(7,16,32,0.88))] p-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-400">{helpCopy.appKicker}</p>
+            <h2 class="mt-2 text-2xl font-black text-white sm:text-3xl">{helpCopy.appTitle}</h2>
+          </div>
+          <p class="max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+            {helpCopy.appDescription}
+          </p>
+        </div>
+
+        {sanitizedAppCategories.map((category) => (
+          <div class="space-y-4" data-help-group>
+            <div class="flex items-center gap-3" data-help-category-title>
+              <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-sky-300/16 bg-sky-400/10 text-sky-200">
+                <span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current" set:html={iconMap[category.icon]}></span>
+              </span>
+              <div>
+                <h3 class="text-xl font-bold text-white">{category.title}</h3>
+                <p class="text-sm text-slate-400">{category.videos.length} {helpCopy.available}</p>
+              </div>
+            </div>
+
+            <div class="help-video-grid">
+              {category.videos.map((video) => (
+                <button
+                  type="button"
+                  class="help-video-card group text-left"
+                  data-help-card
+                  data-video-id={video.videoId}
+                  data-search-text={normalizeText(`${video.title} ${category.title}`)}
+                >
+                  <div class="help-video-thumb">
+                    <img src={video.thumbnail} alt={video.title} loading="lazy" class="h-full w-full object-cover" />
+                    <span class="help-video-play">
+                      <span class="h-6 w-6 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={iconMap.play}></span>
+                    </span>
+                  </div>
+                  <div class="help-video-content">
+                    <h4 class="help-video-title">{video.title}</h4>
+                    <span class="help-video-tag bg-white/8 text-slate-300">{category.title}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section class="space-y-6" data-help-panel="web">
+        <div class="flex flex-col gap-3 rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(11,24,52,0.84),rgba(7,16,32,0.88))] p-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-400">{helpCopy.webKicker}</p>
+            <h2 class="mt-2 text-2xl font-black text-white sm:text-3xl">{helpCopy.webTitle}</h2>
+          </div>
+          <p class="max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+            {helpCopy.webDescription}
+          </p>
+        </div>
+
+        {sanitizedWebCategories.map((category) => (
+          <div class="space-y-4" data-help-group>
+            <div class="flex items-center gap-3" data-help-category-title>
+              <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-300/16 bg-emerald-400/10 text-emerald-200">
+                <span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current" set:html={iconMap[category.icon]}></span>
+              </span>
+              <div>
+                <h3 class="text-xl font-bold text-white">{category.title}</h3>
+                <p class="text-sm text-slate-400">{category.videos.length} {helpCopy.available}</p>
+              </div>
+            </div>
+
+            <div class="help-video-grid">
+              {category.videos.map((video) => (
+                <button
+                  type="button"
+                  class="help-video-card group text-left"
+                  data-help-card
+                  data-video-id={video.videoId}
+                  data-search-text={normalizeText(`${video.title} ${category.title}`)}
+                >
+                  <div class="help-video-thumb">
+                    <img src={video.thumbnail} alt={video.title} loading="lazy" class="h-full w-full object-cover" />
+                    <span class="help-video-play">
+                      <span class="h-6 w-6 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={iconMap.play}></span>
+                    </span>
+                  </div>
+                  <div class="help-video-content">
+                    <h4 class="help-video-title">{video.title}</h4>
+                    <span class="help-video-tag bg-white/8 text-slate-300">{category.title}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+    </div>
+
+    <div class="mt-16 text-center">
+      <h2 class="text-balance text-3xl font-black text-white sm:text-4xl">{helpCopy.supportTitle}</h2>
+      <p class="mx-auto mt-4 max-w-3xl text-pretty text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+        {helpCopy.supportDescription}
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      {localizedContactCards.map((card) => (
+        <a
+          href={card.href}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="help-contact-card group"
+        >
+          <span class:list={[
+            "flex h-12 w-12 items-center justify-center rounded-2xl border text-white transition",
+            card.accent === "emerald" && "border-emerald-300/18 bg-emerald-400/10 text-emerald-200 group-hover:border-emerald-200/28",
+            card.accent === "sky" && "border-sky-300/18 bg-sky-400/10 text-sky-200 group-hover:border-sky-200/28",
+            card.accent === "violet" && "border-violet-300/18 bg-violet-400/10 text-violet-200 group-hover:border-violet-200/28",
+            card.accent === "amber" && "border-amber-300/18 bg-amber-400/10 text-amber-200 group-hover:border-amber-200/28"
+          ]}>
+            <span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current" set:html={iconMap[card.icon]}></span>
+          </span>
+
+          <div class="mt-5">
+            <h3 class="text-xl font-bold text-white">{card.title}</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-300">{card.description}</p>
+          </div>
+
+          <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-sky-200 transition group-hover:text-white">
+            {card.cta}
+            <span aria-hidden="true">→</span>
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-8 grid gap-5 lg:grid-cols-2">
+      <a
+        href="tel:+50627641616"
+        class="flex items-center justify-between gap-4 rounded-[24px] border border-white/10 bg-white/6 p-5 shadow-[0_18px_48px_rgba(0,0,0,0.18)] backdrop-blur-xl transition hover:border-white/18 hover:bg-white/10"
+      >
+        <div class="flex items-center gap-4">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-300/16 bg-sky-400/10 text-sky-200">
+            <span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current" set:html={iconMap.phone}></span>
+          </span>
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-400">{helpCopy.directCall}</p>
+            <p class="mt-1 text-lg font-bold text-white">+506 2764 1616</p>
+          </div>
+        </div>
+        <span class="text-sm font-bold text-sky-200">{helpCopy.call}</span>
+      </a>
+
+      <a
+        href="mailto:info@designsoftcr.com"
+        class="flex items-center justify-between gap-4 rounded-[24px] border border-white/10 bg-white/6 p-5 shadow-[0_18px_48px_rgba(0,0,0,0.18)] backdrop-blur-xl transition hover:border-white/18 hover:bg-white/10"
+      >
+        <div class="flex items-center gap-4">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-300/16 bg-emerald-400/10 text-emerald-200">
+            <span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current" set:html={iconMap.mail}></span>
+          </span>
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-400">{helpCopy.supportEmail}</p>
+            <p class="mt-1 text-lg font-bold text-white">info@designsoftcr.com</p>
+          </div>
+        </div>
+        <span class="text-sm font-bold text-emerald-200">{helpCopy.write}</span>
+      </a>
+    </div>
+  </div>
+
+</section>
+
+<div
+  class="help-video-modal"
+  data-help-modal
+  aria-hidden="true"
+>
+  <div class="help-video-dialog">
+    <button
+      type="button"
+      class="help-video-close"
+      aria-label={helpCopy.closeVideo}
+      data-help-close
+    >
+      ×
+    </button>
+
+    <div class="help-video-frame">
+      <iframe
+        data-help-iframe
+        class="block h-full w-full"
+        src=""
+        title={helpCopy.videoTitle}
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+<style>
+  .help-title-accent {
+    background-image: linear-gradient(90deg, #38bdf8 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .help-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .help-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .help-tab-button {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgb(203 213 225);
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  }
+
+  .help-tab-button:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  .help-tab-button.is-active {
+    color: #ffffff;
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .help-tab-button[data-tone="indigo"].is-active {
+    border-color: rgba(165, 180, 252, 0.3);
+    background: linear-gradient(135deg, rgba(67, 56, 202, 0.92), rgba(99, 102, 241, 0.82));
+  }
+
+  .help-tab-button[data-tone="sky"].is-active {
+    border-color: rgba(125, 211, 252, 0.3);
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.92), rgba(14, 165, 233, 0.82));
+  }
+
+  .help-tab-button[data-tone="emerald"].is-active {
+    border-color: rgba(110, 231, 183, 0.3);
+    background: linear-gradient(135deg, rgba(4, 120, 87, 0.92), rgba(16, 185, 129, 0.82));
+  }
+
+  .help-search-shell {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(160deg, rgba(30, 58, 138, 0.56), rgba(8, 18, 41, 0.92));
+    padding: 0.7rem 0.85rem;
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .help-search-shell:focus-within {
+    border-color: rgba(125, 211, 252, 0.38);
+    box-shadow:
+      0 20px 48px rgba(0, 0, 0, 0.24),
+      0 0 0 4px rgba(56, 189, 248, 0.12);
+  }
+
+  .help-search-icon-shell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.75rem;
+    width: 2.75rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
+  .help-search-icon {
+    color: rgb(148 163 184);
+  }
+
+  .help-search-input {
+    border: 0;
+    background: transparent;
+    min-height: 2.75rem;
+    padding: 0;
+    flex: 1;
+  }
+
+  .help-search-input::placeholder {
+    color: rgb(148 163 184);
+  }
+
+  .help-search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0 0.95rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgb(226 232 240);
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition:
+      background 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .help-search-clear:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .help-video-card {
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(160deg, rgba(20, 47, 112, 0.92) 0%, rgba(8, 18, 41, 0.96) 100%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      background 180ms ease;
+  }
+
+  .help-video-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(125, 211, 252, 0.24);
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.26);
+  }
+
+  .help-video-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .help-video-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #020611;
+  }
+
+  .help-video-thumb img {
+    transition: transform 220ms ease, filter 220ms ease;
+  }
+
+  .help-video-card:hover .help-video-thumb img {
+    transform: scale(1.03);
+    filter: brightness(1.04);
+  }
+
+  .help-video-play {
+    position: absolute;
+    inset: auto auto 1rem 1rem;
+    display: inline-flex;
+    height: 2.8rem;
+    width: 2.8rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(0, 0, 0, 0.42);
+    color: white;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(12px);
+  }
+
+  .help-video-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .help-video-title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.55;
+    color: #ffffff;
+  }
+
+  .help-video-tag {
+    margin-top: 0.85rem;
+    display: inline-flex;
+    width: fit-content;
+    border-radius: 9999px;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .help-contact-card {
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(180deg, rgba(10, 23, 50, 0.82), rgba(7, 16, 32, 0.92));
+    padding: 1.5rem;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      background 180ms ease;
+  }
+
+  .help-contact-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.18);
+    background: linear-gradient(180deg, rgba(14, 32, 68, 0.88), rgba(7, 16, 32, 0.96));
+  }
+
+  .help-video-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(2, 6, 23, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .help-video-modal.is-open {
+    display: flex;
+  }
+
+  .help-video-dialog {
+    position: relative;
+    width: min(100%, 70rem);
+    border-radius: 1.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background:
+      linear-gradient(180deg, rgba(11, 24, 52, 0.96), rgba(2, 6, 17, 0.98));
+    box-shadow: 0 30px 120px rgba(0, 0, 0, 0.46);
+    overflow: hidden;
+  }
+
+  .help-video-frame {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background: #000000;
+  }
+
+  .help-video-close {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    z-index: 2;
+    display: inline-flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 1.5rem;
+    line-height: 1;
+    transition:
+      background 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .help-video-close:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.16);
+    transform: scale(1.03);
+  }
+
+  :global(body.help-modal-open) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .help-video-card,
+    .help-video-thumb img,
+    .help-contact-card,
+    .help-video-close,
+    .help-search-clear {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .help-search-shell {
+      gap: 0.75rem;
+      padding: 0.65rem 0.8rem;
+    }
+
+    .help-video-modal {
+      padding: 0.75rem;
+    }
+
+    .help-video-dialog {
+      border-radius: 1.25rem;
+    }
+
+    .help-video-close {
+      right: 0.75rem;
+      top: 0.75rem;
+      height: 2.5rem;
+      width: 2.5rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .help-video-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .help-video-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  const initHelpHub = () => {
+    const root = document.querySelector("[data-help-root]");
+    if (!root || root.dataset.initialized === "true") return;
+    root.dataset.initialized = "true";
+
+    const tabs = Array.from(root.querySelectorAll("[data-help-tab]"));
+    const panels = Array.from(root.querySelectorAll("[data-help-panel]"));
+    const search = root.querySelector("[data-help-search]");
+    const clearSearch = root.querySelector("[data-help-clear]");
+    const status = root.querySelector("[data-help-status]");
+    const modal = document.querySelector("[data-help-modal]");
+    const iframe = modal?.querySelector("[data-help-iframe]");
+    const closeBtn = modal?.querySelector("[data-help-close]");
+    let activeTab = "web";
+
+    const isEnglish = document.documentElement.lang.startsWith("en");
+    const tabLabels = isEnglish
+      ? { novedades: "Updates", app: "Mobile App Tutorials", web: "Web Platform Tutorials" }
+      : { novedades: "Novedades", app: "Tutoriales App Móvil", web: "Tutoriales Plataforma Web" };
+
+    const animateVisibleCards = () => {
+      const visiblePanels = panels.filter((panel) => !panel.hidden);
+
+      visiblePanels.forEach((panel) => {
+        panel.animate(
+          [
+            { opacity: 0, transform: "translateY(10px)" },
+            { opacity: 1, transform: "translateY(0)" }
+          ],
+          {
+            duration: 220,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+          }
+        );
+
+        const cards = Array.from(panel.querySelectorAll("[data-help-card]:not([hidden])"));
+        cards.forEach((card, index) => {
+          card.animate(
+            [
+              { opacity: 0, transform: "translateY(12px) scale(0.985)" },
+              { opacity: 1, transform: "translateY(0) scale(1)" }
+            ],
+            {
+              duration: 260,
+              delay: Math.min(index * 18, 160),
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "both"
+            }
+          );
+        });
+      });
+    };
+
+    const resetVisibility = () => {
+      root.querySelectorAll("[data-help-card]").forEach((card) => {
+        card.hidden = false;
+      });
+      root.querySelectorAll("[data-help-group]").forEach((group) => {
+        group.hidden = false;
+      });
+      root.querySelectorAll("[data-help-category-title]").forEach((title) => {
+        title.hidden = false;
+      });
+    };
+
+    const syncPanels = () => {
+      const term = (search?.value ?? "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, "")
+        .trim();
+      let totalMatches = 0;
+
+      resetVisibility();
+
+      tabs.forEach((tab) => {
+        const isActive = tab.getAttribute("data-help-tab") === activeTab;
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+        tab.classList.toggle("is-active", isActive);
+      });
+
+      if (clearSearch) {
+        clearSearch.hidden = !term;
+      }
+
+      if (!term) {
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute("data-help-panel") !== activeTab;
+        });
+
+        if (status) {
+          status.textContent = isEnglish ? `Showing: ${tabLabels[activeTab]}` : `Mostrando: ${tabLabels[activeTab]}`;
+        }
+
+        animateVisibleCards();
+        return;
+      }
+
+      panels.forEach((panel) => {
+        let panelHasVisibleCards = false;
+        const groups = Array.from(panel.querySelectorAll("[data-help-group]"));
+
+        panel.querySelectorAll("[data-help-card]").forEach((card) => {
+          const haystack = card.getAttribute("data-search-text") ?? "";
+          const matches = haystack.includes(term);
+          card.hidden = !matches;
+          if (matches) {
+            panelHasVisibleCards = true;
+            totalMatches += 1;
+          }
+        });
+
+        groups.forEach((group) => {
+          const visibleCards = group.querySelectorAll("[data-help-card]:not([hidden])");
+          const title = group.querySelector("[data-help-category-title]");
+          const hasVisibleCards = visibleCards.length > 0;
+          group.hidden = !hasVisibleCards;
+          if (title) title.hidden = !hasVisibleCards;
+        });
+
+        const visibleStandaloneCards = panel.matches("[data-help-panel='novedades']")
+          ? panel.querySelectorAll("[data-help-card]:not([hidden])").length
+          : 0;
+
+        if (!panelHasVisibleCards && visibleStandaloneCards === 0) {
+          panel.hidden = true;
+        } else {
+          panel.hidden = false;
+        }
+      });
+
+      if (status) {
+        status.textContent =
+          totalMatches > 0
+            ? isEnglish
+              ? `${totalMatches} result${totalMatches === 1 ? "" : "s"} found`
+              : `${totalMatches} resultado${totalMatches === 1 ? "" : "s"} encontrado${totalMatches === 1 ? "" : "s"}`
+            : isEnglish
+              ? "No tutorials found for that search"
+              : "No encontramos tutoriales con esa búsqueda";
+      }
+
+      animateVisibleCards();
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeTab = tab.getAttribute("data-help-tab") ?? "web";
+        syncPanels();
+      });
+    });
+
+    search?.addEventListener("input", syncPanels);
+    clearSearch?.addEventListener("click", () => {
+      if (!search) return;
+      search.value = "";
+      search.focus();
+      syncPanels();
+    });
+
+    root.addEventListener("click", (event) => {
+      const trigger = event.target instanceof Element
+        ? event.target.closest("[data-video-id]")
+        : null;
+
+      if (!trigger || !iframe || !modal) return;
+      const videoId = trigger.getAttribute("data-video-id");
+      if (!videoId) return;
+
+      iframe.setAttribute("src", `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`);
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("help-modal-open");
+    });
+
+    const closeModal = () => {
+      if (!modal || !iframe) return;
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      iframe.setAttribute("src", "");
+      document.body.classList.remove("help-modal-open");
+    };
+
+    closeBtn?.addEventListener("click", closeModal);
+
+    modal?.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal?.classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+
+    syncPanels();
+  };
+
+  document.addEventListener("astro:page-load", initHelpHub);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initHelpHub, { once: true });
+  } else {
+    initHelpHub();
+  }
+</script>

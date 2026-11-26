@@ -1,0 +1,478 @@
+---
+import { Image } from "astro:assets";
+import asistenciaImg from "@images/GestionaTaller/Control-Asistencia-RRHH.webp";
+import contabilidadImg from "@images/GestionaTaller/Dashboard-Contabilidad.webp";
+import crmImg from "@images/GestionaTaller/Talleralpha-CRM-Pipeline.webp";
+import inventarioImg from "@images/GestionaTaller/TallerAlpha-Inventario-Tomafisica.webp";
+import ordenLineaImg from "@images/GestionaTaller/Orden-Linea-TA.webp";
+import posImg from "@images/GestionaTaller/PUNTO-VENTA-BANNER-1.webp";
+import recepcionImg from "@images/GestionaTaller/TallerAlpha-Enderezado-Pintura-Banner.webp";
+import reportesImg from "@images/GestionaTaller/Reporte-Ventas-TA-scaled.webp";
+import rrhhImg from "@images/GestionaTaller/DashboardRH-BG-TA.webp";
+import tiendaImg from "@images/GestionaTaller/Tienda-En-Linea-Banner.webp";
+import facturaImg from "@images/GestionaTaller/Tienda-Repuestos-TA-scaled.webp";
+import comprasImg from "@images/FlujoAutomatico/Orden-Compra.webp";
+import { getLocale } from "@i18n/index";
+
+const isEnglish = getLocale(Astro.currentLocale) === "en";
+const spanishCards = [
+  {
+    href: "/software-para-recepcion-vehicular/",
+    image: recepcionImg,
+    title: "Recepción Vehicular",
+    desc: "Ingreso digital con fotos y firma electrónica para evitar reclamos."
+  },
+  {
+    href: "/",
+    image: ordenLineaImg,
+    title: "Orden en Línea",
+    desc: "Tus clientes revisan el estado de su auto sin interrumpirte con llamadas."
+  },
+  {
+    href: "/sistema-de-inventario-para-talleres/",
+    image: inventarioImg,
+    title: "Inventario",
+    desc: "Evita robos y pérdidas con control de repuestos en tiempo real."
+  },
+  {
+    href: "/crm-para-talleres/",
+    image: crmImg,
+    title: "CRM Comercial",
+    desc: "Fideliza clientes y da seguimiento automático a tus cotizaciones."
+  },
+  {
+    href: "/sistema-de-recursos-humanos-para-talleres/",
+    image: rrhhImg,
+    title: "Recursos Humanos",
+    desc: "Centraliza expedientes, permisos y vacaciones de tu equipo."
+  },
+  {
+    href: "/control-de-asistencia/",
+    image: asistenciaImg,
+    title: "Control Asistencia",
+    desc: "Mide productividad y horas exactas trabajadas por tus mecánicos."
+  },
+  {
+    href: "/software-contable-para-talleres/",
+    image: contabilidadImg,
+    title: "Contabilidad",
+    desc: "Cuentas por cobrar claras, control de gastos y salud financiera."
+  },
+  {
+    href: "/tienda-en-linea/",
+    image: tiendaImg,
+    title: "Tienda en Línea",
+    desc: "Vende repuestos y servicios 24/7 con una tienda conectada al taller."
+  },
+  {
+    href: "/sistema-de-reportes-para-talleres-mecanicos/",
+    image: reportesImg,
+    title: "Reportes y KPIs",
+    desc: "Conoce tu rentabilidad real y toma decisiones con datos."
+  },
+  {
+    href: "/",
+    image: comprasImg,
+    title: "Compras y Proveedores",
+    desc: "Compra repuestos a tiempo y mantén control exacto de proveedores."
+  },
+  {
+    href: "/punto-venta-talleres-mecanicos/",
+    image: posImg,
+    title: "Punto de Venta",
+    desc: "Cobros rápidos, créditos y cierres de caja sin dolores de cabeza."
+  },
+  {
+    href: "/sistema-de-facturacion-para-talleres-mecanicos/",
+    image: facturaImg,
+    title: "Factura Electrónica",
+    desc: "Factura en segundos cumpliendo con la normativa fiscal."
+  }
+];
+
+const englishCards = [
+  ["Vehicle Check-In", "Digital check-in with photos and electronic signature to help prevent disputes."],
+  ["Online Repair Order", "Customers can check their vehicle's progress without interrupting you with calls."],
+  ["Inventory", "Help prevent theft and loss with real-time parts control."],
+  ["Sales CRM", "Build customer loyalty and automatically follow up on estimates."],
+  ["Human Resources", "Centralize employee records, time off, and vacation information."],
+  ["Time and Attendance", "Measure technician productivity and exact hours worked."],
+  ["Accounting", "Clear accounts receivable, expense control, and financial visibility."],
+  ["Online Store", "Sell parts and services around the clock through a store connected to your shop."],
+  ["Reports and KPIs", "Understand your true profitability and make data-informed decisions."],
+  ["Purchasing and Suppliers", "Buy parts on time and keep accurate supplier control."],
+  ["Point of Sale", "Fast payments, credit sales, and cash closings without the hassle."],
+  ["Electronic Invoicing", "Invoice in seconds while complying with applicable tax requirements."]
+] as const;
+const cards = isEnglish
+  ? spanishCards.map((card, index) => ({ ...card, title: englishCards[index]?.[0] ?? card.title, desc: englishCards[index]?.[1] ?? card.desc }))
+  : spanishCards;
+const copy = isEnglish
+  ? {
+      badge: "Secure, guaranteed purchase",
+      titleBefore: "Invest in your shop's success with",
+      titleAccent: "one connected platform",
+      description: "Bring vehicle check-in, inventory, invoicing, reports, HR, and online sales together in one platform built for auto repair shops that want tighter operational control."
+    }
+  : {
+      badge: "Compra segura y garantizada",
+      titleBefore: "Invierte en el éxito de tu taller con",
+      titleAccent: "un software integral",
+      description: "Centraliza recepción, inventario, facturación, reportes, RRHH y tienda en línea en una plataforma diseñada para talleres automotrices que quieren controlar mejor su operación."
+    };
+---
+
+<section id="talleralpha-precios-carrusel" class="ta-pc-section ta-surface-graphite" data-pricing-carousel>
+  <div class="ta-pc-top-glow"></div>
+  <div class="ta-pc-diagonal-band" aria-hidden="true"></div>
+
+  <div class="ta-pc-container">
+    <div class="ta-pc-header">
+      <div class="ta-pc-badge">
+        <span>{copy.badge}</span>
+      </div>
+
+      <h2 class="ta-pc-title">
+        {copy.titleBefore} <br class="ta-pc-br-mobile" /><span class="ta-pc-gradient">{copy.titleAccent}</span>
+      </h2>
+
+      <p class="ta-pc-desc">
+        {copy.description}
+      </p>
+    </div>
+
+    <div class="ta-pc-carousel-wrapper">
+      <div class="ta-pc-carousel-track" data-pricing-carousel-track>
+        <div class="ta-pc-carousel-group" data-pricing-carousel-group>
+          {cards.map((card) => (
+            <a href={card.href} class="ta-pc-card">
+              <div class="ta-pc-img-box">
+                <Image src={card.image} alt={card.title} loading="lazy" decoding="async" />
+              </div>
+              <div class="ta-pc-text">
+                <span class="ta-pc-card-title">{card.title}</span>
+                <p class="ta-pc-card-desc">{card.desc}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const initPricingCarousel = () => {
+    document.querySelectorAll("[data-pricing-carousel]").forEach((root) => {
+      if (!(root instanceof HTMLElement) || root.dataset.carouselReady === "true") return;
+      root.dataset.carouselReady = "true";
+
+      const track = root.querySelector("[data-pricing-carousel-track]");
+      const group = root.querySelector("[data-pricing-carousel-group]");
+      if (!(track instanceof HTMLElement) || !(group instanceof HTMLElement)) return;
+
+      const clone = group.cloneNode(true);
+      if (clone instanceof HTMLElement) {
+        clone.setAttribute("aria-hidden", "true");
+        clone.removeAttribute("data-pricing-carousel-group");
+        track.appendChild(clone);
+      }
+
+      track.addEventListener("touchstart", () => {
+        track.style.animationPlayState = "paused";
+      }, { passive: true });
+
+      track.addEventListener("touchend", () => {
+        track.style.animationPlayState = "running";
+      }, { passive: true });
+    });
+  };
+
+  document.addEventListener("astro:page-load", initPricingCarousel);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPricingCarousel, { once: true });
+  } else {
+    initPricingCarousel();
+  }
+</script>
+
+<style>
+  .ta-pc-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 5px 0 60px;
+    width: 100%;
+  }
+
+  .ta-pc-top-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.82) 50%, transparent 100%);
+    z-index: 2;
+  }
+
+  .ta-pc-diagonal-band {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 40% at 20% 30%, rgba(37, 99, 235, 0.14), transparent),
+      radial-gradient(ellipse 40% 30% at 80% 70%, rgba(59, 130, 246, 0.08), transparent);
+    z-index: 1;
+    pointer-events: none;
+    filter: blur(80px);
+  }
+
+  @keyframes ta-pc-anim-1 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-200px, -200px); }
+  }
+
+  @keyframes ta-pc-anim-2 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(200px, 200px); }
+  }
+
+  @keyframes ta-pc-anim-3 {
+    from { transform: translateY(0); }
+    to { transform: translateY(-300px); }
+  }
+
+  .ta-pc-container {
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ta-pc-header {
+    text-align: center;
+    margin: 0 auto 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+  }
+
+  .ta-pc-badge {
+    background: rgba(16, 185, 129, 0.11);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    padding: 6px 16px;
+    border-radius: 50px;
+    color: #a7f3d0;
+    font-weight: 800;
+    font-size: 0.85rem;
+    display: inline-flex;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .ta-pc-title {
+    color: #ffffff;
+    font-size: clamp(1.35rem, 3.5vw, 2.35rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin: 0 0 15px;
+    letter-spacing: 0;
+    width: 100%;
+  }
+
+  .ta-pc-br-mobile {
+    display: block;
+  }
+
+  .ta-pc-gradient {
+    background: linear-gradient(135deg, #007aff 0%, #00d4ff 50%, #4a9aff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ta-pc-desc {
+    color: #e2e8f0;
+    font-size: clamp(1rem, 2vw, 1.18rem);
+    line-height: 1.55;
+    margin: 0;
+    max-width: 820px;
+  }
+
+  .ta-pc-carousel-wrapper {
+    --pc-gap: 20px;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    padding: 40px 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  }
+
+  .ta-pc-carousel-track,
+  .ta-pc-carousel-group {
+    display: flex;
+    gap: var(--pc-gap);
+    align-items: center;
+  }
+
+  .ta-pc-carousel-track {
+    width: max-content;
+    animation: ta-pc-marquee 120s linear infinite;
+  }
+
+  .ta-pc-carousel-track:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes ta-pc-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - (var(--pc-gap) / 2))); }
+  }
+
+  .ta-pc-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    text-decoration: none;
+    background:
+      radial-gradient(circle at top right, rgba(147, 197, 253, 0.16), transparent 38%),
+      linear-gradient(145deg, rgba(16, 44, 117, 0.9) 0%, rgba(7, 31, 92, 0.88) 100%);
+    border: 1px solid rgba(147, 197, 253, 0.28);
+    box-shadow: 0 20px 60px -24px rgba(0, 31, 96, 0.56);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+    flex: 0 0 auto;
+    width: 85vw;
+    max-width: 450px;
+    height: 400px;
+  }
+
+  .ta-pc-card:nth-child(odd) {
+    transform: rotate(-2deg);
+  }
+
+  .ta-pc-card:nth-child(even) {
+    transform: rotate(3deg);
+  }
+
+  .ta-pc-card:hover {
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+
+  .ta-pc-img-box {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .ta-pc-img-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 10, 37, 0.95) 0%, rgba(0, 18, 68, 0.72) 35%, transparent 65%);
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .ta-pc-img-box :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .ta-pc-card:hover .ta-pc-img-box :global(img) {
+    transform: scale(1.08);
+  }
+
+  .ta-pc-text {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: auto;
+    text-align: left;
+  }
+
+  .ta-pc-card-title {
+    color: #f8fafc;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  }
+
+  .ta-pc-card-desc {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  }
+
+  .ta-pc-card:hover .ta-pc-card-title {
+    color: #38bdf8;
+  }
+
+  @media (max-width: 767px) {
+    .ta-pc-card {
+      width: 85vw;
+      height: 380px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .ta-pc-card {
+      width: 380px;
+      height: 420px;
+    }
+
+    .ta-pc-carousel-wrapper {
+      --pc-gap: 25px;
+    }
+
+    .ta-pc-br-mobile {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ta-pc-card {
+      width: 440px;
+      height: 440px;
+    }
+
+    .ta-pc-carousel-wrapper {
+      --pc-gap: 30px;
+    }
+
+    .ta-pc-section {
+      padding: 5px 0 80px;
+    }
+  }
+
+  @media (min-width: 1400px) {
+    .ta-pc-card {
+      width: 480px;
+      height: 460px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {}
+</style>

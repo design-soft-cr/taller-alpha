@@ -1,0 +1,43 @@
+---
+import TiendaLineaSection from "@components/sections/TiendaLinea.astro";
+import tiendaGeneralImg from "@images/TiendaLinea/TiendaLinea-TA.png";
+import tiendaSyncImg from "@images/TiendaLinea/Banner-Tienda-Linea-Taller.webp";
+import tiendaMovilImg from "@images/TiendaLinea/TiendaLineaWebMovil.png";
+
+const slides = [
+  {
+    image: tiendaGeneralImg,
+    alt: "Tienda en línea para taller de llantas",
+    badge: "Tienda en línea",
+    eyebrow: "Venta digital de llantas",
+    titleHtml: 'Vende llantas y servicios <span class="store-highlight">también en línea</span>',
+    text:
+      "Publica neumáticos, medidas, marcas y servicios para recibir pedidos y consultas aunque la llantera esté cerrada."
+  },
+  {
+    image: tiendaSyncImg,
+    alt: "Tienda en línea conectada con inventario de llantas",
+    badge: "Inventario sincronizado",
+    eyebrow: "Stock conectado",
+    titleHtml: 'Mantén medidas y existencias <span class="store-highlight">alineadas</span>',
+    text:
+      "Sincroniza productos, precios y stock para evitar sobreventas y responder rápido cuando un cliente busca una medida específica."
+  },
+  {
+    image: tiendaMovilImg,
+    alt: "Tienda móvil para comprar llantas desde celular",
+    badge: "Experiencia móvil",
+    eyebrow: "Pedidos desde celular",
+    titleHtml: 'Facilita compras desde móvil para <span class="store-highlight">clientes apurados</span>',
+    text:
+      "Permite consultar llantas, comparar productos y enviar pedidos desde el celular con una experiencia clara y rápida."
+  }
+] as const;
+---
+
+<TiendaLineaSection
+  titlePrefix="Software de"
+  titleAccent="Tienda en Línea para Taller de Llantas"
+  description="Publica llantas por medida, marca, DOT, precio y disponibilidad en una tienda en línea conectada con inventario para vender más y responder más rápido desde web, móvil y tablet."
+  slides={slides}
+/>

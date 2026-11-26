@@ -1,0 +1,32 @@
+---
+import ContabilidadSection from "@components/sections/Contabilidad.astro";
+import dashboardFinancieroImg from "@images/Contabilidad/Dashboard-Contabilidad.png";
+import balanceComprobacionImg from "@images/Contabilidad/BalanceComprobacion.png";
+
+const slides = [
+  {
+    image: dashboardFinancieroImg,
+    alt: "Contabilidad para talleres de motos",
+    badge: "Control financiero",
+    eyebrow: "Salud del negocio",
+    titleHtml: 'Consulta ingresos y gastos con <span class="acc-highlight">más claridad</span>',
+    text:
+      "Visualiza ingresos, egresos y cuentas por cobrar para entender mejor la rentabilidad del taller de motos."
+  },
+  {
+    image: balanceComprobacionImg,
+    alt: "Balance contable para talleres de motos",
+    badge: "Balance y cuadre",
+    eyebrow: "Cierre financiero",
+    titleHtml: 'Verifica saldos con <span class="acc-highlight">más orden contable</span>',
+    text:
+      "Revisa movimientos y balancea registros para sostener una administración más confiable dentro del taller."
+  }
+] as const;
+---
+
+<ContabilidadSection
+  titlePrefix="Software de"
+  titleAccent="Contabilidad para Talleres de Motos"
+  slides={slides}
+/>

@@ -1,0 +1,18 @@
+---
+import Hero from "@components/inventario/Hero.astro";
+import SoftwareSection from "@components/inventario/SoftwareSection.astro";
+import PerfilProductoSection from "@components/inventario/PerfilProductoSection.astro";
+import AdministracionProductosSection from "@components/inventario/AdministracionProductosSection.astro";
+import PuntoVentaSection from "@components/inventario/PuntoVentaSection.astro";
+import ReportesSection from "@components/inventario/ReportesSection.astro";
+import DescargaAppSection from "@components/inventario/DescargaAppSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import { getLocale, localeMetadata, translatePath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+import { getInventarioCopy } from "@i18n/inventario";
+const locale = getLocale(Astro.currentLocale); const copy = getInventarioCopy(locale); const pagePath = translatePath("/sistema-de-inventario-para-talleres/", locale); const breadcrumbs = [{ name: getCommonCopy(locale).footer.links["/"], item: localeMetadata[locale].href }, { name: copy.seo.breadcrumb, item: pagePath }];
+---
+
+<MainLayout title={copy.seo.title} description={copy.seo.description} keywords={copy.seo.keywords} canonical={pagePath} ogImageAlt={copy.seo.ogImageAlt} breadcrumbs={breadcrumbs}>
+  <Hero /><SoftwareSection /><PerfilProductoSection /><AdministracionProductosSection /><PuntoVentaSection /><ReportesSection /><DescargaAppSection />
+</MainLayout>

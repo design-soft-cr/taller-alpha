@@ -1,0 +1,66 @@
+---
+import DescargaAppSection from "@components/lubricentros/DescargaAppSection.astro";
+import FlujoOperativoSection from "@components/lubricentros/FlujoOperativoSection.astro";
+import Hero from "@components/lubricentros/Hero.astro";
+import InventarioSection from "@components/lubricentros/InventarioSection.astro";
+import PersonalizaFlujoSection from "@components/lubricentros/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/lubricentros/PuntoVentaSection.astro";
+import RecepcionVehicularSection from "@components/lubricentros/RecepcionVehicularSection.astro";
+import ReportesSection from "@components/lubricentros/ReportesSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Lubricentro/Lubricentro-scaled.webp";
+
+const lubricentrosBreadcrumbs = [
+  { name: "Inicio", item: "/" },
+  { name: "Sistema y App para Lubricentros", item: "/sistema-y-app-para-lubricentros/" }
+];
+
+const lubricentrosPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Sistema y App para Lubricentros | Taller Alpha",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Software para lubricentros",
+  operatingSystem: "Web",
+  url: "https://talleralpha.com/sistema-y-app-para-lubricentros/",
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: "https://talleralpha.com/precios/"
+  },
+  featureList: [
+    "Recepción rápida de vehículos",
+    "Cambios de aceite y filtros",
+    "Punto de venta y cobro",
+    "Inventario de aceites y consumibles",
+    "Reportes operativos",
+    "App móvil y acceso web"
+  ],
+  description:
+    "Software para lubricentros con recepción rápida, cambios de aceite, punto de venta, inventario, reportes y app móvil para controlar la operación desde una sola plataforma."
+};
+---
+
+<MainLayout
+  title="Sistema y App para Lubricentros | Taller Alpha"
+  description="Software para lubricentros con recepción rápida, cambios de aceite, punto de venta, inventario, reportes y app móvil para controlar la operación desde una sola plataforma."
+  keywords="software para lubricentros, sistema para lubricentros, app para lubricentros, punto de venta para lubricentro, inventario de aceites y filtros, taller alpha lubricentros"
+  canonical="/sistema-y-app-para-lubricentros/"
+  ogImage={heroBg.src}
+  ogImageAlt="Software para lubricentros con Taller Alpha"
+  breadcrumbs={lubricentrosBreadcrumbs}
+  structuredData={lubricentrosPageSchema}
+>
+  <Hero />
+  <FlujoOperativoSection />
+  <PersonalizaFlujoSection />
+  <PuntoVentaSection />
+  <RecepcionVehicularSection />
+  <InventarioSection />
+  <ReportesSection />
+  <DescargaAppSection />
+</MainLayout>

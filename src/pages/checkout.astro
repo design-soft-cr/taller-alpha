@@ -1,0 +1,888 @@
+---
+import "intl-tel-input/styles";
+import { Image } from "astro:assets";
+import MainLayout from "@layouts/MainLayout.astro";
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+import taLogo from "@images/logo-ta-cromo-trans.png";
+import { getLocale } from "@i18n/index";
+
+const locale = getLocale(Astro.currentLocale);
+const isEnglish = locale === "en";
+const copy = isEnglish
+  ? {
+      title: "Checkout | Taller Alpha",
+      description: "Complete your details to continue with secure payment for your Taller Alpha subscription.",
+      backToPlans: "Back to plans",
+      securePayment: "Secure Payment",
+      heading: "Checkout",
+      intro: "Complete your business and primary contact details to continue with your subscription. After payment, you will receive confirmation and access to register your license.",
+      businessInfo: "Business Information",
+      businessName: "Business name or legal name",
+      businessNamePlaceholder: "Example: Smith Auto Repair",
+      businessEmail: "Business email",
+      businessId: "Tax ID or business registration number",
+      businessIdPlaceholder: "Enter your tax ID",
+      businessAddress: "Business address",
+      businessAddressPlaceholder: "Street address, city, state or province, and postal code",
+      contactPerson: "Primary Contact",
+      fullName: "Full name",
+      fullNamePlaceholder: "First and last name",
+      contactEmail: "Contact email",
+      primaryWhatsapp: "Primary WhatsApp",
+      secondaryPhone: "Additional phone (optional)",
+      verifyWhatsapp: "Verify WhatsApp",
+      editInformation: "Edit information",
+      dataNote: "Your details are used to continue the purchase and prepare license activation.",
+      orderSummary: "Order Summary",
+      planName: "Basic Plan",
+      period: "Billing period",
+      monthly: "Monthly",
+      quantity: "Quantity",
+      subtotal: "Subtotal",
+      total: "Total",
+      taxesIncluded: "Taxes included",
+      enterpriseNotice: "This plan is managed with our sales team to define a tailored proposal.",
+      paymentApproved: "Your payment was approved. We are confirming your subscription before sending you to registration.",
+      continueToPayment: "Continue to Payment",
+      processing: "Processing...",
+      paymentsSecure: "Secure payments processed by PayPal",
+      contactSales: "Contact Sales",
+      paymentMethod: "Select payment method",
+      transferSeparator: "Or pay by bank transfer",
+      payByTransfer: "Pay by bank transfer or SINPE",
+      afterPayment: "What happens after payment?",
+      afterPaymentFirst: "Your receipt will be sent to your email and you will be redirected automatically to register your license.",
+      afterPaymentSecond: "If you do not see the email within a few minutes, check spam, promotions, or junk mail.",
+      paymentHelp: "I need help with payment",
+      closeVerification: "Close WhatsApp verification",
+      verifyTitle: "Verify your WhatsApp",
+      verificationSent: "We sent a six-digit code to",
+      verificationCode: "Verification code",
+      validateCode: "Validate code",
+      codeMissing: "Did not receive the code?",
+      resendCode: "Resend code"
+    }
+  : {
+      title: "Finalizar compra de Taller Alpha",
+      description: "Completa tus datos para continuar con el pago seguro de tu plan de Taller Alpha y activar tu software para taller mecánico y automotriz.",
+      backToPlans: "Volver a planes",
+      securePayment: "Pago Seguro",
+      heading: "Finalizar Compra",
+      intro: "Completa los datos del negocio y del contacto responsable para continuar con la suscripción. Después del pago recibirás la confirmación y el acceso para registrar tu licencia.",
+      businessInfo: "Información del negocio",
+      businessName: "Nombre del negocio o razón social",
+      businessNamePlaceholder: "Ejemplo: Taller Automotriz San José",
+      businessEmail: "Correo de la empresa",
+      businessId: "Identificación fiscal o cédula jurídica",
+      businessIdPlaceholder: "Ingresa la identificación",
+      businessAddress: "Dirección del negocio",
+      businessAddressPlaceholder: "Provincia, cantón, distrito y señas",
+      contactPerson: "Persona responsable",
+      fullName: "Nombre completo",
+      fullNamePlaceholder: "Nombre y apellidos",
+      contactEmail: "Correo del contacto",
+      primaryWhatsapp: "WhatsApp principal",
+      secondaryPhone: "Teléfono adicional opcional",
+      verifyWhatsapp: "Verificar WhatsApp",
+      editInformation: "Editar información",
+      dataNote: "Tus datos se usan para continuar la compra y preparar la activación de la licencia.",
+      orderSummary: "Resumen de orden",
+      planName: "Plan Básico",
+      period: "Periodo",
+      monthly: "Mensual",
+      quantity: "Cantidad",
+      subtotal: "Subtotal",
+      total: "Total a pagar",
+      taxesIncluded: "IVA incluido",
+      enterpriseNotice: "Este plan se gestiona con el equipo comercial para definir una propuesta a la medida.",
+      paymentApproved: "Tu pago fue aprobado. Estamos confirmando la suscripción para enviarte al registro.",
+      continueToPayment: "Continuar al pago",
+      processing: "Procesando...",
+      paymentsSecure: "Pagos seguros procesados por PayPal",
+      contactSales: "Hablar con ventas",
+      paymentMethod: "Seleccione método de pago",
+      transferSeparator: "O pagar por transferencia",
+      payByTransfer: "Pagar por transferencia o SINPE",
+      afterPayment: "¿Qué pasa después de que pagas?",
+      afterPaymentFirst: "Se enviará el comprobante a tu correo y serás redirigido automáticamente para registrar tu licencia.",
+      afterPaymentSecond: "Si no ves el correo en pocos minutos, revisa spam, promociones o correo no deseado.",
+      paymentHelp: "Necesito ayuda con el pago",
+      closeVerification: "Cerrar verificación de WhatsApp",
+      verifyTitle: "Verifica tu WhatsApp",
+      verificationSent: "Enviamos un código de seis dígitos a",
+      verificationCode: "Código de verificación",
+      validateCode: "Validar código",
+      codeMissing: "¿No recibiste el código?",
+      resendCode: "Reenviar código"
+    };
+
+const checkoutSchema = {
+  "@context": "https://schema.org",
+  "@type": "CheckoutPage",
+  name: "Checkout Taller Alpha",
+  description:
+    "Finaliza la compra de tu plan de Taller Alpha y completa el registro para activar tu software de taller mecánico y automotriz."
+};
+---
+
+<MainLayout
+  title={copy.title}
+  description={copy.description}
+  noindex={true}
+  robotsDirective={isEnglish ? "noindex, follow" : undefined}
+  structuredData={checkoutSchema}
+>
+  <section
+    data-checkout-root
+    data-checkout-locale={locale}
+    class="checkout-shell relative isolate px-4 pb-20 pt-12 text-white sm:px-6 sm:pt-24 lg:px-8"
+  >
+    <div class="checkout-bg-grid absolute inset-0 -z-20" aria-hidden="true"></div>
+    <div class="checkout-bg-orb checkout-bg-orb-primary absolute -left-24 top-8 -z-10" aria-hidden="true"></div>
+    <div class="checkout-bg-orb checkout-bg-orb-secondary absolute right-[-7rem] top-40 -z-10" aria-hidden="true"></div>
+    <div class="absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-blue-400/60 to-transparent"></div>
+
+    <div class="mx-auto max-w-7xl">
+      <div class="mx-auto max-w-4xl text-left lg:text-center">
+        <a
+          href="/precios"
+          data-checkout-back-link
+          data-astro-prefetch
+          class="inline-flex min-h-11 items-center gap-2 rounded-xl px-1 text-base font-bold text-blue-200 transition hover:text-white sm:text-lg"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path d="m12 19-7-7 7-7"></path>
+            <path d="M19 12H5"></path>
+          </svg>
+          {copy.backToPlans}
+        </a>
+
+        <p class="mt-3 text-sm font-black uppercase tracking-[0.2em] text-blue-200 sm:mt-6">{copy.securePayment}</p>
+        <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          {copy.heading}
+        </h1>
+        <p class="mt-5 max-w-3xl text-base leading-7 text-slate-300 sm:text-lg lg:mx-auto">
+          {copy.intro}
+        </p>
+      </div>
+
+      <div class="mt-12 grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1.2fr)_minmax(22rem,28rem)]">
+        <div data-checkout-form-card class="checkout-panel min-w-0 rounded-[28px] p-5 shadow-2xl sm:p-8">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-white">{copy.businessInfo}</h2>
+            </div>
+          </div>
+
+          <form data-checkout-form class="mt-8 space-y-8" novalidate>
+            <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+            <input type="hidden" name="selectedPlan" data-selected-plan value="" />
+            <input type="hidden" name="selectedPeriod" data-selected-period value="" />
+            <input type="hidden" name="selectedPrice" data-selected-price value="" />
+
+            <div class="space-y-5">
+              <div data-field>
+                <label for="businessName" class="checkout-label">{copy.businessName}</label>
+                <input
+                  id="businessName"
+                  name="businessName"
+                  required
+                  maxlength="90"
+                  autocomplete="organization"
+                  placeholder={copy.businessNamePlaceholder}
+                  class="checkout-input"
+                />
+                <p data-field-error class="checkout-error hidden"></p>
+              </div>
+
+              <div class="grid gap-5 md:grid-cols-2">
+                <div data-field>
+                  <label for="businessEmail" class="checkout-label">{copy.businessEmail}</label>
+                  <input
+                    id="businessEmail"
+                    name="businessEmail"
+                    type="email"
+                    required
+                    maxlength="120"
+                    autocomplete="email"
+                    placeholder="facturacion@empresa.com"
+                    class="checkout-input"
+                  />
+                  <p data-field-error class="checkout-error hidden"></p>
+                </div>
+
+                <div data-field>
+                  <label for="businessId" class="checkout-label">{copy.businessId}</label>
+                  <input
+                    id="businessId"
+                    name="businessId"
+                    required
+                    maxlength="40"
+                    autocomplete="off"
+                    placeholder={copy.businessIdPlaceholder}
+                    class="checkout-input"
+                  />
+                  <p data-field-error class="checkout-error hidden"></p>
+                </div>
+              </div>
+
+              <div data-field>
+                <label for="businessAddress" class="checkout-label">{copy.businessAddress}</label>
+                <textarea
+                  id="businessAddress"
+                  name="businessAddress"
+                  rows="3"
+                  required
+                  maxlength="220"
+                  autocomplete="street-address"
+                  placeholder={copy.businessAddressPlaceholder}
+                  class="checkout-input checkout-textarea"
+                ></textarea>
+                <p data-field-error class="checkout-error hidden"></p>
+              </div>
+            </div>
+
+            <div class="checkout-divider"></div>
+
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="text-2xl font-extrabold text-white">{copy.contactPerson}</h3>
+                </div>
+              </div>
+
+              <div class="mt-8 space-y-5">
+                <div data-field>
+                  <label for="fullName" class="checkout-label">{copy.fullName}</label>
+                  <input
+                    id="fullName"
+                    name="fullName"
+                    required
+                    maxlength="90"
+                    autocomplete="name"
+                  placeholder={copy.fullNamePlaceholder}
+                    class="checkout-input"
+                  />
+                  <p data-field-error class="checkout-error hidden"></p>
+                </div>
+
+                <div data-field>
+                  <label for="contactEmail" class="checkout-label">{copy.contactEmail}</label>
+                  <input
+                    id="contactEmail"
+                    name="contactEmail"
+                    type="email"
+                    required
+                    maxlength="120"
+                    autocomplete="email"
+                    placeholder="correo@ejemplo.com"
+                    class="checkout-input"
+                  />
+                  <p data-field-error class="checkout-error hidden"></p>
+                </div>
+
+                <div class="grid gap-5 md:grid-cols-2">
+                  <div data-field>
+                    <label for="primaryPhone" class="checkout-label">{copy.primaryWhatsapp}</label>
+                    <input
+                      id="primaryPhone"
+                      name="primaryPhone"
+                      type="tel"
+                      required
+                      autocomplete="tel"
+                      inputmode="tel"
+                      data-phone-input="primary"
+                      placeholder="88888888"
+                      class="checkout-input"
+                    />
+                    <p data-field-error class="checkout-error hidden"></p>
+                    <div data-whatsapp-verification-controls class="mt-3 hidden flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <p data-whatsapp-verification-status data-verified="false" class="hidden items-center gap-2 text-xs font-bold text-amber-300" aria-live="polite">
+                        <span data-whatsapp-verification-dot class="h-2 w-2 rounded-full bg-amber-300" aria-hidden="true"></span>
+                        <span data-whatsapp-verification-check class="hidden h-5 w-5 items-center justify-center rounded-full bg-emerald-400 text-slate-950" aria-hidden="true">✓</span>
+                        <span data-whatsapp-verification-text></span>
+                      </p>
+                      <button type="button" data-whatsapp-request class="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg border border-blue-300/35 bg-blue-300/10 px-3.5 py-2 text-xs font-black text-blue-100 transition hover:border-blue-300/60 hover:bg-blue-300/20 disabled:cursor-not-allowed disabled:opacity-50">
+                        {copy.verifyWhatsapp}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div data-field>
+                    <label for="secondaryPhone" class="checkout-label">{copy.secondaryPhone}</label>
+                    <input
+                      id="secondaryPhone"
+                      name="secondaryPhone"
+                      type="tel"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      data-phone-input="secondary"
+                      placeholder="88888888"
+                      class="checkout-input"
+                    />
+                    <p data-field-error class="checkout-error hidden"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+            <button
+              type="button"
+              data-checkout-edit
+              class="hidden text-sm font-semibold text-slate-400 underline underline-offset-4 transition hover:text-white"
+            >
+              {copy.editInformation}
+            </button>
+
+            <p class="text-sm leading-6 text-slate-400">
+              {copy.dataNote}
+            </p>
+          </div>
+        </div>
+
+        <aside class="min-w-0 lg:sticky lg:top-24 lg:self-start">
+          <div class="checkout-panel checkout-summary min-w-0 rounded-[28px] p-6 shadow-2xl sm:p-8">
+            <div class="checkout-summary-accent"></div>
+
+            <h2 class="mb-6 text-xl font-bold text-white">{copy.orderSummary}</h2>
+
+            <div class="mb-6 flex items-center gap-4">
+              <div class="checkout-logo-shell checkout-logo-shell-summary">
+                <Image
+                  src={taLogo}
+                  alt="Taller Alpha"
+                  width={48}
+                  height={48}
+                  loading="eager"
+                  class="h-full w-full object-contain p-1"
+                />
+              </div>
+
+              <div class="min-w-0">
+                <p data-summary-plan-name class="text-lg font-bold leading-tight text-white">{copy.planName}</p>
+                <p data-summary-plan-meta class="text-xs text-slate-400"></p>
+              </div>
+            </div>
+
+            <div class="mb-6 space-y-3 border-b border-white/10 pb-6">
+              <div class="flex items-center justify-between text-sm text-slate-300">
+                <span>{copy.period}</span>
+                <span data-summary-period class="font-semibold text-white">{copy.monthly}</span>
+              </div>
+              <div class="flex items-center justify-between text-sm text-slate-300">
+                <span>{copy.quantity}</span>
+                <span class="font-medium text-white">1</span>
+              </div>
+              <div class="flex items-center justify-between text-sm text-slate-300">
+                <span>{copy.subtotal}</span>
+                <span data-summary-subtotal class="font-semibold text-white">$0.00</span>
+              </div>
+              <div class="mt-2 flex min-w-0 items-end justify-between gap-4 border-t border-white/10 pt-4">
+                <div>
+                  <p class="text-base font-extrabold text-white">{copy.total}</p>
+                  <p class="mt-1 text-[11px] font-black uppercase tracking-[0.18em] text-blue-200">
+                    {copy.taxesIncluded}
+                  </p>
+                </div>
+                <span data-summary-total class="shrink-0 text-3xl font-extrabold tracking-tight text-white">$0.00</span>
+              </div>
+            </div>
+
+            <div
+              data-enterprise-notice
+              class="mt-5 hidden rounded-[22px] border border-emerald-400/25 bg-emerald-400/10 p-4 text-sm leading-6 text-emerald-100"
+            >
+              {copy.enterpriseNotice}
+            </div>
+
+            <p
+              data-checkout-error
+              class="mt-5 hidden rounded-[20px] border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-200"
+            ></p>
+
+            <p
+              data-checkout-success
+              class="mt-5 hidden rounded-[20px] border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm font-semibold text-emerald-100"
+            >
+              {copy.paymentApproved}
+            </p>
+
+            <button
+              type="button"
+              data-checkout-continue
+              class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-400 px-6 text-base font-bold text-white shadow-lg shadow-blue-950/30 transition hover:brightness-110 disabled:opacity-50"
+              disabled
+            >
+              <span data-button-text class="flex items-center gap-2">
+                <span data-button-label>{copy.continueToPayment}</span>
+                <svg data-button-icon class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m14 5 7 7m0 0-7 7m7-7H3"></path>
+                </svg>
+              </span>
+              <span data-button-loader class="hidden items-center gap-2">
+                <span class="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent"></span>
+                {copy.processing}
+              </span>
+            </button>
+
+            <p class="mt-3 text-center text-xs font-semibold text-slate-500">
+              {copy.paymentsSecure}
+            </p>
+
+            <a
+              data-enterprise-button
+              href="https://wa.me/50664387319"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/12 px-5 text-sm font-bold text-white transition hover:border-emerald-300/50 hover:bg-emerald-500/18"
+            >
+              <span aria-hidden="true" class="h-5 w-5 text-[#22c55e]" set:html={whatsappIcon}></span>
+              {copy.contactSales}
+            </a>
+
+            <div data-paypal-section class="mt-6 hidden">
+              <p class="mb-4 text-center text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">
+                {copy.paymentMethod}
+              </p>
+              <div data-paypal-container class="min-h-[150px] w-full"></div>
+
+              <div class="my-5 flex items-center gap-4">
+                <div class="h-px flex-1 bg-white/10"></div>
+                <span class="min-w-0 text-center text-[10px] font-black uppercase leading-tight tracking-[0.12em] text-slate-500">
+                  {copy.transferSeparator}
+                </span>
+                <div class="h-px flex-1 bg-white/10"></div>
+              </div>
+
+              <a
+                data-checkout-transfer
+                href="https://wa.me/50664387319"
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#22c55e] px-5 text-sm font-bold text-white shadow-lg shadow-emerald-950/30 transition hover:brightness-110"
+              >
+                <span class="h-5 w-5" set:html={whatsappIcon}></span>
+                {copy.payByTransfer}
+              </a>
+            </div>
+
+            <div class="mt-6 rounded-[22px] border border-blue-400/16 bg-blue-400/8 p-5">
+              <p class="text-sm font-extrabold text-white">{copy.afterPayment}</p>
+              <p class="mt-2 text-sm leading-6 text-slate-300">
+                {copy.afterPaymentFirst}
+              </p>
+              <p class="mt-3 text-sm leading-6 text-slate-300">
+                {copy.afterPaymentSecond}
+              </p>
+            </div>
+
+            <a
+              data-checkout-support
+              href="https://wa.me/50664387319"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-emerald-300/25 bg-emerald-500/10 px-5 text-sm font-bold text-white transition hover:border-emerald-300/50 hover:bg-emerald-500/15"
+            >
+              <span class="h-5 w-5 text-[#22c55e]" set:html={whatsappIcon}></span>
+              {copy.paymentHelp}
+            </a>
+
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div data-whatsapp-otp-modal class="fixed inset-0 z-[100] hidden items-center justify-center px-4 py-8" role="dialog" aria-modal="true" aria-labelledby="whatsapp-otp-title">
+    <button type="button" data-whatsapp-otp-close class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm" aria-label={copy.closeVerification}></button>
+    <div class="relative w-full max-w-md rounded-3xl border border-emerald-300/20 bg-slate-950 p-6 text-white shadow-[0_32px_100px_rgba(0,0,0,.7)] sm:p-8">
+      <button type="button" data-whatsapp-otp-close class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-xl text-slate-400" aria-label={copy.closeVerification}>×</button>
+      <h2 id="whatsapp-otp-title" class="text-2xl font-black">{copy.verifyTitle}</h2>
+      <p class="mt-3 text-sm leading-6 text-slate-300">{copy.verificationSent} <strong data-whatsapp-otp-phone class="text-white"></strong>.</p>
+      <label for="whatsappOtpCode" class="mt-6 block text-xs font-black uppercase tracking-[.15em] text-slate-400">{copy.verificationCode}</label>
+      <input id="whatsappOtpCode" data-whatsapp-otp-code type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" class="mt-2 h-14 w-full rounded-xl border border-slate-700 bg-black/35 px-4 text-center font-mono text-2xl font-black tracking-[.45em] text-white outline-none focus:border-emerald-300" />
+      <p data-whatsapp-otp-message class="mt-3 min-h-5 text-sm font-semibold text-slate-400" aria-live="polite"></p>
+      <button type="button" data-whatsapp-otp-verify class="mt-4 inline-flex h-12 w-full items-center justify-center rounded-xl bg-[#25D366] px-5 font-black text-white disabled:opacity-50">{copy.validateCode}</button>
+      <div class="mt-4 flex items-center justify-center gap-1.5 text-xs text-slate-400">
+        <span>{copy.codeMissing}</span>
+        <button type="button" data-whatsapp-otp-resend class="font-black text-blue-300 disabled:text-slate-600" disabled>{copy.resendCode}</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import { initCheckout } from "../utils/checkout";
+
+    const initCheckoutBackLink = () => {
+      const backLink = document.querySelector("[data-checkout-back-link]");
+      if (!(backLink instanceof HTMLAnchorElement)) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const plan = params.get("plan") || "";
+      const source = params.get("source") || "";
+      const isEnglishCheckout = document.querySelector<HTMLElement>("[data-checkout-root]")?.dataset.checkoutLocale === "en";
+
+      backLink.href = source === "oferta" || plan.startsWith("oferta-")
+        ? "/oferta/#oferta2026"
+        : isEnglishCheckout ? "/en/pricing/" : "/precios";
+    };
+
+    const initCheckoutPanelMotion = () => {
+      const panel = document.querySelector<HTMLElement>("[data-checkout-form-card]");
+      if (!panel || panel.dataset.checkoutMotionReady === "true") return;
+
+      const canAnimate =
+        window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!canAnimate) return;
+
+      panel.dataset.checkoutMotionReady = "true";
+      let frame = 0;
+
+      const resetPanel = () => {
+        window.cancelAnimationFrame(frame);
+        panel.style.transform = "";
+      };
+
+      panel.addEventListener("mousemove", (event) => {
+        window.cancelAnimationFrame(frame);
+
+        frame = window.requestAnimationFrame(() => {
+          const rect = panel.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+          panel.style.transform = `perspective(1200px) rotateX(${(-y * 2.8).toFixed(2)}deg) rotateY(${(x * 3.2).toFixed(2)}deg) translateY(-4px)`;
+        });
+      });
+
+      panel.addEventListener("mouseleave", resetPanel);
+      panel.addEventListener("blur", resetPanel, true);
+    };
+
+    const initCheckoutPage = () => {
+      initCheckoutBackLink();
+      initCheckout();
+      initCheckoutPanelMotion();
+    };
+
+    document.addEventListener("astro:page-load", initCheckoutPage);
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initCheckoutPage, { once: true });
+    } else {
+      initCheckoutPage();
+    }
+  </script>
+
+  <style is:global>
+    .checkout-shell {
+      min-height: calc(100vh - 6rem);
+      overflow-x: clip;
+      overflow-y: visible;
+      background:
+        radial-gradient(70rem 42rem at 50% -10%, rgba(37, 99, 235, 0.28), transparent 56%),
+        radial-gradient(42rem 28rem at 100% 16%, rgba(59, 130, 246, 0.18), transparent 58%),
+        radial-gradient(36rem 24rem at 0% 82%, rgba(29, 78, 216, 0.16), transparent 58%),
+        linear-gradient(180deg, #000a25 0%, #000818 40%, #00143d 100%);
+    }
+
+    .checkout-bg-grid {
+      opacity: 0.26;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+      background-size: 2.5rem 2.5rem;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+    }
+
+    .checkout-bg-orb {
+      height: 18rem;
+      width: 18rem;
+      border-radius: 9999px;
+      filter: blur(24px);
+      opacity: 0.42;
+    }
+
+    .checkout-bg-orb-primary {
+      background: rgba(59, 130, 246, 0.3);
+    }
+
+    .checkout-bg-orb-secondary {
+      background: rgba(96, 165, 250, 0.22);
+    }
+
+    .checkout-panel {
+      border: 1px solid rgba(96, 165, 250, 0.16);
+      background: linear-gradient(180deg, rgba(6, 18, 52, 0.88) 0%, rgba(3, 10, 30, 0.92) 100%);
+      backdrop-filter: blur(16px);
+    }
+
+    [data-checkout-form-card] {
+      transform-style: preserve-3d;
+      transition:
+        transform 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
+      will-change: transform;
+    }
+
+    @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+      [data-checkout-form-card] {
+        animation: checkoutPanelFloat 6s ease-in-out infinite;
+      }
+
+      [data-checkout-form-card]:hover {
+        animation-play-state: paused;
+        border-color: rgba(125, 211, 252, 0.28);
+        box-shadow: 0 28px 80px rgba(2, 8, 28, 0.42);
+      }
+    }
+
+    @keyframes checkoutPanelFloat {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      50% {
+        transform: translate3d(0, -10px, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-checkout-form-card] {
+        animation: none !important;
+        transition: none;
+        will-change: auto;
+      }
+    }
+
+    .checkout-summary {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(125, 211, 252, 0.18);
+      background: #020617;
+    }
+
+    .checkout-summary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      display: none;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .checkout-summary-accent {
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 0.25rem;
+      background: linear-gradient(90deg, #1d4ed8 0%, #60a5fa 100%);
+    }
+
+    [data-paypal-container],
+    [data-paypal-container] > div,
+    [data-paypal-container] iframe {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .checkout-text-accent {
+      background: linear-gradient(90deg, #60a5fa 0%, #bfdbfe 50%, #60a5fa 100%);
+      background-clip: text;
+      color: transparent;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .checkout-logo-shell {
+      display: inline-flex;
+      height: 4.5rem;
+      width: 4.5rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      border: 1px solid rgba(147, 197, 253, 0.22);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(29, 78, 216, 0.15));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .checkout-logo-shell-summary {
+      height: 3rem;
+      width: 3rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+    }
+
+    .checkout-label {
+      display: block;
+      margin: 0 0 0.55rem 0.25rem;
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .checkout-input {
+      width: 100%;
+      border-radius: 1rem;
+      border: 1px solid rgba(71, 85, 105, 0.9);
+      background: rgba(2, 6, 23, 0.82);
+      padding: 0.9rem 1rem;
+      color: #fff;
+      outline: none;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .checkout-input::placeholder {
+      color: #64748b;
+    }
+
+    .checkout-input:focus {
+      border-color: rgba(96, 165, 250, 0.88);
+      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.88);
+    }
+
+    .checkout-textarea {
+      min-height: 6.75rem;
+      resize: vertical;
+    }
+
+    .checkout-error {
+      margin: 0.45rem 0 0 0.25rem;
+      color: #fca5a5;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .checkout-input-invalid {
+      border-color: rgba(248, 113, 113, 0.9) !important;
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.9) !important;
+    }
+
+    .checkout-divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, rgba(96, 165, 250, 0.28), rgba(255, 255, 255, 0.06), rgba(96, 165, 250, 0.2));
+    }
+
+    .checkout-form-disabled {
+      opacity: 0.7;
+    }
+
+    .iti {
+      width: 100%;
+      position: relative;
+      z-index: 40;
+    }
+
+    .iti__country-container,
+    .iti__selected-country,
+    .iti__selected-country-primary {
+      background-color: #020617 !important;
+      border-radius: 1rem 0 0 1rem !important;
+    }
+
+    .iti--separate-dial-code .iti__selected-country {
+      border-right: 1px solid rgba(71, 85, 105, 0.9) !important;
+    }
+
+    .iti__selected-dial-code,
+    .iti__country-name {
+      color: #e2e8f0 !important;
+    }
+
+    .iti__dial-code,
+    .iti__arrow {
+      color: #94a3b8 !important;
+      border-top-color: #94a3b8 !important;
+    }
+
+    .iti__dropdown-content,
+    .iti__country-list {
+      border-color: rgba(51, 65, 85, 0.9) !important;
+      background-color: #020617 !important;
+      color: #f8fafc !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+      z-index: 160 !important;
+      max-height: min(18rem, calc(100vh - 7rem)) !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+    }
+
+    .iti__country {
+      padding-top: 0.45rem !important;
+      padding-bottom: 0.45rem !important;
+    }
+
+    .iti__country-name,
+    .iti__dial-code,
+    .iti__selected-dial-code {
+      font-size: 0.92rem !important;
+      line-height: 1.2 !important;
+    }
+
+    .iti__country:hover,
+    .iti__country.iti__highlight {
+      background-color: rgba(37, 99, 235, 0.18) !important;
+    }
+
+    .iti__search-input,
+    .iti__tel-input {
+      border-color: rgba(71, 85, 105, 0.9) !important;
+      background-color: #020617 !important;
+      color: #ffffff !important;
+    }
+
+    .iti__search-input:focus,
+    .iti__tel-input:focus {
+      border-color: rgba(96, 165, 250, 0.88) !important;
+      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.88) !important;
+      outline: none !important;
+    }
+
+    @media (max-width: 767px) {
+      .iti--fullscreen-popup.iti--detached-country-selector {
+        top: calc(4.5rem + env(safe-area-inset-top, 0px)) !important;
+        bottom: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 0.75rem !important;
+      }
+
+      .iti--fullscreen-popup .iti__country-selector {
+        max-height: calc(100dvh - 4.5rem - env(safe-area-inset-top, 0px) - 1.5rem) !important;
+        overflow: hidden !important;
+        border-radius: 1rem !important;
+      }
+
+      .iti--fullscreen-popup .iti__country-list {
+        max-height: none !important;
+      }
+    }
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    textarea:-webkit-autofill,
+    textarea:-webkit-autofill:hover,
+    textarea:-webkit-autofill:focus {
+      -webkit-text-fill-color: #ffffff !important;
+      caret-color: #ffffff !important;
+      box-shadow: 0 0 0 1000px #020617 inset !important;
+      border-color: rgba(71, 85, 105, 0.9) !important;
+      transition: background-color 9999s ease-in-out 0s !important;
+    }
+  </style>
+</MainLayout>

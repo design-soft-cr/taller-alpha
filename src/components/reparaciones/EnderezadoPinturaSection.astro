@@ -1,0 +1,35 @@
+---
+import EnderezadoPinturaSection from "@components/sections/EnderezadoPintura.astro";
+import epImage from "@images/EnderezadoPintura/Recepcion-Seleccionar-EnderezadoYPintura-05.png";
+import epDesktopVideo from "@videos/Recepcion-Facturacion-Enderezado-Pintura.mp4";
+import epMobileVideo from "@videos/Enderezado-Pintura-Talleralpha-movil.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: epImage,
+    alt: "Cotización visual de daños para talleres de reparación",
+    badge: "Cotización visual",
+    eyebrow: "Daños y piezas",
+    titleHtml: 'Cotiza daños con <span class="ep-highlight">más precisión</span>',
+    text:
+      "Selecciona piezas afectadas y trabajos de reparación para generar cotizaciones más claras cuando el servicio requiere procesos visuales y técnicos."
+  },
+  {
+    type: "video",
+    desktopVideo: epDesktopVideo,
+    mobileVideo: epMobileVideo,
+    badge: "Seguimiento del proceso",
+    eyebrow: "Control del trabajo",
+    titleHtml: 'Asigna técnicos y controla tiempos con <span class="ep-highlight">más orden</span>',
+    text:
+      "Da seguimiento a reparaciones de mayor complejidad, organiza responsables y protege mejor la rentabilidad del trabajo realizado."
+  }
+] as const;
+---
+
+<EnderezadoPinturaSection
+  titlePrefix="Software de"
+  titleAccent="Enderezado y Pintura para Reparaciones"
+  slides={slides}
+/>

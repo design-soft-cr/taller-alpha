@@ -1,0 +1,91 @@
+---
+import { Picture } from "astro:assets";
+import assetTypesIcon from "@icons/asset-types.svg?raw";
+import fixedAssetsIcon from "@icons/fixed-assets.svg?raw";
+import assetTypesImg from "@images/Entradas/Contabilidad/ActivoFijo-TiposActivos.png";
+import fixedAssetsImg from "@images/Entradas/Contabilidad/ActivoFijo-ActivosFijos.png";
+import { getLocale } from "@i18n/index";
+import { getContabilidadCopy } from "@i18n/contabilidad";
+
+const copy = getContabilidadCopy(getLocale(Astro.currentLocale));
+---
+
+<section class="fixed-assets-section ta-surface-accounting-assets relative isolate overflow-hidden py-10 text-black sm:py-12 lg:py-14" aria-labelledby="fixed-assets-title">
+  <div class="fixed-assets-glow fixed-assets-glow-left" aria-hidden="true"></div>
+  <div class="fixed-assets-glow fixed-assets-glow-right" aria-hidden="true"></div>
+
+  <div class="container relative mx-auto w-full px-4 sm:px-6 md:px-12">
+    <header class="mx-auto max-w-3xl text-center">
+      <h2 id="fixed-assets-title" class="text-balance text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:whitespace-nowrap lg:text-[2.7rem]">
+        {copy.assets.titlePrefix} <span class="ta-title-accent">{copy.assets.titleAccent}</span>
+      </h2>
+      <p class="mx-auto mt-5 max-w-2xl text-pretty text-base leading-8 text-slate-700 sm:text-lg">
+        {copy.assets.description}
+      </p>
+    </header>
+
+    <div class="mx-auto mt-10 grid max-w-7xl gap-5 lg:grid-cols-2 lg:gap-7">
+      <article class="fixed-assets-panel">
+        <div class="px-1 pb-5 sm:px-3">
+          <p class="fixed-assets-kicker">{copy.assets.cards[0].title}</p>
+          <h3 class="fixed-assets-panel-title"><span aria-hidden="true" set:html={assetTypesIcon}></span>{copy.assets.cards[0].subtitle}</h3>
+          <p class="mt-3 max-w-xl text-sm leading-6 text-slate-700 sm:text-base">{copy.assets.cards[0].text}</p>
+        </div>
+        <div class="fixed-assets-image-frame">
+          <Picture
+            src={assetTypesImg}
+            alt={copy.assets.cards[0].alt}
+            formats={["avif", "webp"]}
+            fallbackFormat="png"
+            widths={[640, 828, 1080, 1280]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            quality={78}
+            loading="lazy"
+            decoding="async"
+            class="block w-full object-cover"
+          />
+        </div>
+      </article>
+
+      <article class="fixed-assets-panel">
+        <div class="px-1 pb-5 sm:px-3">
+          <p class="fixed-assets-kicker">{copy.assets.cards[1].title}</p>
+          <h3 class="fixed-assets-panel-title"><span aria-hidden="true" set:html={fixedAssetsIcon}></span>{copy.assets.cards[1].subtitle}</h3>
+          <p class="mt-3 max-w-xl text-sm leading-6 text-slate-700 sm:text-base">{copy.assets.cards[1].text}</p>
+        </div>
+        <div class="fixed-assets-image-frame">
+          <Picture
+            src={fixedAssetsImg}
+            alt={copy.assets.cards[1].alt}
+            formats={["avif", "webp"]}
+            fallbackFormat="png"
+            widths={[640, 828, 1080, 1280]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            quality={78}
+            loading="lazy"
+            decoding="async"
+            class="block w-full object-cover"
+          />
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fixed-assets-section { background: var(--ta-surface-accounting-assets); }
+
+  .fixed-assets-glow { position:absolute; z-index:-1; width:24rem; height:24rem; border-radius:999px; filter:blur(92px); opacity:.18; pointer-events:none; }
+  .fixed-assets-glow-left { top:-10rem; left:-8rem; background:#5ee7ff; }
+  .fixed-assets-glow-right { right:-9rem; bottom:-13rem; background:#8db8ff; }
+  .fixed-assets-kicker { color:#0878c9; font-size:.875rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+  .fixed-assets-panel-title { display:flex; align-items:center; gap:.65rem; color:#0f172a; font-size:1.5rem; font-weight:900; letter-spacing:-.025em; line-height:1.2; }
+  .fixed-assets-panel-title span { display:inline-flex; height:1.35rem; width:1.35rem; flex:none; align-items:center; justify-content:center; color:#7dd3fc; }
+  .fixed-assets-panel-title :global(svg) { height:100%; width:100%; stroke-width:2; }
+  .fixed-assets-panel { overflow:hidden; border:1px solid rgba(39,94,139,.14); border-radius:1.5rem; padding:1.25rem; background:rgba(255,255,255,.65); box-shadow:10px 16px 34px rgba(100,132,160,.14),-8px -8px 22px rgba(255,255,255,.82); }
+  .fixed-assets-image-frame { overflow:hidden; border:1px solid rgba(39,94,139,.14); border-radius:1rem; background:#eaf2f8; }
+  .fixed-assets-image-frame :global(img) { transition:transform .5s cubic-bezier(.22,1,.36,1); }
+  .fixed-assets-panel:hover .fixed-assets-image-frame :global(img) { transform:scale(1.015); }
+  @media (min-width:640px) { .fixed-assets-panel { padding:1.75rem; } }
+  @media (prefers-reduced-motion:reduce) { .fixed-assets-image-frame :global(img) { transition:none; } }
+</style>

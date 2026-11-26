@@ -1,0 +1,46 @@
+---
+import PuntoVentaSection from "@components/sections/PuntoVenta.astro";
+import posGeneralImg from "@images/PuntoVenta/SistemaPos-TA.webp";
+import posTabletImg from "@images/PuntoVenta/SistemaPos-Web-AppTablet.webp";
+import posDesktopVideo from "@videos/TallerAlpha-PuntoVentaWeb.mp4";
+import posMobileVideo from "@videos/TallerAlpha-PuntoVenta.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: posGeneralImg,
+    alt: "Punto de venta para talleres de reparación con cobro de servicios y repuestos",
+    badge: "Caja y mostrador",
+    eyebrow: "Cobro para talleres de reparación",
+    titleHtml: 'Cobra servicios y repuestos con <span class="pos-highlight">más velocidad</span>',
+    text:
+      "Registra ventas de mano de obra, repuestos y trabajos de reparación desde una sola pantalla para cobrar con mayor orden y menos errores."
+  },
+  {
+    type: "image",
+    image: posTabletImg,
+    alt: "Punto de venta en computadora y tablet para recepción y mostrador de talleres de reparación",
+    badge: "Recepción y caja",
+    eyebrow: "Atención comercial",
+    titleHtml: 'Atiende mejor en <span class="pos-highlight">recepción y caja</span>',
+    text:
+      "Usa computadora o tablet para revisar saldos, aplicar métodos de pago y cerrar reparaciones con una experiencia más fluida para el cliente."
+  },
+  {
+    type: "video",
+    desktopVideo: posDesktopVideo,
+    mobileVideo: posMobileVideo,
+    badge: "Cierre del trabajo",
+    eyebrow: "Cobro ágil",
+    titleHtml: 'Finaliza cada cobro en <span class="pos-highlight">menos pasos</span>',
+    text:
+      "Entrega el vehículo, registra el método de pago y completa el cierre del servicio sin frenar el ritmo del taller."
+  }
+] as const;
+---
+
+<PuntoVentaSection
+  titlePrefix="Software de"
+  titleAccent="Punto de Venta para Talleres de Reparación"
+  slides={slides}
+/>

@@ -1,0 +1,766 @@
+---
+import { Image, Picture } from "astro:assets";
+import { demoUrl } from "@components/layout/navbar";
+
+import heroBoardImg from "@images/Inventario-Hero.png";
+
+import crmPipelineImg from "@images/CRM/CRM-Pipelines-TA.webp";
+import dashboardCitasImg from "@images/GestionTaller/dashboard-citas.png";
+import marcadasImg from "@images/RRHH/Marcadas.png";
+import reporteProductividadImg from "@images/GestionTaller/reporte-productividad.webp";
+
+import dashboardContabilidadImg from "@images/Contabilidad/Dashboard-Contabilidad.png";
+import inventarioImg from "@images/Inventario/Inventario-TA-scaled.webp";
+import puntoVentaImg from "@images/PuntoVenta/SistemaPos-TA.webp";
+
+import dashboardFinanzasImg from "@images/GestionTaller/dashboard-finanzas.png";
+import recepcionImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Cliente-01.webp";
+import presupuestoImg from "@images/FlujoAutomatico/Presupuesto-Orden.webp";
+
+import tomaFisicaImg from "@images/Inventario/TallerAlpha-Inventario-Tomafisica.webp";
+import diagnosticoImg from "@images/FlujoAutomatico/Diagnostico-Orden.webp";
+import ordenCompraImg from "@images/GestionTaller/orden-compra.webp";
+
+import dashboardPlanillaImg from "@images/RRHH/Dashboard-Planilla.png";
+import marcacionesImg from "@images/ControlAsistencia/Marcaciones.png";
+
+import tiendaLineaImg from "@images/TiendaLinea/TiendaLinea-TA.png";
+import controlFacialImg from "@images/ControlAsistencia/Control-Facial.png";
+import balanceComprobacionImg from "@images/Contabilidad/BalanceComprobacion.png";
+
+const boardsOuterLeft = [
+  { src: crmPipelineImg, name: "CRM" },
+  { src: dashboardCitasImg, name: "Citas" },
+  { src: recepcionImg, name: "Recepción Vehicular" },
+  { src: diagnosticoImg, name: "Diagnóstico" }
+] as const;
+
+const boardsInnerLeft = [
+  { src: inventarioImg, name: "Inventario" },
+  { src: tomaFisicaImg, name: "Inventario Físico" },
+  { src: ordenCompraImg, name: "Compras" },
+  { src: puntoVentaImg, name: "Punto de Venta" },
+  
+] as const;
+
+const boardsCenterTop = [
+  { src: dashboardFinanzasImg, name: "Finanzas" },
+] as const;
+
+const boardsCenterBottom = [
+  { src: presupuestoImg, name: "Presupuestos" }
+] as const;
+
+const boardsInnerRight = [
+  { src: dashboardPlanillaImg, name: "Recursos Humanos" },
+  { src: marcadasImg, name: "Asistencia" },
+  { src: controlFacialImg, name: "Control Facial" },
+  { src: marcacionesImg, name: "Control de Asistencia" }
+] as const;
+
+const boardsOuterRight = [
+  { src: dashboardContabilidadImg, name: "Contabilidad" },
+  { src: balanceComprobacionImg, name: "Balance Contable" },
+  { src: reporteProductividadImg, name: "Productividad" },
+  { src: tiendaLineaImg, name: "Tienda en Línea" }
+] as const;
+
+const boardWidths = [320, 480, 640, 820];
+const boardSizes = "(min-width: 1024px) 20vw, (min-width: 640px) 19rem, 15.5rem";
+---
+
+<section class="mosaic-hero" data-mosaic-hero data-hero-reveal="pending" aria-labelledby="mosaic-hero-title">
+  <div class="mosaic-runway" data-mosaic-runway>
+    <div class="mosaic-viewport" data-mosaic-viewport>
+      <header class="mosaic-text" data-mosaic-text>
+        <p class="mosaic-eyebrow animate-block" style="--base-delay: 40ms;">Software para Taller Automotriz</p>
+
+        <h1 id="mosaic-hero-title" class="mosaic-title mosaic-title-desktop animate-text" style="--base-delay: 100ms;">
+          <span>Tú diriges.</span>
+          <span>Taller Alpha impulsa Tu Taller.</span>
+        </h1>
+
+        <p class="mosaic-title mosaic-title-mobile animate-text" style="--base-delay: 100ms;">
+          Tú diriges. Taller Alpha impulsa Tu Taller.
+        </p>
+
+        <p class="mosaic-sub animate-block" style="--base-delay: 230ms;">
+          Una sola plataforma donde tu equipo, tus órdenes y tus repuestos avanzan en el mismo flujo:
+          desde que entra el vehículo hasta que sale la factura.
+        </p>
+
+        <div class="mosaic-actions animate-block" style="--base-delay: 340ms;">
+          <a class="mosaic-cta" href={demoUrl} target="_blank" rel="noopener">
+            <span>Solicita tu demo</span>
+            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M7.03033 0.21967C6.73744 -0.0732233 6.26256 -0.0732233 5.96967 0.21967C5.67678 0.512563 5.67678 0.987437 5.96967 1.28033L8.93934 4.25H1C0.585786 4.25 0.25 4.58579 0.25 5C0.25 5.41421 0.585786 5.75 1 5.75H8.93934L5.96967 8.71967C5.67678 9.01256 5.67678 9.48744 5.96967 9.78033C6.26256 10.0732 6.73744 10.0732 7.03033 9.78033L11.6339 5.17678C11.7315 5.07915 11.7315 4.92085 11.6339 4.82322L7.03033 0.21967Z"
+                fill="currentColor"></path>
+            </svg>
+          </a>
+        </div>
+
+        <p class="mosaic-note animate-block" data-mosaic-anchor style="--base-delay: 440ms;">
+          Sin tarjeta de crédito ✦ Implementación y capacitación incluidas
+        </p>
+      </header>
+
+      <div class="mosaic-stage">
+        <div class="mosaic-grid">
+          <div class="mosaic-col" data-mosaic-col="outer">
+            {boardsOuterLeft.map((board) => (
+              <div class="mosaic-board-shell" data-mosaic-board>
+                <Image src={board.src} alt={board.name} class="mosaic-board" widths={boardWidths} sizes={boardSizes} format="webp" quality={70} loading="lazy" decoding="async" />
+                <span class="mosaic-board-badge">{board.name}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="mosaic-col" data-mosaic-col="inner">
+            {boardsInnerLeft.map((board) => (
+              <div class="mosaic-board-shell" data-mosaic-board>
+                <Image src={board.src} alt={board.name} class="mosaic-board" widths={boardWidths} sizes={boardSizes} format="webp" quality={70} loading="lazy" decoding="async" />
+                <span class="mosaic-board-badge">{board.name}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="mosaic-col mosaic-col-center" data-mosaic-col="center">
+            {boardsCenterTop.map((board) => (
+              <div class="mosaic-board-shell" data-mosaic-board>
+                <Image src={board.src} alt={board.name} class="mosaic-board" widths={boardWidths} sizes={boardSizes} format="webp" quality={70} loading="lazy" decoding="async" />
+                <span class="mosaic-board-badge">{board.name}</span>
+              </div>
+            ))}
+
+            <div class="mosaic-slot" data-mosaic-slot style={`--mosaic-main-ratio: ${heroBoardImg.width} / ${heroBoardImg.height}`}>
+              <div class="mosaic-slot-stage">
+                <div class="mosaic-slot-inner" data-mosaic-inner>
+                  <Picture
+                    src={heroBoardImg}
+                    alt="Inventario de repuestos y control de existencias en Taller Alpha"
+                    class="mosaic-slot-img"
+                    formats={["avif", "webp"]}
+                    fallbackFormat="webp"
+                    widths={[640, 960, 1280, 1600, 2000, 2400]}
+                    sizes="(min-width: 1024px) 1120px, 92vw"
+                    quality={88}
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                  <span class="mosaic-board-badge mosaic-board-badge-main">Gestión integral del taller</span>
+                </div>
+              </div>
+            </div>
+
+            {boardsCenterBottom.map((board) => (
+              <div class="mosaic-board-shell" data-mosaic-board>
+                <Image src={board.src} alt={board.name} class="mosaic-board" widths={boardWidths} sizes={boardSizes} format="webp" quality={70} loading="lazy" decoding="async" />
+                <span class="mosaic-board-badge">{board.name}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="mosaic-col" data-mosaic-col="inner">
+            {boardsInnerRight.map((board) => (
+              <div class="mosaic-board-shell" data-mosaic-board>
+                <Image src={board.src} alt={board.name} class="mosaic-board" widths={boardWidths} sizes={boardSizes} format="webp" quality={70} loading="lazy" decoding="async" />
+                <span class="mosaic-board-badge">{board.name}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="mosaic-col" data-mosaic-col="outer">
+            {boardsOuterRight.map((board) => (
+              <div class="mosaic-board-shell" data-mosaic-board>
+                <Image src={board.src} alt={board.name} class="mosaic-board" widths={boardWidths} sizes={boardSizes} format="webp" quality={70} loading="lazy" decoding="async" />
+                <span class="mosaic-board-badge">{board.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="mosaic-mobile-showcase" aria-label="Vistas de Taller Alpha">
+        <div class="mosaic-mobile-main">
+          <Picture
+            src={heroBoardImg}
+            alt="Inventario de repuestos y control de existencias en Taller Alpha"
+            class="mosaic-slot-img"
+            formats={["avif", "webp"]}
+            fallbackFormat="webp"
+            widths={[640, 960, 1280]}
+            sizes="88vw"
+            quality={84}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <span class="mosaic-board-badge mosaic-mobile-badge-main">Gestión integral del taller</span>
+        </div>
+
+        <div class="mosaic-mobile-row" aria-label="Herramientas de operación">
+          {boardsOuterLeft.map((board) => (
+            <div class="mosaic-mobile-card">
+              <Image src={board.src} alt={board.name} class="mosaic-board" widths={boardWidths} sizes="(max-width: 1023px) 44vw, 20vw" format="webp" quality={74} loading="lazy" decoding="async" />
+            </div>
+          ))}
+        </div>
+
+        <div class="mosaic-mobile-row" aria-label="Herramientas de administración">
+          {boardsInnerLeft.map((board) => (
+            <div class="mosaic-mobile-card">
+              <Image src={board.src} alt={board.name} class="mosaic-board" widths={boardWidths} sizes="(max-width: 1023px) 44vw, 20vw" format="webp" quality={74} loading="lazy" decoding="async" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  if (window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)").matches) {
+    var mosaicHeader = document.querySelector("header");
+    var mosaicOffset = mosaicHeader && getComputedStyle(mosaicHeader).position === "sticky" ? mosaicHeader.offsetHeight : 0;
+
+    document.querySelectorAll("[data-mosaic-hero]").forEach(function (root) {
+      root.style.setProperty("--mosaic-top-offset", mosaicOffset + "px");
+      root.dataset.mosaicMotion = "on";
+    });
+  }
+</script>
+
+<script>
+  import { initRevealAnimations } from "@utils/animations";
+  import { initMosaicShowcase } from "@utils/mosaicShowcase";
+
+  const initHeroMosaic = () => {
+    initMosaicShowcase();
+  };
+
+  const releaseHeroReveal = () => {
+    document.querySelectorAll<HTMLElement>('[data-mosaic-hero][data-hero-reveal="pending"]').forEach((hero) => {
+      hero.removeAttribute("data-hero-reveal");
+    });
+
+    initRevealAnimations();
+  };
+
+  const scheduleHeroReveal = () => {
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(releaseHeroReveal);
+    });
+  };
+
+  const initialiseHeroAfterNavigation = () => {
+    initHeroMosaic();
+
+    scheduleHeroReveal();
+  };
+
+  document.addEventListener("astro:after-swap", initialiseHeroAfterNavigation);
+  document.addEventListener("astro:page-load", initialiseHeroAfterNavigation);
+
+  window.addEventListener("load", scheduleHeroReveal, { once: true });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initHeroMosaic, { once: true });
+  } else {
+    initHeroMosaic();
+
+    if (document.readyState === "complete") scheduleHeroReveal();
+  }
+</script>
+
+<style>
+  .mosaic-hero {
+    --mosaic-top-offset: 4.5rem;
+    --mosaic-board-w: 15.5rem;
+    --mosaic-gap: 0.9rem;
+    --mosaic-overlay-opacity: 0;
+    position: relative;
+    isolation: isolate;
+    background: var(--ta-surface-white);
+    color: #11141d;
+  }
+
+  @media (min-width: 640px) {
+    .mosaic-hero {
+      --mosaic-board-w: 19rem;
+      --mosaic-gap: 1.1rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .mosaic-hero {
+      --mosaic-board-w: 25.625rem;
+      --mosaic-gap: 1.35rem;
+    }
+
+    /* Estado de carga: el hero empieza sólo con su imagen central. */
+    .mosaic-board-shell[data-mosaic-board] {
+      visibility: hidden;
+      opacity: 0;
+    }
+  }
+
+  .mosaic-runway {
+    position: relative;
+    width: 100%;
+  }
+
+  .mosaic-viewport {
+    position: relative;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    padding: 3rem 1.25rem 4rem;
+  }
+
+  .mosaic-text {
+    width: 100%;
+    max-width: 62rem;
+    padding-inline: 0.25rem;
+    text-align: center;
+  }
+
+  .mosaic-eyebrow {
+    margin: 0;
+    padding-top: 1.15rem;
+    font-family: "Poppins", Arial, "SF Pro Display", "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    background: var(--ta-title-accent-gradient);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: mosaic-eyebrow-shift 6s ease-in-out infinite;
+  }
+
+  .mosaic-title {
+    margin: 1.35rem 0 0;
+    font-family: "Poppins", Arial, "SF Pro Display", "Helvetica Neue", Helvetica, sans-serif;
+    font-size: clamp(2.25rem, 7.2vw, 5rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.055em;
+    color: #11141d;
+  }
+
+  .mosaic-title > span {
+    display: block;
+  }
+
+  .mosaic-title-mobile {
+    display: none;
+  }
+
+  .mosaic-title.animate-text {
+    transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .mosaic-hero[data-hero-reveal="pending"] .animate-block {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  .mosaic-hero[data-hero-reveal="pending"] .animate-text {
+    opacity: 0;
+  }
+
+  .mosaic-hero[data-hero-reveal="pending"] .animate-text .reveal-word {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  @media (min-width: 1024px) {
+    .mosaic-text {
+      max-width: 90rem;
+    }
+
+    .mosaic-title {
+      max-width: 96rem;
+      font-size: clamp(3rem, 6vw, 5rem);
+      white-space: nowrap;
+    }
+
+    .mosaic-title > span {
+      white-space: nowrap;
+    }
+  }
+
+  /* En laptops la altura disponible reduce demasiado las tarjetas; conserva
+     la composición de cinco columnas, pero aprovecha mejor el viewport. */
+  @media (min-width: 1024px) and (max-width: 1440px) and (max-height: 900px) {
+    .mosaic-hero {
+      --mosaic-board-w: min(calc((100vw - 4rem) / 2.9), 56svh);
+      --mosaic-gap: 0.9rem;
+    }
+  }
+
+  /* En pantallas de alta resolución las tarjetas pueden crecer sin perder
+     el equilibrio del mosaico. */
+  @media (min-width: 1024px) and (min-height: 1100px) {
+    .mosaic-hero {
+      --mosaic-board-w: min(calc((100vw - 6.5rem) / 5), 38svh);
+    }
+  }
+
+  .mosaic-sub {
+    margin: 1.3rem auto 0;
+    max-width: 47rem;
+    font-family: "Poppins", Arial, "SF Pro Display", "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #4c5566;
+  }
+
+  .mosaic-actions {
+    margin-top: 1.7rem;
+  }
+
+  .mosaic-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 9999px;
+    background: var(--ta-title-accent-gradient);
+    padding: 0.8rem 2.1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgb(0 122 255 / 0.32);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mosaic-cta:hover {
+    background: var(--ta-title-accent-gradient);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgb(0 122 255 / 0.5);
+  }
+
+  .mosaic-note {
+    margin: 0.55rem 0 0;
+    font-size: 0.96rem;
+    color: #6b7383;
+  }
+
+  .mosaic-stage {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+
+  .mosaic-mobile-showcase {
+    display: none;
+  }
+
+  .mosaic-grid {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    gap: var(--mosaic-gap);
+  }
+
+  .mosaic-col {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    width: var(--mosaic-board-w);
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: var(--mosaic-gap);
+  }
+
+  .mosaic-col-center {
+    z-index: 10;
+  }
+
+  .mosaic-board,
+  .mosaic-slot-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    background: transparent;
+    border-radius: 0.75rem;
+  }
+
+  .mosaic-board {
+    border: 1px solid rgb(15 23 42 / 0.08);
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 30px rgb(15 23 42 / 0.07), 0 2px 6px rgb(15 23 42 / 0.03);
+  }
+
+  .mosaic-board-shell,
+  .mosaic-slot-inner {
+    position: relative;
+  }
+
+  .mosaic-board-badge {
+    position: absolute;
+    top: 0.7rem;
+    left: 0.7rem;
+    z-index: 3;
+    display: inline-flex;
+    max-width: calc(100% - 1.4rem);
+    align-items: center;
+    border: 1px solid rgb(14 116 144 / 0.22);
+    border-radius: 9999px;
+    background: rgb(186 230 253 / 0.94);
+    box-shadow: 0 9px 22px rgb(14 116 144 / 0.18);
+    padding: 0.48rem 0.82rem;
+    color: #0c4a6e;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0;
+    white-space: nowrap;
+    backdrop-filter: blur(10px);
+  }
+
+  .mosaic-board-badge-main {
+    left: clamp(1.35rem, 3vw, 2.25rem);
+    font-size: 1rem;
+    transform-origin: top left;
+  }
+
+  .mosaic-mobile-badge-main {
+    left: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .mosaic-slot {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    aspect-ratio: var(--mosaic-main-ratio, 16 / 9);
+  }
+
+  .mosaic-slot-stage {
+    width: 100%;
+  }
+
+  .mosaic-slot-inner {
+    width: 100%;
+    transform-origin: center center;
+  }
+
+  .mosaic-slot-inner picture {
+    display: block;
+  }
+
+  .mosaic-slot-img {
+    height: auto;
+    border: 1px solid rgb(15 23 42 / 0.1);
+    border-radius: 0.75rem;
+    box-shadow: 0 24px 70px rgb(15 23 42 / 0.18), 0 6px 20px rgb(3 105 161 / 0.14);
+  }
+
+  .mosaic-hero[data-mosaic-motion="on"] .mosaic-runway {
+    height: 380vh;
+    height: 380svh;
+  }
+
+  .mosaic-hero[data-mosaic-motion="on"] .mosaic-viewport {
+    height: calc(100vh - var(--mosaic-top-offset));
+    height: calc(100svh - var(--mosaic-top-offset));
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .mosaic-hero[data-mosaic-motion="on"] .mosaic-text {
+    position: absolute;
+    top: clamp(1.25rem, 4vh, 3rem);
+    right: 0;
+    left: 0;
+    z-index: 3;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    will-change: transform, opacity;
+  }
+
+  .mosaic-hero[data-mosaic-motion="on"] .mosaic-stage {
+    position: absolute;
+    top: 44%;
+    left: 50%;
+    z-index: 1;
+    width: max-content;
+    margin-top: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.4s ease;
+  }
+
+  .mosaic-hero[data-mosaic-motion="on"][data-mosaic-ready="true"] .mosaic-stage {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mosaic-board-badge,
+  .mosaic-board-badge-main,
+  .mosaic-mobile-badge-main {
+    display: none;
+  }
+
+  .mosaic-hero[data-mosaic-motion="on"] .mosaic-slot-stage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    transform: translate(-50%, -50%);
+  }
+
+  .mosaic-hero[data-mosaic-motion="on"] .mosaic-slot-img {
+    border-width: 1px;
+    border-radius: 0.75rem;
+  }
+
+  .mosaic-hero[data-mosaic-motion="on"] .mosaic-viewport::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 2;
+    height: clamp(6.5rem, 20vh, 12.5rem);
+    background: linear-gradient(
+      to top,
+      rgb(248 250 251) 0%,
+      rgb(248 250 251 / 0.94) 28%,
+      rgb(248 250 251 / 0.64) 58%,
+      rgb(248 250 251 / 0) 100%
+    );
+    opacity: var(--mosaic-overlay-opacity);
+    pointer-events: none;
+  }
+
+  .mosaic-hero[data-mosaic-motion="on"] .mosaic-col,
+  .mosaic-hero[data-mosaic-motion="on"] .mosaic-slot-inner {
+    will-change: transform;
+  }
+
+  @media (max-width: 1023px) {
+    .mosaic-viewport {
+      padding: 2.75rem 0 3rem;
+    }
+
+    .mosaic-text {
+      padding-inline: 0;
+      text-align: center;
+    }
+
+    .mosaic-title {
+      font-size: 36px;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .mosaic-title-desktop {
+      display: none;
+    }
+
+    .mosaic-title-mobile {
+      display: block;
+    }
+
+    .mosaic-title-desktop > span:nth-child(2) {
+      max-width: none;
+      margin-inline: auto;
+      white-space: normal;
+    }
+
+    .mosaic-sub {
+      margin-inline: 0;
+    }
+
+    .mosaic-actions {
+      margin: 1rem 0;
+    }
+
+    .mosaic-note {
+      margin-top: 0;
+    }
+
+    .mosaic-stage {
+      display: none;
+    }
+
+    .mosaic-mobile-showcase {
+      display: grid;
+      width: 100%;
+      gap: 0.85rem;
+      margin-top: 2.25rem;
+    }
+
+    .mosaic-mobile-main {
+      position: relative;
+      width: calc(100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    .mosaic-mobile-row {
+      display: flex;
+      width: 100%;
+      gap: 0.75rem;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      padding: 0 1.25rem 0.35rem;
+      scroll-padding-inline: 1.25rem;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .mosaic-mobile-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mosaic-mobile-card {
+      position: relative;
+      flex: 0 0 calc((100vw - 2.75rem) / 1.65);
+      scroll-snap-align: start;
+    }
+
+    .mosaic-mobile-main .mosaic-slot-img,
+    .mosaic-mobile-card .mosaic-board {
+      aspect-ratio: auto;
+      border-radius: 0.75rem;
+      box-shadow: 0 18px 42px rgb(15 23 42 / 0.13), 0 4px 12px rgb(3 105 161 / 0.1);
+    }
+  }
+
+  @keyframes mosaic-eyebrow-shift {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mosaic-eyebrow {
+      animation: none;
+    }
+
+    .mosaic-cta {
+      transition: none;
+    }
+  }
+</style>
+

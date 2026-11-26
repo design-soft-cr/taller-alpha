@@ -1,0 +1,198 @@
+---
+const oldPrice = "$50";
+const newPrice = "$47.50";
+const discount = "-5% OFF";
+
+const giftIconPath =
+  "M20 7h-2.1c.7-.7 1.1-1.6 1.1-2.5C19 3.1 17.9 2 16.5 2c-1.7 0-3 1.5-4.5 3.5C10.5 3.5 9.2 2 7.5 2 6.1 2 5 3.1 5 4.5c0 .9.4 1.8 1.1 2.5H4c-1.1 0-2 .9-2 2v2h20V9c0-1.1-.9-2-2-2ZM7.5 4C8.2 4 9 4.8 9.9 6H7.5C6.7 6 6 5.3 6 4.5S6.7 4 7.5 4Zm9 0c.8 0 1.5.5 1.5 1.3 0 .9-.7 1.7-1.5 1.7h-2.4c.9-1.2 1.7-2 2.4-2ZM3 13v7c0 1.1.9 2 2 2h6v-9H3Zm10 0v9h6c1.1 0 2-.9 2-2v-7h-8Z";
+---
+
+<section
+  id="alpha-offer-banner"
+  data-offer-banner
+  class="relative isolate overflow-hidden border-b border-white/10 bg-[#050814] text-white"
+  aria-label="Oferta mensual Taller Alpha"
+>
+  <div
+    class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(59,130,246,0.18),transparent_58%),radial-gradient(ellipse_at_bottom_left,rgba(15,23,42,0.62),transparent_58%)]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="pointer-events-none absolute inset-y-0 left-4 -z-10 hidden items-center text-white/10 sm:flex" aria-hidden="true">
+    <svg class="h-16 w-16 -rotate-12 lg:h-20 lg:w-20" width="80" height="80" viewBox="0 0 24 24" fill="currentColor">
+      <path d={giftIconPath}></path>
+    </svg>
+  </div>
+
+  <div class="offer-banner-glint pointer-events-none absolute inset-y-0 -left-1/2 z-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent" aria-hidden="true"></div>
+
+  <div class="offer-grid container relative z-10 mx-auto grid w-full items-center gap-3 px-4 py-3 sm:px-6 md:grid-cols-[auto_auto] md:justify-center md:gap-x-10 md:gap-y-4 lg:flex lg:min-h-[5.25rem] lg:max-w-7xl lg:flex-nowrap lg:gap-8 lg:px-8">
+    <div class="offer-title-group flex items-center gap-3 md:justify-self-end">
+      <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/8 text-blue-100 ring-1 ring-white/15 backdrop-blur-md" aria-hidden="true">
+        <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d={giftIconPath}></path>
+        </svg>
+      </span>
+
+      <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <p data-offer-month class="m-0 text-sm font-black uppercase leading-none tracking-[0.12em] text-white drop-shadow">
+          OFERTA DEL MES
+        </p>
+        <p class="m-0 text-xl font-black leading-none text-blue-100 drop-shadow sm:text-2xl">{discount}</p>
+      </div>
+    </div>
+
+    <div class="offer-price flex flex-wrap items-center gap-2 md:justify-self-start lg:flex-nowrap">
+      <span class="hidden rounded-md border border-white/15 bg-white/8 px-2 py-1 text-[0.62rem] font-black uppercase tracking-[0.12em] text-blue-100 md:inline-flex">
+        Oferta especial
+      </span>
+      <span class="text-xs font-semibold text-blue-100/85 sm:text-sm">Planes desde</span>
+      <span class="text-sm font-bold text-blue-100/70 line-through sm:text-base">{oldPrice}</span>
+      <span class="text-blue-100/75" aria-hidden="true">-&gt;</span>
+      <strong class="text-2xl font-black leading-none text-white drop-shadow sm:text-3xl">{newPrice}</strong>
+    </div>
+
+    <div class="offer-actions flex items-center justify-between gap-3 md:col-span-2 lg:col-span-1 lg:justify-start">
+      <div
+        class="offer-countdown-wrap flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/8 px-3 py-2 font-mono text-xs text-blue-50 backdrop-blur-md sm:gap-2 sm:text-sm"
+        aria-label="Tiempo restante de la oferta"
+      >
+        <span class="inline-flex items-baseline gap-1"><strong data-offer-days class="text-base leading-none text-white sm:text-lg">00</strong>d</span>
+        <span class="inline-flex items-baseline gap-1"><strong data-offer-hours class="text-base leading-none text-white sm:text-lg">00</strong>h</span>
+        <span class="inline-flex items-baseline gap-1"><strong data-offer-minutes class="text-base leading-none text-white sm:text-lg">00</strong>m</span>
+        <span class="inline-flex items-baseline gap-1"><strong data-offer-seconds class="text-base leading-none text-white sm:text-lg">00</strong>s</span>
+      </div>
+
+      <a
+        href="/oferta/"
+        class="offer-cta inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-black text-[#07142f] shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition hover:-translate-y-0.5 hover:brightness-105 md:px-6"
+        aria-label="Canjear oferta Taller Alpha"
+        data-analytics-event="click_offer_banner"
+        data-analytics-location="top_banner"
+      >
+        <svg class="h-4 w-4" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d={giftIconPath}></path>
+        </svg>
+        Canjear
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initOfferBanners } from "../../utils/offerBanner";
+
+  document.addEventListener("astro:page-load", initOfferBanners);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initOfferBanners, { once: true });
+  } else {
+    initOfferBanners();
+  }
+</script>
+
+<style>
+  @keyframes offerBannerGlint {
+    from {
+      transform: translateX(0) skewX(-12deg);
+    }
+
+    to {
+      transform: translateX(320%) skewX(-12deg);
+    }
+  }
+
+  .offer-banner-glint {
+    animation: offerBannerGlint 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  @media (max-width: 639px) {
+    .offer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "title cta"
+        "price countdown";
+      width: min(100%, 23rem);
+      margin-right: auto;
+      margin-left: auto;
+      gap: 0.55rem 0.75rem;
+      align-items: center;
+      justify-content: stretch;
+    }
+
+    .offer-title-group {
+      grid-area: title;
+      min-width: 0;
+      gap: 0.5rem;
+    }
+
+    .offer-title-group > span {
+      display: none;
+    }
+
+    .offer-title-group p:first-child {
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+    }
+
+    .offer-title-group p:last-child {
+      font-size: 0.95rem;
+    }
+
+    .offer-price {
+      grid-area: price;
+      min-width: 0;
+      justify-self: start;
+      gap: 0.25rem 0.45rem;
+    }
+
+    .offer-price > span:first-child {
+      display: none;
+    }
+
+    .offer-price > span:nth-child(2) {
+      font-size: 0.7rem;
+    }
+
+    .offer-price > span:nth-child(3) {
+      font-size: 0.74rem;
+    }
+
+    .offer-price > strong {
+      font-size: 1.1rem;
+    }
+
+    .offer-actions {
+      display: contents;
+    }
+
+    .offer-cta {
+      grid-area: cta;
+      justify-self: end;
+      min-height: 0;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.78rem;
+    }
+
+    .offer-countdown-wrap {
+      grid-area: countdown;
+      justify-self: end;
+      padding: 0.42rem 0.55rem;
+    }
+
+    .offer-countdown-wrap > div {
+      gap: 0.32rem;
+    }
+
+    .offer-countdown-wrap strong {
+      font-size: 0.78rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .offer-banner-glint {
+      animation: none;
+    }
+  }
+</style>

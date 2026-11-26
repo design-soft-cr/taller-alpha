@@ -1,0 +1,158 @@
+---
+import RecepcionVehicularSection from "@components/sections/RecepcionVehicular.astro";
+import clienteMotoImg from "@images/Entradas/TallerMoto/Elegir-Cliente-scaled.webp";
+import estiloMotoImg from "@images/Entradas/TallerMoto/Elegir-Estilo-Moto-scaled.webp";
+import motoImg from "@images/Entradas/TallerMoto/Elegir-Moto-scaled.webp";
+import detallesMotoImg from "@images/Entradas/TallerMoto/Detalles-Moto-scaled.webp";
+import servicioMotoImg from "@images/Entradas/TallerMoto/Elegir-Producto-Servicio-Moto-scaled.webp";
+import enderezadoMotoImg from "@images/Entradas/TallerMoto/Enderezado-Pintura-Moto-scaled.webp";
+import abonoMotoImg from "@images/Entradas/TallerMoto/Agregar-Abono-Moto-scaled.webp";
+import partesMotoImg from "@images/Entradas/TallerMoto/Partes-Moto-scaled.webp";
+import fotoMotoImg from "@images/Entradas/TallerMoto/Elegir-Foto-Moto-scaled.webp";
+import marcacionMotoImg from "@images/Entradas/TallerMoto/Marcacion-Golpes-Motos-Taller.webp";
+import firmaMotoImg from "@images/Entradas/TallerMoto/Firma-Cliente-Moto-scaled.webp";
+import ordenMotoImg from "@images/Entradas/TallerMoto/Generar-Orden-Moto-scaled.webp";
+
+const slides = [
+  {
+    type: "image",
+    image: clienteMotoImg,
+    alt: "Selección o registro de cliente en el sistema para talleres de motos",
+    badge: "Recepción de motos",
+    eyebrow: "Gestión de clientes",
+    titleHtml: 'Selecciona y registra <span class="recv-highlight">clientes</span>',
+    text:
+      "Encuentra al cliente en segundos o crea uno nuevo al recibir la moto para iniciar la orden con datos claros y un proceso más ágil desde recepción.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: estiloMotoImg,
+    alt: "Selección del estilo de motocicleta en el software para taller de motos",
+    badge: "Tipo de motocicleta",
+    eyebrow: "Clasificación de ingreso",
+    titleHtml: 'Clasifica el estilo de <span class="recv-highlight">motocicleta</span>',
+    text:
+      "Define rápidamente si recibes una moto de calle, scooter, deportiva o de trabajo para ordenar mejor la inspección y el flujo operativo del taller.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: motoImg,
+    alt: "Selección de motocicleta y ficha inicial en el sistema para talleres de motos",
+    badge: "Datos de la moto",
+    eyebrow: "Identificación del vehículo",
+    titleHtml: 'Identifica la <span class="recv-highlight">moto correcta</span>',
+    text:
+      "Relaciona la unidad correcta con marca, modelo y cliente para evitar errores de ingreso y mantener más orden desde el inicio de la atención.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: detallesMotoImg,
+    alt: "Registro de detalles de la motocicleta al ingresar al taller",
+    badge: "Detalles técnicos",
+    eyebrow: "Estado inicial",
+    titleHtml: 'Registra el estado <span class="recv-highlight">de ingreso</span>',
+    text:
+      "Documenta kilometraje, combustible, observaciones y condición general de la moto para respaldar mejor la recepción y evitar malentendidos con el cliente.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: servicioMotoImg,
+    alt: "Selección de servicios y productos en un taller de motos",
+    badge: "Servicios y repuestos",
+    eyebrow: "Orden de trabajo",
+    titleHtml: 'Agrega servicios y <span class="recv-highlight">repuestos</span>',
+    text:
+      "Suma mantenimientos, reparaciones, repuestos o mano de obra directamente a la orden para cotizar con más rapidez y claridad en el taller de motos.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: enderezadoMotoImg,
+    alt: "Selección de trabajos de enderezado y pintura en motos",
+    badge: "Carrocería y pintura",
+    eyebrow: "Trabajo visual",
+    titleHtml: 'Define daños y trabajos de <span class="recv-highlight">pintura</span>',
+    text:
+      "Selecciona piezas externas, golpes o detalles de pintura de la moto para generar órdenes más precisas y proteger mejor la rentabilidad del trabajo.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: abonoMotoImg,
+    alt: "Registro de abonos para reparación de motos en el sistema del taller",
+    badge: "Abonos",
+    eyebrow: "Control financiero",
+    titleHtml: 'Registra abonos con <span class="recv-highlight">más control</span>',
+    text:
+      "Ingresa anticipos del cliente desde recepción y descuéntalos luego de forma ordenada para mantener claridad en cobros y saldo pendiente.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: partesMotoImg,
+    alt: "Inspección de partes de motocicleta en el ingreso al taller",
+    badge: "Checklist de la moto",
+    eyebrow: "Inspección visual",
+    titleHtml: 'Revisa las partes de la <span class="recv-highlight">motocicleta</span>',
+    text:
+      "Marca el estado de luces, espejos, llantas, plásticos y otros componentes para dejar un respaldo más claro del ingreso de cada moto.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: fotoMotoImg,
+    alt: "Fotografías de respaldo al recibir una moto en el taller",
+    badge: "Respaldo fotográfico",
+    eyebrow: "Evidencia visual",
+    titleHtml: 'Guarda fotos del estado <span class="recv-highlight">antes del trabajo</span>',
+    text:
+      "Documenta con imágenes el estado de la moto al ingresar para fortalecer el respaldo visual y mejorar la confianza del cliente durante el proceso.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: marcacionMotoImg,
+    alt: "Marcación de daños en motocicletas dentro del sistema del taller",
+    badge: "Marcación de daños",
+    eyebrow: "Precisión visual",
+    titleHtml: 'Marca golpes y detalles con <span class="recv-highlight">más precisión</span>',
+    text:
+      "Señala rayones, golpes o daños visibles sobre la motocicleta para que el diagnóstico y la cotización salgan más claros desde la recepción.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: firmaMotoImg,
+    alt: "Firma digital del cliente al ingresar una moto al taller",
+    badge: "Firma digital",
+    eyebrow: "Aprobación del cliente",
+    titleHtml: 'Solicita la <span class="recv-highlight">firma digital</span>',
+    text:
+      "Permite que el cliente valide la recepción y las condiciones de ingreso desde pantalla para cerrar el proceso de forma más profesional y ordenada.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: ordenMotoImg,
+    alt: "Generación de orden de trabajo para motocicletas en el sistema Taller Alpha",
+    badge: "Orden generada",
+    eyebrow: "Cierre de recepción",
+    titleHtml: 'Genera la orden de la moto <span class="recv-highlight">en segundos</span>',
+    text:
+      "Convierte toda la información capturada en una orden clara para que el equipo del taller de motos arranque con más rapidez, control y trazabilidad.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<RecepcionVehicularSection
+  slides={slides}
+  titlePrefix="Software de"
+  titleAccent="Recepción para Motos"
+  sliderAriaLabel="Flujo de recepción de motos de Taller Alpha"
+  dotsAriaLabel="Navegación de recepción de motos"
+/>

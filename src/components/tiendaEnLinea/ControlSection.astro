@@ -1,0 +1,44 @@
+---
+import TiendaLineaSection from "@components/sections/TiendaLinea.astro";
+import metodosPagoImg from "@images/Entradas/TiendaLinea/Metodo-Pago-Taller-Alpha.webp";
+import pushImg from "@images/Entradas/TiendaLinea/PUSH-TALLER.png";
+import horarioImg from "@images/Entradas/TiendaLinea/Horario-Taller.png";
+
+const slides = [
+  {
+    image: metodosPagoImg,
+    alt: "Interfaz de gestión de pagos y entregas en tienda en línea de Taller Alpha",
+    badge: "Pagos y entregas",
+    eyebrow: "Cobro y logística",
+    titleHtml: 'Gestiona pagos y envíos con <span class="store-highlight">más control operativo</span>',
+    text:
+      "Configura métodos de pago, zonas de entrega y condiciones de despacho para sostener una tienda en línea más clara, rentable y profesional."
+  },
+  {
+    image: pushImg,
+    alt: "Interfaz de notificaciones push y marketing en tienda en línea de Taller Alpha",
+    badge: "Marketing y push",
+    eyebrow: "Comunicación con clientes",
+    titleHtml: 'Activa promociones y alertas con <span class="store-highlight">mejor alcance</span>',
+    text:
+      "Envía notificaciones PUSH y mensajes promocionales para recuperar clientes, impulsar pedidos y mantener más movimiento comercial."
+  },
+  {
+    image: horarioImg,
+    alt: "Panel de administración de horarios y SEO para tienda en línea de Taller Alpha",
+    badge: "Administración completa",
+    eyebrow: "Horarios, módulos y SEO",
+    titleHtml: 'Controla tu tienda desde <span class="store-highlight">un único lugar</span>',
+    text:
+      "Administra horarios, módulos, visibilidad y metadatos SEO para que tu tienda en línea venda mejor y proyecte una presencia más sólida en buscadores."
+  }
+] as const;
+---
+
+<TiendaLineaSection
+  sectionId="tienda-linea-control"
+  titlePrefix="Control Total de tu"
+  titleAccent="Tienda en Línea"
+  description="Controla pagos, entregas, notificaciones y configuración SEO desde un solo panel para administrar cada aspecto de tu tienda con mayor orden y mejor capacidad de crecimiento."
+  slides={slides}
+/>

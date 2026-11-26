@@ -1,0 +1,111 @@
+---
+import { Image } from "astro:assets";
+import { whatsappUrl } from "@components/layout/navbar";
+import heroBg from "@images/Entradas/Concesionario/Concesionarios-TA-scaled.webp";
+import launchIcon from "@icons/launch.svg?raw";
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+import { getLocale } from "@i18n/index";
+import { getSolutionHeroCopy, localizeSolutionWhatsappUrl } from "@i18n/solutionPage";
+
+const heroDemoUrl = "https://demo.talleralpha.com/";
+const heroCopy = getSolutionHeroCopy(getLocale(Astro.currentLocale), Astro.url.pathname);
+const localizedWhatsappUrl = localizeSolutionWhatsappUrl(getLocale(Astro.currentLocale), whatsappUrl);
+---
+
+<section class="ta-surface-graphite relative isolate overflow-hidden text-white">
+  <div class="absolute inset-0">
+    <Image
+      src={heroBg}
+      alt={heroCopy?.alt ?? "Software para concesionarios con ventas, inventario de vehículos y gestión comercial"}
+      class="h-full w-full object-cover object-center lg:object-right"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.78)_0%,rgba(0,0,0,0.6)_34%,rgba(0,0,0,0.26)_58%,rgba(0,0,0,0.1)_100%)]"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.36)_0%,rgba(0,0,0,0.08)_26%,rgba(0,0,0,0.12)_72%,rgba(0,0,0,0.5)_100%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_82%_28%,rgba(56,189,248,0.18),transparent_24%),radial-gradient(circle_at_left_center,rgba(2,132,199,0.14),transparent_32%)]"></div>
+    <div class="absolute inset-x-0 bottom-0 h-32 bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.24)_36%,rgba(0,0,0,0.72)_100%)] sm:h-40"></div>
+  </div>
+
+  <div class="relative mx-auto flex min-h-[80svh] w-full max-w-7xl items-center px-4 py-24 sm:px-6 md:px-12 lg:min-h-[92svh] lg:py-32">
+    <div class="max-w-3xl">
+      <span class="inline-flex items-center rounded-full border border-sky-300/20 bg-white/10 px-3 py-1 text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-sky-100 backdrop-blur-md">
+        {heroCopy?.eyebrow ?? "Software para Concesionarios"}
+      </span>
+
+      <h1 class="mt-5 max-w-4xl text-balance text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+        {heroCopy?.titlePrefix ?? "Software para"} <span class="ta-title-accent">{heroCopy?.titleAccent ?? "Concesionarios de Autos"}</span>
+      </h1>
+
+      <p class="mt-5 max-w-2xl text-pretty text-base leading-7 text-slate-200 md:hidden">
+        {heroCopy?.mobileDescription ?? "Centraliza ventas, inventario, facturación, clientes y reportes desde una sola plataforma profesional."}
+      </p>
+
+      <p class="mt-5 hidden max-w-2xl text-pretty text-lg leading-8 text-slate-200 md:block">
+        {heroCopy?.desktopDescription ?? "Usa un software para concesionarios que te ayude a controlar inventario de vehículos, facturación, punto de venta, clientes y reportes desde una sola plataforma profesional para operar con más orden y mejorar la gestión comercial."}
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a
+          href={heroDemoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="entry-button-primary inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold text-white"
+        >
+          <span>{heroCopy?.demo ?? "Probar Demo Gratis"}</span>
+          <span class="h-4 w-4 shrink-0 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={launchIcon}></span>
+        </a>
+        <a
+          href={localizedWhatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/8 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-md transition hover:border-white/30 hover:bg-white/12"
+        >
+          <span class="h-4 w-4 shrink-0 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={whatsappIcon}></span>
+          <span>{heroCopy?.sales ?? "Contactar Ventas"}</span>
+        </a>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm font-medium text-slate-200">
+        <span class="inline-flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-cyan-300"></span>
+          {heroCopy?.features[0] ?? "Inventario de vehículos"}
+        </span>
+        <span class="hidden text-white/30 md:inline">•</span>
+        <span class="inline-flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-cyan-300"></span>
+          {heroCopy?.features[1] ?? "Punto de venta y facturación"}
+        </span>
+        <span class="hidden text-white/30 md:inline">•</span>
+        <span class="inline-flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-cyan-300"></span>
+          {heroCopy?.features[2] ?? "Clientes y reportes"}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .entry-title-accent {
+    background-image: linear-gradient(90deg, #38bdf8 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .entry-button-primary {
+    background: linear-gradient(90deg, #007aff 0%, #00d4ff 100%);
+    box-shadow: 0 16px 40px rgba(0, 122, 255, 0.26);
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      filter 180ms ease;
+  }
+
+  .entry-button-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 22px 48px rgba(0, 122, 255, 0.32);
+    filter: brightness(1.03);
+  }
+</style>

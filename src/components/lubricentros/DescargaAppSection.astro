@@ -1,0 +1,48 @@
+---
+import DescargaAppSection from "@components/sections/DescargaApp.astro";
+import appleSlideImg from "@images/DescargaApp-Apple.png";
+import googleSlideImg from "@images/DescargaApp-Google.png";
+import webSlideImg from "@images/VistaWebTA.png";
+
+const slides = [
+  {
+    image: appleSlideImg,
+    alt: "App para lubricentros en iPhone",
+    badge: "App Store",
+    eyebrow: "Gestión móvil en iPhone",
+    titleHtml: 'Supervisa servicios rápidos <span class="download-highlight">desde iPhone</span>',
+    text:
+      "Consulta órdenes, clientes y servicios del lubricentro desde iPhone para mantener seguimiento cuando estás fuera del escritorio.",
+    position: "object-center",
+    type: "apple"
+  },
+  {
+    image: googleSlideImg,
+    alt: "App para lubricentros en Android",
+    badge: "Google Play",
+    eyebrow: "Operación móvil",
+    titleHtml: 'Lleva tu lubricentro <span class="download-highlight">en Android</span>',
+    text:
+      "Revisa servicios en proceso, cobros y actividad diaria desde Android para responder más rápido durante la jornada.",
+    position: "object-center",
+    type: "google"
+  },
+  {
+    image: webSlideImg,
+    alt: "Acceso web para lubricentros con Taller Alpha",
+    badge: "Acceso web",
+    eyebrow: "Navegador de escritorio",
+    titleHtml: 'Trabaja también <span class="download-highlight">desde la web</span>',
+    text:
+      "Accede desde navegador para controlar recepción, punto de venta, inventario y reportes del lubricentro con una vista más completa.",
+    position: "object-center",
+    type: "web"
+  }
+] as const;
+---
+
+<DescargaAppSection
+  titlePrefix="Descarga la"
+  titleAccent="App para Lubricentros"
+  slides={slides}
+/>

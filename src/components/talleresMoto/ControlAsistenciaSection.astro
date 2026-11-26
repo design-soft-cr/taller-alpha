@@ -1,0 +1,32 @@
+---
+import ControlAsistenciaSection from "@components/sections/ControlAsistencia.astro";
+import controlFacialImg from "@images/ControlAsistencia/Control-Facial.png";
+import historialAsistenciaImg from "@images/ControlAsistencia/Historial-Asistencia.png";
+
+const slides = [
+  {
+    image: controlFacialImg,
+    alt: "Control de asistencia para talleres de motos",
+    badge: "Control facial",
+    eyebrow: "Asistencia del equipo",
+    titleHtml: 'Registra asistencia con <span class="asistencia-highlight">más seguridad</span>',
+    text:
+      "Controla entradas y salidas del personal del taller de motos con un sistema más claro para el trabajo diario."
+  },
+  {
+    image: historialAsistenciaImg,
+    alt: "Historial de asistencia para talleres de motos",
+    badge: "Historial y horas",
+    eyebrow: "Seguimiento de jornada",
+    titleHtml: 'Consulta horas trabajadas con <span class="asistencia-highlight">más orden</span>',
+    text:
+      "Revisa tiempos, registros y asistencia para respaldar mejor la planilla y la operación del equipo."
+  }
+] as const;
+---
+
+<ControlAsistenciaSection
+  titlePrefix="Software de"
+  titleAccent="Asistencia para Motos"
+  slides={slides}
+/>

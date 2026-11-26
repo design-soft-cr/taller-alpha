@@ -1,0 +1,46 @@
+---
+import PuntoVentaSection from "@components/sections/PuntoVenta.astro";
+import posGeneralImg from "@images/PuntoVenta/SistemaPos-TA.webp";
+import posTabletImg from "@images/PuntoVenta/SistemaPos-Web-AppTablet.webp";
+import posDesktopVideo from "@videos/TallerAlpha-PuntoVentaWeb.mp4";
+import posMobileVideo from "@videos/TallerAlpha-PuntoVenta.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: posGeneralImg,
+    alt: "Punto de venta para concesionarios con cobro de accesorios, repuestos y servicios",
+    badge: "Ventas y caja",
+    eyebrow: "Cobro comercial",
+    titleHtml: 'Cobra ventas y servicios con <span class="pos-highlight">más control</span>',
+    text:
+      "Registra accesorios, repuestos, servicios y cobros de postventa desde un punto de venta más claro para el ritmo comercial del concesionario."
+  },
+  {
+    type: "image",
+    image: posTabletImg,
+    alt: "Punto de venta en mostrador para concesionarios",
+    badge: "Mostrador y recepción",
+    eyebrow: "Atención al cliente",
+    titleHtml: 'Atiende mejor en <span class="pos-highlight">recepción y mostrador</span>',
+    text:
+      "Usa computadora o tablet para revisar saldos, cobrar servicios y cerrar ventas sin frenar la atención en sala o postventa."
+  },
+  {
+    type: "video",
+    desktopVideo: posDesktopVideo,
+    mobileVideo: posMobileVideo,
+    badge: "Cierre comercial",
+    eyebrow: "Facturación rápida",
+    titleHtml: 'Cierra cobros y factura en <span class="pos-highlight">menos pasos</span>',
+    text:
+      "Completa pagos y genera comprobantes con un flujo más ágil para mantener orden comercial dentro del concesionario."
+  }
+] as const;
+---
+
+<PuntoVentaSection
+  titlePrefix="Software de"
+  titleAccent="Punto de Venta para Concesionarios"
+  slides={slides}
+/>

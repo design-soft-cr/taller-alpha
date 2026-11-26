@@ -1,0 +1,53 @@
+---
+import TiendaLineaSection from "@components/sections/TiendaLinea.astro";
+import tiendaGeneralImg from "@images/TiendaLinea/TiendaLinea-TA.png";
+import tiendaSyncImg from "@images/TiendaLinea/Banner-Tienda-Linea-Taller.webp";
+import tiendaMovilImg from "@images/TiendaLinea/TiendaLineaWebMovil.png";
+import tiendaTabletImg from "@images/TiendaLinea/TiendaLinea-WebTablet.png";
+
+const slides = [
+  {
+    image: tiendaGeneralImg,
+    alt: "Tienda en línea para talleres con catálogo digital de repuestos y servicios",
+    badge: "Tienda en línea",
+    eyebrow: "Venta digital para talleres",
+    titleHtml: 'Vende repuestos y servicios <span class="store-highlight">aunque tu taller esté cerrado</span>',
+    text:
+      "Convierte tu inventario en una tienda en línea para talleres y mantén ventas 24/7 con un catálogo claro, profesional y listo para recibir pedidos en cualquier momento."
+  },
+  {
+    image: tiendaSyncImg,
+    alt: "Tienda en línea conectada con inventario, precios y pedidos para talleres",
+    badge: "Inventario sincronizado",
+    eyebrow: "Operación conectada",
+    titleHtml: 'Stock, precios y pedidos <span class="store-highlight">siempre alineados</span>',
+    text:
+      "Sincroniza repuestos, existencias y ventas desde una sola operación para reducir errores manuales, evitar sobreventas y acelerar la atención comercial."
+  },
+  {
+    image: tiendaMovilImg,
+    alt: "Tienda en línea móvil para talleres con compra de repuestos desde celular",
+    badge: "Experiencia móvil",
+    eyebrow: "Compra desde el celular",
+    titleHtml: 'Tu catálogo listo para <span class="store-highlight">clientes que compran desde móvil</span>',
+    text:
+      "Facilita la compra desde smartphones con una experiencia pensada para consultar productos, agregar repuestos al carrito y completar pedidos sin fricción."
+  },
+  {
+    image: tiendaTabletImg,
+    alt: "Catálogo web para talleres optimizado para escritorio y tablet",
+    badge: "Tablet y escritorio",
+    eyebrow: "Experiencia multidispositivo",
+    titleHtml: 'Una tienda online profesional para <span class="store-highlight">pantallas grandes y equipos de venta</span>',
+    text:
+      "Muestra tu catálogo con una navegación más cómoda en tablet y escritorio para asesores, recepcionistas y clientes que comparan repuestos con más detalle."
+  }
+] as const;
+---
+
+<TiendaLineaSection
+  sectionId="tienda-linea-catalogo"
+  titlePrefix="Software de"
+  titleAccent="Tienda en Línea para Talleres"
+  slides={slides}
+/>

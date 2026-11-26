@@ -1,0 +1,53 @@
+---
+import DashboardSection from "@components/sections/Dashboard.astro";
+import dashboardVistaImg from "@images/Dashboard/DashboardVistaGeneral.png";
+import dashboardMecanicosImg from "@images/Dashboard/DashboardMecanicos.png";
+import dashboardFinanzasImg from "@images/Dashboard/DashboardFinanzas.png";
+import dashboardCitasImg from "@images/Dashboard/DashboardCitas.png";
+
+const slides = [
+  {
+    image: dashboardVistaImg,
+    alt: "Dashboard para taller de llantas con órdenes y servicios",
+    badge: "Vista operativa",
+    eyebrow: "Dashboard para llanteras",
+    titleHtml: 'Supervisa órdenes y ventas desde <span class="dash-highlight">un solo panel</span>',
+    text:
+      "Controla recepción, servicios, inventario, ventas y facturación de tu llantera con una vista clara."
+  },
+  {
+    image: dashboardMecanicosImg,
+    alt: "Dashboard de técnicos para taller de llantas",
+    badge: "Técnicos",
+    eyebrow: "Productividad",
+    titleHtml: 'Detecta carga de trabajo por técnico <span class="dash-highlight">en tiempo real</span>',
+    text:
+      "Analiza asignaciones, trabajos pendientes y avance para distribuir mejor cambios de llantas, alineamiento y balanceo."
+  },
+  {
+    image: dashboardFinanzasImg,
+    alt: "Dashboard financiero para taller de llantas",
+    badge: "Finanzas",
+    eyebrow: "Rentabilidad",
+    titleHtml: 'Entiende ingresos, cobros y ventas <span class="dash-highlight">por servicio</span>',
+    text:
+      "Consulta ventas de llantas, servicios, cuentas por cobrar y señales financieras para tomar decisiones con más contexto."
+  },
+  {
+    image: dashboardCitasImg,
+    alt: "Dashboard de citas para taller de llantas",
+    badge: "Agenda",
+    eyebrow: "Planificación diaria",
+    titleHtml: 'Organiza citas y servicios <span class="dash-highlight">sin saturar rampas</span>',
+    text:
+      "Planifica ingresos, trabajos programados y vehículos en proceso para reducir esperas y mejorar entregas."
+  }
+] as const;
+---
+
+<DashboardSection
+  titlePrefix="Software con"
+  titleAccent="Dashboard para Taller de Llantas"
+  description="Supervisa órdenes, técnicos, ventas de llantas, servicios, agenda, inventario y finanzas desde un dashboard pensado para llanteras."
+  slides={slides}
+/>

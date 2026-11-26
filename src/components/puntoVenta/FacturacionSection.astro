@@ -1,0 +1,56 @@
+---
+import TributarioSection from "@components/facturacion/TributarioSection.astro";
+import prorrataImg from "@images/Entradas/FacturacionElectronica/Prorrata.png";
+import recepcionDocumentosImg from "@images/Entradas/FacturacionElectronica/RecepcionDocumentos-FE.png";
+import reenvioFacturasImg from "@images/Entradas/FacturacionElectronica/Reenvio-Facturas.png";
+import reporteFacturaImg from "@images/Entradas/FacturacionElectronica/Reporte-FacturaElectronica.png";
+import { getLocale } from "@i18n/index";
+import { getPuntoVentaCopy } from "@i18n/puntoVenta";
+
+const copy = getPuntoVentaCopy(getLocale(Astro.currentLocale));
+
+const slides = [
+  {
+    image: reporteFacturaImg,
+    alt: copy.invoicing.slides[0].alt,
+    badge: copy.invoicing.slides[0].badge,
+    eyebrow: copy.invoicing.slides[0].eyebrow,
+    titleHtml: copy.invoicing.slides[0].titleHtml,
+    text:
+      copy.invoicing.slides[0].text
+  },
+  {
+    image: recepcionDocumentosImg,
+    alt: copy.invoicing.slides[1].alt,
+    badge: copy.invoicing.slides[1].badge,
+    eyebrow: copy.invoicing.slides[1].eyebrow,
+    titleHtml: copy.invoicing.slides[1].titleHtml,
+    text:
+      copy.invoicing.slides[1].text
+  },
+  {
+    image: reenvioFacturasImg,
+    alt: copy.invoicing.slides[2].alt,
+    badge: copy.invoicing.slides[2].badge,
+    eyebrow: copy.invoicing.slides[2].eyebrow,
+    titleHtml: copy.invoicing.slides[2].titleHtml,
+    text:
+      copy.invoicing.slides[2].text
+  },
+  {
+    image: prorrataImg,
+    alt: copy.invoicing.slides[3].alt,
+    badge: copy.invoicing.slides[3].badge,
+    eyebrow: copy.invoicing.slides[3].eyebrow,
+    titleHtml: copy.invoicing.slides[3].titleHtml,
+    text:
+      copy.invoicing.slides[3].text
+  }
+] as const;
+---
+
+<TributarioSection
+  titlePrefix={copy.invoicing.titlePrefix}
+  titleAccent={copy.invoicing.titleAccent}
+  slides={slides}
+/>

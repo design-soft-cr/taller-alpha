@@ -1,0 +1,48 @@
+---
+import DescargaAppSection from "@components/sections/DescargaApp.astro";
+import appleSlideImg from "@images/DescargaApp-Apple.png";
+import googleSlideImg from "@images/DescargaApp-Google.png";
+import webSlideImg from "@images/VistaWebTA.png";
+
+const slides = [
+  {
+    image: appleSlideImg,
+    alt: "App para franquicias de repuestos en iPhone",
+    badge: "App Store",
+    eyebrow: "Operación en iPhone",
+    titleHtml: 'Consulta ventas y stock desde <span class="download-highlight">iPhone</span>',
+    text:
+      "Revisa sucursales, inventario y actividad comercial desde iPhone para responder más rápido cuando no estás en el escritorio.",
+    position: "object-center",
+    type: "apple"
+  },
+  {
+    image: googleSlideImg,
+    alt: "App para franquicias de repuestos en Android",
+    badge: "Google Play",
+    eyebrow: "Operación en Android",
+    titleHtml: 'Lleva tu gestión <span class="download-highlight">en Android</span>',
+    text:
+      "Consulta productos, pedidos y datos clave del negocio desde Android para acompañar mejor a equipos, cajas y encargados de sucursal.",
+    position: "object-center",
+    type: "google"
+  },
+  {
+    image: webSlideImg,
+    alt: "Acceso web para franquicias de repuestos con Taller Alpha",
+    badge: "Acceso web",
+    eyebrow: "Escritorio y navegador",
+    titleHtml: 'Trabaja también <span class="download-highlight">desde la web</span>',
+    text:
+      "Accede desde navegador para controlar ventas, inventario, reportes y operación comercial de toda la franquicia con una vista más completa.",
+    position: "object-center",
+    type: "web"
+  }
+] as const;
+---
+
+<DescargaAppSection
+  titlePrefix="Descarga la"
+  titleAccent="App para Franquicias"
+  slides={slides}
+/>

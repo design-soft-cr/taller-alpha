@@ -1,0 +1,66 @@
+---
+import DescargaAppSection from "@components/autolavado/DescargaAppSection.astro";
+import FacturacionSection from "@components/autolavado/FacturacionSection.astro";
+import FlujoOperativoSection from "@components/autolavado/FlujoOperativoSection.astro";
+import Hero from "@components/autolavado/Hero.astro";
+import PersonalizaFlujoSection from "@components/autolavado/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/autolavado/PuntoVentaSection.astro";
+import RecepcionVehicularSection from "@components/autolavado/RecepcionVehicularSection.astro";
+import ReportesSection from "@components/autolavado/ReportesSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Autolavado/Autolavado-BG.png";
+
+const autolavadoBreadcrumbs = [
+  { name: "Inicio", item: "/" },
+  { name: "Software para Autolavados", item: "/auto-lavado/" }
+];
+
+const autolavadoPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Software para Autolavados | Taller Alpha",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Software para autolavados y car wash",
+  operatingSystem: "Web",
+  url: "https://talleralpha.com/auto-lavado/",
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: "https://talleralpha.com/precios/"
+  },
+  featureList: [
+    "Recepción rápida de vehículos",
+    "Paquetes de lavado y extras",
+    "Punto de venta y cobro",
+    "Facturación electrónica",
+    "Reportes operativos",
+    "App móvil y acceso web"
+  ],
+  description:
+    "Software para autolavados y car wash con recepción rápida, paquetes de lavado, punto de venta, facturación, reportes y app móvil para controlar la operación desde una sola plataforma."
+};
+---
+
+<MainLayout
+  title="Software para Autolavados | Taller Alpha"
+  description="Software para autolavados y car wash con recepción rápida, paquetes de lavado, punto de venta, facturación, reportes y app móvil para controlar la operación desde una sola plataforma."
+  keywords="software para autolavados, sistema para autolavado, software para car wash, punto de venta para autolavado, facturación para autolavados, taller alpha autolavado"
+  canonical="/auto-lavado/"
+  ogImage={heroBg.src}
+  ogImageAlt="Software para autolavados con Taller Alpha"
+  breadcrumbs={autolavadoBreadcrumbs}
+  structuredData={autolavadoPageSchema}
+>
+  <Hero />
+  <FlujoOperativoSection />
+  <PersonalizaFlujoSection />
+  <PuntoVentaSection />
+  <RecepcionVehicularSection />
+  <FacturacionSection />
+  <ReportesSection />
+  <DescargaAppSection />
+</MainLayout>

@@ -1,0 +1,42 @@
+---
+import InventarioSection from "@components/sections/Inventario.astro";
+import inventarioMovilImg from "@images/Inventario/Inventario-TA-scaled.webp";
+import inventarioGeneralImg from "@images/Inventario/TallerAlpha-Inventario-scaled.webp";
+import tomaFisicaImg from "@images/Inventario/TallerAlpha-Inventario-Tomafisica.webp";
+
+const slides = [
+  {
+    image: inventarioMovilImg,
+    alt: "Consulta móvil de inventario para tienda en línea de talleres",
+    badge: "Consulta inmediata",
+    eyebrow: "Stock digital",
+    titleHtml: 'Revisa existencias con <span class="inv-highlight">más rapidez</span>',
+    text:
+      "Consulta disponibilidad de repuestos y productos para responder mejor a pedidos web y evitar prometer artículos sin stock."
+  },
+  {
+    image: inventarioGeneralImg,
+    alt: "Inventario conectado con tienda en línea para talleres",
+    badge: "Inventario conectado",
+    eyebrow: "Operación sincronizada",
+    titleHtml: 'Sincroniza tienda y bodega con <span class="inv-highlight">menos errores manuales</span>',
+    text:
+      "Mantén precios, existencias y productos alineados entre inventario y catálogo online para vender con mayor control."
+  },
+  {
+    image: tomaFisicaImg,
+    alt: "Toma física de inventario para tienda en línea de repuestos y servicios",
+    badge: "Conteo y ajuste",
+    eyebrow: "Bodega más precisa",
+    titleHtml: 'Actualiza stock con <span class="inv-highlight">más precisión</span>',
+    text:
+      "Haz conteos y ajustes de inventario para sostener una tienda en línea confiable y evitar diferencias entre lo publicado y lo disponible."
+  }
+] as const;
+---
+
+<InventarioSection
+  titlePrefix="Software de"
+  titleAccent="Inventario para Tienda en Línea"
+  slides={slides}
+/>

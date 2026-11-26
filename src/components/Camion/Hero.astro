@@ -1,0 +1,652 @@
+---
+import { Picture } from "astro:assets";
+import aiImg from "@images/Entradas/Camion/AsistenteIA.png";
+import kanbanImg from "@images/Entradas/Camion/TableroTrabajo-Cam.png";
+import inventarioImg from "@images/Entradas/Camion/Inventario-tablet-Cam.png";
+import pruebasImg from "@images/Entradas/Camion/Prueba-Campo-Cam.png";
+import notificacionesImg from "@images/Entradas/Camion/NotificacionesTA-Cam.png";
+import facturacionImg from "@images/Entradas/Camion/FactElec-TallerCam.png";
+import { getLocale } from "@i18n/index";
+import { getSolutionHeroCopy, localizeSolutionProps } from "@i18n/solutionPage";
+
+const sourceSlides = [
+  {
+    image: aiImg,
+    alt: "Asistente de inteligencia artificial para software de taller de camiones",
+    badge: "Módulo de IA",
+    titleHtml: '¿Tiempos muertos al inspeccionar <span class="text-highlight">equipo pesado</span>?',
+    textHtml:
+      'Dicta las fallas del tractocamión y automatiza reportes técnicos precisos con <span class="text-highlight">inteligencia artificial para talleres de camiones</span>, reduciendo el tiempo en bahía.',
+    position: "object-center"
+  },
+  {
+    image: kanbanImg,
+    alt: "Tablero Kanban para controlar reparaciones en taller de camiones",
+    badge: "Tablero Kanban",
+    titleHtml: '¿Descontrol en la asignación de <span class="text-highlight">fosos y rampas</span>?',
+    textHtml:
+      'Visualiza qué unidad ocupa cada espacio y coordina reparaciones diésel, mantenimientos preventivos y trabajos de flota con un <span class="text-highlight">tablero operativo para taller de camiones</span>.',
+    position: "object-center"
+  },
+  {
+    image: inventarioImg,
+    alt: "Inventario en tablet para repuestos de camiones y equipo pesado",
+    badge: "Gestión en Sitio",
+    titleHtml: '¿Repuestos diésel <span class="text-highlight">extraviados o sin stock</span>?',
+    textHtml:
+      'Consulta filtros, piezas y existencias de alto tonelaje desde una tablet al lado del chasis, evitando desplazamientos a bodega y atrasos en la reparación.',
+    position: "object-center"
+  },
+  {
+    image: pruebasImg,
+    alt: "Pruebas de ruta y diagnóstico para camiones de carga",
+    badge: "Pruebas Dinámicas",
+    titleHtml: '¿Fallas de motor que solo ocurren <span class="text-highlight">con carga</span>?',
+    textHtml:
+      'Documenta parámetros, evidencias y resultados durante pruebas en carretera para respaldar diagnósticos críticos de camiones, cabezales y flotas frente al cliente.',
+    position: "object-center"
+  },
+  {
+    image: notificacionesImg,
+    alt: "Alertas automáticas y reportes para administradores de flotas",
+    badge: "Alertas Corporativas",
+    titleHtml: '¿Empresas de transporte <span class="text-highlight">exigiendo estatus</span>?',
+    textHtml:
+      'Mantén informados a administradores de flotas con notificaciones automáticas por WhatsApp sobre avances, aprobaciones y entrega de sus vehículos pesados.',
+    position: "object-center"
+  },
+  {
+    image: facturacionImg,
+    alt: "Facturación electrónica para órdenes corporativas de taller de camiones",
+    badge: "Facturación de Flotas",
+    titleHtml: '¿Retrasos para liquidar <span class="text-highlight">órdenes corporativas</span>?',
+    textHtml:
+      'Consolida reparaciones de una o varias unidades en facturación electrónica para empresas de transporte, agilizando cobros y reduciendo errores manuales.',
+    position: "object-center"
+  }
+];
+
+const locale = getLocale(Astro.currentLocale);
+const heroCopy = getSolutionHeroCopy(locale, Astro.url.pathname);
+const slides = localizeSolutionProps(locale, Astro.url.pathname, "flow", { slides: sourceSlides }).slides;
+
+const sliderItems = [0, 1, 2].flatMap((group) =>
+  slides.map((slide, index) => ({
+    ...slide,
+    id: group === 1 ? `camion-hero-slide-${index + 1}` : undefined,
+    index,
+    group,
+    clone: group !== 1,
+    priority: group === 1 && index === 0
+  }))
+);
+---
+
+<section
+  id="software-taller-camiones"
+  class="hero-section ta-surface-white ta-surface-light relative isolate flex w-full flex-col overflow-hidden pt-10 text-white sm:pt-12 lg:pt-10"
+  aria-label={heroCopy?.eyebrow ?? "Software para Taller de Camiones"}
+>
+  <div class="hero-bg-base ta-surface-white absolute inset-0 -z-10"></div>
+  <div class="hero-bg-glow absolute bottom-24 right-0 -z-10 h-80 w-80 translate-x-1/3 rounded-full blur-3xl md:bottom-28 md:h-[28rem] md:w-[28rem]"></div>
+  <div class="hero-bg-top absolute inset-x-0 top-0 -z-10 h-24"></div>
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <h1
+        class="reveal-item max-w-5xl text-3xl font-extrabold leading-tight tracking-normal text-white drop-shadow-xl sm:text-4xl md:text-[2.6rem] lg:text-[3rem]"
+        style="animation-delay: 0.1s;"
+      >
+        {heroCopy?.titlePrefix ?? "Software para"} <span class="ta-title-accent">{heroCopy?.titleAccent ?? "Taller de Camiones"}</span>
+      </h1>
+    </div>
+  </div>
+
+  <div
+    class="reveal-item relative z-10 mt-9 w-full pb-10 sm:mt-12 sm:pb-12 lg:pb-14"
+    style="animation-delay: 0.2s;"
+    data-camion-hero-slider
+  >
+    <div class="overflow-hidden">
+      <ul
+        class="hero-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth px-[calc(50vw-min(42vw,34rem))] py-2 sm:gap-6 md:px-[calc(50vw-min(40vw,38rem))] lg:px-[calc(50vw-min(38vw,43rem))]"
+        aria-label={heroCopy ? `${heroCopy.titleAccent} product views` : "Vistas y módulos del software para talleres de camiones"}
+        style="visibility: hidden;"
+      >
+        {sliderItems.map((slide) => (
+          <li
+            id={slide.id}
+            data-slide-index={slide.index}
+            data-loop-group={slide.group}
+            aria-hidden={slide.clone ? "true" : undefined}
+            class:list={[
+              "hero-slide relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 sm:min-h-[33rem]",
+              slide.clone ? "hero-slide-clone" : "hero-slide-real"
+            ]}
+          >
+            <span class:list={["hero-feature-badge", slide.badge === "Módulo de IA" && "hero-feature-badge-ai"]}>
+              {slide.badge}
+            </span>
+
+            <Picture
+              src={slide.image}
+              alt={slide.alt}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              class:list={["h-full w-full object-cover pointer-events-none", slide.position]}
+              loading={slide.priority ? "eager" : "lazy"}
+              fetchpriority={slide.priority ? "high" : "auto"}
+              widths={[480, 640, 828, 1080, 1280, 1440]}
+              sizes="(min-width: 1024px) 76vw, 84vw"
+              quality={74}
+              decoding="async"
+            />
+
+            <div class="hero-slide-overlay pointer-events-none absolute inset-0"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-8 md:p-10">
+              <div class="max-w-3xl text-left">
+                <h2 class="text-xl font-bold leading-tight text-white sm:text-2xl" set:html={slide.titleHtml}></h2>
+                <p class="mt-3 max-w-xl text-sm leading-6 text-slate-200 sm:text-base" set:html={slide.textHtml}></p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center gap-4 px-4">
+      <ul
+        class="hero-slider-nav flex h-12 list-none items-center justify-center gap-3 rounded-full px-5"
+        aria-label="Navegación de imágenes del hero de camiones"
+      >
+        {slides.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={["hero-slider-dot", index === 0 && "is-active"]}
+              data-target-index={index}
+              aria-label={`Ver imagen ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+
+      <button
+        type="button"
+        class="hero-slider-toggle relative flex h-12 w-12 items-center justify-center rounded-full text-white/85 transition-colors hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-300"
+        aria-label="Pausar carrusel"
+        aria-pressed="true"
+      >
+        <svg class="hero-icon-play absolute h-full w-full opacity-0 transition-opacity duration-200" fill="currentColor" viewBox="0 0 56 56" aria-hidden="true">
+          <path d="m23.7555 36.6237c.4478 0 .8598-.1343 1.4241-.4568l10.9178-6.3322c.8598-.5016 1.3614-1.021 1.3614-1.8361 0-.8061-.5016-1.3255-1.3614-1.8271l-10.9178-6.3322c-.5643-.3314-.9762-.4657-1.4241-.4657-.9315 0-1.7555.7165-1.7555 1.9435v13.3629c0 1.227.824 1.9435 1.7555 1.9435z"></path>
+        </svg>
+        <svg class="hero-icon-pause absolute h-full w-full opacity-100 transition-opacity duration-200" fill="currentColor" viewBox="0 0 56 56" aria-hidden="true">
+          <path d="m21.7334 36.67h2.5342c1.1483 0 1.7324-.5796 1.7324-1.7193v-13.9015c0-1.12-.5841-1.6898-1.7324-1.7193h-2.5342c-1.1483 0-1.7324.5698-1.7324 1.7193v13.9015c-.0297 1.1396.5544 1.7193 1.7324 1.7193zm9.9992 0h2.5347c1.1485 0 1.7327-.5796 1.7327-1.7193v-13.9015c0-1.12-.5842-1.7193-1.7327-1.7193h-2.5347c-1.1485 0-1.7327.5698-1.7327 1.7193v13.9015c0 1.1396.5545 1.7193 1.7327 1.7193z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initializeCamionHeroSlider() {
+    const root = document.querySelector("[data-camion-hero-slider]");
+    if (!root) return;
+
+    const globalState = globalThis as typeof globalThis & { __camionHeroSliderCleanups?: WeakMap<Element, () => void> };
+    const cleanups = globalState.__camionHeroSliderCleanups ??= new WeakMap();
+    if (cleanups.get(root)) return;
+
+    const heroSection = document.getElementById("software-taller-camiones");
+    const trackElement = root.querySelector<HTMLElement>(".hero-slider-track");
+    const allSlides = Array.from(root.querySelectorAll(".hero-slide")) as HTMLElement[];
+    const slides = Array.from(root.querySelectorAll(".hero-slide-real")) as HTMLElement[];
+    const dots = Array.from(root.querySelectorAll(".hero-slider-dot")) as HTMLElement[];
+    const btnToggleElement = root.querySelector<HTMLElement>(".hero-slider-toggle");
+    const iconPlayElement = root.querySelector<HTMLElement>(".hero-icon-play");
+    const iconPauseElement = root.querySelector<HTMLElement>(".hero-icon-pause");
+
+    if (!trackElement || allSlides.length === 0 || slides.length === 0 || !btnToggleElement || !iconPlayElement || !iconPauseElement) return;
+
+    const track = trackElement;
+    const btnToggle = btnToggleElement;
+    const iconPlay = iconPlayElement;
+    const iconPause = iconPauseElement;
+    const middleStart = slides.length;
+    let currentIndex = 0;
+    let currentPosition = middleStart;
+    let autoPlayTimer: number | undefined;
+    let resumeTimer: number | undefined;
+    let loopResetTimer: number | undefined;
+    let loopResetFrame = 0;
+    let initTimer: number | undefined;
+    let jumping = false;
+    let isVisible = false;
+    let userInteracting = false;
+    let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    function scrollToSlide(target: HTMLElement | undefined, behavior: ScrollBehavior = "smooth") {
+      if (!target) return;
+      const left = target.offsetLeft - track.clientWidth / 2 + target.clientWidth / 2;
+      track.scrollTo({ left, behavior });
+    }
+
+    function updateNavigation() {
+      dots.forEach((dot, index) => {
+        const active = index === currentIndex;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-current", active ? "true" : "false");
+      });
+    }
+
+    function updateToggle() {
+      iconPlay.classList.toggle("opacity-100", !playing);
+      iconPlay.classList.toggle("opacity-0", playing);
+      iconPause.classList.toggle("opacity-100", playing);
+      iconPause.classList.toggle("opacity-0", !playing);
+      btnToggle.setAttribute("aria-label", playing ? "Pausar carrusel" : "Reproducir carrusel");
+      btnToggle.setAttribute("aria-pressed", playing ? "true" : "false");
+    }
+
+    function stopTimers() {
+      clearInterval(autoPlayTimer);
+      clearTimeout(resumeTimer);
+      clearTimeout(loopResetTimer);
+      cancelAnimationFrame(loopResetFrame);
+      clearTimeout(initTimer);
+    }
+
+    function resetToMiddlePosition(slideIndex: number) {
+      const realElement = slides[slideIndex];
+      if (!realElement) return;
+
+      jumping = true;
+      track.style.scrollBehavior = "auto";
+      track.style.scrollSnapType = "none";
+      currentIndex = slideIndex;
+      currentPosition = middleStart + slideIndex;
+      updateNavigation();
+      scrollToSlide(realElement, "auto");
+
+      requestAnimationFrame(() => {
+        track.style.scrollBehavior = "smooth";
+        track.style.scrollSnapType = "x mandatory";
+        requestAnimationFrame(() => {
+          jumping = false;
+        });
+      });
+    }
+
+    function normalizeWhenSettled(position: number) {
+      const cloneElement = allSlides[position];
+      if (!cloneElement) return;
+
+      const slideIndex = Number(cloneElement.dataset.slideIndex) || 0;
+      let previousLeft = track.scrollLeft;
+      let stableFrames = 0;
+      let checkedFrames = 0;
+
+      function checkPosition(): void {
+        if (jumping) return;
+
+        checkedFrames += 1;
+        if (Math.abs(track.scrollLeft - previousLeft) < 0.35) {
+          stableFrames += 1;
+        } else {
+          stableFrames = 0;
+        }
+        previousLeft = track.scrollLeft;
+
+        if (stableFrames >= 8 || checkedFrames >= 45) {
+          resetToMiddlePosition(slideIndex);
+          return;
+        }
+
+        loopResetFrame = window.requestAnimationFrame(checkPosition);
+      }
+
+      window.cancelAnimationFrame(loopResetFrame);
+      loopResetFrame = window.requestAnimationFrame(checkPosition);
+    }
+
+    function nextSlide() {
+      if (jumping) return;
+      if (currentPosition < middleStart || currentPosition >= middleStart + slides.length) {
+        resetToMiddlePosition(currentIndex);
+        window.requestAnimationFrame(() => {
+          scrollToSlide(allSlides[middleStart + currentIndex + 1] || allSlides[middleStart]);
+        });
+        return;
+      }
+      scrollToSlide(allSlides[currentPosition + 1] || allSlides[middleStart]);
+    }
+
+    function playSlider() {
+      clearInterval(autoPlayTimer);
+      if (playing && isVisible) autoPlayTimer = window.setInterval(nextSlide, 4500);
+    }
+
+    function handleInteraction() {
+      userInteracting = true;
+      clearInterval(autoPlayTimer);
+      clearTimeout(resumeTimer);
+      clearTimeout(loopResetTimer);
+      cancelAnimationFrame(loopResetFrame);
+      if (playing && isVisible) {
+        resumeTimer = window.setTimeout(() => {
+          userInteracting = false;
+          playSlider();
+        }, 3000);
+      }
+    }
+
+    track.style.scrollBehavior = "auto";
+    track.style.scrollSnapType = "none";
+    scrollToSlide(slides[0], "auto");
+    track.style.visibility = "visible";
+
+    initTimer = window.setTimeout(() => {
+      track.style.scrollBehavior = "smooth";
+      track.style.scrollSnapType = "x mandatory";
+    }, 150);
+
+    btnToggle.addEventListener("click", () => {
+      playing = !playing;
+      updateToggle();
+      if (playing) {
+        playSlider();
+      } else {
+        clearInterval(autoPlayTimer);
+        clearTimeout(resumeTimer);
+        clearTimeout(loopResetTimer);
+        cancelAnimationFrame(loopResetFrame);
+      }
+    }, { signal });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        if (jumping) return;
+        handleInteraction();
+        currentIndex = index;
+        currentPosition = middleStart + index;
+        updateNavigation();
+        scrollToSlide(slides[index]);
+      }, { signal });
+    });
+
+    track.addEventListener("scroll", () => {
+      if (jumping || track.style.scrollBehavior === "auto") return;
+      if (userInteracting) handleInteraction();
+
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let closestPosition = currentPosition;
+      let minPositionDistance = Infinity;
+
+      allSlides.forEach((slide, position) => {
+        const slideCenter = slide.offsetLeft + slide.clientWidth / 2;
+        const distance = Math.abs(center - slideCenter);
+        if (distance < minPositionDistance) {
+          minPositionDistance = distance;
+          closestPosition = position;
+        }
+      });
+
+      currentPosition = closestPosition;
+      const closestIndex = Number(allSlides[currentPosition]?.dataset.slideIndex) || 0;
+      if (currentIndex !== closestIndex) {
+        currentIndex = closestIndex;
+        updateNavigation();
+      }
+
+      const group = allSlides[currentPosition]?.dataset.loopGroup;
+      if (group && group !== "1") {
+        clearTimeout(loopResetTimer);
+        cancelAnimationFrame(loopResetFrame);
+        loopResetTimer = window.setTimeout(() => normalizeWhenSettled(currentPosition), 80);
+      }
+    }, { passive: true, signal });
+
+    const visibilityObserver = new IntersectionObserver((entries) => {
+      isVisible = entries[0].isIntersecting;
+      if (isVisible) {
+        playSlider();
+      } else {
+        clearInterval(autoPlayTimer);
+        clearTimeout(resumeTimer);
+        clearTimeout(loopResetTimer);
+        cancelAnimationFrame(loopResetFrame);
+        userInteracting = false;
+      }
+    }, { threshold: 0.2 });
+
+    visibilityObserver.observe(heroSection || root);
+
+    function handleVisibilityChange() {
+      if (document.hidden) {
+        clearInterval(autoPlayTimer);
+        clearTimeout(resumeTimer);
+        clearTimeout(loopResetTimer);
+        cancelAnimationFrame(loopResetFrame);
+        userInteracting = false;
+      } else {
+        playSlider();
+      }
+    }
+
+    document.addEventListener("visibilitychange", handleVisibilityChange, { signal });
+    track.addEventListener("pointerdown", handleInteraction, { passive: true, signal });
+    track.addEventListener("touchstart", handleInteraction, { passive: true, signal });
+    track.addEventListener("wheel", handleInteraction, { passive: true, signal });
+
+    cleanups.set(root, () => {
+      stopTimers();
+      visibilityObserver.disconnect();
+      controller.abort();
+      cleanups.delete(root);
+    });
+
+    updateNavigation();
+    updateToggle();
+  }
+
+  document.addEventListener("astro:before-swap", () => {
+    const globalState = globalThis as typeof globalThis & { __camionHeroSliderCleanups?: WeakMap<Element, () => void> };
+    const cleanups = globalState.__camionHeroSliderCleanups;
+    if (!cleanups) return;
+    document.querySelectorAll("[data-camion-hero-slider]").forEach((root) => {
+      cleanups.get(root)?.();
+    });
+  });
+
+  document.addEventListener("astro:page-load", initializeCamionHeroSlider);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeCamionHeroSlider, { once: true });
+  } else {
+    initializeCamionHeroSlider();
+  }
+</script>
+
+<style>
+  .hero-bg-glow {
+    background: rgba(56, 189, 248, 0.18);
+  }
+
+  .hero-bg-top {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.76), transparent);
+  }
+
+  .hero-section > .container h1 { color: #000000; }
+
+  .hero-slide {
+    background: #000000;
+  }
+
+  .hero-slide-overlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 44%, transparent 100%);
+  }
+
+  .hero-title-accent {
+    background-image: linear-gradient(90deg, #38bdf8 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+
+  .hero-slider-nav,
+  .hero-slider-toggle {
+    background: #2c2c2e;
+  }
+
+  .hero-feature-badge {
+    position: absolute;
+    display: inline-flex;
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #000000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .hero-feature-badge::before {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    z-index: -2;
+    background: conic-gradient(transparent 70%, #38bdf8 90%, #60a5fa 100%);
+    animation: rotateHeroBadge 3s linear infinite;
+  }
+
+  .hero-feature-badge-ai::before {
+    background: conic-gradient(transparent 50%, #00a2ff 75%, #8a2be2 90%, #ff4500 100%);
+  }
+
+  .hero-feature-badge::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  :global(.text-highlight) {
+    background: linear-gradient(135deg, #60a5fa 0%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hero-slider-track {
+    scroll-snap-type: x mandatory;
+  }
+
+  .hero-slider-dot {
+    width: 6px;
+    height: 6px;
+    border: 0;
+    border-radius: 9999px;
+    background: #86868b;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .hero-slider-dot.is-active {
+    width: 24px;
+    border-radius: 4px;
+    background: #ffffff;
+  }
+
+  @keyframes rotateHeroBadge {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .reveal-item {
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  @media (min-width: 1024px) {
+  }
+
+  @keyframes ow-p1 {
+    from {
+      transform: translate(0, 0);
+    }
+
+    to {
+      transform: translate(-200px, -200px);
+    }
+  }
+
+  @keyframes ow-p2 {
+    from {
+      transform: translate(0, 0);
+    }
+
+    to {
+      transform: translate(200px, 200px);
+    }
+  }
+
+  @keyframes ow-p3 {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-300px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-item {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .hero-slider-track {
+      scroll-behavior: auto;
+    }
+  }
+</style>

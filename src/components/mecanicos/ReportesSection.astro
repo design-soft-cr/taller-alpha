@@ -1,0 +1,44 @@
+---
+import ReportesSection from "@components/sections/Reportes.astro";
+import reporteMecanicosImg from "@images/Reportes/Reportes-Mecanicos-TallerAlpha-Banner.webp";
+import reporteDetalladoImg from "@images/Reportes/Reporte-Mecanico-Detallado-BG-TA.webp";
+import reporteVehiculoImg from "@images/Reportes/Reporte-Vehiculo-TallerAlpha.webp";
+
+const slides = [
+  {
+    image: reporteMecanicosImg,
+    alt: "Reportes de productividad para talleres mecánicos",
+    badge: "Rendimiento técnico",
+    eyebrow: "Mecánicos y horas",
+    titleHtml: 'Mide productividad por <span class="rep-highlight">mecánico y orden</span>',
+    text:
+      "Consulta horas trabajadas, órdenes atendidas y aporte económico para saber qué impulsa la rentabilidad del taller mecánico."
+  },
+  {
+    image: reporteDetalladoImg,
+    alt: "Reporte detallado de repuestos y tiempos en taller mecánico",
+    badge: "Detalle operativo",
+    eyebrow: "Trabajo ejecutado",
+    titleHtml: 'Analiza servicios con <span class="rep-highlight">más detalle técnico</span>',
+    text:
+      "Revisa qué se hizo, cuánto tomó y qué repuestos se usaron para controlar mejor la ejecución de reparaciones y mantenimientos."
+  },
+  {
+    image: reporteVehiculoImg,
+    alt: "Reporte por vehículo para clientes de talleres mecánicos",
+    badge: "Respaldo al cliente",
+    eyebrow: "PDF profesional",
+    titleHtml: 'Entrega evidencia por vehículo <span class="rep-highlight">más clara</span>',
+    text:
+      "Genera PDF con servicios y repuestos instalados para respaldar el cobro y explicar mejor el trabajo realizado al cliente."
+  }
+] as const;
+---
+
+<ReportesSection
+    surfaceClass="ta-surface-gray-deep"
+    titlePrefix="Reportes"
+    titleAccent="del taller"
+    description="Consulta órdenes, tiempos y productividad por técnico, y documenta los servicios realizados en tu taller mecánico."
+    slides={slides}
+/>

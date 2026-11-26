@@ -1,0 +1,228 @@
+---
+import "intl-tel-input/styles";
+
+interface Props {
+  id?: string;
+  name?: string;
+  required?: boolean;
+  placeholder?: string;
+  autocomplete?: string;
+  dataPhoneInput?: string;
+  theme?: "default" | "light";
+}
+
+const {
+  id = "phone",
+  name = "phone",
+  required = false,
+  placeholder = "88888888",
+  autocomplete = "tel",
+  dataPhoneInput,
+  theme = "default"
+} = Astro.props;
+---
+
+<div class="relative w-full" data-phone-theme={theme}>
+  <input
+    id={id}
+    name={name}
+    type="tel"
+    required={required}
+    autocomplete={autocomplete}
+    inputmode="tel"
+    data-phone-code
+    data-phone-input={dataPhoneInput}
+    data-lpignore="true"
+    placeholder={placeholder}
+    class:list={[
+      "h-12 w-full rounded-xl px-4 py-3 text-sm text-white outline-none transition",
+      theme === "light"
+        ? "border border-sky-200/14 bg-white/8 placeholder:text-slate-400 focus:border-sky-300 focus:ring-1 focus:ring-sky-300"
+        : "border border-slate-700 bg-slate-950 placeholder:text-slate-600 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+    ]}
+  />
+</div>
+
+<script>
+  import intlTelInput from "intl-tel-input";
+
+  const initPhoneInputCode = () => {
+    document.querySelectorAll<HTMLInputElement>("[data-phone-code]").forEach((input) => {
+      if (input.dataset.phoneCodeBound === "true") return;
+      input.dataset.phoneCodeBound = "true";
+
+      const useFullscreenSelector =
+        typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches;
+
+      const instance = intlTelInput(input, {
+        initialCountry: "cr",
+        separateDialCode: true,
+        customPlaceholder: () => "",
+        formatOnDisplay: true,
+        countrySelectorMode: useFullscreenSelector ? "FULLSCREEN" : "AUTO",
+        loadUtils: () => import("intl-tel-input/utils")
+      });
+
+      (input as HTMLInputElement & { _iti?: ReturnType<typeof intlTelInput> })._iti = instance;
+    });
+  };
+
+  document.addEventListener("astro:page-load", initPhoneInputCode);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPhoneInputCode, { once: true });
+  } else {
+    initPhoneInputCode();
+  }
+</script>
+
+<style is:global>
+  .iti {
+    width: 100%;
+  }
+
+  [data-phone-theme="default"] .iti__country-container,
+  [data-phone-theme="default"] .iti__selected-country,
+  [data-phone-theme="default"] .iti__selected-country-primary,
+  [data-phone-theme="light"] .iti__country-container,
+  [data-phone-theme="light"] .iti__selected-country,
+  [data-phone-theme="light"] .iti__selected-country-primary {
+    border-radius: 0.75rem 0 0 0.75rem !important;
+  }
+
+  [data-phone-theme="default"] .iti__country-container,
+  [data-phone-theme="default"] .iti__selected-country,
+  [data-phone-theme="default"] .iti__selected-country-primary {
+    background-color: #020617 !important;
+  }
+
+  [data-phone-theme="light"] .iti__country-container,
+  [data-phone-theme="light"] .iti__selected-country,
+  [data-phone-theme="light"] .iti__selected-country-primary {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  [data-phone-theme="default"] .iti--separate-dial-code .iti__selected-country {
+    border-right: 1px solid #334155 !important;
+  }
+
+  [data-phone-theme="light"] .iti--separate-dial-code .iti__selected-country {
+    border-right: 1px solid rgba(186, 230, 253, 0.14) !important;
+  }
+
+  [data-phone-theme="default"] .iti__selected-dial-code,
+  [data-phone-theme="default"] .iti__country-name,
+  [data-phone-theme="light"] .iti__selected-dial-code,
+  [data-phone-theme="light"] .iti__country-name {
+    color: #e2e8f0 !important;
+    font-size: 0.86rem !important;
+  }
+
+  [data-phone-theme="default"] .iti__dial-code,
+  [data-phone-theme="default"] .iti__arrow {
+    color: #94a3b8 !important;
+    border-top-color: #94a3b8 !important;
+  }
+
+  [data-phone-theme="light"] .iti__dial-code,
+  [data-phone-theme="light"] .iti__arrow {
+    color: #cbd5e1 !important;
+    border-top-color: #cbd5e1 !important;
+  }
+
+  [data-phone-theme="default"] .iti__dropdown-content,
+  [data-phone-theme="default"] .iti__country-list {
+    border-color: rgba(51, 65, 85, 0.9) !important;
+    background-color: #020617 !important;
+    color: #f8fafc !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  [data-phone-theme="light"] .iti__dropdown-content,
+  [data-phone-theme="light"] .iti__country-list {
+    border-color: rgba(186, 230, 253, 0.18) !important;
+    background-color: #0f234f !important;
+    color: #f8fafc !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28) !important;
+  }
+
+  [data-phone-theme="default"] .iti__country:hover,
+  [data-phone-theme="default"] .iti__country.iti__highlight,
+  [data-phone-theme="light"] .iti__country:hover,
+  [data-phone-theme="light"] .iti__country.iti__highlight {
+    background-color: rgba(14, 165, 233, 0.14) !important;
+  }
+
+  [data-phone-theme="default"] .iti__search-input,
+  [data-phone-theme="default"] .iti__tel-input {
+    border-color: #334155 !important;
+    background-color: #020617 !important;
+    color: #ffffff !important;
+    font-size: 0.9rem !important;
+  }
+
+  [data-phone-theme="light"] .iti__search-input,
+  [data-phone-theme="light"] .iti__tel-input {
+    border-color: rgba(186, 230, 253, 0.14) !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+    font-size: 0.9rem !important;
+  }
+
+  [data-phone-theme="default"] .iti__search-input:focus,
+  [data-phone-theme="default"] .iti__tel-input:focus {
+    border-color: #22d3ee !important;
+    box-shadow: 0 0 0 1px #22d3ee !important;
+    outline: none !important;
+  }
+
+  [data-phone-theme="light"] .iti__search-input:focus,
+  [data-phone-theme="light"] .iti__tel-input:focus {
+    border-color: #7dd3fc !important;
+    box-shadow: 0 0 0 1px #7dd3fc !important;
+    outline: none !important;
+  }
+
+  [data-phone-theme="default"] .iti__tel-input.field-error,
+  [data-phone-theme="default"] .iti__tel-input.is-invalid,
+  [data-phone-theme="light"] .iti__tel-input.field-error,
+  [data-phone-theme="light"] .iti__tel-input.is-invalid {
+    border-color: rgba(248, 113, 113, 0.9) !important;
+    background-color: rgba(127, 29, 29, 0.24) !important;
+    box-shadow:
+      0 0 0 1px rgba(248, 113, 113, 0.95),
+      0 0 0 4px rgba(248, 113, 113, 0.16) !important;
+  }
+
+  [data-phone-theme="default"] .iti__tel-input:-webkit-autofill,
+  [data-phone-theme="default"] .iti__tel-input:-webkit-autofill:hover,
+  [data-phone-theme="default"] .iti__tel-input:-webkit-autofill:focus,
+  [data-phone-theme="light"] .iti__tel-input:-webkit-autofill,
+  [data-phone-theme="light"] .iti__tel-input:-webkit-autofill:hover,
+  [data-phone-theme="light"] .iti__tel-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff !important;
+    box-shadow: 0 0 0 1000px #020617 inset !important;
+    transition: background-color 9999s ease-in-out 0s !important;
+  }
+
+  @media (max-width: 767px) {
+    .iti--fullscreen-popup.iti--detached-country-selector {
+      top: calc(4.5rem + env(safe-area-inset-top, 0px)) !important;
+      bottom: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      padding: 0.75rem !important;
+    }
+
+    .iti--fullscreen-popup .iti__country-selector {
+      max-height: calc(100dvh - 4.5rem - env(safe-area-inset-top, 0px) - 1.5rem) !important;
+      overflow: hidden !important;
+      border-radius: 1rem !important;
+    }
+
+    .iti--fullscreen-popup .iti__country-list {
+      max-height: none !important;
+    }
+  }
+</style>

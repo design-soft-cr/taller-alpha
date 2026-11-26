@@ -1,0 +1,70 @@
+---
+import DescargaAppSection from "@components/concesionarios/DescargaAppSection.astro";
+import FacturacionSection from "@components/concesionarios/FacturacionSection.astro";
+import FlujoOperativoSection from "@components/concesionarios/FlujoOperativoSection.astro";
+import Hero from "@components/concesionarios/Hero.astro";
+import InventarioSection from "@components/concesionarios/InventarioSection.astro";
+import PersonalizaFlujoSection from "@components/concesionarios/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/concesionarios/PuntoVentaSection.astro";
+import ReportesSection from "@components/concesionarios/ReportesSection.astro";
+import RRHHSection from "@components/concesionarios/RRHHSection.astro";
+import TiendaLineaSection from "@components/concesionarios/TiendaLineaSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Concesionario/Concesionarios-TA-scaled.webp";
+
+const concesionariosBreadcrumbs = [
+  { name: "Inicio", item: "/" },
+  { name: "Concesionarios", item: "/concesionarios/" }
+];
+
+const concesionariosPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Software para Concesionarios | Taller Alpha",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Software para concesionarios de autos",
+  operatingSystem: "Web",
+  url: "https://talleralpha.com/concesionarios/",
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: "https://talleralpha.com/precios/"
+  },
+  featureList: [
+    "Inventario de vehículos",
+    "Punto de venta y facturación",
+    "Flujo operativo personalizable",
+    "Reportes comerciales",
+    "Recursos humanos",
+    "Tienda en línea y app móvil"
+  ],
+  description:
+    "Software para concesionarios de autos con ventas, inventario, facturación, reportes, tienda en línea, recursos humanos y operación comercial desde una sola plataforma."
+};
+---
+
+<MainLayout
+  title="Software para Concesionarios | Taller Alpha"
+  description="Software para concesionarios de autos con ventas, inventario, facturación, reportes, tienda en línea, recursos humanos y operación comercial desde una sola plataforma."
+  keywords="software para concesionarios, sistema para concesionarios de autos, inventario de vehículos, facturación para concesionarios, punto de venta para concesionarios, taller alpha concesionarios"
+  canonical="/concesionarios/"
+  ogImage={heroBg.src}
+  ogImageAlt="Software para concesionarios con Taller Alpha"
+  breadcrumbs={concesionariosBreadcrumbs}
+  structuredData={concesionariosPageSchema}
+>
+  <Hero />
+  <FlujoOperativoSection />
+  <PersonalizaFlujoSection />
+  <PuntoVentaSection />
+  <FacturacionSection />
+  <InventarioSection />
+  <ReportesSection />
+  <TiendaLineaSection />
+  <RRHHSection />
+  <DescargaAppSection />
+</MainLayout>

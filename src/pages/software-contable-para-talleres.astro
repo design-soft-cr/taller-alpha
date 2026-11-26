@@ -1,0 +1,89 @@
+---
+import DescargaAppSection from "@components/contabilidad/DescargaAppSection.astro";
+import FacturacionSection from "@components/contabilidad/FacturacionSection.astro";
+import Hero from "@components/contabilidad/Hero.astro";
+import InventarioSection from "@components/contabilidad/InventarioSection.astro";
+import PuntoVentaSection from "@components/contabilidad/PuntoVentaSection.astro";
+import AccountingReportsSection from "@components/contabilidad/AccountingReportsSection.astro";
+import NeedSection from "@components/contabilidad/NeedSection.astro";
+import AccountingEntriesSection from "@components/contabilidad/AccountingEntriesSection.astro";
+import FixedAssetsSection from "@components/contabilidad/FixedAssetsSection.astro";
+import ContabilidadSection from "@components/sections/Contabilidad.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Contabilidad/Dashboard-Contabilidad.png";
+import { getLocale, localeMetadata, translatePath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+import { getContabilidadCopy } from "@i18n/contabilidad";
+
+const locale = getLocale(Astro.currentLocale);
+const copy = getContabilidadCopy(locale);
+const pagePath = translatePath("/software-contable-para-talleres/", locale);
+
+const contabilidadBreadcrumbs = [
+  { name: getCommonCopy(locale).footer.links["/"], item: localeMetadata[locale].href },
+  { name: copy.seo.breadcrumb, item: pagePath }
+];
+
+const contabilidadPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: copy.seo.title,
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: copy.seo.schemaSubcategory,
+  operatingSystem: "Web",
+  url: `https://talleralpha.com${pagePath}`,
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: `https://talleralpha.com${translatePath("/precios/", locale)}`
+  },
+  featureList: [
+    copy.seo.features[0],
+    copy.seo.features[1],
+    copy.seo.features[2],
+    copy.seo.features[3],
+    copy.seo.features[4],
+    copy.seo.features[5]
+  ],
+  description:
+    copy.seo.description
+};
+---
+
+<MainLayout
+  title={copy.seo.title}
+  description={copy.seo.description}
+  keywords={copy.seo.keywords}
+  ogImage={heroBg.src}
+  ogImageAlt={copy.seo.ogImageAlt}
+  breadcrumbs={contabilidadBreadcrumbs}
+  structuredData={contabilidadPageSchema}
+>
+  <div class="contabilidad-page">
+    <Hero />
+    <NeedSection />
+    <AccountingEntriesSection />
+    <FixedAssetsSection />
+    <AccountingReportsSection />
+    <ContabilidadSection
+      excludeDashboard
+      titlePrefix={copy.cta.titlePrefix}
+      titleAccent={copy.cta.titleAccent}
+    />
+    <PuntoVentaSection />
+    <FacturacionSection />
+    <InventarioSection />
+    <DescargaAppSection />
+  </div>
+</MainLayout>
+
+<style is:global>
+  .contabilidad-page .section-acc-carousel { background: var(--ta-surface-accounting-workflow); }
+  .contabilidad-page .section-pos-carousel { background: var(--ta-surface-accounting-pos); }
+  .contabilidad-page .section-inv-carousel { background: var(--ta-surface-accounting-inventory); }
+  .contabilidad-page .section-download-app { background: var(--ta-surface-accounting-download); }
+</style>

@@ -1,0 +1,45 @@
+---
+import DashboardSection from "@components/sections/Dashboard.astro";
+import dashboardGeneralImg from "@images/Dashboard/Dashboard-TallerAlpha-scaled.webp";
+import dashboardMecanicosImg from "@images/Dashboard/DashboardMecanicos.png";
+import dashboardFinanzasImg from "@images/Dashboard/DashboardFinanzas.png";
+
+const slides = [
+  {
+    image: dashboardGeneralImg,
+    alt: "Dashboard general para talleres mecánicos",
+    badge: "Vista general",
+    eyebrow: "Operación mecánica",
+    titleHtml: 'Consulta tu taller desde <span class="dash-highlight">un solo panel</span>',
+    text:
+      "Supervisa órdenes, ingresos y estado general del negocio desde una vista pensada para reaccionar rápido en el taller mecánico."
+  },
+  {
+    image: dashboardMecanicosImg,
+    alt: "Dashboard de mecánicos y carga de trabajo",
+    badge: "Equipo técnico",
+    eyebrow: "Carga y avance",
+    titleHtml: 'Detecta cuellos de botella <span class="dash-highlight">por mecánico</span>',
+    text:
+      "Revisa avance, carga de trabajo y productividad del equipo para distribuir mejor los servicios mecánicos del día."
+  },
+  {
+    image: dashboardFinanzasImg,
+    alt: "Dashboard financiero para talleres mecánicos",
+    badge: "Finanzas",
+    eyebrow: "Cobros e ingresos",
+    titleHtml: 'Entiende ingresos y cobros con <span class="dash-highlight">más contexto</span>',
+    text:
+      "Consulta cuentas por cobrar, ventas y señales financieras para sostener la rentabilidad del taller mecánico."
+  }
+] as const;
+---
+
+<DashboardSection
+    surfaceClass="ta-surface-white"
+    surfaceTextClass="ta-surface-light"
+    titlePrefix="Tu taller en"
+    titleAccent="un panel"
+    description="Supervisa órdenes, productividad, finanzas y citas de tu taller mecánico desde una sola vista."
+    slides={slides}
+/>

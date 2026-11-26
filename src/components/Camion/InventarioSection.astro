@@ -1,0 +1,46 @@
+---
+import InventarioSection from "@components/sections/Inventario.astro";
+import inventarioWebImg from "@images/Entradas/Camion/Inventario-web-Cam.png";
+import inventarioTabletImg from "@images/Entradas/Camion/Inventario-tablet-CamTaller.png";
+import tomaFisicaImg from "@images/Entradas/Camion/TomaFisica-Cam.png";
+
+const slides = [
+  {
+    image: inventarioWebImg,
+    alt: "Software de inventario web para taller de camiones con repuestos diésel",
+    badge: "Control de almacén",
+    eyebrow: "Gestión administrativa",
+    titleHtml: 'Evita faltantes en <span class="inv-highlight">compras y repuestos diésel</span>',
+    text:
+      "Administra filtros, aceites, piezas de motor, suspensión, frenos y componentes de alto tonelaje desde un inventario centralizado para que cada reparación de camión avance sin interrupciones.",
+    position: "object-center"
+  },
+  {
+    image: inventarioTabletImg,
+    alt: "Inventario en tablet para repuestos de camiones dentro del taller",
+    badge: "Gestión en sitio",
+    eyebrow: "Movilidad en taller",
+    titleHtml: 'Consulta refacciones junto al <span class="inv-highlight">chasis del camión</span>',
+    text:
+      "Revisa disponibilidad de repuestos diésel desde una tablet en bahía, foso o rampa para reducir pausas, desplazamientos a bodega y retrasos del mecánico.",
+    position: "object-center"
+  },
+  {
+    image: tomaFisicaImg,
+    alt: "Toma física con escáner para inventario de taller de camiones",
+    badge: "Escáner de repuestos",
+    eyebrow: "Conteo y auditoría",
+    titleHtml: 'Haz toma física con <span class="inv-highlight">menos errores manuales</span>',
+    text:
+      "Escanea códigos de barras con el dispositivo móvil, actualiza existencias y audita repuestos pesados con mayor precisión para sostener compras, ventas y órdenes al día.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<InventarioSection
+  titlePrefix="Software de"
+  titleAccent="Inventario para Taller de Camiones"
+  surfaceClass="ta-surface-silver"
+  slides={slides}
+/>

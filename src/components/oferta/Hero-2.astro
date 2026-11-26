@@ -1,0 +1,361 @@
+---
+import { Image } from "astro:assets";
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+import defaultPromoImg from "@images/Banner-Oferta.webp";
+import offerLogo from "@images/TALLER-ALPHA-LOGO-OFERTA-DEMO.png";
+
+interface Props {
+  sectionId?: string;
+  promoImage?: ImageMetadata;
+  promoAlt?: string;
+  badgePrefix?: string;
+  titleHtml?: string;
+  subtitle?: string;
+  timerTitle?: string;
+  whatsappText?: string;
+  trustText?: string;
+  plansHref?: string;
+}
+
+const {
+  sectionId = "oferta-hero-legacy",
+  promoImage = defaultPromoImg,
+  promoAlt = "Oferta especial Taller Alpha",
+  badgePrefix = "Oferta especial",
+  titleHtml = 'Activa Taller Alpha con <span>precio especial</span>',
+  subtitle = "Digitaliza tu taller con recepción vehicular, flujo operativo, inventario, facturación, reportes, recursos humanos y app móvil conectados en una sola plataforma.",
+  timerTitle = "Tiempo restante para activar tu oferta:",
+  whatsappText = "Hola, vengo de la oferta de Taller Alpha y quiero agendar una demo gratis.",
+  trustText = "Oferta por tiempo limitado. Activación acompañada por el equipo de Taller Alpha.",
+  plansHref = "#oferta2026"
+} = Astro.props;
+
+const whatsappHref = `https://wa.me/50664387319?text=${encodeURIComponent(whatsappText)}`;
+---
+
+<section
+  id={sectionId}
+  class="legacy-offer-hero relative isolate overflow-hidden bg-black px-4 pb-14 pt-24 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-28"
+  data-legacy-offer-hero
+  aria-labelledby={`${sectionId}-title`}
+>
+  <div class="legacy-offer-grid absolute inset-0 -z-20" aria-hidden="true"></div>
+  <div class="legacy-offer-vignette absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="legacy-offer-glow legacy-offer-glow-left absolute -left-32 top-16 -z-10" aria-hidden="true"></div>
+  <div class="legacy-offer-glow legacy-offer-glow-right absolute -right-40 bottom-10 -z-10" aria-hidden="true"></div>
+
+  <div class="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(24rem,1.05fr)]">
+    <div class="legacy-offer-copy">
+      <div class="legacy-offer-badge">
+        <span class="legacy-offer-badge-dot"></span>
+        {badgePrefix}
+      </div>
+
+      <Image
+        src={offerLogo}
+        alt="Taller Alpha"
+        width={180}
+        loading="eager"
+        class="mt-6 h-auto w-40 sm:w-44"
+      />
+
+      <h1 id={`${sectionId}-title`} class="mt-7 text-4xl font-black leading-[0.95] tracking-normal text-white sm:text-5xl lg:text-6xl" set:html={titleHtml}></h1>
+
+      <p class="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
+        {subtitle}
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={plansHref} class="legacy-offer-primary">
+          Ver planes con oferta
+        </a>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer nofollow" class="legacy-offer-whatsapp">
+          <span class="legacy-offer-whatsapp-icon" set:html={whatsappIcon}></span>
+          Agendar demo
+        </a>
+      </div>
+
+      <p class="mt-5 max-w-xl text-sm font-semibold leading-6 text-slate-400">
+        {trustText}
+      </p>
+    </div>
+
+    <div class="legacy-offer-panel">
+      <div class="legacy-offer-panel-media">
+        <Image
+          src={promoImage}
+          alt={promoAlt}
+          widths={[640, 828, 1080, 1280]}
+          sizes="(min-width: 1024px) 48vw, 92vw"
+          quality={76}
+          loading="eager"
+          class="h-full w-full object-cover"
+        />
+        <div class="legacy-offer-panel-shade"></div>
+      </div>
+
+      <div class="legacy-offer-timer">
+        <p class="legacy-offer-timer-title">{timerTitle}</p>
+        <div class="legacy-offer-time-grid" aria-label="Tiempo restante de la oferta">
+          <span><strong data-legacy-offer-days>00</strong><small>Días</small></span>
+          <span><strong data-legacy-offer-hours>00</strong><small>Horas</small></span>
+          <span><strong data-legacy-offer-minutes>00</strong><small>Min</small></span>
+          <span><strong data-legacy-offer-seconds>00</strong><small>Seg</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  type Cleanup = () => void;
+
+  const globalState = globalThis as typeof globalThis & {
+    __legacyOfferHeroCleanups?: WeakMap<Element, Cleanup>;
+  };
+
+  const cleanupMap = globalState.__legacyOfferHeroCleanups ??= new WeakMap();
+  const pad = (value: number) => String(value).padStart(2, "0");
+
+  const initLegacyOfferHero = () => {
+    document.querySelectorAll<HTMLElement>("[data-legacy-offer-hero]").forEach((root) => {
+      if (cleanupMap.has(root)) return;
+
+      const daysEl = root.querySelector<HTMLElement>("[data-legacy-offer-days]");
+      const hoursEl = root.querySelector<HTMLElement>("[data-legacy-offer-hours]");
+      const minutesEl = root.querySelector<HTMLElement>("[data-legacy-offer-minutes]");
+      const secondsEl = root.querySelector<HTMLElement>("[data-legacy-offer-seconds]");
+
+      if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+      const update = () => {
+        const now = new Date();
+        const endDate = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+        const distance = Math.max(0, endDate.getTime() - now.getTime());
+
+        daysEl.textContent = pad(Math.floor(distance / (1000 * 60 * 60 * 24)));
+        hoursEl.textContent = pad(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+        minutesEl.textContent = pad(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)));
+        secondsEl.textContent = pad(Math.floor((distance % (1000 * 60)) / 1000));
+      };
+
+      update();
+      const intervalId = window.setInterval(update, 1000);
+
+      cleanupMap.set(root, () => {
+        window.clearInterval(intervalId);
+        cleanupMap.delete(root);
+      });
+    });
+  };
+
+  document.addEventListener("astro:before-swap", () => {
+    document.querySelectorAll("[data-legacy-offer-hero]").forEach((root) => {
+      cleanupMap.get(root)?.();
+    });
+  });
+
+  document.addEventListener("astro:page-load", initLegacyOfferHero);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initLegacyOfferHero, { once: true });
+  } else {
+    initLegacyOfferHero();
+  }
+</script>
+
+<style>
+  .legacy-offer-grid {
+    background:
+      linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 2.4rem 2.4rem;
+    opacity: 0.26;
+    mask-image: radial-gradient(circle at center, black 36%, transparent 82%);
+  }
+
+  .legacy-offer-vignette {
+    background:
+      radial-gradient(circle at 72% 26%, rgba(37, 99, 235, 0.28), transparent 34rem),
+      radial-gradient(circle at 10% 72%, rgba(14, 165, 233, 0.18), transparent 26rem),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.78));
+  }
+
+  .legacy-offer-glow {
+    height: 18rem;
+    width: 18rem;
+    border-radius: 9999px;
+    filter: blur(58px);
+    opacity: 0.24;
+  }
+
+  .legacy-offer-glow-left {
+    background: #2563eb;
+  }
+
+  .legacy-offer-glow-right {
+    background: #06b6d4;
+  }
+
+  .legacy-offer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border: 1px solid rgba(125, 211, 252, 0.25);
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.1);
+    padding: 0.55rem 0.9rem;
+    color: #bae6fd;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .legacy-offer-badge-dot {
+    height: 0.48rem;
+    width: 0.48rem;
+    border-radius: 999px;
+    background: #22c55e;
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.8);
+  }
+
+  .legacy-offer-copy :global(h1 span) {
+    background: linear-gradient(90deg, #60a5fa 0%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .legacy-offer-primary,
+  .legacy-offer-whatsapp {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 0.95rem;
+    padding: 0.85rem 1.25rem;
+    font-weight: 900;
+    transition:
+      transform 0.2s ease,
+      filter 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .legacy-offer-primary {
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    color: #ffffff;
+    box-shadow: 0 18px 36px rgba(37, 99, 235, 0.3);
+  }
+
+  .legacy-offer-whatsapp {
+    border: 1px solid rgba(74, 222, 128, 0.28);
+    background: rgba(34, 197, 94, 0.12);
+    color: #dcfce7;
+  }
+
+  .legacy-offer-primary:hover,
+  .legacy-offer-whatsapp:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+  }
+
+  .legacy-offer-whatsapp-icon {
+    display: inline-flex;
+    height: 1.1rem;
+    width: 1.1rem;
+    color: #22c55e;
+  }
+
+  .legacy-offer-panel {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(147, 197, 253, 0.18);
+    border-radius: 1.5rem;
+    background: rgba(2, 6, 23, 0.82);
+    box-shadow:
+      0 30px 90px rgba(0, 0, 0, 0.48),
+      0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  }
+
+  .legacy-offer-panel-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+
+  .legacy-offer-panel-media :global(img) {
+    transform: scale(1.01);
+  }
+
+  .legacy-offer-panel-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 42%, rgba(2, 6, 23, 0.78));
+  }
+
+  .legacy-offer-timer {
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 1rem;
+  }
+
+  .legacy-offer-timer-title {
+    margin: 0 0 0.85rem;
+    color: #cbd5e1;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .legacy-offer-time-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .legacy-offer-time-grid span {
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(125, 211, 252, 0.16);
+    border-radius: 0.9rem;
+    background: rgba(15, 23, 42, 0.82);
+    padding: 0.72rem 0.45rem;
+  }
+
+  .legacy-offer-time-grid strong {
+    color: #ffffff;
+    font-size: clamp(1.25rem, 3vw, 1.9rem);
+    font-weight: 950;
+    line-height: 1;
+  }
+
+  .legacy-offer-time-grid small {
+    margin-top: 0.28rem;
+    color: #94a3b8;
+    font-size: 0.66rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 767px) {
+    .legacy-offer-hero {
+      padding-top: 6rem;
+    }
+
+    .legacy-offer-time-grid {
+      gap: 0.45rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .legacy-offer-primary,
+    .legacy-offer-whatsapp {
+      transition: none;
+    }
+
+    .legacy-offer-primary:hover,
+    .legacy-offer-whatsapp:hover {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,147 @@
+---
+import DashboardSection from "@components/mecanicos/DashboardSection.astro";
+import DescargaAppSection from "@components/mecanicos/DescargaAppSection.astro";
+import FlujoOperativoSection from "@components/mecanicos/FlujoOperativoSection.astro";
+import Hero from "@components/mecanicos/Hero.astro";
+import ValueSection from "@components/mecanicos/ValueSection.astro";
+import InventarioSection from "@components/mecanicos/InventarioSection.astro";
+import PersonalizaFlujoSection from "@components/mecanicos/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/mecanicos/PuntoVentaSection.astro";
+import RecepcionVehicularSection from "@components/mecanicos/RecepcionVehicularSection.astro";
+import ReportesSection from "@components/mecanicos/ReportesSection.astro";
+import CommercialCta from "@components/mecanicos/CommercialCta.astro";
+import FaqSection from "@components/mecanicos/FaqSection.astro";
+import LatamSection from "@components/mecanicos/LatamSection.astro";
+import MarcasTA from "@components/mecanicos/MarcasTA.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Mecanicos/Diagnostico.png";
+
+const mecanicosBreadcrumbs = [
+  { name: "Inicio", item: "/" },
+  { name: "Software para Taller Mecánico", item: "/software-para-talleres-mecanicos/" }
+];
+
+const mecanicosPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://talleralpha.com/software-para-talleres-mecanicos/#software",
+  name: "Taller Alpha para talleres mecánicos",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Software para taller mecánico",
+  operatingSystem: "Web, iOS, Android",
+  url: "https://talleralpha.com/software-para-talleres-mecanicos/",
+  mainEntityOfPage: {
+    "@id": "https://talleralpha.com/software-para-talleres-mecanicos/#webpage"
+  },
+  keywords: [
+    "software para taller mecánico",
+    "programa para taller mecánico",
+    "sistema para talleres mecánicos",
+    "software para talleres mecánicos",
+    "sistema de gestión para talleres"
+  ],
+  provider: {
+    "@id": "https://talleralpha.com/#organization"
+  },
+  featureList: [
+    "Programa para taller mecánico con IA",
+    "Sistema para administrar taller mecánico",
+    "Diagnóstico y flujo de trabajo",
+    "Recepción vehicular digital",
+    "Órdenes de trabajo con evidencias",
+    "Punto de venta",
+    "Control de inventario",
+    "Reportes operativos",
+    "Dashboard y app móvil"
+  ],
+  description:
+    "Software para talleres mecánicos que conecta recepción, órdenes de trabajo, inventario, facturación y reportes en una plataforma."
+};
+
+const faqs = [
+  {
+    question: "¿Qué es un software para taller mecánico?",
+    answer: "Es una plataforma que conecta la recepción del vehículo, el diagnóstico, las órdenes de trabajo, los responsables, los repuestos, la facturación y el seguimiento. Así, la información permanece dentro del mismo proceso desde el ingreso hasta la entrega."
+  },
+  {
+    question: "¿Qué incluye Taller Alpha para talleres mecánicos?",
+    answer: "Taller Alpha reúne recepción vehicular, órdenes de trabajo, inventario de repuestos, facturación y reportes. El equipo puede seguir cada reparación y consultar la información del taller desde una plataforma conectada."
+  },
+  {
+    question: "¿Taller Alpha puede utilizarse en México, Chile, Argentina y Colombia?",
+    answer: "Sí. Taller Alpha es una plataforma web con aplicaciones para iOS y Android que se utiliza en distintos mercados de Latinoamérica. La operación del taller se configura según sus procesos, usuarios y permisos, mientras que las condiciones comerciales, de facturación y soporte se confirman para cada país durante la demostración."
+  },
+  {
+    question: "¿El software incluye órdenes de trabajo y recepción vehicular?",
+    answer: "Sí. Permite registrar clientes y vehículos, documentar daños y fotografías, crear diagnósticos, preparar presupuestos, asignar responsables y conservar el historial de la orden."
+  },
+  {
+    question: "¿Inventario y facturación están conectados con la reparación?",
+    answer: "Sí. Los repuestos, servicios, movimientos de inventario, cobros y facturación pueden mantenerse relacionados con el trabajo realizado y con el historial del vehículo."
+  },
+  {
+    question: "¿Puedo consultar el taller desde el teléfono?",
+    answer: "Sí. Taller Alpha dispone de acceso web y aplicaciones para iOS y Android, con funciones disponibles según los permisos configurados para cada usuario."
+  },
+  {
+    question: "¿Puedo controlar las diferentes etapas del vehículo?",
+    answer: "Sí. Taller Alpha permite seguir el vehículo desde la recepción y el diagnóstico hasta la aprobación, reparación, control de calidad, entrega y facturación. Cada etapa conserva responsables, estados e información relacionada con la orden."
+  },
+  {
+    question: "¿Qué reportes ofrece Taller Alpha?",
+    answer: "La plataforma incluye reportes de órdenes, tiempos, productividad de técnicos, servicios, repuestos, ventas y resultados operativos. La cantidad de reportes disponible depende del plan contratado."
+  },
+  {
+    question: "¿Cómo se implementa Taller Alpha?",
+    answer: "Después de elegir el plan, el equipo de Taller Alpha gestiona la activación y la configuración inicial. También existen recursos oficiales de capacitación para aprender a utilizar la plataforma web y la aplicación móvil."
+  },
+  {
+    question: "¿Puedo migrar información de otro sistema?",
+    answer: "La migración puede evaluarse según el sistema de origen, el formato y la información disponible. El alcance se confirma con el equipo de Taller Alpha antes de iniciar la implementación."
+  },
+  {
+    question: "¿Qué soporte está disponible?",
+    answer: "Taller Alpha cuenta con un centro de ayuda, tutoriales para la plataforma web y la aplicación móvil, y un canal de soporte técnico por WhatsApp para clientes."
+  },
+  {
+    question: "¿Cómo puedo solicitar una demostración?",
+    answer: "Puedes solicitar una demostración por WhatsApp desde los botones de esta página. El equipo de Taller Alpha puede revisar contigo el flujo que utiliza actualmente tu taller."
+  }
+] as const;
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer }
+  }))
+};
+---
+
+<MainLayout
+  title="Software para Taller Mecánico | Taller Alpha"
+  description="Software para taller mecánico con órdenes de trabajo, recepción vehicular, técnicos, inventario, facturación, cobros y reportes en una sola plataforma."
+  keywords="software para taller mecánico, programa para taller mecánico, sistema para talleres mecánicos, sistema de gestión para talleres, órdenes de trabajo taller mecánico, taller alpha"
+  canonical="/software-para-talleres-mecanicos/"
+  ogImage={heroBg.src}
+  ogImageAlt="Software para talleres mecánicos con Taller Alpha"
+  breadcrumbs={mecanicosBreadcrumbs}
+  structuredData={[mecanicosPageSchema, faqSchema]}
+>
+  <Hero />
+  <ValueSection />
+  <LatamSection />
+  <FlujoOperativoSection />
+  <PersonalizaFlujoSection />
+  <RecepcionVehicularSection />
+  <PuntoVentaSection />
+  <InventarioSection />
+  <ReportesSection />
+  <DashboardSection />
+  <DescargaAppSection />
+  <MarcasTA />
+  <CommercialCta />
+  <FaqSection faqs={faqs} />
+</MainLayout>

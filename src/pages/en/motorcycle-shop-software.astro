@@ -1,0 +1,22 @@
+---
+import ContabilidadSection from "@components/talleresMoto/ContabilidadSection.astro";
+import ControlAsistenciaSection from "@components/talleresMoto/ControlAsistenciaSection.astro";
+import CRMSection from "@components/talleresMoto/CRMSection.astro";
+import DescargaAppSection from "@components/talleresMoto/DescargaAppSection.astro";
+import EnderezadoPinturaSection from "@components/talleresMoto/EnderezadoPinturaSection.astro";
+import FlujoOperativoSection from "@components/talleresMoto/FlujoOperativoSection.astro";
+import Hero from "@components/talleresMoto/Hero.astro";
+import InventarioSection from "@components/talleresMoto/InventarioSection.astro";
+import PersonalizaFlujoSection from "@components/talleresMoto/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/talleresMoto/PuntoVentaSection.astro";
+import RRHHSection from "@components/talleresMoto/RRHHSection.astro";
+import RecepcionVehicularSection from "@components/talleresMoto/RecepcionVehicularSection.astro";
+import ReportesSection from "@components/talleresMoto/ReportesSection.astro";
+import TiendaLineaSection from "@components/talleresMoto/TiendaLineaSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/TallerMoto/Banner-TallerAlpha-Moto.webp";
+---
+
+<MainLayout title="Motorcycle Shop Software | Taller Alpha" description="Motorcycle shop software for repair orders, technicians, parts inventory, customer follow-up, invoicing, and reporting in one connected system." keywords="motorcycle shop software, motorcycle repair shop management software, motorcycle service software, motorcycle repair order software" canonical="/en/motorcycle-shop-software/" ogImage={heroBg.src} ogImageAlt="Motorcycle shop management software by Taller Alpha" breadcrumbs={[{ name: "Home", item: "/en/" }, { name: "Motorcycle Shop Software", item: "/en/motorcycle-shop-software/" }]}>
+  <Hero /><FlujoOperativoSection /><PersonalizaFlujoSection /><RecepcionVehicularSection /><PuntoVentaSection /><EnderezadoPinturaSection /><InventarioSection /><TiendaLineaSection /><CRMSection /><RRHHSection /><ControlAsistenciaSection /><ContabilidadSection /><ReportesSection /><DescargaAppSection />
+</MainLayout>

@@ -1,0 +1,67 @@
+---
+import MarcasTA from "@components/pricing/MarcasTA.astro";
+import PricingFeatureCarousel from "@components/sections/PricingFeatureCarousel.astro";
+import PricingComparisonTable from "@components/sections/PricingComparisonTable.astro";
+import PricingDemoBanner from "@components/sections/PricingDemoBanner.astro";
+import PricingPlans from "@components/sections/PricingPlans.astro";
+import PricingSupportCta from "@components/sections/PricingSupportCta.astro";
+import PricingVideoTutorial from "@components/sections/PricingVideoTutorial.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const pricingSchema = {
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  name: "Taller Alpha Pricing Plans",
+  description:
+    "Auto repair shop management software pricing with Basic, PRO, Premium, and Enterprise plans.",
+  itemListElement: [
+    {
+      "@type": "Offer",
+      name: "Taller Alpha Basic Plan",
+      price: "50",
+      priceCurrency: "USD",
+      category: "Auto repair shop management software"
+    },
+    {
+      "@type": "Offer",
+      name: "Taller Alpha PRO Plan",
+      price: "70",
+      priceCurrency: "USD",
+      category: "Auto repair shop management software"
+    },
+    {
+      "@type": "Offer",
+      name: "Taller Alpha Premium Plan",
+      price: "99",
+      priceCurrency: "USD",
+      category: "Auto repair shop management software"
+    },
+    {
+      "@type": "Offer",
+      name: "Taller Alpha Enterprise Plan",
+      category: "Auto repair shop management software",
+      description: "A tailored Taller Alpha plan with unlimited users, dedicated support, and a custom scope."
+    }
+  ]
+};
+---
+
+<MainLayout
+  title="Auto Repair Shop Management Software Pricing | Taller Alpha"
+  description="Compare Taller Alpha pricing plans for auto repair shop management software. Choose the subscription that fits your shop, team, and workflow."
+  keywords="auto repair shop management software pricing, auto repair shop software pricing, auto shop management software pricing, mechanic shop software pricing, auto repair software cost, shop management software pricing"
+  appendSiteName={false}
+  breadcrumbs={[
+    { name: "Home", item: "/en/" },
+    { name: "Pricing", item: "/en/pricing/" }
+  ]}
+  structuredData={pricingSchema}
+>
+  <PricingDemoBanner />
+  <PricingPlans />
+  <PricingSupportCta />
+  <PricingComparisonTable />
+  <PricingVideoTutorial />
+  <PricingFeatureCarousel />
+  <MarcasTA />
+</MainLayout>

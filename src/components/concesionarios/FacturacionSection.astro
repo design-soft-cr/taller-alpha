@@ -1,0 +1,42 @@
+---
+import FacturacionSection from "@components/facturacion/TributarioSection.astro";
+import reporteFacturaImg from "@images/Entradas/FacturacionElectronica/Reporte-FacturaElectronica.png";
+import recepcionDocumentosImg from "@images/Entradas/FacturacionElectronica/RecepcionDocumentos-FE.png";
+import prorrataImg from "@images/Entradas/FacturacionElectronica/Prorrata.png";
+
+const slides = [
+  {
+    image: reporteFacturaImg,
+    alt: "Facturación para concesionarios con seguimiento de comprobantes y documentos",
+    badge: "Comprobantes",
+    eyebrow: "Facturación comercial",
+    titleHtml: 'Controla documentos con <span class="fe-highlight">más trazabilidad</span>',
+    text:
+      "Supervisa facturas y estados tributarios para mantener orden en ventas, servicios y cobros del concesionario."
+  },
+  {
+    image: recepcionDocumentosImg,
+    alt: "Recepción de documentos de proveedores en concesionarios",
+    badge: "Compras y gastos",
+    eyebrow: "Administración financiera",
+    titleHtml: 'Recibe gastos y compras <span class="fe-highlight">sin perder control</span>',
+    text:
+      "Valida documentos de proveedores, repuestos y compras para sostener una operación comercial mejor respaldada."
+  },
+  {
+    image: prorrataImg,
+    alt: "Cálculos tributarios para concesionarios",
+    badge: "Cálculo tributario",
+    eyebrow: "Cierres más claros",
+    titleHtml: 'Respalda cierres con <span class="fe-highlight">más precisión</span>',
+    text:
+      "Automatiza cálculos tributarios para reducir trabajo manual y mantener cierres financieros más ordenados dentro del concesionario."
+  }
+] as const;
+---
+
+<FacturacionSection
+  titlePrefix="Software de"
+  titleAccent="Facturación Electrónica para Concesionarios"
+  slides={slides}
+/>

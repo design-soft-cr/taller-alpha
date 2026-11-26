@@ -1,0 +1,58 @@
+---
+import FlujoOperativoSection from "@components/sections/FlujoOperativo.astro";
+import diagnosticoImg from "@images/FlujoAutomatico/Diagnostico-Orden.webp";
+import presupuestoImg from "@images/FlujoAutomatico/Presupuesto-Orden.webp";
+import solicitudAlmacenImg from "@images/FlujoAutomatico/Solicitud-Almacen.webp";
+import terminarOrdenImg from "@images/FlujoAutomatico/Terminar-Orden-Control-calidad.webp";
+
+const slides = [
+  {
+    image: diagnosticoImg,
+    alt: "Recepción y diagnóstico rápido para lubricentros",
+    badge: "Ingreso express",
+    eyebrow: "Check-in del vehículo",
+    titleHtml: 'Recibe cada vehículo con <span class="flow-highlight">más agilidad</span>',
+    text:
+      "Registra kilometraje, recomendaciones y servicios rápidos desde un flujo pensado para lubricentros que atienden más vehículos por día.",
+    position: "object-center"
+  },
+  {
+    image: presupuestoImg,
+    alt: "Cotización de servicios y paquetes para lubricentros",
+    badge: "Servicios y paquetes",
+    eyebrow: "Venta ordenada",
+    titleHtml: 'Arma servicios y filtros con <span class="flow-highlight">menos fricción</span>',
+    text:
+      "Convierte la revisión inicial en una cotización clara con aceite, filtro, mano de obra y servicios sugeridos en menos pasos.",
+    position: "object-center"
+  },
+  {
+    image: solicitudAlmacenImg,
+    alt: "Solicitud de aceite y repuestos al inventario del lubricentro",
+    badge: "Stock conectado",
+    eyebrow: "Aceites y consumibles",
+    titleHtml: 'Solicita insumos al instante <span class="flow-highlight">sin perder ritmo</span>',
+    text:
+      "Conecta recepción, caja y bodega para mover aceite, filtros y consumibles con mejor control dentro del lubricentro.",
+    position: "object-center"
+  },
+  {
+    image: terminarOrdenImg,
+    alt: "Cierre de servicio y control final en lubricentros",
+    badge: "Entrega del servicio",
+    eyebrow: "Cierre y validación",
+    titleHtml: 'Entrega el vehículo con <span class="flow-highlight">más control final</span>',
+    text:
+      "Cierra el servicio con revisión final, cobro ordenado y mejor trazabilidad para mantener una atención rápida pero profesional.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<FlujoOperativoSection
+  titlePrefix="Automatiza el"
+  titleAccent="Flujo Operativo de tu Lubricentro"
+  sliderAriaLabel="Flujo operativo para lubricentros con Taller Alpha"
+  dotsAriaLabel="Navegación del flujo operativo para lubricentros"
+  slides={slides}
+/>

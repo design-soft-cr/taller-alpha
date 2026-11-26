@@ -1,0 +1,1053 @@
+---
+import MainLayout from "@layouts/MainLayout.astro";
+import { Image } from "astro:assets";
+import PhoneInputCode from "@components/ui/PhoneInputCode.astro";
+import contactBg from "@images/banner-contacto.webp";
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+import { getLocale } from "@i18n/index";
+
+const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || import.meta.env.TURNSTILE_SITE_KEY || "";
+const locale = getLocale(Astro.currentLocale);
+const isEnglish = locale === "en";
+const copy = isEnglish
+  ? {
+      title: "Contact Taller Alpha", description: "Contact Taller Alpha to request a demo, review pricing, or get help with your auto repair shop software.",
+      badge: "Taller Alpha Support and Sales", h1: "Contact Taller Alpha", hero: "Request a demo, ask about pricing, or get help implementing your auto repair shop management software from one connected platform.",
+      directChannels: "Direct Channels", directDescription: "If you prefer to speak with someone right away, here are Taller Alpha's main support channels.", whatsappSales: "Sales WhatsApp", email: "Contact Email", location: "Location", onlineSupport: "Online Support",
+      businessHours: "Business Hours", businessHoursDescription: "Sales support and general assistance.", businessHoursText: "Monday through Friday, 8:00 AM to 5:00 PM. If you contact us outside business hours, your request will be recorded and our team will respond as soon as possible.",
+      formTitle: "Request Information About Taller Alpha", formDescription: "Complete the form and we will help you with a demo, implementation, pricing, or support for your business.", name: "Full Name", namePlaceholder: "Your name", emailLabel: "Email", phone: "WhatsApp", subject: "Subject", chooseOption: "Choose an option", requestDemo: "Request a Demo", requestPricing: "Request Pricing", implementation: "Implementation", technicalSupport: "Technical Support", other: "Other", message: "Message", messagePlaceholder: "Tell us what you need so we can help you better.", antiSpam: "Anti-spam verification is not configured yet.", privacy: "We will use this information only to respond to your sales or support request about Taller Alpha.", submit: "Send Message", processing: "Processing...", verifyWhatsapp: "Verify WhatsApp", closeVerification: "Close WhatsApp verification", verifyTitle: "Verify your WhatsApp", codeSent: "We sent a six-digit code to", verificationCode: "Verification Code", validateCode: "Validate Code", noCode: "Did not receive the code?", resendCode: "Resend Code"
+    }
+  : {
+      title: "Contacto y demo de software para taller mecánico | Taller Alpha", description: "Contacta a Taller Alpha para solicitar una demo, consultar precios o resolver dudas sobre software para taller mecánico y automotriz, facturación, inventario, reportes y órdenes de trabajo.",
+      badge: "Soporte y ventas Taller Alpha", h1: "Hablemos de tu taller y de cómo hacerlo más rentable con Taller Alpha", hero: "Solicita una demo, consulta precios o recibe ayuda para implementar tu software para taller mecánico y automotriz, facturación, inventario, reportes y órdenes de trabajo desde una sola plataforma.",
+      directChannels: "Canales directos", directDescription: "Si prefieres hablar con una persona de inmediato, aquí tienes los canales principales de atención de Taller Alpha.", whatsappSales: "WhatsApp ventas", email: "Correo de contacto", location: "Ubicación", onlineSupport: "Atención en línea",
+      businessHours: "Horario de atención", businessHoursDescription: "Acompañamiento comercial y soporte general.", businessHoursText: "Lunes a viernes de 8:00 AM a 5:00 PM. Si nos escribes fuera de horario, tu solicitud queda registrada y el equipo te responde lo antes posible.",
+      formTitle: "Solicita información de Taller Alpha", formDescription: "Completa el formulario y te ayudamos con una demo, implementación, precios o soporte para tu negocio.", name: "Nombre completo", namePlaceholder: "Tu nombre", emailLabel: "Correo electrónico", phone: "WhatsApp", subject: "Asunto", chooseOption: "Selecciona una opción", requestDemo: "Solicitar demo", requestPricing: "Consultar precios", implementation: "Implementación", technicalSupport: "Soporte técnico", other: "Otro", message: "Mensaje", messagePlaceholder: "Cuéntanos qué necesitas para ayudarte mejor.", antiSpam: "Verificación anti-spam pendiente de configurar.", privacy: "Usaremos esta información únicamente para responder tu consulta comercial o de soporte sobre Taller Alpha.", submit: "Enviar solicitud", processing: "Procesando...", verifyWhatsapp: "Verificar WhatsApp", closeVerification: "Cerrar verificación de WhatsApp", verifyTitle: "Verifica tu WhatsApp", codeSent: "Enviamos un código de seis dígitos a", verificationCode: "Código de verificación", validateCode: "Validar código", noCode: "¿No recibiste el código?", resendCode: "Reenviar código"
+    };
+
+const supportIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8v3.4a2 2 0 0 0 1.2 1.83l2.6 1.14a1.8 1.8 0 0 0 2.5-1.65v-3.42a1.8 1.8 0 0 0-1.8-1.8H6a6 6 0 0 1 12 0h-2.5a1.8 1.8 0 0 0-1.8 1.8v3.42a1.8 1.8 0 0 0 2.5 1.65l2.6-1.14A2 2 0 0 0 20 13.4V10a8 8 0 0 0-8-8Z"/><path d="M12 18v2"/><path d="M8.5 22h7"/></svg>`;
+const locationIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-4.35-6-10a6 6 0 1 1 12 0c0 5.65-6 10-6 10Z"/><circle cx="12" cy="11" r="2.5"/></svg>`;
+const emailIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>`;
+const scheduleIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>`;
+const messageIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h10"/><path d="M7 14h6"/><path d="M5 20V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-4 3Z"/></svg>`;
+
+const whatsappUrl =
+  "https://wa.me/50664387319?text=Hola%2C%20vengo%20del%20sitio%20web%20de%20Taller%20Alpha%20y%20necesito%20informaci%C3%B3n%20sobre%20su%20software.";
+const supportEmail = "info@designsoftcr.com";
+---
+
+<MainLayout
+  title={copy.title}
+  description={copy.description}
+  keywords={isEnglish ? "contact Taller Alpha, auto repair shop software demo, Taller Alpha sales support" : "contacto Taller Alpha, demo software taller mecánico, soporte Taller Alpha, ventas Taller Alpha, contacto software automotriz"}
+>
+  {TURNSTILE_SITE_KEY && (
+    <Fragment slot="head">
+      <link rel="preconnect" href="https://challenges.cloudflare.com" />
+    </Fragment>
+  )}
+
+  <section class="ta-surface-graphite relative isolate overflow-hidden">
+    <div class="relative z-20 h-[430px] overflow-hidden border-b border-white/5 rounded-b-[32px] sm:h-[500px] sm:rounded-b-[40px] lg:h-[580px] lg:rounded-b-[56px]">
+      <Image
+        src={contactBg}
+        alt={isEnglish ? "The Taller Alpha team ready to help with sales and support questions" : "Equipo de Taller Alpha listo para atender consultas comerciales y de soporte"}
+        class="h-full w-full object-cover object-[62%_center] sm:object-[60%_center] lg:object-center"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.28)_0%,rgba(2,6,23,0.42)_48%,rgba(2,6,23,0.72)_100%)]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(2,6,23,0.26),transparent_34%),radial-gradient(circle_at_left_center,rgba(0,0,0,0.18),transparent_40%)]"></div>
+
+      <div class="absolute inset-x-0 bottom-0 mx-auto flex h-full w-full max-w-7xl items-center px-4 pb-20 pt-24 sm:px-6 md:px-12 lg:pb-28">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-sky-100/20 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-sky-100 backdrop-blur-md shadow-[0_10px_30px_rgba(56,189,248,0.12)]">
+            <span class="h-4 w-4 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current" set:html={supportIcon}></span>
+            {copy.badge}
+          </div>
+          <h1 class="mt-5 text-balance text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-7xl">
+            {copy.h1}
+          </h1>
+          <p class="mt-5 max-w-2xl text-pretty text-base leading-7 text-slate-200 sm:text-lg sm:leading-8">
+            {copy.hero}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative -mt-12 pb-20 pt-4 md:-mt-16 md:pt-6 lg:-mt-24 lg:pt-8">
+      <div class="contact-lower-bg ta-surface-graphite pointer-events-none absolute inset-x-0 bottom-0 top-6 z-0" aria-hidden="true"></div>
+      <div
+        class="pointer-events-none absolute left-[6%] top-[calc(48%+1.5rem)] z-0 h-[190px] w-[190px] -translate-y-1/2 rounded-full bg-cyan-400/10 blur-[85px] sm:h-[260px] sm:w-[260px]"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="pointer-events-none absolute right-[7%] top-[calc(56%+1.5rem)] z-0 h-[210px] w-[210px] -translate-y-1/2 rounded-full bg-sky-500/10 blur-[90px] sm:h-[280px] sm:w-[280px]"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative z-30 mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-12">
+        <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+          <aside class="order-2 space-y-6 lg:order-1 lg:pt-20">
+            <div class="rounded-[28px] border border-sky-300/20 bg-[linear-gradient(180deg,rgba(13,34,77,0.82),rgba(10,22,48,0.72))] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur-xl">
+              <h2 class="text-2xl font-bold text-white">{copy.directChannels}</h2>
+              <p class="mt-2 text-sm leading-6 text-slate-400">
+                {copy.directDescription}
+              </p>
+
+              <div class="mt-7 space-y-5">
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer nofollow" class="group flex items-start gap-4">
+                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/20 bg-emerald-500/10 text-emerald-300 transition group-hover:border-emerald-300/35 group-hover:bg-emerald-500/15">
+                    <span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={whatsappIcon}></span>
+                  </div>
+                  <div>
+                    <span class="block text-xs font-bold uppercase tracking-[0.18em] text-slate-500">{copy.whatsappSales}</span>
+                    <span class="mt-1 block text-base font-semibold text-white transition group-hover:text-emerald-300">+506 6438 7319</span>
+                  </div>
+                </a>
+
+                <a href={`mailto:${supportEmail}`} class="group flex items-start gap-4">
+                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-sky-300/20 bg-sky-400/10 text-sky-200 transition group-hover:border-sky-200/35 group-hover:bg-sky-400/15">
+                    <span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current" set:html={emailIcon}></span>
+                  </div>
+                  <div>
+                    <span class="block text-xs font-bold uppercase tracking-[0.18em] text-slate-500">{copy.email}</span>
+                    <span class="mt-1 block text-base font-semibold text-white transition group-hover:text-sky-200">{supportEmail}</span>
+                  </div>
+                </a>
+
+                <div class="flex items-start gap-4">
+                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-slate-300">
+                    <span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current" set:html={locationIcon}></span>
+                  </div>
+                  <div>
+                    <span class="block text-xs font-bold uppercase tracking-[0.18em] text-slate-500">{copy.location}</span>
+                    <span class="mt-1 block text-base font-semibold text-white">{copy.onlineSupport}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-[28px] border border-sky-300/22 bg-[linear-gradient(180deg,rgba(19,73,170,0.3),rgba(13,31,68,0.82))] p-6 shadow-[0_18px_48px_rgba(2,12,32,0.18)]">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-2xl border border-blue-400/20 bg-blue-400/10 text-blue-300">
+                  <span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current" set:html={scheduleIcon}></span>
+                </span>
+                <div>
+                  <h3 class="text-lg font-bold text-white">{copy.businessHours}</h3>
+                  <p class="text-sm text-slate-400">{copy.businessHoursDescription}</p>
+                </div>
+              </div>
+              <p class="mt-4 text-sm leading-6 text-slate-300">
+                {copy.businessHoursText}
+              </p>
+            </div>
+          </aside>
+
+          <div class="order-1 lg:order-2 lg:pt-10 xl:pt-12">
+            <div class="rounded-[32px] border border-blue-400/14 bg-[linear-gradient(180deg,rgba(6,13,27,0.94),rgba(9,17,31,0.86))] p-6 shadow-[0_28px_90px_rgba(0,0,0,0.38)] backdrop-blur-xl sm:p-8 lg:p-10">
+              <div class="mb-8">
+                <h2 class="text-2xl font-bold text-white sm:text-3xl">{copy.formTitle}</h2>
+                <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">
+                  {copy.formDescription}
+                </p>
+              </div>
+
+              <form id="contactForm" class="space-y-6" autocomplete="off" novalidate>
+                <div class="grid gap-6 md:grid-cols-2">
+                  <div class="space-y-2">
+                    <label for="name" class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-slate-400">
+                      <span class="h-4 w-4 text-slate-500 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current" set:html={supportIcon}></span>
+                      {copy.name}
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      maxlength="120"
+                      placeholder={copy.namePlaceholder}
+                      class="h-12 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 text-white outline-none transition placeholder:text-slate-600 focus:border-blue-400 focus:ring-1 focus:ring-blue-400"
+                    />
+                    <p class="contact-field-error" data-error-for="name"></p>
+                  </div>
+
+                  <div class="space-y-2">
+                    <label for="email" class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-slate-400">
+                      <span class="h-4 w-4 text-slate-500 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current" set:html={emailIcon}></span>
+                      {copy.emailLabel}
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="text"
+                      maxlength="120"
+                      placeholder="correo@empresa.com"
+                      class="h-12 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 text-white outline-none transition placeholder:text-slate-600 focus:border-blue-400 focus:ring-1 focus:ring-blue-400"
+                    />
+                    <p class="contact-field-error" data-error-for="email"></p>
+                  </div>
+                </div>
+
+                <div class="grid gap-6 md:grid-cols-2">
+                  <div class="space-y-2">
+                    <label for="phone" class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-slate-400">
+                      <span class="h-4 w-4 text-slate-500 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={whatsappIcon}></span>
+                      WhatsApp
+                    </label>
+                    <PhoneInputCode id="phone" name="phone" required />
+                    <p class="contact-field-error" data-error-for="phone"></p>
+                    <div id="contactWhatsappControls" class="hidden flex-col gap-2 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                      <p id="contactWhatsappStatus" data-verified="false" class="hidden items-center gap-2 text-xs font-bold text-amber-300" aria-live="polite">
+                        <span id="contactWhatsappDot" class="h-2 w-2 rounded-full bg-amber-300" aria-hidden="true"></span>
+                        <span id="contactWhatsappCheck" class="hidden h-5 w-5 items-center justify-center rounded-full bg-emerald-400 text-slate-950" aria-hidden="true">✓</span>
+                        <span id="contactWhatsappStatusText"></span>
+                      </p>
+                      <button type="button" id="contactWhatsappRequest" class="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg border border-blue-300/35 bg-blue-300/10 px-3.5 py-2 text-xs font-black text-blue-100 transition hover:border-blue-300/60 hover:bg-blue-300/20 disabled:cursor-not-allowed disabled:opacity-50">
+                        {copy.verifyWhatsapp}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="space-y-2">
+                    <label for="subject" class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-slate-400">
+                      <span class="h-4 w-4 text-slate-500 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current" set:html={messageIcon}></span>
+                      {copy.subject}
+                    </label>
+                    <div class="relative">
+                      <select
+                        id="subject"
+                        name="subject"
+                        class="h-12 w-full appearance-none rounded-xl border border-slate-700 bg-slate-950 px-4 text-white outline-none transition focus:border-blue-400 focus:ring-1 focus:ring-blue-400"
+                      >
+                        <option value="" disabled selected>{copy.chooseOption}</option>
+                        <option value="Solicitar Demo">{copy.requestDemo}</option>
+                        <option value="Consultar Precios">{copy.requestPricing}</option>
+                        <option value="Implementación">{copy.implementation}</option>
+                        <option value="Soporte Técnico">{copy.technicalSupport}</option>
+                        <option value="Otro">{copy.other}</option>
+                      </select>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"></path></svg>
+                    </div>
+                    <p class="contact-field-error" data-error-for="subject"></p>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <label for="message" class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-slate-400">
+                    <span class="h-4 w-4 text-slate-500 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current" set:html={messageIcon}></span>
+                    {copy.message}
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    maxlength="100"
+                    autocomplete="off"
+                    placeholder={copy.messagePlaceholder}
+                    class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-blue-400 focus:ring-1 focus:ring-blue-400"
+                  ></textarea>
+                </div>
+
+                <input
+                  type="text"
+                  name="_honey"
+                  tabindex="-1"
+                  autocomplete="off"
+                  class="contact-honeypot"
+                  aria-hidden="true"
+                />
+
+                {TURNSTILE_SITE_KEY ? (
+                  <div class="turnstile-shell">
+                    <div id="contactTurnstile" class="w-full"></div>
+                  </div>
+                ) : (
+                  <div class="rounded-2xl border border-amber-300/20 bg-amber-300/10 p-4 text-sm font-semibold text-amber-100">
+                    {copy.antiSpam}
+                  </div>
+                )}
+
+                <div class="rounded-2xl border border-white/8 bg-white/5 p-4 text-sm leading-6 text-slate-400">
+                  {copy.privacy}
+                </div>
+
+                <div class="space-y-4 pt-2">
+                  <button
+                    type="submit"
+                    id="submitBtn"
+                    class="flex w-full items-center justify-center gap-2 rounded-xl border border-blue-400/40 bg-blue-500 px-6 py-4 text-sm font-bold text-white transition hover:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-70"
+                  >
+                    <span id="btnText" class="inline-flex items-center gap-2">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m22 2-7 20-4-9-9-4Z" />
+                      </svg>
+                      <span>{copy.submit}</span>
+                    </span>
+                    <span id="btnLoader" class="hidden items-center gap-2">
+                      <span class="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white"></span>
+                      {copy.processing}
+                    </span>
+                  </button>
+
+                  <div id="formStatus" class="hidden rounded-xl p-4 text-center text-sm font-semibold"></div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="contactWhatsappOtpModal" class="fixed inset-0 z-[100] hidden items-center justify-center px-4 py-8" role="dialog" aria-modal="true" aria-labelledby="contact-whatsapp-otp-title">
+    <button type="button" data-contact-otp-close class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm" aria-label={copy.closeVerification}></button>
+    <div class="relative w-full max-w-md rounded-3xl border border-emerald-300/20 bg-slate-950 p-6 text-white shadow-[0_32px_100px_rgba(0,0,0,.7)] sm:p-8">
+      <button type="button" data-contact-otp-close class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-xl text-slate-400" aria-label={copy.closeVerification}>×</button>
+      <h2 id="contact-whatsapp-otp-title" class="text-2xl font-black">{copy.verifyTitle}</h2>
+      <p class="mt-3 text-sm leading-6 text-slate-300">{copy.codeSent} <strong id="contactWhatsappOtpPhone" class="text-white"></strong>.</p>
+      <label for="contactWhatsappOtpCode" class="mt-6 block text-xs font-black uppercase tracking-[.15em] text-slate-400">{copy.verificationCode}</label>
+      <input id="contactWhatsappOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" class="mt-2 h-14 w-full rounded-xl border border-slate-700 bg-black/35 px-4 text-center font-mono text-2xl font-black tracking-[.45em] text-white outline-none focus:border-emerald-300" />
+      <p id="contactWhatsappOtpMessage" class="mt-3 min-h-5 text-sm font-semibold text-slate-400" aria-live="polite"></p>
+      <button type="button" id="contactWhatsappOtpVerify" class="mt-4 inline-flex h-12 w-full items-center justify-center rounded-xl bg-[#25D366] px-5 font-black text-white disabled:opacity-50">{copy.validateCode}</button>
+      <div class="mt-4 flex items-center justify-center gap-1.5 text-xs text-slate-400">
+        <span>{copy.noCode}</span>
+        <button type="button" id="contactWhatsappOtpResend" class="font-black text-blue-300 disabled:text-slate-600" disabled>{copy.resendCode}</button>
+      </div>
+    </div>
+  </div>
+</MainLayout>
+
+<style is:global>
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: white !important;
+    caret-color: white !important;
+    box-shadow: 0 0 0 1000px #020617 inset !important;
+    border-color: #334155 !important;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+
+  #contactForm input,
+  #contactForm select {
+    height: 2.75rem;
+  }
+
+  #contactForm input,
+  #contactForm select,
+  #contactForm textarea {
+    border-radius: 0.82rem;
+  }
+
+  #contactForm textarea {
+    min-height: 6.35rem;
+  }
+
+  .field-error {
+    border-color: rgba(248, 113, 113, 0.98) !important;
+    background-color: rgba(127, 29, 29, 0.24) !important;
+    box-shadow:
+      0 0 0 1px rgba(248, 113, 113, 0.95),
+      0 0 0 4px rgba(248, 113, 113, 0.16) !important;
+  }
+
+  .contact-field-error {
+    display: block;
+    min-height: 0.95rem;
+    margin: 0.25rem 0 0 0.25rem;
+    color: #fca5a5;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.3;
+    visibility: hidden;
+  }
+
+  .contact-field-error.is-visible {
+    visibility: visible;
+  }
+
+  #message {
+    resize: none;
+  }
+
+  .contact-honeypot {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .turnstile-shell {
+    display: flex;
+    min-height: 4.5rem;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.75rem;
+  }
+
+  .turnstile-shell .cf-turnstile {
+    width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+  }
+
+  @keyframes contact-p1 {
+    from {
+      transform: translate(0, 0);
+    }
+
+    to {
+      transform: translate(-200px, -200px);
+    }
+  }
+
+  @keyframes contact-p2 {
+    from {
+      transform: translate(0, 0);
+    }
+
+    to {
+      transform: translate(200px, 200px);
+    }
+  }
+
+  @keyframes contact-p3 {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-300px);
+    }
+  }
+</style>
+
+<script define:vars={{ TURNSTILE_SITE_KEY, contactCopy: copy }}>
+  const initContactForm = () => {
+    const form = document.getElementById("contactForm");
+    if (!form || form.dataset.initialized === "true") return;
+    form.dataset.initialized = "true";
+    const copy = contactCopy;
+
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const phoneInput = document.getElementById("phone");
+    const subjectInput = document.getElementById("subject");
+    const messageInput = document.getElementById("message");
+    const status = document.getElementById("formStatus");
+    const btn = document.getElementById("submitBtn");
+    const btnText = document.getElementById("btnText");
+    const btnLoader = document.getElementById("btnLoader");
+    const whatsappControls = document.getElementById("contactWhatsappControls");
+    const whatsappStatus = document.getElementById("contactWhatsappStatus");
+    const whatsappStatusText = document.getElementById("contactWhatsappStatusText");
+    const whatsappDot = document.getElementById("contactWhatsappDot");
+    const whatsappCheck = document.getElementById("contactWhatsappCheck");
+    const whatsappRequest = document.getElementById("contactWhatsappRequest");
+    const otpModal = document.getElementById("contactWhatsappOtpModal");
+    const otpPhone = document.getElementById("contactWhatsappOtpPhone");
+    const otpCode = document.getElementById("contactWhatsappOtpCode");
+    const otpMessage = document.getElementById("contactWhatsappOtpMessage");
+    const otpVerify = document.getElementById("contactWhatsappOtpVerify");
+    const otpResend = document.getElementById("contactWhatsappOtpResend");
+    const otpCloseButtons = Array.from(document.querySelectorAll("[data-contact-otp-close]"));
+    const turnstileContainer = document.getElementById("contactTurnstile");
+    const verificationContext = "contact";
+    let otpRequestedPhone = "";
+    let otpResendTimer;
+    let otpPreviousFocus = null;
+    let turnstileWidgetId = null;
+    let turnstileToken = "";
+
+    const loadTurnstile = () => {
+      if (window.turnstile) return Promise.resolve();
+      if (window.__tallerAlphaTurnstilePromise) return window.__tallerAlphaTurnstilePromise;
+
+      window.__tallerAlphaTurnstilePromise = new Promise((resolve, reject) => {
+        const existingScript = document.getElementById("taller-alpha-turnstile-sdk");
+        if (existingScript) {
+          existingScript.addEventListener("load", resolve, { once: true });
+          existingScript.addEventListener("error", () => reject(new Error("No se pudo cargar la verificación anti-spam.")), { once: true });
+          return;
+        }
+
+        const script = document.createElement("script");
+        script.id = "taller-alpha-turnstile-sdk";
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async = true;
+        script.defer = true;
+        script.addEventListener("load", resolve, { once: true });
+        script.addEventListener("error", () => reject(new Error("No se pudo cargar la verificación anti-spam.")), { once: true });
+        document.head.appendChild(script);
+      });
+
+      return window.__tallerAlphaTurnstilePromise;
+    };
+
+    const renderTurnstile = async () => {
+      if (!TURNSTILE_SITE_KEY || !turnstileContainer || turnstileContainer.dataset.rendered === "true") return;
+
+      try {
+        await loadTurnstile();
+        if (!window.turnstile || !document.contains(turnstileContainer)) return;
+
+        turnstileContainer.innerHTML = "";
+        turnstileWidgetId = window.turnstile.render(turnstileContainer, {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme: "dark",
+          size: "flexible",
+          action: "contact",
+          callback: (token) => {
+            turnstileToken = token;
+          },
+          "expired-callback": () => {
+            turnstileToken = "";
+          },
+          "error-callback": () => {
+            turnstileToken = "";
+          }
+        });
+        turnstileContainer.dataset.rendered = "true";
+      } catch {
+        window.__tallerAlphaTurnstilePromise = null;
+        document.getElementById("taller-alpha-turnstile-sdk")?.remove();
+        turnstileContainer.innerHTML = '<p class="px-3 py-2 text-center text-sm font-semibold text-red-300">No se pudo cargar la verificación anti-spam. Recarga la página e intenta nuevamente.</p>';
+      }
+    };
+
+    const resetTurnstile = () => {
+      turnstileToken = "";
+      if (turnstileWidgetId !== null && window.turnstile) {
+        window.turnstile.reset(turnstileWidgetId);
+      }
+    };
+
+    const normalizePhone = (value) => String(value || "").replace(/\D/g, "");
+
+    const getFullPhone = () => {
+      if (!phoneInput) return "";
+      const rawValue = phoneInput.value.trim();
+      if (!rawValue) return "";
+
+      const fullNumber = phoneInput._iti?.getNumber?.();
+      if (fullNumber) return fullNumber;
+
+      const dialCode = phoneInput._iti?.getSelectedCountryData?.()?.dialCode;
+      return dialCode ? `+${dialCode} ${normalizePhone(rawValue)}` : rawValue;
+    };
+
+    const readJson = async (response) => {
+      try {
+        return await response.json();
+      } catch {
+        return { success: false, message: "El servidor no devolvió una respuesta válida." };
+      }
+    };
+
+    const isVerificationCurrent = () => {
+      const currentPhone = normalizePhone(getFullPhone());
+      return currentPhone !== ""
+        && whatsappStatus?.dataset.verified === "true"
+        && whatsappStatus?.dataset.verifiedPhone === currentPhone;
+    };
+
+    const setVerificationUi = (verified, message = "", verifiedPhone = "") => {
+      if (!whatsappStatus) return;
+      const statusMessage = verified ? message || (copy.verifyWhatsapp === "Verify WhatsApp" ? "WhatsApp verified" : "WhatsApp verificado") : message;
+      whatsappStatus.dataset.verified = verified ? "true" : "false";
+      whatsappStatus.dataset.verifiedPhone = verified ? normalizePhone(verifiedPhone) : "";
+      whatsappStatus.classList.toggle("hidden", !statusMessage);
+      whatsappStatus.classList.toggle("flex", Boolean(statusMessage));
+      whatsappStatus.classList.toggle("text-emerald-300", verified);
+      whatsappStatus.classList.toggle("text-amber-300", !verified);
+      whatsappDot?.classList.toggle("bg-emerald-300", verified);
+      whatsappDot?.classList.toggle("bg-amber-300", !verified);
+      whatsappDot?.classList.toggle("hidden", verified);
+      whatsappCheck?.classList.toggle("hidden", !verified);
+      whatsappCheck?.classList.toggle("flex", verified);
+      phoneInput?.classList.toggle("!border-emerald-400", verified);
+      phoneInput?.classList.toggle("!ring-1", verified);
+      phoneInput?.classList.toggle("!ring-emerald-400/30", verified);
+      if (verified) phoneInput?.classList.remove("field-error");
+      if (whatsappStatusText) whatsappStatusText.textContent = statusMessage;
+    };
+
+    const updateVerificationControls = () => {
+      const phoneReady = normalizePhone(getFullPhone()).length >= 5;
+      const verified = isVerificationCurrent();
+      const pending = otpRequestedPhone !== "" && otpRequestedPhone === normalizePhone(getFullPhone());
+      whatsappControls?.classList.toggle("hidden", !phoneReady);
+      whatsappControls?.classList.toggle("flex", phoneReady);
+      if (whatsappRequest) {
+        const busy = whatsappRequest.dataset.busy === "true";
+        whatsappRequest.disabled = busy || !phoneReady || verified;
+        whatsappRequest.textContent = busy
+          ? (copy.verifyWhatsapp === "Verify WhatsApp" ? "Sending code..." : "Enviando código...")
+          : verified
+            ? (copy.verifyWhatsapp === "Verify WhatsApp" ? "WhatsApp verified" : "WhatsApp verificado")
+            : pending
+              ? (copy.verifyWhatsapp === "Verify WhatsApp" ? "Enter code" : "Ingresar código")
+              : copy.verifyWhatsapp;
+      }
+    };
+
+    const invalidateVerification = (message = "") => {
+      setVerificationUi(false, message);
+      updateVerificationControls();
+    };
+
+    const checkVerification = async (phone = getFullPhone()) => {
+      const requestedPhone = normalizePhone(phone);
+      if (requestedPhone.length < 5) {
+        invalidateVerification();
+        return false;
+      }
+
+      try {
+        const response = await fetch("/api/verification-status.php", {
+          method: "POST",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phone, context: verificationContext })
+        });
+        const data = await readJson(response);
+        const currentPhone = normalizePhone(getFullPhone());
+        const verified = response.ok && data.verified === true && currentPhone === requestedPhone;
+        setVerificationUi(verified, verified ? "WhatsApp verificado" : "", requestedPhone);
+        updateVerificationControls();
+        return verified;
+      } catch {
+        invalidateVerification("No pudimos confirmar tu WhatsApp.");
+        return false;
+      }
+    };
+
+    const setOtpMessage = (message, tone = "neutral") => {
+      if (!otpMessage) return;
+      otpMessage.textContent = message;
+      otpMessage.classList.toggle("text-red-300", tone === "error");
+      otpMessage.classList.toggle("text-emerald-300", tone === "success");
+      otpMessage.classList.toggle("text-slate-400", tone === "neutral");
+    };
+
+    const startResendCooldown = (seconds = 30) => {
+      if (!otpResend) return;
+      if (otpResendTimer) window.clearInterval(otpResendTimer);
+      if (seconds <= 0) {
+        otpResendTimer = undefined;
+        otpResend.dataset.cooldown = "false";
+        otpResend.disabled = false;
+        otpResend.textContent = "Reenviar código";
+        return;
+      }
+
+      let remaining = Math.ceil(seconds);
+      otpResend.dataset.cooldown = "true";
+      otpResend.disabled = true;
+      otpResend.textContent = `Reenviar en ${remaining} s`;
+      otpResendTimer = window.setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          window.clearInterval(otpResendTimer);
+          otpResendTimer = undefined;
+          otpResend.dataset.cooldown = "false";
+          otpResend.disabled = false;
+          otpResend.textContent = "Reenviar código";
+          return;
+        }
+        otpResend.textContent = `Reenviar en ${remaining} s`;
+      }, 1000);
+    };
+
+    const openOtpModal = (phone, resendAfter = 30) => {
+      if (!otpModal || !otpCode) return;
+      otpRequestedPhone = normalizePhone(phone);
+      otpPreviousFocus = document.activeElement;
+      otpModal.classList.remove("hidden");
+      otpModal.classList.add("flex");
+      if (otpPhone) otpPhone.textContent = phone;
+      otpCode.value = "";
+      setOtpMessage("Revisa tu WhatsApp e ingresa el código recibido.");
+      startResendCooldown(resendAfter);
+      window.requestAnimationFrame(() => otpCode.focus());
+      updateVerificationControls();
+    };
+
+    const closeOtpModal = () => {
+      otpModal?.classList.add("hidden");
+      otpModal?.classList.remove("flex");
+      otpPreviousFocus?.focus?.();
+      otpPreviousFocus = null;
+    };
+
+    const requestCode = async () => {
+      const phone = getFullPhone();
+      if (normalizePhone(phone).length < 5 || !whatsappRequest) {
+        phoneInput?.classList.add("field-error");
+        phoneInput?.focus();
+        return;
+      }
+
+      whatsappRequest.dataset.busy = "true";
+      updateVerificationControls();
+      invalidateVerification("Comprobando tu WhatsApp...");
+
+      if (await checkVerification(phone)) {
+        whatsappRequest.dataset.busy = "false";
+        updateVerificationControls();
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/request-code.php", {
+          method: "POST",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            phone,
+            context: verificationContext,
+            turnstile_token: turnstileToken
+          })
+        });
+        resetTurnstile();
+        const data = await readJson(response);
+        if (!response.ok || data.success !== true) throw new Error(data.message || "No se pudo enviar el código.");
+        if (normalizePhone(getFullPhone()) !== normalizePhone(phone)) {
+          invalidateVerification("El número cambió. Verifica el número actual.");
+          return;
+        }
+
+        invalidateVerification(data.reused === true
+          ? "Ingresa el código que ya enviamos a tu WhatsApp."
+          : "Código enviado. Completa la verificación.");
+        openOtpModal(phone, data.resend_after ?? 30);
+      } catch (error) {
+        invalidateVerification(error instanceof Error ? error.message : "No se pudo enviar el código.");
+      } finally {
+        whatsappRequest.dataset.busy = "false";
+        updateVerificationControls();
+      }
+    };
+
+    const verifyCode = async () => {
+      if (!otpCode || !otpVerify) return;
+      const code = normalizePhone(otpCode.value).slice(0, 6);
+      const phone = getFullPhone();
+      const currentPhone = normalizePhone(phone);
+      if (!currentPhone || currentPhone !== otpRequestedPhone) {
+        invalidateVerification();
+        setOtpMessage("El número cambió. Solicita un código nuevo para el número actual.", "error");
+        return;
+      }
+      if (code.length !== 6) {
+        setOtpMessage("Ingresa los seis dígitos del código.", "error");
+        otpCode.focus();
+        return;
+      }
+
+      otpVerify.disabled = true;
+      otpVerify.textContent = "Validando...";
+      setOtpMessage("Comprobando el código con el servidor...");
+      try {
+        const response = await fetch("/api/verify-code.php", {
+          method: "POST",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phone, code, context: verificationContext })
+        });
+        const data = await readJson(response);
+        if (!response.ok || data.verified !== true) {
+          const remaining = Number.isInteger(data.attempts_remaining)
+            ? ` Intentos restantes: ${data.attempts_remaining}.`
+            : "";
+          setOtpMessage(`${data.message || "No pudimos validar el código."}${remaining}`, "error");
+          return;
+        }
+        if (!(await checkVerification(phone))) {
+          setOtpMessage("El código fue aceptado, pero no pudimos confirmar la sesión.", "error");
+          return;
+        }
+        setOtpMessage("WhatsApp verificado correctamente.", "success");
+        closeOtpModal();
+      } catch (error) {
+        setOtpMessage(error instanceof Error ? error.message : "No se pudo verificar el código.", "error");
+      } finally {
+        otpVerify.disabled = false;
+        otpVerify.textContent = "Validar código";
+      }
+    };
+
+    const resendCode = async () => {
+      if (!otpResend || otpResend.dataset.cooldown === "true") return;
+      const phone = getFullPhone();
+      if (!phone) return;
+      otpResend.disabled = true;
+      otpResend.textContent = "Reenviando...";
+      setOtpMessage("Enviando un código nuevo por WhatsApp...");
+      try {
+        const response = await fetch("/api/request-code.php", {
+          method: "POST",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            phone,
+            resend: true,
+            context: verificationContext,
+            turnstile_token: turnstileToken
+          })
+        });
+        resetTurnstile();
+        const data = await readJson(response);
+        if (response.status === 429) {
+          startResendCooldown(data.retry_after ?? 30);
+          setOtpMessage(data.message || "Espera antes de solicitar otro código.", "error");
+          return;
+        }
+        if (!response.ok || data.success !== true) throw new Error(data.message || "No se pudo reenviar el código.");
+        otpRequestedPhone = normalizePhone(phone);
+        otpCode.value = "";
+        setOtpMessage("Te enviamos un código nuevo. Revisa tu WhatsApp.", "success");
+        startResendCooldown(data.resend_after ?? 30);
+        otpCode.focus();
+      } catch (error) {
+        setOtpMessage(error instanceof Error ? error.message : "No se pudo reenviar el código.", "error");
+        otpResend.disabled = false;
+        otpResend.textContent = "Reenviar código";
+      }
+    };
+
+    if (phoneInput) {
+      phoneInput.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "");
+        invalidateVerification();
+        updateVerificationControls();
+      });
+      phoneInput.addEventListener("countrychange", () => {
+        invalidateVerification();
+        updateVerificationControls();
+      });
+    }
+
+    whatsappRequest?.addEventListener("click", requestCode);
+    otpVerify?.addEventListener("click", verifyCode);
+    otpResend?.addEventListener("click", resendCode);
+    otpCloseButtons.forEach((button) => button.addEventListener("click", closeOtpModal));
+    otpCode?.addEventListener("input", () => {
+      otpCode.value = normalizePhone(otpCode.value).slice(0, 6);
+      if (otpMessage?.classList.contains("text-red-300")) setOtpMessage("");
+    });
+    otpCode?.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        verifyCode();
+      }
+    });
+    otpModal?.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !otpModal.classList.contains("hidden")) closeOtpModal();
+    });
+
+    if (nameInput) {
+      nameInput.addEventListener("input", function () {
+        this.value = this.value.replace(/[^a-zA-ZÀ-ÿ\s]/g, "");
+      });
+    }
+
+    if (emailInput) {
+      emailInput.addEventListener("input", function () {
+        this.value = this.value.replace(/[<>=?{}\[\]\s,;]/g, "");
+      });
+    }
+
+    if (messageInput) {
+      messageInput.addEventListener("input", function () {
+        this.value = this.value.replace(/[<>{}\[\]]/g, "");
+      });
+    }
+
+    const validate = (element) => {
+      if (!element) return true;
+      const value = element.value.trim();
+      let valid = true;
+
+      if (element.id === "name") {
+        valid = value.length > 2;
+      } else if (element.id === "email") {
+        valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      } else if (element.id === "subject") {
+        valid = value.length > 0;
+      } else if (element.id === "phone") {
+        valid = normalizePhone(getFullPhone()).length >= 5;
+      }
+
+      element.classList.toggle("field-error", !valid);
+      return valid;
+    };
+
+    [nameInput, emailInput, phoneInput, subjectInput].forEach((element) => {
+      if (element) {
+        element.addEventListener("blur", () => validate(element));
+        element.addEventListener("change", () => validate(element));
+      }
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const lastSubmitTime = localStorage.getItem("taller_alpha_contact_last_attempt");
+      const now = Date.now();
+      if (lastSubmitTime && now - Number(lastSubmitTime) < 60000) {
+        if (status) {
+          status.textContent = "Espera unos segundos antes de enviar otra solicitud.";
+          status.className = "rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-center text-sm font-semibold text-amber-200";
+          status.classList.remove("hidden");
+        }
+        return;
+      }
+
+      let isValid = true;
+      [nameInput, emailInput, phoneInput, subjectInput].forEach((element) => {
+        if (!validate(element)) isValid = false;
+      });
+
+      if (!isValid || !status || !btn || !btnText || !btnLoader) return;
+
+      const formData = new FormData(form);
+      const honeypot = (formData.get("_honey") || "").toString().trim();
+
+      if (honeypot) {
+        localStorage.setItem("taller_alpha_contact_last_attempt", String(now));
+        status.textContent = "Tu solicitud fue enviada correctamente. Nuestro equipo te contactará pronto.";
+        status.className = "rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-center text-sm font-semibold text-emerald-200";
+        status.classList.remove("hidden");
+        form.reset();
+        if (phoneInput && phoneInput._iti) {
+          phoneInput._iti.setNumber("");
+        }
+        resetTurnstile();
+        return;
+      }
+
+      if (TURNSTILE_SITE_KEY && !turnstileToken) {
+        status.textContent = "Completa la verificación anti-spam para enviar tu solicitud.";
+        status.className = "rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-center text-sm font-semibold text-amber-200";
+        status.classList.remove("hidden");
+        return;
+      }
+
+      const phoneNumber = getFullPhone();
+      const whatsappVerified = await checkVerification(phoneNumber);
+      if (!whatsappVerified) {
+        status.textContent = "Verifica tu WhatsApp antes de enviar la solicitud.";
+        status.className = "rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-center text-sm font-semibold text-amber-200";
+        status.classList.remove("hidden");
+        whatsappRequest?.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btnText.classList.add("hidden");
+      btnLoader.classList.remove("hidden");
+      btnLoader.classList.add("flex");
+      status.classList.add("hidden");
+
+      try {
+        const response = await fetch("/api/submit-contact.php", {
+          method: "POST",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: (formData.get("name") || "").toString(),
+            email: (formData.get("email") || "").toString(),
+            phone: phoneNumber,
+            subject: (formData.get("subject") || "").toString(),
+            message: (formData.get("message") || "").toString(),
+            honeypot,
+            turnstile_token: turnstileToken
+          })
+        });
+        const responseData = await readJson(response);
+        if (!response.ok || responseData.success !== true) {
+          throw new Error(responseData.message || "No se pudo enviar la solicitud.");
+        }
+
+        window.gtag?.("event", "generate_lead", {
+          currency: "USD",
+          form_id: "contactForm",
+          form_name: "contacto",
+          lead_source: "website",
+          page_location: window.location.href,
+          page_path: window.location.pathname,
+          page_title: document.title,
+          value: 1
+        });
+
+        localStorage.setItem("taller_alpha_contact_last_attempt", String(now));
+        status.textContent = "Tu solicitud fue enviada correctamente. Nuestro equipo te contactará pronto.";
+        status.className = "rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-center text-sm font-semibold text-emerald-200";
+        status.classList.remove("hidden");
+
+        form.reset();
+        if (phoneInput && phoneInput._iti) {
+          phoneInput._iti.setNumber("");
+        }
+        otpRequestedPhone = "";
+        invalidateVerification();
+        resetTurnstile();
+
+        [nameInput, emailInput, phoneInput, subjectInput].forEach((element) => {
+          if (element) {
+            element.classList.remove("field-error");
+          }
+        });
+      } catch (error) {
+        status.textContent = error instanceof Error
+          ? error.message
+          : "No pudimos enviar tu solicitud en este momento. Escríbenos por WhatsApp y te ayudamos.";
+        status.className = "rounded-xl border border-red-400/30 bg-red-400/10 p-4 text-center text-sm font-semibold text-red-200";
+        status.classList.remove("hidden");
+        resetTurnstile();
+      } finally {
+        btn.disabled = false;
+        btnText.classList.remove("hidden");
+        btnLoader.classList.add("hidden");
+        btnLoader.classList.remove("flex");
+      }
+    });
+
+    updateVerificationControls();
+    void renderTurnstile();
+
+    document.addEventListener("astro:before-swap", () => {
+      if (turnstileWidgetId !== null && window.turnstile) {
+        try {
+          window.turnstile.remove(turnstileWidgetId);
+        } catch {}
+        turnstileWidgetId = null;
+      }
+    }, { once: true });
+  };
+
+  document.addEventListener("astro:page-load", initContactForm);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initContactForm, { once: true });
+  } else {
+    initContactForm();
+  }
+</script>

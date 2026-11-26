@@ -1,0 +1,18 @@
+---
+import DescargaAppSection from "@components/concesionarios/DescargaAppSection.astro";
+import FacturacionSection from "@components/concesionarios/FacturacionSection.astro";
+import FlujoOperativoSection from "@components/concesionarios/FlujoOperativoSection.astro";
+import Hero from "@components/concesionarios/Hero.astro";
+import InventarioSection from "@components/concesionarios/InventarioSection.astro";
+import PersonalizaFlujoSection from "@components/concesionarios/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/concesionarios/PuntoVentaSection.astro";
+import ReportesSection from "@components/concesionarios/ReportesSection.astro";
+import RRHHSection from "@components/concesionarios/RRHHSection.astro";
+import TiendaLineaSection from "@components/concesionarios/TiendaLineaSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Concesionario/Concesionarios-TA-scaled.webp";
+---
+
+<MainLayout title="Dealership Management Software | Taller Alpha" description="Dealership management software that connects vehicle sales, service operations, inventory, customer follow-up, reporting, and team coordination." keywords="dealership management software, automotive dealership software, car dealership service management, dealership inventory software" canonical="/en/dealership-management-software/" ogImage={heroBg.src} ogImageAlt="Dealership management software by Taller Alpha" breadcrumbs={[{ name: "Home", item: "/en/" }, { name: "Dealership Management Software", item: "/en/dealership-management-software/" }]}>
+  <Hero /><FlujoOperativoSection /><PersonalizaFlujoSection /><PuntoVentaSection /><FacturacionSection /><InventarioSection /><ReportesSection /><TiendaLineaSection /><RRHHSection /><DescargaAppSection />
+</MainLayout>

@@ -1,0 +1,495 @@
+---
+import { getLocale } from "@i18n/index";
+
+type PlanKey = "basico" | "pro" | "premium" | "enterprise";
+
+type ComparisonValue = string | "check" | "dash";
+
+type ComparisonRow = {
+  feature: string;
+  values: Record<PlanKey, ComparisonValue>;
+};
+
+type ComparisonGroup = {
+  title: string;
+  rows: ComparisonRow[];
+};
+
+const isEnglish = getLocale(Astro.currentLocale) === "en";
+const spanishPlans: Array<{ key: PlanKey; label: string; subtitle: string }> = [
+  { key: "basico", label: "Básico", subtitle: "Ideal para empezar" },
+  { key: "pro", label: "PRO", subtitle: "Equipos en crecimiento" },
+  { key: "premium", label: "Premium", subtitle: "Operaciones a escala" },
+  { key: "enterprise", label: "Enterprise", subtitle: "Control total absoluto" }
+];
+
+const spanishGroups: ComparisonGroup[] = [
+  {
+    title: "Usuarios y Accesibilidad",
+    rows: [
+      { feature: "Límite de Usuarios", values: { basico: "1 Usuario", pro: "5 Usuarios", premium: "Ilimitados", enterprise: "Ilimitados" } },
+      { feature: "Acceso a Sistema Web y App Móvil", values: { basico: "check", pro: "check", premium: "check", enterprise: "check" } },
+      { feature: "Facturación OFFLINE desde la app", values: { basico: "dash", pro: "check", premium: "check", enterprise: "check" } }
+    ]
+  },
+  {
+    title: "Ventas y Facturación",
+    rows: [
+      { feature: "Punto de venta, cotizaciones y factura electrónica", values: { basico: "check", pro: "check", premium: "check", enterprise: "check" } },
+      { feature: "Facturador masivo por Excel", values: { basico: "dash", pro: "dash", premium: "check", enterprise: "check" } },
+      { feature: "Carga automática de facturas XML", values: { basico: "dash", pro: "dash", premium: "check", enterprise: "check" } }
+    ]
+  },
+  {
+    title: "Gestión Operativa del Taller",
+    rows: [
+      { feature: "Control de citas y órdenes online", values: { basico: "check", pro: "check", premium: "check", enterprise: "check" } },
+      { feature: "Seguimiento por WhatsApp y correo", values: { basico: "check", pro: "check", premium: "check", enterprise: "check" } },
+      { feature: "Control y pago de mano de obra", values: { basico: "dash", pro: "check", premium: "check", enterprise: "check" } },
+      { feature: "Islas de trabajo dinámicas", values: { basico: "dash", pro: "check", premium: "check", enterprise: "check" } },
+      { feature: "Tablero Kanban avanzado", values: { basico: "dash", pro: "dash", premium: "check", enterprise: "check" } },
+      { feature: "Módulo de enderezado y pintura", values: { basico: "dash", pro: "dash", premium: "check", enterprise: "check" } }
+    ]
+  },
+  {
+    title: "Administración y Finanzas",
+    rows: [
+      { feature: "Compras, gastos y contactos", values: { basico: "check", pro: "check", premium: "check", enterprise: "check" } },
+      { feature: "Bancos e importar CXC/CXP", values: { basico: "dash", pro: "check", premium: "check", enterprise: "check" } },
+      { feature: "Lista de cobros", values: { basico: "dash", pro: "dash", premium: "check", enterprise: "check" } },
+      { feature: "Compras externas y despacho de bodega", values: { basico: "dash", pro: "dash", premium: "check", enterprise: "check" } }
+    ]
+  },
+  {
+    title: "Fidelización y Análisis",
+    rows: [
+      { feature: "Recordatorios de mantenimientos", values: { basico: "dash", pro: "check", premium: "check", enterprise: "check" } },
+      { feature: "Encuestas y fidelidad de clientes", values: { basico: "dash", pro: "check", premium: "check", enterprise: "check" } },
+      { feature: "Marketing, ruteo y membresías", values: { basico: "dash", pro: "dash", premium: "check", enterprise: "check" } },
+      { feature: "Reportes por cada área", values: { basico: "5", pro: "15", premium: "30+", enterprise: "A medida" } }
+    ]
+  },
+  {
+    title: "Módulos Especiales",
+    rows: [
+      { feature: "Recursos Humanos", values: { basico: "dash", pro: "dash", premium: "dash", enterprise: "check" } },
+      { feature: "Control de asistencia y marcadas", values: { basico: "dash", pro: "dash", premium: "dash", enterprise: "check" } },
+      { feature: "Contabilidad", values: { basico: "dash", pro: "dash", premium: "dash", enterprise: "check" } },
+      { feature: "Tienda en línea", values: { basico: "dash", pro: "dash", premium: "dash", enterprise: "check" } }
+    ]
+  }
+];
+
+const translations: Record<string, string> = {
+  "Básico": "Basic", "Ideal para empezar": "Great for getting started", "Equipos en crecimiento": "Growing teams", "Operaciones a escala": "Scaling operations", "Control total absoluto": "Complete control",
+  "Usuarios y Accesibilidad": "Users and Access", "Límite de Usuarios": "User limit", "1 Usuario": "1 user", "5 Usuarios": "5 users", "Ilimitados": "Unlimited", "Acceso a Sistema Web y App Móvil": "Web platform and mobile app access", "Facturación OFFLINE desde la app": "Offline invoicing from the app",
+  "Ventas y Facturación": "Sales and Invoicing", "Punto de venta, cotizaciones y factura electrónica": "Point of sale, estimates, and electronic invoicing", "Facturador masivo por Excel": "Bulk invoicing from Excel", "Carga automática de facturas XML": "Automatic XML invoice upload",
+  "Gestión Operativa del Taller": "Shop Operations", "Control de citas y órdenes online": "Appointment management and online repair orders", "Seguimiento por WhatsApp y correo": "WhatsApp and email follow-up", "Control y pago de mano de obra": "Labor tracking and payment", "Islas de trabajo dinámicas": "Dynamic work bays", "Tablero Kanban avanzado": "Advanced Kanban board", "Módulo de enderezado y pintura": "Collision and paint module",
+  "Administración y Finanzas": "Administration and Finance", "Compras, gastos y contactos": "Purchases, expenses, and contacts", "Bancos e importar CXC/CXP": "Banking and A/R-A/P imports", "Lista de cobros": "Collections list", "Compras externas y despacho de bodega": "External purchases and warehouse dispatch",
+  "Fidelización y Análisis": "Customer Retention and Analysis", "Recordatorios de mantenimientos": "Maintenance reminders", "Encuestas y fidelidad de clientes": "Surveys and customer loyalty", "Marketing, ruteo y membresías": "Marketing, routing, and memberships", "Reportes por cada área": "Reports for each area", "A medida": "Custom",
+  "Módulos Especiales": "Special Modules", "Recursos Humanos": "Human Resources", "Control de asistencia y marcadas": "Time and attendance", "Contabilidad": "Accounting", "Tienda en línea": "Online store"
+};
+const translate = (value: string) => isEnglish ? translations[value] ?? value : value;
+const plans = spanishPlans.map((plan) => ({ ...plan, label: translate(plan.label), subtitle: translate(plan.subtitle) }));
+const groups: ComparisonGroup[] = spanishGroups.map((group) => ({
+  ...group,
+  title: translate(group.title),
+  rows: group.rows.map((row) => ({
+    ...row,
+    feature: translate(row.feature),
+    values: Object.fromEntries(Object.entries(row.values).map(([key, value]) => [key, typeof value === "string" ? translate(value) : value])) as Record<PlanKey, ComparisonValue>
+  }))
+}));
+const copy = isEnglish
+  ? { titleBefore: "A detailed", titleAccent: "comparison", titleAfter: "of our plans", description: "Explore each feature in depth and choose the platform that can take your shop to the next level.", caption: "Detailed Taller Alpha plan comparison", included: "Included", notIncluded: "Not included" }
+  : { titleBefore: "Comparativa", titleAccent: "detallada", titleAfter: "de nuestros planes", description: "Explora a fondo cada característica y elige el ecosistema que llevará tu taller al siguiente nivel.", caption: "Comparativa detallada de planes de Taller Alpha", included: "Incluido", notIncluded: "No incluido" };
+---
+
+<section class="ta-comp-section ta-surface-graphite" data-pricing-comparison>
+  <div class="ta-comp-glow"></div>
+
+  <div class="ta-comp-container">
+    <div class="ta-comp-header">
+      <h2 class="ta-comp-title">
+        {copy.titleBefore} <span class="ta-comp-highlight">{copy.titleAccent}</span> {copy.titleAfter}
+      </h2>
+      <p class="ta-comp-desc">
+        {copy.description}
+      </p>
+    </div>
+
+    <div class="ta-comp-table-wrapper">
+      <table class="ta-comp-table">
+        <caption class="sr-only">{copy.caption}</caption>
+        <thead>
+          <tr>
+            <th class="ta-comp-th-feature" scope="col"></th>
+            {plans.map((plan) => (
+              <th class="ta-comp-th-plan" scope="col">
+                <div class="ta-plan-head">
+                  <h3>{plan.label}</h3>
+                  <span>{plan.subtitle}</span>
+                </div>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {groups.map((group) => (
+            <>
+              <tr class="ta-comp-category" data-comparison-category>
+                <td colspan="5">
+                  <button type="button" class="ta-cat-content" aria-expanded="true">
+                    <span>{group.title}</span>
+                    <i class="ta-cat-toggle" aria-hidden="true"></i>
+                  </button>
+                </td>
+              </tr>
+
+              {group.rows.map((row) => (
+                <tr>
+                  <td class="ta-comp-td-feature">{row.feature}</td>
+                  {plans.map((plan) => {
+                    const value = row.values[plan.key];
+
+                    return (
+                      <td class:list={[value === "check" && "ta-comp-td-check", value === "dash" && "ta-comp-td-dash", value !== "check" && value !== "dash" && "ta-comp-td-val"]}>
+                        {value === "check" ? (
+                          <svg class="ta-check-icon" viewBox="0 0 24 24" aria-label={copy.included}>
+                            <circle cx="12" cy="12" r="10" fill="rgba(59, 130, 246, 0.15)" stroke="#3b82f6" stroke-width="1.5"></circle>
+                            <polyline points="8 12.5 11 15.5 16 9.5" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                          </svg>
+                        ) : value === "dash" ? (
+                          <svg class="ta-dash-icon" viewBox="0 0 24 24" aria-label={copy.notIncluded}>
+                            <line x1="7" y1="12" x2="17" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+                          </svg>
+                        ) : (
+                          value
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  const initPricingComparison = () => {
+    document.querySelectorAll("[data-pricing-comparison]").forEach((root) => {
+      if (!(root instanceof HTMLElement) || root.dataset.comparisonReady === "true") return;
+      root.dataset.comparisonReady = "true";
+
+      root.querySelectorAll("[data-comparison-category]").forEach((category) => {
+        category.addEventListener("click", () => {
+          if (!(category instanceof HTMLTableRowElement)) return;
+
+          category.classList.toggle("is-collapsed");
+          const button = category.querySelector("button");
+          const isExpanded = !category.classList.contains("is-collapsed");
+          if (button) button.setAttribute("aria-expanded", String(isExpanded));
+
+          let nextRow = category.nextElementSibling;
+          while (nextRow && !nextRow.hasAttribute("data-comparison-category")) {
+            if (nextRow instanceof HTMLTableRowElement) {
+              nextRow.style.display = isExpanded ? "" : "none";
+            }
+            nextRow = nextRow.nextElementSibling;
+          }
+        });
+      });
+    });
+  };
+
+  document.addEventListener("astro:page-load", initPricingComparison);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPricingComparison, { once: true });
+  } else {
+    initPricingComparison();
+  }
+</script>
+
+<style>
+  .ta-comp-section {
+    position: relative;
+    width: 100%;
+    color: #ffffff;
+    padding: 40px 20px 80px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .ta-comp-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.5) 50%, transparent 100%);
+    z-index: 3;
+  }
+
+  .ta-comp-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .ta-comp-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .ta-comp-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    margin: 0;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .ta-comp-highlight {
+    background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+  }
+
+  .ta-comp-desc {
+    color: #94a3b8;
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    line-height: 1.6;
+    margin: 0;
+    max-width: 650px;
+    font-weight: 400;
+  }
+
+  .ta-comp-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .ta-comp-table-wrapper::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .ta-comp-table-wrapper::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+  }
+
+  .ta-comp-table-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.4);
+    border-radius: 10px;
+  }
+
+  .ta-comp-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    text-align: center;
+    table-layout: fixed;
+  }
+
+  .ta-comp-table th,
+  .ta-comp-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-right: none;
+  }
+
+  .ta-comp-table thead th {
+    background: transparent !important;
+    background-color: transparent !important;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    vertical-align: bottom;
+    padding: 20px 15px;
+    border-bottom: none;
+    box-shadow: none;
+  }
+
+  .ta-comp-table thead th *,
+  .ta-plan-head,
+  .ta-plan-head * {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  .ta-comp-th-feature {
+    text-align: left;
+    width: 32%;
+  }
+
+  .ta-comp-th-plan {
+    width: 17%;
+  }
+
+  .ta-plan-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ta-plan-head h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .ta-plan-head span {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-weight: 500;
+  }
+
+  .ta-comp-table tbody tr:not(.ta-comp-category):hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .ta-comp-category {
+    cursor: pointer;
+  }
+
+  .ta-comp-category td {
+    background: transparent;
+    text-align: left;
+    padding-top: 30px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(147, 197, 253, 0.16);
+  }
+
+  .ta-cat-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .ta-cat-content span {
+    font-size: 1.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #00d4ff 0%, #007aff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0;
+  }
+
+  .ta-cat-toggle {
+    width: 16px;
+    height: 16px;
+    position: relative;
+    opacity: 0.9;
+    flex-shrink: 0;
+  }
+
+  .ta-cat-toggle::before,
+  .ta-cat-toggle::after {
+    content: "";
+    position: absolute;
+    background: #00d4ff;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .ta-cat-toggle::before {
+    top: 7px;
+    left: 0;
+    width: 16px;
+    height: 2px;
+  }
+
+  .ta-cat-toggle::after {
+    top: 0;
+    left: 7px;
+    width: 2px;
+    height: 16px;
+    opacity: 0;
+    transform: rotate(90deg);
+  }
+
+  .ta-comp-category.is-collapsed .ta-cat-toggle::after {
+    opacity: 1;
+    transform: rotate(0);
+  }
+
+  .ta-comp-td-feature {
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #cbd5e1;
+  }
+
+  .ta-comp-td-val {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .ta-check-icon {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+  }
+
+  .ta-dash-icon {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    opacity: 0.4;
+    color: #94a3b8;
+  }
+
+  @media (max-width: 1023px) {
+    .ta-comp-section {
+      padding: 40px 15px 60px;
+    }
+
+    .ta-comp-table th,
+    .ta-comp-table td {
+      padding: 12px 15px;
+    }
+
+    .ta-plan-head h3 {
+      font-size: 1.1rem;
+    }
+
+    .ta-cat-content span {
+      font-size: 1.3rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ta-cat-toggle::before,
+    .ta-cat-toggle::after {
+      transition: none;
+    }
+  }
+</style>

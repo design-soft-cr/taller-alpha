@@ -1,0 +1,45 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import BlogLayouts from "@layouts/BlogLayouts.astro";
+import { getBlogCopy } from "@i18n/blog";
+import { getPostAlternates, getPosts, postPath, postSlug } from "@lib/blog";
+
+export async function getStaticPaths() {
+  const posts = await getPosts("es");
+
+  return posts.map((post) => ({ params: { slug: postSlug(post) }, props: { post } }));
+}
+
+interface Props { post: CollectionEntry<"blog">; }
+const { post } = Astro.props;
+const copy = getBlogCopy("es");
+const { Content, headings } = await render(post);
+const articleHeading = post.data.h1 ?? post.data.title;
+const canonical = postPath(post);
+const alternates = await getPostAlternates(post);
+const formatDate = (date: Date) =>
+  date.toLocaleDateString(copy.dateLocale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const publishedLabel = formatDate(post.data.pubDate);
+const updatedLabel = post.data.updatedDate ? formatDate(post.data.updatedDate) : undefined;
+const faqItems = post.data.faqs;
+const articleStructuredData = { "@context": "https://schema.org", "@type": "BlogPosting", headline: articleHeading, description: post.data.description, datePublished: post.data.pubDate.toISOString(), dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(), author: { "@type": "Organization", name: post.data.author, url: "https://talleralpha.com/" }, publisher: { "@id": "https://talleralpha.com/#organization" }, mainEntityOfPage: `https://talleralpha.com${canonical}`, articleSection: post.data.category, inLanguage: "es" };
+const faqStructuredData = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqItems.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) };
+const breadcrumbs = [{ name: copy.index.breadcrumbHome, item: "/" }, { name: copy.index.breadcrumbBlog, item: "/blog/" }, { name: articleHeading, item: canonical }];
+---
+
+<BlogLayouts
+  title={post.data.title}
+  description={post.data.description}
+  keywords={post.data.keywords}
+  canonical={canonical}
+  alternates={alternates}
+  breadcrumbs={breadcrumbs}
+  structuredData={faqItems.length > 0 ? [articleStructuredData, faqStructuredData] : articleStructuredData}
+  post={post}
+  headings={headings}
+  articleHeading={articleHeading}
+  publishedLabel={publishedLabel}
+  updatedLabel={updatedLabel}
+>
+  <Content />
+</BlogLayouts>

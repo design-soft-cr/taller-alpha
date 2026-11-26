@@ -1,0 +1,64 @@
+---
+import DescargaAppSection from "@components/talleresAutomotrices/DescargaAppSection.astro";
+import FacturacionSection from "@components/talleresAutomotrices/FacturacionSection.astro";
+import Hero from "@components/talleresAutomotrices/Hero.astro";
+import InventarioSection from "@components/talleresAutomotrices/InventarioSection.astro";
+import PuntoVentaSection from "@components/talleresAutomotrices/PuntoVentaSection.astro";
+import RecepcionVehicularSection from "@components/talleresAutomotrices/RecepcionVehicularSection.astro";
+import ReportesSection from "@components/talleresAutomotrices/ReportesSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Talleres/Facturacion4-4-Taller-Alpha.jpeg";
+
+const automotricesBreadcrumbs = [
+  { name: "Inicio", item: "/" },
+  { name: "Operación Automotriz por Áreas", item: "/talleres-automotrices/" }
+];
+
+const automotricesPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Operación Automotriz por Áreas | Taller Alpha",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Operación automotriz por áreas",
+  operatingSystem: "Web",
+  url: "https://talleralpha.com/talleres-automotrices/",
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: "https://talleralpha.com/precios/"
+  },
+  featureList: [
+    "Recepción vehicular digital",
+    "Facturación electrónica 4.4",
+    "Punto de venta para talleres",
+    "Control de inventario",
+    "Reportes operativos",
+    "App móvil para el taller"
+  ],
+  description:
+    "Solución para coordinar recepción vehicular, facturación 4.4, punto de venta, inventario, reportes y app móvil cuando tu operación automotriz trabaja por áreas."
+};
+---
+
+<MainLayout
+  title="Operación Automotriz por Áreas | Taller Alpha"
+  description="Conoce una vista orientada a operaciones automotrices por áreas con recepción vehicular, facturación 4.4, punto de venta, inventario, reportes y app móvil."
+  keywords="operación automotriz por áreas, flujo operativo automotriz, recepción vehicular para talleres, facturación 4.4 para talleres, inventario para taller automotriz, taller alpha"
+  canonical="/talleres-automotrices/"
+  ogImage={heroBg.src}
+  ogImageAlt="Operación automotriz por áreas con Taller Alpha"
+  breadcrumbs={automotricesBreadcrumbs}
+  structuredData={automotricesPageSchema}
+>
+  <Hero />
+  <RecepcionVehicularSection />
+  <FacturacionSection />
+  <PuntoVentaSection />
+  <InventarioSection />
+  <ReportesSection />
+  <DescargaAppSection />
+</MainLayout>

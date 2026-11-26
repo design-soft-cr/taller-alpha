@@ -1,0 +1,1 @@
+import type {Dictionary,Locale} from "../index"; import es,{type FranquiciasCopy} from "./es"; import en from "./en"; const dictionaries:Dictionary<FranquiciasCopy>={es,en}; export const getFranquiciasCopy=(locale:Locale)=>dictionaries[locale];

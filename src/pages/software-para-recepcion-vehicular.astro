@@ -1,0 +1,70 @@
+---
+import DescargaAppSection from "@components/recepcion/DescargaAppSection.astro";
+import Hero from "@components/recepcion/Hero.astro";
+import InventarioSection from "@components/recepcion/InventarioSection.astro";
+import ManualSliderSection from "@components/recepcion/ManualSliderSection.astro";
+import PuntoVentaSection from "@components/recepcion/PuntoVentaSection.astro";
+import ReportesSection from "@components/recepcion/ReportesSection.astro";
+import VideoSection from "@components/recepcion/VideoSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/RecepcionVehicular/Recepcion-vehicular-taller-alpha-web.webp";
+import { getLocale, localeMetadata, translatePath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+import { getRecepcionCopy } from "@i18n/recepcion";
+
+const locale = getLocale(Astro.currentLocale);
+const copy = getRecepcionCopy(locale);
+const pagePath = translatePath("/software-para-recepcion-vehicular/", locale);
+
+const recepcionBreadcrumbs = [
+  { name: getCommonCopy(locale).footer.links["/"], item: localeMetadata[locale].href },
+  { name: copy.seo.breadcrumb, item: pagePath }
+];
+
+const recepcionPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: copy.seo.schemaName,
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: copy.seo.schemaSubcategory,
+  operatingSystem: "Web",
+  url: `https://talleralpha.com${pagePath}`,
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: `https://talleralpha.com${translatePath("/precios/", locale)}`
+  },
+  featureList: [
+    copy.seo.features[0],
+    copy.seo.features[1],
+    copy.seo.features[2],
+    copy.seo.features[3],
+    copy.seo.features[4],
+    copy.seo.features[5]
+  ],
+  description:
+    copy.seo.schemaDescription
+};
+---
+
+<MainLayout
+  title={copy.seo.title}
+  description={copy.seo.description}
+  keywords={copy.seo.keywords}
+  ogImage={heroBg.src}
+  ogImageAlt={copy.seo.ogImageAlt}
+  breadcrumbs={recepcionBreadcrumbs}
+  structuredData={recepcionPageSchema}
+>
+  <Hero />
+  <ManualSliderSection />
+  <VideoSection />
+  <PuntoVentaSection />
+  <InventarioSection />
+  <ReportesSection />
+  <DescargaAppSection />
+</MainLayout>

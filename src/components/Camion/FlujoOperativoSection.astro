@@ -1,0 +1,71 @@
+---
+import FlujoOperativoSection from "@components/sections/FlujoOperativo.astro";
+import diagnosticoImg from "@images/FlujoAutomatico/Diagnostico-Orden.webp";
+import presupuestoImg from "@images/FlujoAutomatico/Presupuesto-Orden.webp";
+import asignarResponsableImg from "@images/FlujoAutomatico/Asignar-Responsable-XPaso.webp";
+import solicitudAlmacenImg from "@images/FlujoAutomatico/Solicitud-Almacen.webp";
+import pruebaCampoImg from "@images/FlujoAutomatico/Prueba-Campo.webp";
+
+const slides = [
+  {
+    image: diagnosticoImg,
+    alt: "Diagnóstico digital para taller de camiones y equipo pesado",
+    badge: "Ingreso de camión",
+    eyebrow: "Recepción de equipo pesado",
+    titleHtml: 'Registra fallas de camiones con <span class="flow-highlight">más contexto técnico</span>',
+    text:
+      "Documenta síntomas, observaciones del chofer, kilometraje, placas, unidad de flota y hallazgos iniciales para que cada orden de camión arranque con información clara.",
+    position: "object-center"
+  },
+  {
+    image: presupuestoImg,
+    alt: "Presupuesto para reparación y mantenimiento de camiones diésel",
+    badge: "Cotización de flotas",
+    eyebrow: "Presupuestos y aprobación",
+    titleHtml: 'Convierte el diagnóstico en <span class="flow-highlight">presupuesto para flota</span>',
+    text:
+      "Cotiza mano de obra, repuestos diésel, filtros, mantenimientos preventivos y reparaciones pesadas para acelerar aprobaciones con empresas de transporte.",
+    position: "object-center"
+  },
+  {
+    image: asignarResponsableImg,
+    alt: "Asignación de mecánicos diésel por etapa en taller de camiones",
+    badge: "Responsables por etapa",
+    eyebrow: "Control del avance",
+    titleHtml: 'Asigna mecánicos y bahías con <span class="flow-highlight">más orden</span>',
+    text:
+      "Distribuye diagnósticos, reparaciones, revisión eléctrica, mecánica diésel y control de calidad para evitar cuellos de botella en fosos, rampas y áreas de trabajo.",
+    position: "object-center"
+  },
+  {
+    image: solicitudAlmacenImg,
+    alt: "Solicitud de repuestos diésel desde una orden de taller de camiones",
+    badge: "Solicitud a bodega",
+    eyebrow: "Inventario conectado",
+    titleHtml: 'Solicita repuestos diésel <span class="flow-highlight">sin detener la orden</span>',
+    text:
+      "Pide filtros, aceites, piezas de motor, suspensión o frenos directamente desde la orden para que bodega prepare lo necesario y el técnico continúe trabajando.",
+    position: "object-center"
+  },
+  {
+    image: pruebaCampoImg,
+    alt: "Prueba de campo y control de calidad para camiones de carga",
+    badge: "Prueba de ruta",
+    eyebrow: "Validación final",
+    titleHtml: 'Cierra la reparación con <span class="flow-highlight">prueba de campo documentada</span>',
+    text:
+      "Registra evidencias, resultados de ruta y validaciones finales antes de entregar el camión, respaldando el trabajo frente al administrador de flota.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<FlujoOperativoSection
+  titlePrefix="Automatiza el"
+  titleAccent="Flujo Operativo de tu Taller de Camiones"
+  sliderAriaLabel="Flujo operativo para talleres de camiones con Taller Alpha"
+  dotsAriaLabel="Navegación del flujo operativo para talleres de camiones"
+  surfaceClass="ta-surface-gray-edge"
+  glowClass="bg-slate-400/14"
+  slides={slides}
+/>

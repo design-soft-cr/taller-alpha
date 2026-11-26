@@ -1,0 +1,189 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import MainLayout from "./MainLayout.astro";
+import launchIcon from "@icons/launch.svg?raw";
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+import { getLocale } from "@i18n/index";
+import { getBlogCopy } from "@i18n/blog";
+import { blogIndexPath } from "@lib/blog";
+
+type Heading = { depth: number; slug: string; text: string };
+type BreadcrumbItem = { name: string; item?: string };
+type StructuredData = Record<string, unknown> | Array<Record<string, unknown>>;
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  canonical?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  structuredData?: StructuredData;
+  post: CollectionEntry<"blog">;
+  headings: Heading[];
+  articleHeading: string;
+  publishedLabel: string;
+  updatedLabel?: string;
+}
+
+const { post, headings, articleHeading, publishedLabel, updatedLabel, ...layoutProps } = Astro.props as Props & Record<string, unknown>;
+const locale = getLocale(Astro.currentLocale);
+const copy = getBlogCopy(locale).article;
+const tocHeadings = headings.filter((heading) => heading.depth === 2);
+const whatsappDemoUrl = `https://wa.me/50664387319?text=${encodeURIComponent(copy.whatsappMessage)}`;
+const showGuideProgress = post.data.translationKey === "shop-kpis";
+---
+
+<MainLayout {...layoutProps}>
+  <article class="bg-slate-950 text-white" data-blog-article>
+    <header class="relative isolate overflow-hidden">
+      <div class="article-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true"></div>
+      <div class:list={["relative mx-auto px-4 pb-12 pt-14 sm:px-6 sm:pb-16 sm:pt-20 lg:px-8", showGuideProgress ? "max-w-[90rem] lg:pr-[26rem]" : "max-w-5xl"]}>
+        <a href={blogIndexPath(locale)} class="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-sky-300/30 bg-sky-400/[.12] px-4 py-2.5 text-sm font-black text-sky-100 shadow-[0_10px_28px_rgba(14,165,233,.12)] transition hover:-translate-x-0.5 hover:border-sky-200/60 hover:bg-sky-400/[.2] hover:text-white" data-astro-prefetch><span class="flex h-6 w-6 items-center justify-center rounded-full bg-sky-300/15 text-sky-200 transition group-hover:bg-sky-300 group-hover:text-slate-950"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" class="h-3.5 w-3.5" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>{copy.backToBlog}</a>
+        <div class="mt-8 flex items-center gap-3 text-xs font-bold"><span class="uppercase tracking-[.16em] text-sky-200">{post.data.category}</span></div>
+        <h1 class="mt-6 max-w-4xl text-left text-4xl font-black leading-[1.08] tracking-[-.04em] sm:text-5xl lg:text-6xl" transition:name={`blog-title-${post.id}`}>{articleHeading}</h1>
+        <p class="mt-6 max-w-3xl text-left text-base font-medium leading-7 text-slate-300 sm:text-lg sm:leading-8">{post.data.excerpt}</p>
+        <p class="mt-7 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-400">
+          <span class="font-bold text-slate-200">{post.data.author}</span>
+          <span aria-hidden="true">•</span>
+          <time datetime={post.data.pubDate.toISOString()}>Publicado el {publishedLabel}</time>
+          {updatedLabel && post.data.updatedDate && post.data.updatedDate.getTime() !== post.data.pubDate.getTime() && (
+            <>
+              <span aria-hidden="true">•</span>
+              <time class="font-bold text-sky-200" datetime={post.data.updatedDate.toISOString()}>Actualizado el {updatedLabel}</time>
+            </>
+          )}
+          <span aria-hidden="true">•</span>
+          <span>{post.data.readTime}</span>
+        </p>
+      </div>
+    </header>
+
+    <div class:list={["mx-auto px-4 pt-8 sm:px-6 lg:px-8", showGuideProgress ? "max-w-[90rem] lg:pr-[26rem]" : "max-w-5xl"]}><Image src={post.data.cover} alt={post.data.coverAlt} widths={[640, 960, 1280, 1600]} sizes="(min-width: 1024px) 960px, calc(100vw - 2rem)" quality={82} loading="eager" fetchpriority="high" class="aspect-[16/9] w-full rounded-[1.5rem] border border-white/10 object-cover shadow-[0_30px_90px_rgba(0,0,0,.38)] sm:rounded-[2rem]" /></div>
+
+    <div class:list={["mx-auto grid gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:px-8", showGuideProgress ? "max-w-[90rem] lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12" : "max-w-5xl lg:grid-cols-[minmax(0,1fr)_15rem]"]}>
+      <div class="article-body min-w-0 text-left"><slot /></div>
+      {tocHeadings.length > 0 && <aside class="hidden lg:block" aria-label={copy.tocAria} data-guide-progress={showGuideProgress ? "true" : undefined}><div class="sticky top-28 rounded-2xl border border-white/[.08] bg-white/[.035] p-5"><p class="text-xs font-black uppercase tracking-[.18em] text-sky-300">{copy.tocLabel}</p><nav class="mt-4"><ol class="space-y-3 border-l border-white/10 pl-4">{tocHeadings.map((heading) => <li><a href={`#${heading.slug}`} class="block text-sm font-medium leading-5 text-slate-400 transition hover:text-white" data-toc-link>{heading.text}</a></li>)}</ol></nav></div></aside>}
+    </div>
+
+    <section class="bg-slate-950 px-4 pb-20 sm:px-6 sm:pb-24" aria-labelledby="article-cta-title"><div class="mx-auto grid max-w-5xl items-center gap-8 rounded-[2rem] bg-[linear-gradient(135deg,rgba(15,23,42,.96),rgba(8,47,73,.72))] p-7 sm:p-10 lg:grid-cols-[1fr_auto]"><div><div class="inline-flex items-center gap-2 rounded-full bg-emerald-400/[.08] px-3 py-1.5 text-xs font-black uppercase tracking-[.16em] text-emerald-300"><span class="h-4 w-4 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={whatsappIcon}></span>{copy.whatsappSupport}</div><h2 id="article-cta-title" class="mt-5 max-w-2xl text-3xl font-black leading-tight sm:text-4xl">{copy.ctaTitle}</h2><p class="mt-4 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">{copy.ctaDescription}</p></div><a href={whatsappDemoUrl} class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-sky-500 px-6 py-4 text-sm font-black text-white"><span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={launchIcon}></span>{copy.ctaButton}</a></div><div class="mx-auto mt-8 flex max-w-5xl justify-center"><a href={blogIndexPath(locale)} class="font-black text-sky-200" data-astro-prefetch>← {copy.backToBlog}</a></div></section>
+  </article>
+</MainLayout>
+
+<script>
+  const initArticleToc = () => {
+    const article = document.querySelector<HTMLElement>("[data-blog-article]");
+    if (!article || article.dataset.tocReady === "true") return;
+    article.dataset.tocReady = "true";
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const links = article.querySelectorAll<HTMLAnchorElement>("[data-toc-link]");
+
+    for (const link of links) {
+      link.addEventListener("click", (event) => {
+        const url = new URL(link.href, window.location.href);
+        const targetId = decodeURIComponent(url.hash.slice(1));
+        const target = targetId ? document.getElementById(targetId) : null;
+        if (!target || url.pathname !== window.location.pathname) return;
+
+        event.preventDefault();
+        window.history.pushState(window.history.state, "", url.hash);
+
+        const sectionElements: HTMLElement[] = [target];
+        let sibling = target.nextElementSibling;
+        while (sibling && sibling.tagName !== "H2") {
+          if (sibling instanceof HTMLElement) sectionElements.push(sibling);
+          sibling = sibling.nextElementSibling;
+        }
+
+        article.querySelectorAll<HTMLElement>(".toc-section-preparing, .toc-section-reveal").forEach((element) => {
+          element.classList.remove("toc-section-preparing", "toc-section-reveal");
+          element.style.removeProperty("--toc-reveal-delay");
+        });
+
+        if (!reducedMotion) {
+          sectionElements.forEach((element, index) => {
+            element.classList.add("toc-section-preparing");
+            element.style.setProperty("--toc-reveal-delay", `${Math.min(index * 32, 192)}ms`);
+          });
+        }
+
+        target.scrollIntoView({ behavior: "auto", block: "start" });
+
+        if (!reducedMotion) {
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              sectionElements.forEach((element) => {
+                element.classList.remove("toc-section-preparing");
+                element.classList.add("toc-section-reveal");
+                element.addEventListener("animationend", () => {
+                  element.classList.remove("toc-section-reveal");
+                  element.style.removeProperty("--toc-reveal-delay");
+                }, { once: true });
+              });
+            });
+          });
+        }
+      });
+    }
+  };
+
+  const initGuideProgress = () => {
+    const article = document.querySelector<HTMLElement>("[data-blog-article]");
+    const toc = article?.querySelector<HTMLElement>("[data-guide-progress='true']");
+    if (!article || !toc || toc.dataset.ready === "true") return;
+    toc.dataset.ready = "true";
+
+    const sections = Array.from(toc.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"))
+      .map((link) => ({ link, section: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
+      .filter((item): item is { link: HTMLAnchorElement; section: HTMLElement } => Boolean(item.section));
+
+    const updateActiveSection = () => {
+      let active = sections[0];
+      for (const item of sections) {
+        if (item.section.getBoundingClientRect().top <= 150) active = item;
+        else break;
+      }
+      sections.forEach((item) => item.link.classList.toggle("toc-link-active", item === active));
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection, { passive: true });
+  };
+
+  document.addEventListener("astro:page-load", initArticleToc);
+  document.addEventListener("astro:page-load", initGuideProgress);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initArticleToc, { once: true });
+    document.addEventListener("DOMContentLoaded", initGuideProgress, { once: true });
+  } else {
+    initArticleToc();
+    initGuideProgress();
+  }
+</script>
+
+<style>
+  .article-grid { background-image:linear-gradient(rgba(148,163,184,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.055) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(to bottom,black,transparent 92%); }
+  .article-body :global(p),.article-body :global(li) { color:#cbd5e1; font-size:1.06rem; line-height:1.85; } .article-body :global(p) { margin:1.25rem 0; }
+  .article-body :global(h2) { margin:3.5rem 0 1.25rem; scroll-margin-top:7rem; color:#fff; font-size:clamp(1.75rem,4vw,2.35rem); font-weight:900; line-height:1.15; } .article-body :global(h3) { margin:2.25rem 0 .75rem; color:#f8fafc; font-size:1.3rem; font-weight:800; }
+  .article-body :global(a) { color:#7dd3fc; font-weight:700; text-decoration:underline; } .article-body :global(ul),.article-body :global(ol) { margin:1.25rem 0; padding-left:1.4rem; } .article-body :global(ul) { list-style:disc; } .article-body :global(ol) { list-style:decimal; } .article-body :global(li) { margin:.65rem 0; }
+  .article-body :global(img) { width:100%; margin:2.5rem 0; border-radius:1.25rem; } .article-body :global(table) { display:block; overflow-x:auto; min-width:42rem; border:1px solid rgba(255,255,255,.1); border-radius:1rem; } .article-body :global(th),.article-body :global(td) { padding:.9rem 1rem; text-align:left; vertical-align:top; }
+  .article-body :global(.article-inline-cta) { display:grid; gap:1rem; margin:2rem 0 1.25rem; padding:1.25rem; border:1px solid rgba(125,211,252,.2); border-radius:1.25rem; background:linear-gradient(135deg,rgba(14,165,233,.11),rgba(30,64,175,.08)); }
+  .article-body :global(.article-inline-cta__copy strong),.article-body :global(.article-inline-cta__copy span) { display:block; }
+  .article-body :global(.article-inline-cta__copy strong) { color:#fff; font-size:1.05rem; }
+  .article-body :global(.article-inline-cta__copy span) { margin-top:.35rem; color:#cbd5e1; font-size:.9rem; line-height:1.6; }
+  .article-body :global(.article-inline-cta__actions) { display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; }
+  .article-body :global(.article-inline-cta__actions a) { display:inline-flex; min-height:2.75rem; align-items:center; justify-content:center; gap:.45rem; border-radius:.8rem; background:#0369a1; padding:.65rem 1rem; color:#fff; font-size:.86rem; font-weight:900; text-decoration:none; transition:background-color .2s ease,transform .2s ease; }
+  .article-body :global(.article-inline-cta__actions a:hover) { background:#0284c7; transform:translateY(-1px); }
+  .article-body :global(.article-pdf-shell) { margin:1.25rem 0 2.5rem; overflow:hidden; border:1px solid rgba(125,211,252,.2); border-radius:1.25rem; background:#e2e8f0; box-shadow:0 22px 60px rgba(0,0,0,.28); }
+  .article-body :global(.article-pdf-viewer) { display:block; width:100%; height:min(76vh,52rem); min-height:36rem; border:0; }
+  .article-body :global(.article-pdf-viewer p) { margin:0; padding:1.5rem; color:#0f172a; }
+  .article-body :global(.article-pdf-viewer a) { color:#075985; }
+  .article-body :global(.toc-section-preparing) { opacity:0; }
+  .article-body :global(.toc-section-reveal) { animation:tocSectionReveal 620ms var(--toc-reveal-delay,0ms) ease both; }
+  [data-guide-progress="true"] :global(.toc-link-active) { color:#e0f2fe; text-decoration:underline; text-decoration-color:#38bdf8; text-decoration-thickness:2px; text-underline-offset:.4em; }
+  @keyframes tocSectionReveal { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+  @media (min-width:640px) { .article-body :global(.article-inline-cta) { grid-template-columns:minmax(0,1fr) auto; align-items:center; padding:1.4rem 1.5rem; } }
+  @media (max-width:639px) { .article-body :global(.article-pdf-viewer) { height:72vh; min-height:30rem; } }
+</style>

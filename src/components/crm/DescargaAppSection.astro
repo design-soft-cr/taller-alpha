@@ -1,0 +1,12 @@
+---
+import DescargaAppSection from "@components/sections/DescargaApp.astro";
+import appleSlideImg from "@images/DescargaApp-Apple.png";
+import googleSlideImg from "@images/DescargaApp-Google.png";
+import webSlideImg from "@images/VistaWebTA.png";
+import { getLocale } from "@i18n/index";
+import { getCrmCopy } from "@i18n/crm";
+const copy = getCrmCopy(getLocale(Astro.currentLocale)).download;
+const media = [{ image: appleSlideImg, position: "object-center", type: "apple" }, { image: googleSlideImg, position: "object-center", type: "google" }, { image: webSlideImg, position: "object-center", type: "web" }] as const;
+const slides = copy.slides.map((slide, index) => ({ ...media[index]!, ...slide }));
+---
+<DescargaAppSection titlePrefix={copy.titlePrefix} titleAccent={copy.titleAccent} surfaceClass="ta-surface-gray-slate" slides={slides} />

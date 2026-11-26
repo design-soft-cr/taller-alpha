@@ -1,0 +1,42 @@
+---
+import ReportesSection from "@components/sections/Reportes.astro";
+import reporteMecanicosImg from "@images/Reportes/Reportes-Mecanicos-TallerAlpha-Banner.webp";
+import reporteDetalladoImg from "@images/Reportes/Reporte-Mecanico-Detallado-BG-TA.webp";
+import reporteVehiculoImg from "@images/Reportes/Reporte-Vehiculo-TallerAlpha.webp";
+
+const slides = [
+  {
+    image: reporteMecanicosImg,
+    alt: "Reportes de productividad para lubricentros",
+    badge: "Productividad",
+    eyebrow: "Servicios por técnico",
+    titleHtml: 'Mide rendimiento con <span class="rep-highlight">más contexto operativo</span>',
+    text:
+      "Consulta servicios atendidos, tiempos de atención y aporte por técnico para entender mejor la productividad del lubricentro.",
+  },
+  {
+    image: reporteDetalladoImg,
+    alt: "Reportes detallados de ventas y servicios para lubricentros",
+    badge: "Detalle del servicio",
+    eyebrow: "Ventas y consumibles",
+    titleHtml: 'Analiza cada orden con <span class="rep-highlight">más claridad</span>',
+    text:
+      "Revisa qué aceite, filtros y servicios se vendieron para tomar mejores decisiones sobre márgenes, demanda y operación.",
+  },
+  {
+    image: reporteVehiculoImg,
+    alt: "Reporte por vehículo y cliente en lubricentros",
+    badge: "Historial del cliente",
+    eyebrow: "Seguimiento profesional",
+    titleHtml: 'Entrega historial por vehículo <span class="rep-highlight">más útil</span>',
+    text:
+      "Genera reportes claros del servicio realizado para reforzar confianza, recomendar próximos mantenimientos y fidelizar clientes.",
+  }
+] as const;
+---
+
+<ReportesSection
+  titlePrefix="Software de"
+  titleAccent="Reportes para Lubricentros"
+  slides={slides}
+/>

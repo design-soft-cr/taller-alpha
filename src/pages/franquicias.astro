@@ -1,0 +1,61 @@
+---
+import DescargaAppSection from "@components/franquicias/DescargaAppSection.astro";
+import FacturacionSection from "@components/franquicias/FacturacionSection.astro";
+import Hero from "@components/franquicias/Hero.astro";
+import InventarioSection from "@components/franquicias/InventarioSection.astro";
+import PuntoVentaSection from "@components/franquicias/PuntoVentaSection.astro";
+import ReportesSection from "@components/franquicias/ReportesSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Franquicia-Repuestos-TA-scaled.webp";
+
+const franquiciasBreadcrumbs = [
+  { name: "Inicio", item: "/" },
+  { name: "Franquicias de Repuestos", item: "/franquicias/" }
+];
+
+const franquiciasPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Software para Franquicias de Repuestos | Taller Alpha",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Software para franquicias y cadenas de repuestos",
+  operatingSystem: "Web",
+  url: "https://talleralpha.com/franquicias/",
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: "https://talleralpha.com/precios/"
+  },
+  featureList: [
+    "Punto de venta multisucursal",
+    "Facturación electrónica",
+    "Inventario centralizado",
+    "Reportes comerciales",
+    "App móvil y acceso web"
+  ],
+  description:
+    "Software para franquicias de repuestos con punto de venta, facturación electrónica, inventario centralizado, reportes y app móvil para controlar varias sucursales."
+};
+---
+
+<MainLayout
+  title="Software para Franquicias de Repuestos | Taller Alpha"
+  description="Software para franquicias de repuestos con punto de venta, facturación electrónica, inventario centralizado, reportes y app móvil para controlar varias sucursales."
+  keywords="software para franquicias de repuestos, sistema para franquicias de repuestos, punto de venta multisucursal, inventario centralizado de repuestos, facturación electrónica para franquicias, taller alpha franquicias"
+  canonical="/franquicias/"
+  ogImage={heroBg.src}
+  ogImageAlt="Software para franquicias de repuestos con Taller Alpha"
+  breadcrumbs={franquiciasBreadcrumbs}
+  structuredData={franquiciasPageSchema}
+>
+  <Hero />
+  <PuntoVentaSection />
+  <FacturacionSection />
+  <InventarioSection />
+  <ReportesSection />
+  <DescargaAppSection />
+</MainLayout>

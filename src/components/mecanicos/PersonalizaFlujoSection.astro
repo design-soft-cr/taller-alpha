@@ -1,0 +1,48 @@
+---
+import PersonalizaFlujoSection from "@components/sections/PersonalizaFlujo.astro";
+import configuracionImg from "@images/PersonalizaFlujo/RV-Configuracion.webp";
+import permisoRolImg from "@images/PersonalizaFlujo/RV-Configuracion-PermisoRol.webp";
+import adminNotificacionesImg from "@images/PersonalizaFlujo/RV-Configuracion-AdminNotificaciones.webp";
+
+const slides = [
+  {
+    image: configuracionImg,
+    alt: "Configuración del flujo para talleres mecánicos",
+    badge: "Flujo configurable",
+    eyebrow: "Ajustes operativos",
+    titleHtml: 'Adapta procesos mecánicos con <span class="config-highlight">más precisión</span>',
+    text:
+      "Configura etapas, acciones y validaciones para que Taller Alpha se ajuste mejor al tipo de servicios que atiende tu taller mecánico.",
+    position: "object-center"
+  },
+  {
+    image: permisoRolImg,
+    alt: "Permisos por rol para talleres mecánicos",
+    badge: "Roles y accesos",
+    eyebrow: "Control del equipo",
+    titleHtml: 'Define permisos por puesto con <span class="config-highlight">más control</span>',
+    text:
+      "Limita accesos según funciones de recepción, administración o mecánica para proteger información y ordenar mejor el trabajo diario.",
+    position: "object-center"
+  },
+  {
+    image: adminNotificacionesImg,
+    alt: "Notificaciones automáticas para talleres mecánicos",
+    badge: "Alertas automáticas",
+    eyebrow: "Seguimiento interno",
+    titleHtml: 'Activa avisos clave en <span class="config-highlight">cada etapa</span>',
+    text:
+      "Configura notificaciones para retrasos, cambios de estado o tareas asignadas y mantén la operación mecánica con mejor coordinación.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<PersonalizaFlujoSection
+    surfaceClass="ta-surface-apple-gray"
+    titlePrefix="Personaliza la operación"
+    titleAccent="de tu taller"
+    sliderAriaLabel="Personalización del flujo operativo para talleres mecánicos"
+    dotsAriaLabel="Navegación de personalización para talleres mecánicos"
+    slides={slides}
+/>

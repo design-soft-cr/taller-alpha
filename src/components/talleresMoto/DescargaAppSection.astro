@@ -1,0 +1,48 @@
+---
+import DescargaAppSection from "@components/sections/DescargaApp.astro";
+import appleSlideImg from "@images/DescargaApp-Apple.png";
+import googleSlideImg from "@images/DescargaApp-Google.png";
+import webSlideImg from "@images/VistaWebTA.png";
+
+const slides = [
+  {
+    image: appleSlideImg,
+    alt: "App para talleres de motos en iPhone",
+    badge: "App Store",
+    eyebrow: "Taller de motos en iPhone",
+    titleHtml: 'Consulta órdenes de motos <span class="download-highlight">desde iPhone</span>',
+    text:
+      "Revisa clientes, trabajos en proceso y seguimiento de motos desde iPhone cuando estás fuera del escritorio.",
+    position: "object-center",
+    type: "apple"
+  },
+  {
+    image: googleSlideImg,
+    alt: "App para talleres de motos en Android",
+    badge: "Google Play",
+    eyebrow: "Gestión móvil",
+    titleHtml: 'Lleva tu taller de motos <span class="download-highlight">en Android</span>',
+    text:
+      "Consulta la operación diaria, órdenes y estado de servicios desde Android para responder más rápido.",
+    position: "object-center",
+    type: "google"
+  },
+  {
+    image: webSlideImg,
+    alt: "Acceso web para talleres de motos",
+    badge: "Acceso web",
+    eyebrow: "Web para escritorio",
+    titleHtml: 'Trabaja también <span class="download-highlight">desde la web</span>',
+    text:
+      "Gestiona recepción, inventario, cobros y reportes del taller de motos desde navegador con una vista más amplia.",
+    position: "object-center",
+    type: "web"
+  }
+] as const;
+---
+
+<DescargaAppSection
+  titlePrefix="Descarga la"
+  titleAccent="App para Talleres de Motos"
+  slides={slides}
+/>

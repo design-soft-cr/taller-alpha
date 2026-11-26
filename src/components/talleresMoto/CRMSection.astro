@@ -1,0 +1,35 @@
+---
+import CRMSection from "@components/sections/CRM.astro";
+import { whatsappUrl } from "@components/layout/navbar";
+import crmEmbudoImg from "@images/CRM/CRM-Pipelines-TA.webp";
+import crmHistorialImg from "@images/CRM/Talleralpha-CRM-Pipeline.webp";
+
+const slides = [
+  {
+    image: crmEmbudoImg,
+    alt: "CRM para talleres de motos con seguimiento de cotizaciones y clientes",
+    badge: "Seguimiento comercial",
+    eyebrow: "CRM para motos",
+    titleHtml: 'Convierte más cotizaciones con <span class="crm-highlight">seguimiento constante</span>',
+    text:
+      "Organiza prospectos y clientes para responder a tiempo, dar seguimiento a servicios y vender más dentro del taller de motos.",
+    href: whatsappUrl,
+    ctaLabel: "Contactar Ventas"
+  },
+  {
+    image: crmHistorialImg,
+    alt: "Historial de clientes y motos para fidelización",
+    badge: "Fidelización",
+    eyebrow: "Clientes recurrentes",
+    titleHtml: 'Recupera clientes con <span class="crm-highlight">recordatorios de servicio</span>',
+    text:
+      "Consulta historial y mantén relación activa con cada cliente para generar ingresos más frecuentes en mantenimiento y reparación."
+  }
+] as const;
+---
+
+<CRMSection
+  titlePrefix="Software de"
+  titleAccent="CRM para Talleres de Motos"
+  slides={slides}
+/>

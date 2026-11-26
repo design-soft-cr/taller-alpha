@@ -1,0 +1,305 @@
+---
+import { Image } from "astro:assets";
+import { demoWhatsappUrl } from "@components/layout/navbar";
+
+import mechanicVisual from "@images/Assets-Mecanico/806shots_so.png";
+
+import checkinImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Cliente-01.webp";
+import kanbanImg from "@images/Hero/Tablero-Trabajo.webp";
+import posImg from "@images/PuntoVenta/SistemaPos-TA.webp";
+import inventoryImg from "@images/Inventario/Inventario-TA-scaled.webp";
+import reportsImg from "@images/GestionTaller/reporte-productividad.webp";
+import crmImg from "@images/CRM/CRM-Pipelines-TA.webp";
+import accountingImg from "@images/Contabilidad/Dashboard-Contabilidad.png";
+
+const contextCards = [
+  { image: checkinImg, slot: "checkin" },
+  { image: kanbanImg, slot: "kanban" },
+  { image: posImg, slot: "pos" },
+  { image: inventoryImg, slot: "inventory" },
+  { image: reportsImg, slot: "reports" },
+  { image: crmImg, slot: "crm" },
+  { image: accountingImg, slot: "accounting" }
+] as const;
+---
+
+<section class="mechanic-sequence" data-mechanic-sequence aria-labelledby="mechanic-sequence-title">
+  <div class="mechanic-sequence-runway" data-mechanic-runway>
+    <div class="mechanic-sequence-viewport" data-mechanic-viewport>
+      <header class="mechanic-sequence-copy" data-mechanic-copy>
+        <div class="mechanic-sequence-copy-left">
+          <p class="mechanic-sequence-kicker">Una operación conectada</p>
+          <h2 id="mechanic-sequence-title">Tu taller, todo <span class="ta-title-accent">bajo control.</span></h2>
+        </div>
+        <div class="mechanic-sequence-copy-right">
+          <div class="mechanic-sequence-subtitle">
+            <span class="mechanic-sequence-lead">El contexto define la eficiencia del taller</span>
+            Taller Alpha conecta órdenes, técnicos, vehículos, repuestos y clientes para que cada decisión llegue con la información correcta.
+          </div>
+          <a href={demoWhatsappUrl} target="_blank" rel="noopener noreferrer" class="mechanic-sequence-cta">
+            <div>Ver demo gratis</div>
+            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M7.03.22a.75.75 0 0 0-1.06 1.06L8.94 4.25H1a.75.75 0 0 0 0 1.5h7.94L5.97 8.72a.75.75 0 1 0 1.06 1.06l4.6-4.6a.25.25 0 0 0 0-.36L7.03.22Z" fill="currentColor" />
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <div class="mechanic-sequence-stage" data-mechanic-stage aria-hidden="true">
+        <div class="mechanic-sequence-visual" data-mechanic-visual>
+          <div class="mechanic-sequence-focus" data-mechanic-focus></div>
+          <Image
+            src={mechanicVisual}
+            alt=""
+            class="mechanic-sequence-frame mechanic-sequence-frame--base"
+            data-mechanic-base
+            widths={[480, 720, 960, 1360]}
+            sizes="(min-width: 1024px) min(44vw, 680px), 82vw"
+            format="webp"
+            quality={86}
+            loading="eager"
+            decoding="async"
+          />
+          <Image
+            src={mechanicVisual}
+            alt=""
+            class="mechanic-sequence-frame mechanic-sequence-frame--color"
+            data-mechanic-color
+            widths={[480, 720, 960, 1360]}
+            sizes="(min-width: 1024px) min(44vw, 680px), 82vw"
+            format="webp"
+            quality={86}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        {contextCards.map((card) => (
+          <div
+            class={`mechanic-context-card mechanic-context-card--${card.slot}`}
+            data-mechanic-card
+          >
+            <Image
+              src={card.image}
+              alt=""
+              widths={[320, 480, 660]}
+              sizes="(min-width: 1024px) 20vw, 1px"
+              format="webp"
+              quality={72}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initMechanicSequence } from "@utils/mechanicSequence";
+
+  document.addEventListener("astro:page-load", initMechanicSequence);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMechanicSequence, { once: true });
+  } else {
+    initMechanicSequence();
+  }
+</script>
+
+<style>
+  .mechanic-sequence {
+    --mechanic-nav-offset: 4.5rem;
+    position: relative;
+    overflow: clip;
+    background: #000;
+    color: #fff;
+  }
+
+  .mechanic-sequence-runway { min-height: 42rem; }
+
+  .mechanic-sequence-viewport {
+    position: relative;
+    min-height: 42rem;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .mechanic-sequence-copy {
+    position: relative;
+    z-index: 50;
+    width: min(100% - 2.5rem, 42rem);
+    margin: 0 auto;
+    padding-top: 4.75rem;
+    text-align: center;
+  }
+
+  .mechanic-sequence-kicker {
+    margin: 0 0 .8rem;
+    color: #7dd3fc;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .mechanic-sequence h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(3.2rem, 6.2vw, 5.4rem);
+    font-weight: 700;
+    letter-spacing: -.04em;
+    line-height: 1.02;
+  }
+
+  .mechanic-sequence-subtitle {
+    max-width: 520px;
+    margin: 1.5rem auto 1.75rem;
+    color: #fff;
+    font-size: clamp(1rem, 1.25vw, 1.18rem);
+    line-height: 1.45;
+  }
+
+  .mechanic-sequence-lead {
+    display: block;
+    margin-bottom: .45rem;
+    font-size: 1.22rem;
+    font-weight: 600;
+  }
+
+  .mechanic-sequence-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .85rem 2.2rem;
+    border-radius: 9999px;
+    background: #fff;
+    color: #000;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .2s, background .2s;
+  }
+
+  .mechanic-sequence-cta:hover { background: #f0f0f0; transform: translateY(-2px); }
+
+  .mechanic-sequence-stage {
+    position: absolute;
+    inset: 0;
+    width: min(100%, 1440px);
+    margin-inline: auto;
+    pointer-events: none;
+  }
+
+  .mechanic-sequence-visual {
+    position: absolute;
+    z-index: 20;
+    bottom: 1.25rem;
+    left: 50%;
+    width: min(76vw, 34rem);
+    aspect-ratio: 4 / 3;
+    transform: translateX(-50%);
+    transform-origin: center bottom;
+    will-change: transform;
+  }
+
+  .mechanic-sequence-frame {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    will-change: opacity, transform;
+  }
+
+  .mechanic-sequence-focus {
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    width: 1px;
+    height: 1px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .mechanic-sequence-frame--base { opacity: 0; }
+  .mechanic-sequence-frame--color { opacity: 1; }
+
+  .mechanic-context-card { display: none; }
+
+  @media (min-width: 1024px) {
+    .mechanic-sequence-runway { height: 400vh; }
+
+    .mechanic-sequence-viewport {
+      min-height: 100vh;
+      height: 100vh;
+    }
+
+    .mechanic-sequence-copy {
+      position: absolute;
+      top: 5vh;
+      left: 50%;
+      display: grid;
+      width: min(100% - 8rem, 1440px);
+      grid-template-columns: 1.15fr 1fr;
+      align-items: flex-start;
+      gap: 3rem;
+      margin: 0;
+      padding: 0;
+      text-align: left;
+      pointer-events: none;
+      transform: translateX(-50%);
+      will-change: transform, opacity;
+    }
+
+    .mechanic-sequence-copy-left,
+    .mechanic-sequence-copy-right { pointer-events: auto; }
+
+    .mechanic-sequence-copy-right { padding-top: .6rem; }
+    .mechanic-sequence-subtitle { margin: 0 0 1.75rem; }
+
+    .mechanic-sequence-visual {
+      top: 50%;
+      bottom: auto;
+      width: clamp(360px, 36vw, 580px);
+      transform: translate(-50%, -12%);
+      transform-origin: center center;
+    }
+
+    .mechanic-sequence-frame--base { opacity: 1; }
+    .mechanic-sequence-frame--color { opacity: 0; visibility: hidden; }
+
+    .mechanic-context-card {
+      position: absolute;
+      z-index: 10;
+      display: block;
+      will-change: transform, opacity;
+    }
+
+    .mechanic-context-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid rgb(255 255 255 / .12);
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgb(0 0 0 / .65);
+    }
+
+    .mechanic-context-card--checkin { top: 36%; left: 0; width: clamp(230px, 19vw, 310px); }
+    .mechanic-context-card--kanban { top: 34%; right: 3%; width: clamp(240px, 20vw, 330px); }
+    .mechanic-context-card--pos { top: 51%; right: 14%; width: clamp(210px, 17.5vw, 290px); }
+    .mechanic-context-card--inventory { top: 67%; left: 7%; width: clamp(190px, 16vw, 260px); }
+    .mechanic-context-card--reports { top: 79%; left: 0; width: clamp(210px, 17vw, 280px); }
+    .mechanic-context-card--crm { top: 67%; right: 10%; width: clamp(210px, 17vw, 280px); }
+    .mechanic-context-card--accounting { top: 80%; right: 0; width: clamp(200px, 16.5vw, 270px); }
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+    .mechanic-sequence-runway { height: 100vh; }
+    .mechanic-sequence-frame--base { opacity: 0; }
+    .mechanic-sequence-frame--color { opacity: 1; visibility: visible; }
+  }
+</style>

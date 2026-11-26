@@ -1,0 +1,724 @@
+---
+import { Picture } from "astro:assets";
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+import youtubeIcon from "@icons/youtube.svg?raw";
+import diagnosticoImg from "@images/Entradas/Mecanicos/Diagnostico.png";
+import asignarResponsableImg from "@images/Entradas/Mecanicos/AsignarResponsable.png";
+import inicioAsistenteIaImg from "@images/Entradas/Mecanicos/InicioAsistenteIA.png";
+import asistenteIaImg from "@images/Entradas/Mecanicos/AsistenteIA.png";
+import sugerenciaIaImg from "@images/Entradas/Mecanicos/SugerenciaIA.png";
+import facturarImg from "@images/Entradas/Mecanicos/Facturar.png";
+import { demoWhatsappUrl, youtubePlaylistUrl } from "@components/layout/navbar";
+import { getLocale } from "@i18n/index";
+import { getSolutionHeroCopy, localizeSolutionProps, localizeSolutionWhatsappUrl } from "@i18n/solutionPage";
+
+const sourceSlides = [
+  {
+    image: diagnosticoImg,
+    alt: "Diagnóstico digital para talleres mecánicos en Taller Alpha",
+    badge: "Paso 1: Diagnóstico",
+    titleHtml: '¿Aún registras <span class="ta-title-accent font-extrabold">fallas sin orden</span>?',
+    textHtml:
+      'Registra observaciones técnicas de forma estructurada y crea diagnósticos más claros desde un <span class="ta-title-accent font-extrabold">software para taller mecánico</span> pensado para operar con mayor control.',
+    position: "object-center"
+  },
+  {
+    image: asignarResponsableImg,
+    alt: "Asignación de mecánico responsable en software para talleres mecánicos",
+    badge: "Paso 2: Responsable",
+    titleHtml: '¿Te cuesta saber <span class="ta-title-accent font-extrabold">quién responde por cada orden</span>?',
+    textHtml:
+      'Asigna mecánicos y responsables por trabajo para distribuir mejor la carga operativa y mantener <span class="ta-title-accent font-extrabold">seguimiento técnico más claro</span> dentro del taller.',
+    position: "object-center"
+  },
+  {
+    image: inicioAsistenteIaImg,
+    alt: "Inicio del Asistente Alpha IA para talleres mecánicos",
+    badge: "Paso 3: Asistente IA",
+    titleHtml: '¿Quieres vender más con <span class="ta-title-accent font-extrabold">menos fricción operativa</span>?',
+    textHtml:
+      'Activa el Asistente Alpha para acelerar la preparación de servicios y aprovechar una <span class="ta-title-accent font-extrabold">operación mecánica más inteligente</span> desde el mismo flujo de trabajo.',
+    position: "object-center"
+  },
+  {
+    image: asistenteIaImg,
+    alt: "Asistente Alpha IA procesando datos del taller mecánico",
+    badge: "Paso 4: Procesando IA",
+    titleHtml: '¿Tardas demasiado en <span class="ta-title-accent font-extrabold">analizar cada servicio</span>?',
+    textHtml:
+      'Cruza diagnóstico, servicios y operación del taller para trabajar con <span class="ta-title-accent font-extrabold">más contexto técnico en tiempo real</span> y tomar decisiones con mayor rapidez.',
+    position: "object-center"
+  },
+  {
+    image: sugerenciaIaImg,
+    alt: "Sugerencia automática de servicios y combos en Taller Alpha",
+    badge: "Paso 5: Resultado IA",
+    titleHtml: '¿Necesitas sugerencias que impulsen <span class="ta-title-accent font-extrabold">repuestos y servicios</span>?',
+    textHtml:
+      'Recibe combinaciones automáticas de servicios y repuestos para mejorar la atención, vender con más precisión y darle al cliente una <span class="ta-title-accent font-extrabold">propuesta más profesional</span>.',
+    position: "object-center"
+  },
+  {
+    image: facturarImg,
+    alt: "Cobro y facturación para talleres mecánicos con Taller Alpha",
+    badge: "Paso 6: Pago",
+    titleHtml: '¿Cobrar sigue siendo un <span class="ta-title-accent font-extrabold">cuello de botella</span>?',
+    textHtml:
+      'Convierte el trabajo realizado en una factura lista para cobrar en segundos y cierra cada orden con <span class="ta-title-accent font-extrabold">más agilidad comercial y menos errores</span>.',
+    position: "object-center"
+  }
+];
+
+const locale = getLocale(Astro.currentLocale);
+const heroCopy = getSolutionHeroCopy(locale, Astro.url.pathname);
+const localizedDemoWhatsappUrl = localizeSolutionWhatsappUrl(locale, demoWhatsappUrl, "demo");
+const slides = localizeSolutionProps(locale, Astro.url.pathname, "flow", { slides: sourceSlides }).slides;
+
+const sliderItems = [0, 1, 2].flatMap((group) =>
+  slides.map((slide, index) => ({
+    ...slide,
+    id: group === 1 ? `hero-mecanicos-slide-${index + 1}` : undefined,
+    index,
+    group,
+    clone: group !== 1,
+    priority: group === 1 && index === 0
+  }))
+);
+---
+
+<section
+  id="inicio-mecanicos"
+  class="hero-section ta-surface-white ta-surface-light relative isolate flex w-full flex-col overflow-hidden pt-10 text-slate-950 sm:pt-12 lg:pt-10"
+  aria-label={heroCopy?.eyebrow ?? "Software para Taller Mecánico"}
+>
+  <div class="hero-bg-glow absolute bottom-24 right-0 -z-10 h-80 w-80 translate-x-1/3 rounded-full blur-3xl md:bottom-28 md:h-[28rem] md:w-[28rem]"></div>
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <h1
+        class="mecanicos-hero-title ta-display-2xl ta-surface-heading reveal-item max-w-5xl text-3xl font-extrabold leading-tight tracking-normal sm:text-4xl md:text-[2.6rem] lg:max-w-none lg:whitespace-nowrap lg:text-[2.55rem] xl:text-[3rem]"
+        style="animation-delay: 0.1s;"
+      >
+        {heroCopy?.titlePrefix ?? "Software para"} <span class="ta-title-accent">{heroCopy?.titleAccent ?? "Taller Mecánico"}</span>
+      </h1>
+      <p
+        class="ta-surface-copy reveal-item mt-4 max-w-3xl text-sm leading-7 sm:text-base md:text-lg"
+        style="animation-delay: 0.16s;"
+      >
+        {heroCopy?.desktopDescription ?? "Administra órdenes de trabajo, recepción vehicular, clientes, inventario, facturación y reportes desde un solo software o programa para taller mecánico. Coordina técnicos, controla cada reparación y consulta la operación desde web, iOS y Android."}
+      </p>
+
+      <div
+        class="reveal-item mt-6 flex w-full flex-wrap items-center gap-3 lg:justify-center"
+        style="animation-delay: 0.2s;"
+      >
+        <a
+          href={localizedDemoWhatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hero-whatsapp-cta group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-extrabold text-white transition focus:outline-none focus:ring-2 focus:ring-[#5cf18f] focus:ring-offset-2 focus:ring-offset-slate-800"
+          aria-label={heroCopy?.requestDemo ?? "Solicitar una demostración de Taller Alpha por WhatsApp"}
+        >
+          <span
+            aria-hidden="true"
+            class="hero-cta-icon h-5 w-5 shrink-0 [&>svg]:block [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current"
+            set:html={whatsappIcon}
+          ></span>
+          <span>{heroCopy?.requestDemo ?? "Solicitar demostración"}</span>
+        </a>
+        <a
+          href={youtubePlaylistUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hero-youtube-cta group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white/70 px-5 py-2.5 text-sm font-bold text-white transition hover:border-slate-400 hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff6b6b] focus:ring-offset-2 focus:ring-offset-white"
+          aria-label={heroCopy?.seeHow ?? "Ver los videos de Taller Alpha en YouTube"}
+        >
+          <span
+            aria-hidden="true"
+            class="hero-cta-icon h-5 w-5 shrink-0 text-[#ff365f] [&>svg]:block [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current"
+            set:html={youtubeIcon}
+          ></span>
+          <span>{heroCopy?.seeHow ?? "Ver cómo funciona"}</span>
+        </a>
+      </div>
+
+      <ul
+        class="reveal-item mt-6 flex max-w-4xl list-none flex-wrap items-center gap-x-5 gap-y-3 text-xs font-semibold text-slate-700 sm:justify-center sm:text-sm"
+        style="animation-delay: 0.24s;"
+        aria-label={heroCopy?.proofLabel ?? "Cobertura y disponibilidad de Taller Alpha"}
+      >
+        <li class="hero-proof-item">{heroCopy?.proof[0] ?? "Más de 5 mil talleres"}</li>
+        <li class="hero-proof-item">{heroCopy?.proof[1] ?? "Presencia en Latinoamérica"}</li>
+        <li class="hero-proof-item">{heroCopy?.proof[2] ?? "Web, iOS y Android"}</li>
+        <li>
+          <a class="font-bold text-sky-700 underline decoration-sky-400/60 underline-offset-4 transition hover:text-slate-950" href="#clientes-ta">
+            {heroCopy?.customerLink ?? "Ver empresas que usan Taller Alpha"}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div
+    class="reveal-item relative z-10 mt-9 w-full pb-10 sm:mt-12 sm:pb-12 lg:pb-14"
+    style="animation-delay: 0.2s;"
+    data-hero-slider-mecanicos
+  >
+    <div class="overflow-hidden">
+      <ul
+        class="hero-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth px-[calc(50vw-min(42vw,34rem))] py-2 sm:gap-6 md:px-[calc(50vw-min(40vw,38rem))] lg:px-[calc(50vw-min(38vw,43rem))]"
+        aria-label={heroCopy ? `${heroCopy.titleAccent} product views` : "Vistas y flujo del software para taller mecánico"}
+        style="visibility: hidden;"
+      >
+        {sliderItems.map((slide) => (
+          <li
+            id={slide.id}
+            data-slide-index={slide.index}
+            data-loop-group={slide.group}
+            aria-hidden={slide.clone ? "true" : undefined}
+            data-nosnippet={slide.clone ? "" : undefined}
+            class:list={[
+              "hero-slide relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 sm:min-h-[33rem]",
+              slide.clone ? "hero-slide-clone" : "hero-slide-real"
+            ]}
+          >
+            <span class="hero-feature-badge">{slide.badge}</span>
+
+            <Picture
+              src={slide.image}
+              alt={slide.alt}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              class:list={["h-full w-full object-cover pointer-events-none", slide.position]}
+              loading={slide.priority ? "eager" : "lazy"}
+              fetchpriority={slide.priority ? "high" : "auto"}
+              widths={[480, 640, 828, 1080, 1280, 1440]}
+              sizes="(min-width: 1024px) 76vw, 84vw"
+              quality={74}
+              decoding="async"
+            />
+
+            <div class="hero-slide-overlay pointer-events-none absolute inset-0"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-8 md:p-10">
+              <div class="max-w-3xl text-left">
+                <p class="text-xl font-bold leading-tight text-white sm:text-2xl" set:html={slide.titleHtml}></p>
+                <p class="mt-3 max-w-xl text-sm leading-6 text-slate-200 sm:text-base" set:html={slide.textHtml}></p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center gap-4 px-4">
+      <ul
+        class="hero-slider-nav flex h-12 list-none items-center justify-center gap-3 rounded-full px-5"
+        aria-label="Navegación de imágenes del hero de talleres mecánicos"
+      >
+        {slides.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={["hero-slider-dot", index === 0 && "is-active"]}
+              data-target-index={index}
+              aria-label={`Ver imagen ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+
+      <button
+        type="button"
+        class="hero-slider-toggle relative flex h-12 w-12 items-center justify-center rounded-full text-white/85 transition-colors hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-300"
+        aria-label="Pausar carrusel"
+        aria-pressed="true"
+      >
+        <svg class="hero-icon-play absolute h-full w-full opacity-0 transition-opacity duration-200" fill="currentColor" viewBox="0 0 56 56" aria-hidden="true">
+          <path d="m23.7555 36.6237c.4478 0 .8598-.1343 1.4241-.4568l10.9178-6.3322c.8598-.5016 1.3614-1.021 1.3614-1.8361 0-.8061-.5016-1.3255-1.3614-1.8271l-10.9178-6.3322c-.5643-.3314-.9762-.4657-1.4241-.4657-.9315 0-1.7555.7165-1.7555 1.9435v13.3629c0 1.227.824 1.9435 1.7555 1.9435z"></path>
+        </svg>
+        <svg class="hero-icon-pause absolute h-full w-full opacity-100 transition-opacity duration-200" fill="currentColor" viewBox="0 0 56 56" aria-hidden="true">
+          <path d="m21.7334 36.67h2.5342c1.1483 0 1.7324-.5796 1.7324-1.7193v-13.9015c0-1.12-.5841-1.6898-1.7324-1.7193h-2.5342c-1.1483 0-1.7324.5698-1.7324 1.7193v13.9015c-.0297 1.1396.5544 1.7193 1.7324 1.7193zm9.9992 0h2.5347c1.1485 0 1.7327-.5796 1.7327-1.7193v-13.9015c0-1.12-.5842-1.7193-1.7327-1.7193h-2.5347c-1.1485 0-1.7327.5698-1.7327 1.7193v13.9015c0 1.1396.5545 1.7193 1.7327 1.7193z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initializeHeroSliderMecanicos() {
+    const root = document.querySelector("[data-hero-slider-mecanicos]");
+    if (!root) return;
+
+    const globalState = globalThis as typeof globalThis & { __heroSliderMecanicosCleanups?: WeakMap<Element, () => void> };
+    const cleanups = globalState.__heroSliderMecanicosCleanups ??= new WeakMap();
+    if (cleanups.get(root)) return;
+
+    const heroSection = document.getElementById("inicio-mecanicos");
+    const trackElement = root.querySelector<HTMLElement>(".hero-slider-track");
+    const allSlides = Array.from(root.querySelectorAll(".hero-slide")) as HTMLElement[];
+    const slides = Array.from(root.querySelectorAll(".hero-slide-real")) as HTMLElement[];
+    const dots = Array.from(root.querySelectorAll(".hero-slider-dot")) as HTMLElement[];
+    const btnToggleElement = root.querySelector<HTMLElement>(".hero-slider-toggle");
+    const iconPlayElement = root.querySelector<HTMLElement>(".hero-icon-play");
+    const iconPauseElement = root.querySelector<HTMLElement>(".hero-icon-pause");
+
+    if (!trackElement || allSlides.length === 0 || slides.length === 0 || !btnToggleElement || !iconPlayElement || !iconPauseElement) return;
+
+    const track = trackElement;
+    const btnToggle = btnToggleElement;
+    const iconPlay = iconPlayElement;
+    const iconPause = iconPauseElement;
+    const middleStart = slides.length;
+    let currentIndex = 0;
+    let currentPosition = middleStart;
+    let autoPlayTimer: number | undefined;
+    let resumeTimer: number | undefined;
+    let loopResetTimer: number | undefined;
+    let loopResetFrame = 0;
+    let initTimer: number | undefined;
+    let jumping = false;
+    let isVisible = false;
+    let userInteracting = false;
+    let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    function scrollToSlide(target: HTMLElement | undefined, behavior: ScrollBehavior = "smooth") {
+      if (!target) return;
+      const left = target.offsetLeft - track.clientWidth / 2 + target.clientWidth / 2;
+      track.scrollTo({ left, behavior });
+    }
+
+    function updateNavigation() {
+      dots.forEach((dot, index) => {
+        const active = index === currentIndex;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-current", active ? "true" : "false");
+      });
+    }
+
+    function updateToggle() {
+      iconPlay.classList.toggle("opacity-100", !playing);
+      iconPlay.classList.toggle("opacity-0", playing);
+      iconPause.classList.toggle("opacity-100", playing);
+      iconPause.classList.toggle("opacity-0", !playing);
+      btnToggle.setAttribute("aria-label", playing ? "Pausar carrusel" : "Reproducir carrusel");
+      btnToggle.setAttribute("aria-pressed", playing ? "true" : "false");
+    }
+
+    function stopTimers() {
+      clearInterval(autoPlayTimer);
+      clearTimeout(resumeTimer);
+      clearTimeout(loopResetTimer);
+      cancelAnimationFrame(loopResetFrame);
+      clearTimeout(initTimer);
+    }
+
+    function resetToMiddlePosition(slideIndex: number) {
+      const realElement = slides[slideIndex];
+      if (!realElement) return;
+
+      jumping = true;
+      track.style.scrollBehavior = "auto";
+      track.style.scrollSnapType = "none";
+      currentIndex = slideIndex;
+      currentPosition = middleStart + slideIndex;
+      updateNavigation();
+      scrollToSlide(realElement, "auto");
+
+      requestAnimationFrame(() => {
+        track.style.scrollBehavior = "smooth";
+        track.style.scrollSnapType = "x mandatory";
+        requestAnimationFrame(() => {
+          jumping = false;
+        });
+      });
+    }
+
+    function normalizeWhenSettled(position: number) {
+      const cloneElement = allSlides[position];
+      if (!cloneElement) return;
+
+      const slideIndex = Number(cloneElement.dataset.slideIndex) || 0;
+      let previousLeft = track.scrollLeft;
+      let stableFrames = 0;
+      let checkedFrames = 0;
+
+      function checkPosition(): void {
+        if (jumping) return;
+
+        checkedFrames += 1;
+        if (Math.abs(track.scrollLeft - previousLeft) < 0.35) {
+          stableFrames += 1;
+        } else {
+          stableFrames = 0;
+        }
+        previousLeft = track.scrollLeft;
+
+        if (stableFrames >= 8 || checkedFrames >= 45) {
+          resetToMiddlePosition(slideIndex);
+          return;
+        }
+
+        loopResetFrame = window.requestAnimationFrame(checkPosition);
+      }
+
+      window.cancelAnimationFrame(loopResetFrame);
+      loopResetFrame = window.requestAnimationFrame(checkPosition);
+    }
+
+    function nextSlide() {
+      if (jumping) return;
+      if (currentPosition < middleStart || currentPosition >= middleStart + slides.length) {
+        resetToMiddlePosition(currentIndex);
+        window.requestAnimationFrame(() => {
+          scrollToSlide(allSlides[middleStart + currentIndex + 1] || allSlides[middleStart]);
+        });
+        return;
+      }
+      scrollToSlide(allSlides[currentPosition + 1] || allSlides[middleStart]);
+    }
+
+    function playSlider() {
+      clearInterval(autoPlayTimer);
+      if (playing && isVisible) autoPlayTimer = window.setInterval(nextSlide, 4500);
+    }
+
+    function handleInteraction() {
+      userInteracting = true;
+      clearInterval(autoPlayTimer);
+      clearTimeout(resumeTimer);
+      clearTimeout(loopResetTimer);
+      cancelAnimationFrame(loopResetFrame);
+      if (playing && isVisible) {
+        resumeTimer = window.setTimeout(() => {
+          userInteracting = false;
+          playSlider();
+        }, 3000);
+      }
+    }
+
+    track.style.scrollBehavior = "auto";
+    track.style.scrollSnapType = "none";
+    scrollToSlide(slides[0], "auto");
+    track.style.visibility = "visible";
+
+    initTimer = window.setTimeout(() => {
+      track.style.scrollBehavior = "smooth";
+      track.style.scrollSnapType = "x mandatory";
+    }, 150);
+
+    btnToggle.addEventListener("click", () => {
+      playing = !playing;
+      updateToggle();
+      if (playing) {
+        playSlider();
+      } else {
+        clearInterval(autoPlayTimer);
+        clearTimeout(resumeTimer);
+        clearTimeout(loopResetTimer);
+        cancelAnimationFrame(loopResetFrame);
+      }
+    }, { signal });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        if (jumping) return;
+        handleInteraction();
+        currentIndex = index;
+        currentPosition = middleStart + index;
+        updateNavigation();
+        scrollToSlide(slides[index]);
+      }, { signal });
+    });
+
+    track.addEventListener("scroll", () => {
+      if (jumping || track.style.scrollBehavior === "auto") return;
+      if (userInteracting) handleInteraction();
+
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let closestPosition = currentPosition;
+      let minPositionDistance = Infinity;
+
+      allSlides.forEach((slide, position) => {
+        const slideCenter = slide.offsetLeft + slide.clientWidth / 2;
+        const distance = Math.abs(center - slideCenter);
+        if (distance < minPositionDistance) {
+          minPositionDistance = distance;
+          closestPosition = position;
+        }
+      });
+
+      currentPosition = closestPosition;
+      const closestIndex = Number(allSlides[currentPosition]?.dataset.slideIndex) || 0;
+      if (currentIndex !== closestIndex) {
+        currentIndex = closestIndex;
+        updateNavigation();
+      }
+
+      const group = allSlides[currentPosition]?.dataset.loopGroup;
+      if (group && group !== "1") {
+        clearTimeout(loopResetTimer);
+        cancelAnimationFrame(loopResetFrame);
+        loopResetTimer = window.setTimeout(() => normalizeWhenSettled(currentPosition), 80);
+      }
+    }, { passive: true, signal });
+
+    const visibilityObserver = new IntersectionObserver((entries) => {
+      isVisible = entries[0].isIntersecting;
+      if (isVisible) {
+        playSlider();
+      } else {
+        clearInterval(autoPlayTimer);
+        clearTimeout(resumeTimer);
+        clearTimeout(loopResetTimer);
+        cancelAnimationFrame(loopResetFrame);
+        userInteracting = false;
+      }
+    }, { threshold: 0.2 });
+
+    visibilityObserver.observe(heroSection || root);
+
+    function handleVisibilityChange() {
+      if (document.hidden) {
+        clearInterval(autoPlayTimer);
+        clearTimeout(resumeTimer);
+        clearTimeout(loopResetTimer);
+        cancelAnimationFrame(loopResetFrame);
+        userInteracting = false;
+      } else {
+        playSlider();
+      }
+    }
+
+    document.addEventListener("visibilitychange", handleVisibilityChange, { signal });
+    track.addEventListener("pointerdown", handleInteraction, { passive: true, signal });
+    track.addEventListener("touchstart", handleInteraction, { passive: true, signal });
+    track.addEventListener("wheel", handleInteraction, { passive: true, signal });
+
+    cleanups.set(root, () => {
+      stopTimers();
+      visibilityObserver.disconnect();
+      controller.abort();
+      cleanups.delete(root);
+    });
+
+    updateNavigation();
+    updateToggle();
+  }
+
+  document.addEventListener("astro:before-swap", () => {
+    const globalState = globalThis as typeof globalThis & { __heroSliderMecanicosCleanups?: WeakMap<Element, () => void> };
+    const cleanups = globalState.__heroSliderMecanicosCleanups;
+    if (!cleanups) return;
+    document.querySelectorAll("[data-hero-slider-mecanicos]").forEach((root) => {
+      cleanups.get(root)?.();
+    });
+  });
+
+  document.addEventListener("astro:page-load", initializeHeroSliderMecanicos);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeHeroSliderMecanicos, { once: true });
+  } else {
+    initializeHeroSliderMecanicos();
+  }
+</script>
+
+<style>
+  .hero-bg-glow {
+    background: rgba(34, 211, 238, 0.2);
+  }
+
+  .hero-slide {
+    background: #000000;
+  }
+
+  .hero-slide-overlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 44%, transparent 100%);
+  }
+
+  .hero-whatsapp-cta {
+    background: linear-gradient(135deg, #128c4a 0%, #25d366 100%);
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.16);
+  }
+
+  .hero-whatsapp-cta:hover {
+    background: linear-gradient(135deg, #17a657 0%, #2de271 100%);
+    transform: translateY(-1px);
+  }
+
+  .hero-youtube-cta {
+    background: rgba(15, 23, 42, 0.55);
+  }
+
+  .hero-youtube-cta:hover {
+    border-color: rgba(255, 54, 95, 0.45);
+    background: rgba(30, 41, 59, 0.94);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  .hero-whatsapp-cta:hover .hero-cta-icon,
+  .hero-youtube-cta:hover .hero-cta-icon {
+    transform: scale(1.08);
+  }
+
+  .hero-cta-icon {
+    transition: transform 0.2s ease;
+  }
+
+  .hero-proof-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .hero-proof-item::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    flex: 0 0 auto;
+    border-radius: 9999px;
+    background: #22d3ee;
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.12);
+  }
+
+  .hero-slider-nav,
+  .hero-slider-toggle {
+    background: #2c2c2e;
+  }
+
+  .hero-feature-badge {
+    position: absolute;
+    display: inline-flex;
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #000000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .hero-feature-badge::before {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    z-index: -2;
+    background: conic-gradient(transparent 70%, #38bdf8 90%, #60a5fa 100%);
+    animation: rotateHeroBadge 3s linear infinite;
+  }
+
+  .hero-feature-badge::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hero-slider-track {
+    scroll-snap-type: x mandatory;
+  }
+
+  .hero-slider-dot {
+    width: 6px;
+    height: 6px;
+    border: 0;
+    border-radius: 9999px;
+    background: #86868b;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .hero-slider-dot.is-active {
+    width: 24px;
+    border-radius: 4px;
+    background: #ffffff;
+  }
+
+  @keyframes rotateHeroBadge {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .reveal-item {
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  @keyframes ow-p1 {
+    from {
+      transform: translate(0, 0);
+    }
+
+    to {
+      transform: translate(-200px, -200px);
+    }
+  }
+
+  @keyframes ow-p2 {
+    from {
+      transform: translate(0, 0);
+    }
+
+    to {
+      transform: translate(200px, 200px);
+    }
+  }
+
+  @keyframes ow-p3 {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-300px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-item {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .hero-slider-track {
+      scroll-behavior: auto;
+    }
+  }
+</style>

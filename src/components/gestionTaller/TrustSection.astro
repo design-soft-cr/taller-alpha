@@ -1,0 +1,29 @@
+---
+import { Picture } from "astro:assets";
+import logosImg from "@images/GestionTaller/empresas-taller-alpha.png";
+import { getLocale } from "@i18n/index";
+import { getGestionTallerCopy } from "@i18n/gestionTaller";
+
+const copy = getGestionTallerCopy(getLocale(Astro.currentLocale)).trust;
+---
+
+<section class="relative isolate overflow-hidden bg-transparent px-4 py-14 text-white sm:px-6 sm:py-16 lg:px-12" aria-labelledby="confianza-gestion-title">
+  <div class="mx-auto grid max-w-7xl items-center gap-9 lg:grid-cols-[.72fr_1.28fr] lg:gap-14">
+    <div>
+      <p class="animate-block text-xs font-extrabold uppercase tracking-[0.17em] text-sky-300" style="--base-delay: 60ms;">{copy.eyebrow}</p>
+      <h2 id="confianza-gestion-title" class="mt-3 text-3xl font-black tracking-tight sm:text-4xl"><span class="animate-text" style="--base-delay: 120ms;">{copy.titlePrefix} </span><span class="ta-title-accent animate-block inline-block" style="--base-delay: 460ms;">{copy.titleAccent}</span></h2>
+      <p class="animate-block mt-4 leading-8 text-slate-300" style="--base-delay: 260ms;">{copy.description}</p>
+    </div>
+    <div class="animate-block overflow-hidden rounded-3xl border border-white/15 bg-[#71859f] p-5 sm:p-8" style="--base-delay: 220ms;">
+      <Picture src={logosImg} alt={copy.imageAlt} formats={["avif", "webp"]} fallbackFormat="webp" widths={[720, 1080, 1440]} sizes="(min-width: 1024px) 62vw, 100vw" quality={80} loading="lazy" decoding="async" class="w-full object-contain" />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  const initTrustAnimations = () => initRevealAnimations();
+  document.addEventListener("astro:page-load", initTrustAnimations);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initTrustAnimations, { once: true });
+  else initTrustAnimations();
+</script>

@@ -1,0 +1,466 @@
+---
+import { Picture } from "astro:assets";
+import epImage from "@images/EnderezadoPintura/Recepcion-Seleccionar-EnderezadoYPintura-05.png";
+import epPosterImg from "@images/EnderezadoPintura/Recepcion-Seleccionar-EnderezadoYPintura-05-poster.webp";
+import epDesktopVideo from "@videos/Recepcion-Facturacion-Enderezado-Pintura.mp4";
+import epMobileVideo from "@videos/Enderezado-Pintura-Talleralpha-movil.mp4";
+import { getLocale } from "@i18n/index";
+import { getHomeSection } from "@i18n/home";
+import { localizeSolutionProps } from "@i18n/solutionPage";
+
+const slides = [
+  {
+    type: "image",
+    image: epImage,
+    position: "object-center"
+  },
+  {
+    type: "video",
+    desktopVideo: epDesktopVideo,
+    mobileVideo: epMobileVideo
+  }
+] as const;
+
+const locale = getLocale(Astro.currentLocale);
+const localizedCopy = getHomeSection(locale, "enderezadoPintura");
+const solutionProps = localizeSolutionProps(locale, Astro.url.pathname, "body", Astro.props);
+const {
+  slides: customSlides,
+  titlePrefix = localizedCopy.titlePrefix,
+  titleAccent = localizedCopy.titleAccent,
+  surfaceClass = "ta-surface-apple-gray",
+  surfaceTextClass = "ta-surface-light"
+} = solutionProps;
+
+const slidesData = customSlides ?? slides.map((item, index) => ({ ...item, ...localizedCopy.slides[index] }));
+---
+
+<section
+  id="enderezado-pintura"
+  class:list={["section-ep-carousel", surfaceClass, surfaceTextClass, "relative isolate w-full overflow-hidden py-12 text-white sm:py-14 lg:py-16"]}
+  aria-labelledby="enderezado-pintura-title"
+>
+  <div class="pointer-events-none absolute left-[6%] top-[48%] -z-10 h-[190px] w-[190px] -translate-y-1/2 rounded-full bg-cyan-400/10 blur-[85px] sm:h-[260px] sm:w-[260px]"></div>
+  <div class="pointer-events-none absolute right-[7%] top-[56%] -z-10 h-[210px] w-[210px] -translate-y-1/2 rounded-full bg-sky-500/10 blur-[90px] sm:h-[280px] sm:w-[280px]"></div>
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <h2
+        id="enderezado-pintura-title"
+        class="ta-display-2xl max-w-6xl text-2xl font-extrabold leading-tight tracking-normal text-white drop-shadow-xl sm:text-3xl md:text-[2rem] lg:text-[2.2rem] xl:text-[2.45rem]"
+      >
+        <span class="animate-text" style="--base-delay: 100ms;">{titlePrefix} </span>
+        <span class="ta-title-accent animate-block inline-block" style="--base-delay: 520ms;">
+          {titleAccent}
+        </span>
+      </h2>
+    </div>
+  </div>
+
+  <div
+    class="animate-block relative z-10 mt-9 w-full pb-2 sm:mt-12"
+    data-manual-slider
+    style="--base-delay: 350ms;"
+  >
+    <div class="overflow-hidden">
+      <ul
+        class="manual-slider-track ep-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2 sm:gap-6"
+        data-manual-slider-track
+        aria-label={localizedCopy.sliderAriaLabel}
+      >
+        {slidesData.map((slide, index) => (
+          <li
+            class="ep-slide-card relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 sm:min-h-[33rem]"
+            data-manual-slider-slide
+            data-index={index}
+          >
+            <span class="ep-feature-badge">{slide.badge}</span>
+
+            {slide.type === "image" ? (
+              <Picture
+                src={slide.image}
+                alt={slide.alt}
+                formats={["avif", "webp"]}
+                fallbackFormat="webp"
+                class:list={["h-full w-full object-cover pointer-events-none", slide.position]}
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchpriority="auto"
+                widths={[480, 640, 828, 1080, 1280, 1440]}
+                sizes="(min-width: 1280px) 62rem, (min-width: 1024px) 76vw, 84vw"
+                quality={74}
+                decoding="async"
+              />
+            ) : (
+              <div class="h-full w-full" data-ep-video-card>
+                <div class="ep-video-desktop">
+                  <video
+                    class="ep-video"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    poster={epPosterImg.src}
+                    data-ep-video="desktop"
+                    disablepictureinpicture
+                  >
+                    <source data-src={slide.desktopVideo} type="video/mp4" />
+                  </video>
+                </div>
+                <div class="ep-video-mobile">
+                  <video
+                    class="ep-video"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    poster={epPosterImg.src}
+                    data-ep-video="mobile"
+                    disablepictureinpicture
+                  >
+                    <source data-src={slide.mobileVideo} type="video/mp4" />
+                  </video>
+                </div>
+              </div>
+            )}
+
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-left sm:p-8 md:p-10">
+              <p class="mb-2 max-w-2xl text-xs font-extrabold uppercase tracking-[0.08em] text-slate-200">
+                {slide.eyebrow}
+              </p>
+              <h3 class="max-w-3xl text-lg font-bold leading-snug text-white sm:text-xl md:text-2xl" set:html={slide.titleHtml}></h3>
+              <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-200 sm:text-base">{slide.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center px-4 pb-1">
+      <ul
+        class="ep-dotnav-list flex max-w-[calc(100vw-2rem)] list-none items-center justify-center gap-1.5 rounded-full px-3 py-2 sm:h-12 sm:gap-3 sm:px-5 sm:py-0"
+        aria-label={localizedCopy.dotsAriaLabel}
+      >
+        {slidesData.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={["ep-dotnav-button", index === 0 && "is-active"]}
+              data-manual-slider-dot
+              aria-label={locale === "en" ? `View step ${index + 1}` : `Ver paso ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  import { initManualScrollSliders } from "../../utils/manualSlider";
+
+  function initializeEnderezadoPinturaVideos() {
+    const root = document.querySelector<HTMLElement>("#enderezado-pintura [data-manual-slider]");
+    if (!root) return;
+
+    const globalState = globalThis as typeof globalThis & {
+      __epVideoCleanups?: WeakMap<Element, () => void>;
+    };
+
+    const cleanups = globalState.__epVideoCleanups ??= new WeakMap();
+    if (cleanups.get(root)) return;
+
+    const track = root.querySelector<HTMLElement>("[data-manual-slider-track]");
+    const videoCards = Array.from(root.querySelectorAll<HTMLElement>("[data-ep-video-card]"));
+    if (!track || videoCards.length === 0) return;
+
+    const ensureVideoLoaded = (video: HTMLVideoElement | null) => {
+      if (!video || video.dataset.loaded === "true") return;
+      video.querySelectorAll<HTMLSourceElement>("source[data-src]").forEach((source) => {
+        if (!source.dataset.src) return;
+        source.src = source.dataset.src;
+        source.removeAttribute("data-src");
+      });
+      video.load();
+      video.dataset.loaded = "true";
+    };
+
+    const playVisibleVideo = (card: HTMLElement) => {
+      const desktopVideo = card.querySelector<HTMLVideoElement>('[data-ep-video="desktop"]');
+      const mobileVideo = card.querySelector<HTMLVideoElement>('[data-ep-video="mobile"]');
+      const mobileViewport = window.matchMedia("(max-width: 1023px)").matches;
+      const activeVideo = mobileViewport ? mobileVideo : desktopVideo;
+      const inactiveVideo = mobileViewport ? desktopVideo : mobileVideo;
+
+      inactiveVideo?.pause();
+      if (!activeVideo) return;
+
+      ensureVideoLoaded(activeVideo);
+      void activeVideo.play().catch(() => {});
+    };
+
+    const pauseCardVideos = (card: HTMLElement) => {
+      card.querySelectorAll<HTMLVideoElement>("video").forEach((video) => {
+        video.pause();
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const card = entry.target as HTMLElement;
+          if (entry.isIntersecting) {
+            playVisibleVideo(card);
+          } else {
+            pauseCardVideos(card);
+          }
+        });
+      },
+      {
+        root: track,
+        threshold: 0.65
+      }
+    );
+
+    videoCards.forEach((card) => observer.observe(card));
+
+    const handleResize = () => {
+      videoCards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const parentRect = track.getBoundingClientRect();
+        const visibleWidth = Math.min(rect.right, parentRect.right) - Math.max(rect.left, parentRect.left);
+        if (visibleWidth / rect.width > 0.65) {
+          playVisibleVideo(card);
+        } else {
+          pauseCardVideos(card);
+        }
+      });
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    cleanups.set(root, () => {
+      observer.disconnect();
+      window.removeEventListener("resize", handleResize);
+      videoCards.forEach((card) => pauseCardVideos(card));
+      cleanups.delete(root);
+    });
+  }
+
+  const initEnderezadoPintura = () => {
+    initRevealAnimations();
+    initManualScrollSliders();
+    initializeEnderezadoPinturaVideos();
+  };
+
+  document.addEventListener("astro:before-swap", () => {
+    const globalState = globalThis as typeof globalThis & {
+      __epVideoCleanups?: WeakMap<Element, () => void>;
+    };
+    const cleanups = globalState.__epVideoCleanups;
+    if (!cleanups) return;
+
+    document.querySelectorAll("#enderezado-pintura [data-manual-slider]").forEach((root) => {
+      cleanups.get(root)?.();
+    });
+  });
+
+  document.addEventListener("astro:page-load", initEnderezadoPintura);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initEnderezadoPintura, { once: true });
+  } else {
+    initEnderezadoPintura();
+  }
+</script>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .manual-slider-track {
+    scroll-snap-type: x mandatory;
+  }
+
+  .ep-slider-track {
+    padding-left: calc(50vw - min(42vw, 34rem));
+    padding-right: calc(50vw - min(42vw, 34rem));
+  }
+
+  .ep-title-accent {
+    background-image: linear-gradient(45deg, #21d4fd, #007bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+
+  .ep-title-accent.is-visible {
+    color: transparent;
+  }
+
+  .section-ep-carousel .ep-dotnav-list {
+    background: #2c2c2e;
+  }
+
+  .ep-feature-badge {
+    position: absolute;
+    display: inline-flex;
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #000000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .ep-feature-badge::before {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    z-index: -2;
+    background: conic-gradient(transparent 70%, #38bdf8 90%, #60a5fa 100%);
+  }
+
+  .ep-feature-badge::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  :global(.ep-highlight) {
+    background: linear-gradient(45deg, #21d4fd, #007bff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+
+  :global(.ep-slide-card picture),
+  :global(.ep-slide-card img),
+  .ep-video-desktop,
+  .ep-video-mobile,
+  .ep-video {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  :global(.ep-slide-card img),
+  .ep-video {
+    object-fit: cover;
+    object-position: center top;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .ep-video-mobile {
+    display: none;
+  }
+
+  .ep-dotnav-button {
+    width: 6px;
+    height: 6px;
+    border: 0;
+    border-radius: 9999px;
+    background: #86868b;
+    transition: width 0.3s ease, border-radius 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;
+  }
+
+  .ep-dotnav-button.is-active {
+    width: 24px;
+    border-radius: 4px;
+    background: #ffffff;
+  }
+
+  @keyframes rotateEpBadge {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .ep-video-desktop {
+      display: none;
+    }
+
+    .ep-video-mobile {
+      display: block;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ep-slider-track {
+      padding-left: calc(50vw - min(40vw, 38rem));
+      padding-right: calc(50vw - min(40vw, 38rem));
+    }
+  }
+
+  @keyframes ep-p1 {
+    from {
+      transform: translate(0, 0);
+    }
+
+    to {
+      transform: translate(-200px, -200px);
+    }
+  }
+
+  @keyframes ep-p2 {
+    from {
+      transform: translate(0, 0);
+    }
+
+    to {
+      transform: translate(200px, 200px);
+    }
+  }
+
+  @keyframes ep-p3 {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-300px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .manual-slider-track {
+      scroll-behavior: auto;
+    }
+
+    .ep-video {
+      animation: none;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ep-slider-track {
+      padding-left: calc(50vw - min(38vw, 43rem));
+      padding-right: calc(50vw - min(38vw, 43rem));
+    }
+  }
+</style>

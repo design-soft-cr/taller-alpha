@@ -1,0 +1,45 @@
+---
+import InventarioSection from "@components/sections/Inventario.astro";
+import inventarioMovilImg from "@images/Inventario/Inventario-TA-scaled.webp";
+import inventarioGeneralImg from "@images/Inventario/TallerAlpha-Inventario-scaled.webp";
+import tomaFisicaImg from "@images/Inventario/TallerAlpha-Inventario-Tomafisica.webp";
+
+const slides = [
+  {
+    image: inventarioMovilImg,
+    alt: "Consulta móvil de inventario para talleres de reparación",
+    badge: "Consulta rápida",
+    eyebrow: "Inventario desde el celular",
+    titleHtml: 'Revisa existencias con <span class="inv-highlight">más rapidez</span>',
+    text:
+      "Consulta repuestos y disponibilidad desde recepción, bodega o piso de trabajo para responder más rápido durante la reparación.",
+    position: "object-center"
+  },
+  {
+    image: inventarioGeneralImg,
+    alt: "Control de repuestos e inventario para talleres de reparación",
+    badge: "Control de repuestos",
+    eyebrow: "Operación del taller",
+    titleHtml: 'Evita faltantes en un <span class="inv-highlight">taller con más movimiento</span>',
+    text:
+      "Controla repuestos, costos y movimientos para sostener reparaciones más rentables y mejor coordinadas con caja y mostrador.",
+    position: "object-center"
+  },
+  {
+    image: tomaFisicaImg,
+    alt: "Toma física de inventario para talleres de reparación con escaneo",
+    badge: "Conteo y escaneo",
+    eyebrow: "Bodega más precisa",
+    titleHtml: 'Actualiza stock con <span class="inv-highlight">menos errores manuales</span>',
+    text:
+      "Haz toma física y escanea códigos para mantener el inventario alineado con ventas, órdenes de reparación y reposición de repuestos.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<InventarioSection
+  titlePrefix="Software de"
+  titleAccent="Inventario para Talleres de Reparación"
+  slides={slides}
+/>

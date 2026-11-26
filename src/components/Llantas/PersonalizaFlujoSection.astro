@@ -1,0 +1,58 @@
+---
+import PersonalizaFlujoSection from "@components/sections/PersonalizaFlujo.astro";
+import configuracionImg from "@images/PersonalizaFlujo/RV-Configuracion.webp";
+import flujoTrabajoImg from "@images/PersonalizaFlujo/RV-Configuracion-FlujoTrabajo.webp";
+import permisoRolImg from "@images/PersonalizaFlujo/RV-Configuracion-PermisoRol.webp";
+import adminNotificacionesImg from "@images/PersonalizaFlujo/RV-Configuracion-AdminNotificaciones.webp";
+
+const slides = [
+  {
+    image: configuracionImg,
+    alt: "Configuración de flujo de trabajo para taller de llantas",
+    badge: "Configuración",
+    eyebrow: "Procesos de llantera",
+    titleHtml: 'Adapta el sistema a tu <span class="config-highlight">llantera</span>',
+    text:
+      "Define cómo entran, se cotizan, se asignan y se entregan los servicios de llantas, alineamiento y balanceo.",
+    position: "object-center"
+  },
+  {
+    image: flujoTrabajoImg,
+    alt: "Flujo de trabajo para venta de llantas y servicios",
+    badge: "Etapas del servicio",
+    eyebrow: "Operación diaria",
+    titleHtml: 'Diseña etapas para ventas y servicios con <span class="config-highlight">más precisión</span>',
+    text:
+      "Organiza recepción, cotización, espera de producto, montaje, balanceo, alineamiento, prueba final y entrega según tu operación real.",
+    position: "object-center"
+  },
+  {
+    image: permisoRolImg,
+    alt: "Permisos por rol para taller de llantas",
+    badge: "Roles y permisos",
+    eyebrow: "Control de acceso",
+    titleHtml: 'Controla permisos por puesto con <span class="config-highlight">más seguridad</span>',
+    text:
+      "Asigna accesos para recepción, técnicos, bodega, caja y administración sin exponer información que cada rol no necesita.",
+    position: "object-center"
+  },
+  {
+    image: adminNotificacionesImg,
+    alt: "Notificaciones automáticas para taller de llantas",
+    badge: "Alertas automáticas",
+    eyebrow: "Seguimiento al cliente",
+    titleHtml: 'Configura avisos para servicios <span class="config-highlight">listos o atrasados</span>',
+    text:
+      "Activa notificaciones por cambio de etapa, aprobación pendiente o vehículo listo para mantener al equipo y al cliente informados.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<PersonalizaFlujoSection
+  titlePrefix="Personaliza el"
+  titleAccent="Flujo de Trabajo para Llantas"
+  sliderAriaLabel="Personalización del flujo operativo para talleres de llantas"
+  dotsAriaLabel="Navegación de personalización para talleres de llantas"
+  slides={slides}
+/>

@@ -1,0 +1,22 @@
+---
+import Hero from "@components/gestionTaller/Hero.astro";
+import ProblemsSection from "@components/gestionTaller/ProblemsSection.astro";
+import WorkflowSection from "@components/gestionTaller/WorkflowSection.astro";
+import CapabilitiesSection from "@components/gestionTaller/CapabilitiesSection.astro";
+import DashboardSection from "@components/gestionTaller/DashboardSection.astro";
+import ReportsSection from "@components/gestionTaller/ReportsSection.astro";
+import TrustSection from "@components/gestionTaller/TrustSection.astro";
+import CtaSection from "@components/gestionTaller/CtaSection.astro";
+import FaqSection from "@components/gestionTaller/FaqSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import dashboardGeneralImg from "@images/GestionTaller/dashboard-general.webp";
+import { getLocale } from "@i18n/index";
+import { getGestionTallerCopy } from "@i18n/gestionTaller";
+const copy = getGestionTallerCopy(getLocale(Astro.currentLocale));
+const seo = copy.seo;
+const softwareSchema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: seo.schemaName, applicationCategory: "BusinessApplication", applicationSubCategory: seo.category, operatingSystem: "Web, iOS, Android", url: seo.url, provider: { "@id": "https://talleralpha.com/#organization" }, featureList: seo.features, description: seo.description };
+const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: copy.faq.faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) };
+---
+<MainLayout title={seo.title} description={seo.description} keywords={seo.keywords} canonical={seo.canonical} ogImage={dashboardGeneralImg.src} ogImageAlt={seo.ogAlt} breadcrumbs={seo.breadcrumbs} structuredData={[softwareSchema, faqSchema]}>
+  <div class="gestion-taller-page ta-surface-graphite relative isolate overflow-hidden"><div class="relative z-10"><Hero /><ProblemsSection /><WorkflowSection /><CapabilitiesSection /><DashboardSection /><ReportsSection /><TrustSection /><CtaSection /><FaqSection /></div></div>
+</MainLayout>

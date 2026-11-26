@@ -1,0 +1,46 @@
+---
+import PuntoVentaSection from "@components/sections/PuntoVenta.astro";
+import posGeneralImg from "@images/Entradas/Autolavado/SistemaPos-TA-Autolavado.png";
+import posTabletImg from "@images/Entradas/Autolavado/SistemaPos-Web-AppTablet-Autolavado.png";
+import posDesktopVideo from "@videos/TallerAlpha-PuntoVentaWeb.mp4";
+import posMobileVideo from "@videos/TallerAlpha-PuntoVenta.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: posGeneralImg,
+    alt: "Punto de venta para autolavados con cobro de paquetes y servicios",
+    badge: "Caja del autolavado",
+    eyebrow: "Cobro de servicios",
+    titleHtml: 'Cobra paquetes de lavado con <span class="pos-highlight">más velocidad</span>',
+    text:
+      "Factura lavados, detallados, extras y promociones desde una sola pantalla para agilizar el cobro y mantener más orden en caja."
+  },
+  {
+    type: "image",
+    image: posTabletImg,
+    alt: "Punto de venta en tablet para autolavados",
+    badge: "Mostrador y recepción",
+    eyebrow: "Atención más ágil",
+    titleHtml: 'Atiende y cobra desde <span class="pos-highlight">tablet o escritorio</span>',
+    text:
+      "Usa computadora o tablet para registrar servicios, sumar extras y cerrar pagos con una experiencia más fluida para el cliente."
+  },
+  {
+    type: "video",
+    desktopVideo: posDesktopVideo,
+    mobileVideo: posMobileVideo,
+    badge: "Cierre del servicio",
+    eyebrow: "Pago y comprobante",
+    titleHtml: 'Convierte cada orden en <span class="pos-highlight">cobro listo</span>',
+    text:
+      "Finaliza el servicio, registra el método de pago y entrega el comprobante sin frenar el ritmo del autolavado."
+  }
+] as const;
+---
+
+<PuntoVentaSection
+  titlePrefix="Software de"
+  titleAccent="Punto de Venta para Autolavados"
+  slides={slides}
+/>

@@ -1,0 +1,14 @@
+---
+import pipelineImg from "@images/CRM/CRM-Pipelines-TA.webp";
+import FeatureSection from "./FeatureSection.astro";
+import { getLocale } from "@i18n/index";
+import { getCrmCopy } from "@i18n/crm";
+const copy = getCrmCopy(getLocale(Astro.currentLocale)).pipeline;
+---
+
+<FeatureSection
+  {...copy}
+  image={pipelineImg}
+  imageLeft={true}
+  surfaceClass="ta-surface-gray-edge"
+/>

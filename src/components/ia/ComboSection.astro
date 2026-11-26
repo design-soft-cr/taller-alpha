@@ -1,0 +1,22 @@
+---
+import comboImage from "@images/Entradas/IA/SugerenciaHechaTA-IA.png";
+import ImageFeatureSection from "./ImageFeatureSection.astro";
+import { getLocale } from "@i18n/index";
+import { getIaCopy } from "@i18n/ia";
+
+const copy = getIaCopy(getLocale(Astro.currentLocale));
+---
+
+<ImageFeatureSection
+  id="ia-combos"
+  badge={copy.combo.badge}
+  title={copy.combo.title}
+  highlight={copy.combo.highlight}
+  summary={copy.combo.summary}
+  cardTitle={copy.combo.cardTitle}
+  cardText={copy.combo.cardText}
+  image={comboImage}
+  imageAlt={copy.combo.imageAlt}
+  reverse={true}
+  surfaceClass="ta-surface-gray-slate"
+/>

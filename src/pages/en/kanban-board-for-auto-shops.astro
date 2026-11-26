@@ -1,0 +1,18 @@
+---
+import DescargaAppSection from "@components/kanban/DescargaAppSection.astro";
+import Hero from "@components/kanban/Hero.astro";
+import InventarioSection from "@components/kanban/InventarioSection.astro";
+import PuntoVentaSection from "@components/kanban/PuntoVentaSection.astro";
+import ReportesSection from "@components/kanban/ReportesSection.astro";
+import VideoSection from "@components/kanban/VideoSection.astro";
+import WorkflowSection from "@components/kanban/WorkflowSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import { getLocale, localeMetadata, translatePath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+import { getKanbanCopy } from "@i18n/kanban";
+const locale = getLocale(Astro.currentLocale); const copy = getKanbanCopy(locale); const pagePath = translatePath("/modulo-kanban-para-talleres/", locale); const breadcrumbs = [{ name: getCommonCopy(locale).footer.links["/"], item: localeMetadata[locale].href }, { name: copy.seo.breadcrumb, item: pagePath }];
+---
+
+<MainLayout title={copy.seo.metaTitle} description={copy.seo.description} keywords={copy.seo.keywords} canonical={pagePath} ogImageAlt={copy.seo.ogImageAlt} breadcrumbs={breadcrumbs}>
+  <Hero /><VideoSection /><WorkflowSection /><PuntoVentaSection /><InventarioSection /><ReportesSection /><DescargaAppSection />
+</MainLayout>

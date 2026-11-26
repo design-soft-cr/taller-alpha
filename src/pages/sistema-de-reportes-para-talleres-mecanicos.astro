@@ -1,0 +1,72 @@
+---
+import DescargaAppSection from "@components/reportes/DescargaAppSection.astro";
+import FacturacionSection from "@components/reportes/FacturacionSection.astro";
+import Hero from "@components/reportes/Hero.astro";
+import SoftwareSection from "@components/reportes/SoftwareSection.astro";
+import InventarioSection from "@components/reportes/InventarioSection.astro";
+import PuntoVentaSection from "@components/reportes/PuntoVentaSection.astro";
+import FlujoOperativo from "@components/sections/FlujoOperativo.astro";
+import PersonalizaFlujo from "@components/sections/PersonalizaFlujo.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Reportes/Reportes-Mecanicos-TallerAlpha-Banner.webp";
+import { getLocale, localeMetadata, translatePath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+import { getReportesCopy } from "@i18n/reportes";
+
+const locale = getLocale(Astro.currentLocale);
+const copy = getReportesCopy(locale);
+const pagePath = translatePath("/sistema-de-reportes-para-talleres-mecanicos/", locale);
+
+const reportesBreadcrumbs = [
+  { name: getCommonCopy(locale).footer.links["/"], item: localeMetadata[locale].href },
+  { name: copy.seo.breadcrumb, item: pagePath }
+];
+
+const reportesPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: copy.seo.title,
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: copy.seo.schemaSubcategory,
+  operatingSystem: "Web",
+  url: `https://talleralpha.com${pagePath}`,
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: `https://talleralpha.com${translatePath("/precios/", locale)}`
+  },
+  featureList: [
+    copy.seo.features[0],
+    copy.seo.features[1],
+    copy.seo.features[2],
+    copy.seo.features[3],
+    copy.seo.features[4],
+    copy.seo.features[5]
+  ],
+  description:
+    copy.seo.description
+};
+---
+
+<MainLayout
+  title={copy.seo.title}
+  description={copy.seo.description}
+  keywords={copy.seo.keywords}
+  ogImage={heroBg.src}
+  ogImageAlt={copy.seo.ogImageAlt}
+  breadcrumbs={reportesBreadcrumbs}
+  structuredData={reportesPageSchema}
+>
+  <Hero />
+  <SoftwareSection />
+  <FlujoOperativo />
+  <PersonalizaFlujo />
+  <PuntoVentaSection />
+  <FacturacionSection />
+  <InventarioSection />
+  <DescargaAppSection />
+</MainLayout>

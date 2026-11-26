@@ -1,0 +1,48 @@
+---
+import DescargaAppSection from "@components/sections/DescargaApp.astro";
+import appleSlideImg from "@images/DescargaApp-Apple.png";
+import googleSlideImg from "@images/DescargaApp-Google.png";
+import webSlideImg from "@images/VistaWebTA.png";
+
+const slides = [
+  {
+    image: appleSlideImg,
+    alt: "App para concesionarios en iPhone",
+    badge: "App Store",
+    eyebrow: "Concesionario en iPhone",
+    titleHtml: 'Consulta ventas y operación <span class="download-highlight">desde iPhone</span>',
+    text:
+      "Revisa órdenes, clientes y seguimiento comercial del concesionario desde tu iPhone cuando no estás en escritorio.",
+    position: "object-center",
+    type: "apple"
+  },
+  {
+    image: googleSlideImg,
+    alt: "App para concesionarios en Android",
+    badge: "Google Play",
+    eyebrow: "Operación en Android",
+    titleHtml: 'Lleva tu gestión <span class="download-highlight">en Android</span>',
+    text:
+      "Consulta actividad comercial, servicios y datos clave desde Android para responder más rápido en sala o postventa.",
+    position: "object-center",
+    type: "google"
+  },
+  {
+    image: webSlideImg,
+    alt: "Acceso web para concesionarios con Taller Alpha",
+    badge: "Acceso web",
+    eyebrow: "Escritorio y navegador",
+    titleHtml: 'Trabaja también <span class="download-highlight">desde la web</span>',
+    text:
+      "Accede desde navegador para gestionar inventario, ventas, reportes y operación comercial del concesionario con una vista más completa.",
+    position: "object-center",
+    type: "web"
+  }
+] as const;
+---
+
+<DescargaAppSection
+  titlePrefix="Descarga la"
+  titleAccent="App para Concesionarios"
+  slides={slides}
+/>

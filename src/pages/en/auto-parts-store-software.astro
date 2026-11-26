@@ -1,0 +1,15 @@
+---
+import DescargaAppSection from "@components/repuestos/DescargaAppSection.astro";
+import FacturacionSection from "@components/repuestos/FacturacionSection.astro";
+import Hero from "@components/repuestos/Hero.astro";
+import InventarioSection from "@components/repuestos/InventarioSection.astro";
+import PuntoVentaSection from "@components/repuestos/PuntoVentaSection.astro";
+import ReportesSection from "@components/repuestos/ReportesSection.astro";
+import TiendaEnLineaSection from "@components/repuestos/TiendaEnLineaSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Repuestos/Facturar.png";
+---
+
+<MainLayout title="Auto Parts Store Software | Taller Alpha" description="Auto parts store software for parts inventory, sales, customer requests, invoicing, purchase control, and business reporting." keywords="auto parts store software, auto parts inventory software, automotive parts point of sale, auto parts management software" canonical="/en/auto-parts-store-software/" ogImage={heroBg.src} ogImageAlt="Auto parts store software by Taller Alpha" breadcrumbs={[{ name: "Home", item: "/en/" }, { name: "Auto Parts Store Software", item: "/en/auto-parts-store-software/" }]}>
+  <Hero /><PuntoVentaSection /><FacturacionSection /><InventarioSection /><TiendaEnLineaSection /><ReportesSection /><DescargaAppSection />
+</MainLayout>

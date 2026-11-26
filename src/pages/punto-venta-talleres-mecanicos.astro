@@ -1,0 +1,68 @@
+---
+import DescargaAppSection from "@components/puntoVenta/DescargaAppSection.astro";
+import FacturacionSection from "@components/puntoVenta/FacturacionSection.astro";
+import Hero from "@components/puntoVenta/Hero.astro";
+import InventarioSection from "@components/puntoVenta/InventarioSection.astro";
+import PuntoVentaSection from "@components/puntoVenta/PuntoVentaSection.astro";
+import ReportesSection from "@components/puntoVenta/ReportesSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/PuntoVenta/PuntoVenta-BG.webp";
+import { getLocale, localeMetadata, translatePath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+import { getPuntoVentaCopy } from "@i18n/puntoVenta";
+
+const locale = getLocale(Astro.currentLocale);
+const copy = getPuntoVentaCopy(locale);
+const pagePath = translatePath("/punto-venta-talleres-mecanicos/", locale);
+
+const breadcrumbs = [
+  { name: getCommonCopy(locale).footer.links["/"], item: localeMetadata[locale].href },
+  { name: copy.seo.breadcrumb, item: pagePath }
+];
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: copy.seo.title,
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: copy.seo.schemaSubcategory,
+  operatingSystem: "Web",
+  url: `https://talleralpha.com${pagePath}`,
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: `https://talleralpha.com${translatePath("/precios/", locale)}`
+  },
+  featureList: [
+    copy.seo.features[0],
+    copy.seo.features[1],
+    copy.seo.features[2],
+    copy.seo.features[3],
+    copy.seo.features[4],
+    copy.seo.features[5]
+  ],
+  description:
+    copy.seo.description
+};
+---
+
+<MainLayout
+  title={copy.seo.title}
+  description={copy.seo.description}
+  keywords={copy.seo.keywords}
+  ogImage={heroBg.src}
+  ogImageAlt={copy.seo.ogImageAlt}
+  breadcrumbs={breadcrumbs}
+  structuredData={pageSchema}
+>
+  <Hero />
+  <PuntoVentaSection />
+  <FacturacionSection />
+  <InventarioSection />
+  <ReportesSection />
+  <DescargaAppSection />
+</MainLayout>

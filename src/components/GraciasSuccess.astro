@@ -1,0 +1,494 @@
+---
+import { Image } from "astro:assets";
+import appStoreImg from "@images/download-on-the-apple-app-store.webp";
+import googlePlayImg from "@images/download-on-the-google-play-store.webp";
+import { getLocale } from "@i18n/index";
+import { getGraciasCopy } from "@i18n/gracias";
+
+const copy = getGraciasCopy(getLocale(Astro.currentLocale));
+const registerUrl = import.meta.env.PUBLIC_REGISTER_URL || "https://talleralpha.com/register/";
+const salesWhatsappUrl = `https://wa.me/50664387319?text=${encodeURIComponent(copy.salesMessage)}`;
+const supportWhatsappUrl = `https://wa.me/50683041303?text=${encodeURIComponent(copy.supportMessage)}`;
+const youtubeCourseUrl =
+  "https://www.youtube.com/watch?v=BpWtxFdchQk&list=PLRWZ0MKyqGrfxIxt7mQSwg9XbjKEDns14";
+const appStoreUrl = "https://apps.apple.com/cr/app/taller-alpha/id1466265703";
+const googlePlayUrl = "https://play.google.com/store/apps/details?id=com.designsoftcr.talleralpha";
+---
+
+<section class="ta-payment-success">
+  <div class="ta-top-glow"></div>
+
+  <div class="unified-content-wrapper">
+    <div class="unified-glass-panel">
+      <div class="panel-header text-center">
+        <div class="title-row">
+          <div class="success-icon-container">
+            <svg class="checkmark-svg" viewBox="0 0 52 52" aria-hidden="true">
+              <circle class="checkmark-circle" cx="26" cy="26" r="25"></circle>
+              <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"></path>
+            </svg>
+          </div>
+          <h1 class="main-title">{copy.title}</h1>
+        </div>
+        <p class="main-subtitle">
+          {copy.subtitle}
+        </p>
+      </div>
+
+      <div class="panel-grid">
+        <div class="panel-column">
+          <div class="step-indicator">{copy.step1}</div>
+          <h2 class="section-title">{copy.activateTitle}</h2>
+          <p class="section-text">
+            {copy.activateText}
+          </p>
+
+          <div class="cta-stack">
+            <a href={registerUrl} target="_blank" rel="noopener noreferrer" class="primary-btn-unified">
+              <svg viewBox="0 0 24 24" class="action-icon-unified" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-8.29 8.3-1.42-1.42 8.3-8.29H14V3Zm5 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7Z"></path></svg>
+              {copy.register}
+            </a>
+
+            <a href={salesWhatsappUrl} target="_blank" rel="noopener noreferrer nofollow" class="wa-btn-unified">
+              <svg viewBox="0 0 24 24" class="action-icon-unified" aria-hidden="true"><path fill="currentColor" d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.956-.5-5.688-1.448l-6.305 1.654z"></path></svg>
+              {copy.continueWhatsapp}
+            </a>
+          </div>
+
+          <div class="app-downloads">
+            <h3 class="small-title">{copy.download}</h3>
+            <div class="badges-row">
+              <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" aria-label={copy.appStoreAlt}>
+                <Image
+                  src={appStoreImg}
+                  alt={copy.appStoreAlt}
+                  class="badge-image"
+                  loading="lazy"
+                  widths={[140, 180, 220, 260]}
+                  sizes="10rem"
+                  quality={88}
+                />
+              </a>
+              <a href={googlePlayUrl} target="_blank" rel="noopener noreferrer" aria-label={copy.googlePlayAlt}>
+                <Image
+                  src={googlePlayImg}
+                  alt={copy.googlePlayAlt}
+                  class="badge-image"
+                  loading="lazy"
+                  widths={[140, 180, 220, 260]}
+                  sizes="10rem"
+                  quality={88}
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-column">
+          <div class="step-indicator step-indicator-secondary">{copy.step2}</div>
+          <h2 class="section-title">{copy.learnTitle}</h2>
+          <p class="section-text">
+            {copy.learnText}
+          </p>
+
+          <a href={youtubeCourseUrl} target="_blank" rel="noopener noreferrer" class="yt-btn-unified">
+            <svg viewBox="0 0 24 24" class="action-icon-unified" aria-hidden="true"><path fill="currentColor" d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816Zm-10.615 12.816v-8l8 3.993-8 4.007Z"></path></svg>
+            {copy.course}
+          </a>
+        </div>
+      </div>
+
+      <div class="panel-footer-faq">
+        <h3 class="faq-main-title">{copy.help}</h3>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h4>{copy.faqs[0].title}</h4>
+            <p>{copy.faqs[0].text}</p>
+          </div>
+          <div class="faq-item">
+            <h4>{copy.faqs[1].title}</h4>
+            <p>{copy.faqs[1].text}</p>
+            <a href={supportWhatsappUrl} target="_blank" rel="noopener noreferrer nofollow" class="support-btn-unified">
+              <svg viewBox="0 0 24 24" class="support-icon" aria-hidden="true"><path fill="currentColor" d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.956-.5-5.688-1.448l-6.305 1.654z"></path></svg>
+              {copy.support}
+            </a>
+          </div>
+          <div class="faq-item">
+            <h4>{copy.faqs[2].title}</h4>
+            <p>{copy.faqs[2].text}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ta-payment-success {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 6rem);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 1rem;
+    background: linear-gradient(180deg, #000000 0%, #00081f 50%, #000000 100%);
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .ta-top-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    max-width: 800px;
+    height: 60%;
+    background: radial-gradient(circle, rgba(0, 122, 255, 0.08) 0%, transparent 60%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: blur(50px);
+    z-index: 1;
+  }
+
+  @keyframes stroke {
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .unified-content-wrapper {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .unified-glass-panel {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .success-icon-container {
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    color: #00d4ff;
+    flex-shrink: 0;
+  }
+
+  .checkmark-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .checkmark-circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    stroke-width: 3;
+    stroke: #00d4ff;
+    fill: none;
+    animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+  }
+
+  .checkmark-check {
+    transform-origin: 50% 50%;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    stroke-width: 4;
+    stroke: #00d4ff;
+    animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+  }
+
+  .main-title {
+    color: #ffffff;
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+
+  .main-subtitle {
+    color: #94a3b8;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0 auto;
+    max-width: 680px;
+    text-align: center;
+  }
+
+  .panel-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .panel-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .step-indicator {
+    display: inline-block;
+    background: rgba(0, 122, 255, 0.15);
+    color: #00d4ff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+    text-align: left;
+    align-self: flex-start;
+  }
+
+  .step-indicator-secondary {
+    background: rgba(220, 38, 38, 0.15);
+    color: #f87171;
+  }
+
+  .section-title {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem 0;
+    text-align: left;
+    width: 100%;
+  }
+
+  .section-text {
+    color: #94a3b8;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0 0 1.5rem 0;
+    text-align: left;
+    width: 100%;
+  }
+
+  .cta-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .primary-btn-unified,
+  .wa-btn-unified,
+  .yt-btn-unified {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    gap: 0.6rem;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 0.7rem 1.2rem;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 0;
+  }
+
+  .primary-btn-unified {
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    box-shadow: 0 12px 28px -12px rgba(37, 99, 235, 0.5);
+  }
+
+  .wa-btn-unified {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 12px 28px -12px rgba(16, 185, 129, 0.45);
+  }
+
+  .yt-btn-unified {
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    box-shadow: 0 12px 28px -12px rgba(220, 38, 38, 0.45);
+  }
+
+  .primary-btn-unified:hover,
+  .wa-btn-unified:hover,
+  .yt-btn-unified:hover,
+  .support-btn-unified:hover {
+    transform: translateY(-2px);
+    color: #ffffff;
+  }
+
+  .action-icon-unified {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .app-downloads {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    text-align: left;
+    width: 100%;
+  }
+
+  .small-title {
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 1rem 0;
+    text-align: left;
+  }
+
+  .badges-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .badge-image {
+    height: 48px;
+    width: auto;
+    opacity: 0.92;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .badge-image:hover {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  .panel-footer-faq {
+    margin-top: 3.5rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: left;
+    width: 100%;
+  }
+
+  .faq-main-title {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: left;
+    margin: 0 0 2rem 0;
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  .faq-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .faq-item h4 {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    text-align: left;
+    width: 100%;
+  }
+
+  .faq-item p {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+    text-align: left;
+    width: 100%;
+  }
+
+  .support-btn-unified {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+    background: rgba(37, 99, 235, 0.14);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.55rem 0.85rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    width: fit-content;
+    border: 1px solid rgba(96, 165, 250, 0.22);
+  }
+
+  .support-icon {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+
+  @media (min-width: 768px) {
+    .unified-glass-panel {
+      padding: 3.5rem;
+    }
+
+    .success-icon-container {
+      width: 64px;
+      height: 64px;
+    }
+
+    .panel-grid {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 4rem;
+    }
+
+    .faq-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import ReportesSection from "@components/sections/Reportes.astro";
+import reporteMecanicosImg from "@images/Reportes/Reportes-Mecanicos-TallerAlpha-Banner.webp";
+import reporteDetalladoImg from "@images/Reportes/Reporte-Mecanico-Detallado-BG-TA.webp";
+import reporteVehiculoImg from "@images/Reportes/Reporte-Vehiculo-TallerAlpha.webp";
+
+const slides = [
+  {
+    image: reporteMecanicosImg,
+    alt: "Reportes de ventas y pedidos para tienda en línea de talleres",
+    badge: "Ventas digitales",
+    eyebrow: "Rendimiento comercial",
+    titleHtml: 'Mide resultados online con <span class="rep-highlight">más contexto</span>',
+    text:
+      "Consulta ventas, pedidos y comportamiento comercial para entender mejor qué impulsa resultados dentro de tu tienda en línea."
+  },
+  {
+    image: reporteDetalladoImg,
+    alt: "Reporte detallado de productos y pedidos en tienda en línea",
+    badge: "Detalle del pedido",
+    eyebrow: "Catálogo y conversión",
+    titleHtml: 'Analiza productos y pedidos con <span class="rep-highlight">más claridad</span>',
+    text:
+      "Revisa qué repuestos, servicios o promociones venden mejor para mejorar decisiones de catálogo, precios y atención."
+  },
+  {
+    image: reporteVehiculoImg,
+    alt: "Reportes para clientes y seguimiento en tienda en línea para talleres",
+    badge: "Seguimiento del cliente",
+    eyebrow: "Experiencia profesional",
+    titleHtml: 'Entrega información del pedido con <span class="rep-highlight">más confianza</span>',
+    text:
+      "Genera reportes y seguimiento más claros para reforzar la experiencia de compra y sostener mayor confianza del cliente."
+  }
+] as const;
+---
+
+<ReportesSection
+  titlePrefix="Software de"
+  titleAccent="Reportes para Tienda en Línea"
+  slides={slides}
+/>

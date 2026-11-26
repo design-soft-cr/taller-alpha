@@ -1,0 +1,21 @@
+---
+import assignImage from "@images/Entradas/IA/AsignaMecanicoSugerenciaTA.png";
+import ImageFeatureSection from "./ImageFeatureSection.astro";
+import { getLocale } from "@i18n/index";
+import { getIaCopy } from "@i18n/ia";
+
+const copy = getIaCopy(getLocale(Astro.currentLocale));
+---
+
+<ImageFeatureSection
+  id="ia-asignacion"
+  badge={copy.assign.badge}
+  title={copy.assign.title}
+  highlight={copy.assign.highlight}
+  summary={copy.assign.summary}
+  cardTitle={copy.assign.cardTitle}
+  cardText={copy.assign.cardText}
+  image={assignImage}
+  imageAlt={copy.assign.imageAlt}
+  surfaceClass="ta-surface-silver"
+/>

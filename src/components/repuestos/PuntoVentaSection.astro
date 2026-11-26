@@ -1,0 +1,46 @@
+---
+import PuntoVentaSection from "@components/sections/PuntoVenta.astro";
+import posGeneralImg from "@images/Entradas/Repuestos/SistemaPos-TA-Repuestos.png";
+import posTabletImg from "@images/Entradas/Repuestos/SistemaPos-Web-AppTablet-Repuestos.png";
+import posDesktopVideo from "@videos/TallerAlpha-PuntoVentaWeb.mp4";
+import posMobileVideo from "@videos/TallerAlpha-PuntoVenta.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: posGeneralImg,
+    alt: "Punto de venta para tienda de repuestos con cobro en mostrador y catálogo comercial",
+    badge: "Mostrador y caja",
+    eyebrow: "Venta de repuestos",
+    titleHtml: 'Cobra repuestos con <span class="pos-highlight">más agilidad</span>',
+    text:
+      "Vende piezas, aceites, filtros y accesorios desde una sola pantalla para acelerar la atención en mostrador y mantener mayor control sobre cada cobro."
+  },
+  {
+    type: "image",
+    image: posTabletImg,
+    alt: "Punto de venta para repuesteras en computadora y tablet",
+    badge: "Escritorio y tablet",
+    eyebrow: "Atención más rápida",
+    titleHtml: 'Atiende consultas y cobros desde <span class="pos-highlight">computadora o tablet</span>',
+    text:
+      "Consulta precios, registra productos y cierra ventas con una experiencia más fluida para el equipo comercial de tu tienda de repuestos."
+  },
+  {
+    type: "video",
+    desktopVideo: posDesktopVideo,
+    mobileVideo: posMobileVideo,
+    badge: "Cierre de la venta",
+    eyebrow: "Cobro y comprobante",
+    titleHtml: 'Convierte cada pedido en <span class="pos-highlight">cobro listo</span>',
+    text:
+      "Finaliza la venta, aplica el método de pago y entrega el comprobante sin frenar el ritmo de caja cuando tienes más clientes en espera."
+  }
+] as const;
+---
+
+<PuntoVentaSection
+  titlePrefix="Punto de venta"
+  titleAccent="para repuestos"
+  slides={slides}
+/>

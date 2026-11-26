@@ -1,0 +1,42 @@
+---
+import InventarioSection from "@components/sections/Inventario.astro";
+import inventarioMovilImg from "@images/Inventario/Inventario-TA-scaled.webp";
+import inventarioGeneralImg from "@images/Inventario/TallerAlpha-Inventario-scaled.webp";
+import stockAlertasImg from "@images/Inventario/TA-Inventario-scaled.webp";
+
+const slides = [
+  {
+    image: inventarioMovilImg,
+    alt: "Consulta móvil de inventario para concesionarios",
+    badge: "Consulta inmediata",
+    eyebrow: "Stock desde el celular",
+    titleHtml: 'Consulta accesorios y repuestos <span class="inv-highlight">al instante</span>',
+    text:
+      "Revisa existencias desde mostrador, bodega o postventa para responder más rápido a clientes del concesionario."
+  },
+  {
+    image: inventarioGeneralImg,
+    alt: "Inventario de repuestos y accesorios para concesionarios",
+    badge: "Control de stock",
+    eyebrow: "Operación comercial",
+    titleHtml: 'Evita faltantes en una <span class="inv-highlight">operación con más movimiento</span>',
+    text:
+      "Controla repuestos, accesorios y movimientos para sostener ventas y servicios con mayor orden dentro del concesionario."
+  },
+  {
+    image: stockAlertasImg,
+    alt: "Alertas de stock para concesionarios",
+    badge: "Reposición inteligente",
+    eyebrow: "Disponibilidad comercial",
+    titleHtml: 'Detecta faltantes con <span class="inv-highlight">más anticipación</span>',
+    text:
+      "Recibe alertas antes de afectar ventas de mostrador o trabajos de postventa, mejorando la continuidad comercial."
+  }
+] as const;
+---
+
+<InventarioSection
+  titlePrefix="Software de"
+  titleAccent="Inventario para Concesionarios"
+  slides={slides}
+/>

@@ -1,0 +1,35 @@
+---
+import CRMSection from "@components/sections/CRM.astro";
+import { whatsappUrl } from "@components/layout/navbar";
+import crmEmbudoImg from "@images/CRM/CRM-Pipelines-TA.webp";
+import crmHistorialImg from "@images/CRM/Talleralpha-CRM-Pipeline.webp";
+
+const slides = [
+  {
+    image: crmEmbudoImg,
+    alt: "CRM para talleres de reparación con seguimiento de cotizaciones y clientes",
+    badge: "Seguimiento comercial",
+    eyebrow: "CRM para reparaciones",
+    titleHtml: 'Convierte más cotizaciones con <span class="crm-highlight">seguimiento constante</span>',
+    text:
+      "Organiza prospectos y clientes para responder a tiempo, dar seguimiento a reparaciones y vender más servicios desde un solo lugar.",
+    href: whatsappUrl,
+    ctaLabel: "Contactar Ventas"
+  },
+  {
+    image: crmHistorialImg,
+    alt: "Historial de clientes y vehículos para fidelización en talleres de reparación",
+    badge: "Fidelización",
+    eyebrow: "Clientes recurrentes",
+    titleHtml: 'Recupera clientes con <span class="crm-highlight">recordatorios de servicio</span>',
+    text:
+      "Consulta historial y mantén relación activa con cada cliente para generar ingresos más frecuentes en mantenimiento y reparación."
+  }
+] as const;
+---
+
+<CRMSection
+  titlePrefix="Software de"
+  titleAccent="CRM para Talleres de Reparación"
+  slides={slides}
+/>

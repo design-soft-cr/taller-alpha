@@ -1,0 +1,42 @@
+---
+import ReportesSection from "@components/sections/Reportes.astro";
+import reporteMecanicosImg from "@images/Reportes/Reportes-Mecanicos-TallerAlpha-Banner.webp";
+import reporteDetalladoImg from "@images/Reportes/Reporte-Mecanico-Detallado-BG-TA.webp";
+import reporteVehiculoImg from "@images/Reportes/Reporte-Vehiculo-TallerAlpha.webp";
+
+const slides = [
+  {
+    image: reporteMecanicosImg,
+    alt: "Reportes comerciales para franquicias de repuestos",
+    badge: "Visión comercial",
+    eyebrow: "Indicadores del negocio",
+    titleHtml: 'Mide resultados con <span class="rep-highlight">más claridad entre sedes</span>',
+    text:
+      "Consulta ventas, desempeño y comportamiento comercial para entender qué sucursales, líneas o equipos impulsan mejores resultados dentro de la franquicia."
+  },
+  {
+    image: reporteDetalladoImg,
+    alt: "Reporte detallado de productos y movimientos para franquicias de repuestos",
+    badge: "Análisis detallado",
+    eyebrow: "Rotación e inventario",
+    titleHtml: 'Analiza productos con <span class="rep-highlight">más profundidad</span>',
+    text:
+      "Revisa rotación, movimientos y tendencias de venta para tomar decisiones más acertadas sobre compras, reposición y rendimiento por sucursal."
+  },
+  {
+    image: reporteVehiculoImg,
+    alt: "Reportes para clientes y comprobantes en franquicias de repuestos",
+    badge: "Seguimiento del cliente",
+    eyebrow: "Servicio más profesional",
+    titleHtml: 'Entrega información comercial <span class="rep-highlight">más confiable</span>',
+    text:
+      "Genera reportes claros para respaldar ventas, fortalecer la atención al cliente y mantener una experiencia más profesional en toda la red."
+  }
+] as const;
+---
+
+<ReportesSection
+  titlePrefix="Software de"
+  titleAccent="Reportes para Franquicias de Repuestos"
+  slides={slides}
+/>

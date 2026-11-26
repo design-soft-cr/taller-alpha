@@ -1,0 +1,83 @@
+---
+import desktopVideo from "@videos/Recepcion-Facturacion-Enderezado-Pintura.mp4";
+import mobileVideo from "@videos/Enderezado-Pintura-Talleralpha-movil.mp4";
+import { getLocale } from "@i18n/index";
+import { getEnderezadoCopy } from "@i18n/enderezado";
+
+const copy = getEnderezadoCopy(getLocale(Astro.currentLocale)).workflow;
+---
+
+<section class="enderezado-workflow-section relative isolate overflow-hidden py-14 text-slate-950 sm:py-16 lg:py-20" aria-labelledby="enderezado-workflow-title">
+  <div class="enderezado-workflow-bg absolute inset-0 -z-10"></div>
+  <div class="pointer-events-none absolute left-[8%] top-1/2 -z-10 h-56 w-56 -translate-y-1/2 rounded-full bg-cyan-400/10 blur-[95px]"></div>
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto max-w-4xl text-left lg:text-center">
+      <p class="text-xs font-extrabold uppercase tracking-[.18em] text-sky-700">{copy.eyebrow}</p>
+      <h2 id="enderezado-workflow-title" class="mt-3 text-3xl font-black leading-tight sm:text-4xl lg:text-[2.8rem]">
+        {copy.title} <span class="ta-title-accent">{copy.accent}</span>
+      </h2>
+      <p class="mx-auto mt-5 max-w-3xl text-base leading-7 text-slate-700 sm:text-lg sm:leading-8">{copy.description}</p>
+    </div>
+
+    <div class="mx-auto mt-9 max-w-6xl overflow-hidden rounded-[2rem] border border-white/12 bg-[#040b16] shadow-[0_28px_80px_rgba(0,0,0,.3)] sm:mt-11" data-enderezado-workflow-video-card>
+      <div class="relative aspect-[16/10] sm:aspect-video">
+        <video class="enderezado-workflow-video enderezado-workflow-video-desktop" muted loop playsinline preload="none" data-enderezado-workflow-video="desktop" disablepictureinpicture>
+          <source data-src={desktopVideo} type="video/mp4" />
+        </video>
+        <video class="enderezado-workflow-video enderezado-workflow-video-mobile" muted loop playsinline preload="none" data-enderezado-workflow-video="mobile" disablepictureinpicture>
+          <source data-src={mobileVideo} type="video/mp4" />
+        </video>
+        <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.02),rgba(2,6,23,0.12))]"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const initEnderezadoWorkflowVideo = () => {
+    const card = document.querySelector<HTMLElement>("[data-enderezado-workflow-video-card]");
+    if (!card || card.dataset.bound === "true") return;
+    card.dataset.bound = "true";
+
+    const loadAndPlay = () => {
+      const mobile = window.matchMedia("(max-width: 1023px)").matches;
+      const active = card.querySelector<HTMLVideoElement>(`[data-enderezado-workflow-video="${mobile ? "mobile" : "desktop"}"]`);
+      const inactive = card.querySelector<HTMLVideoElement>(`[data-enderezado-workflow-video="${mobile ? "desktop" : "mobile"}"]`);
+      inactive?.pause();
+      if (!active) return;
+      if (active.dataset.loaded !== "true") {
+        active.querySelectorAll<HTMLSourceElement>("source[data-src]").forEach((source) => {
+          if (!source.dataset.src) return;
+          source.src = source.dataset.src;
+          source.removeAttribute("data-src");
+        });
+        active.load();
+        active.dataset.loaded = "true";
+      }
+      void active.play().catch(() => {});
+    };
+
+    const pauseAll = () => card.querySelectorAll<HTMLVideoElement>("video").forEach((video) => video.pause());
+    const observer = new IntersectionObserver(([entry]) => entry?.isIntersecting ? loadAndPlay() : pauseAll(), { threshold: 0.45 });
+    observer.observe(card);
+    window.addEventListener("resize", loadAndPlay);
+    document.addEventListener("astro:before-swap", () => {
+      observer.disconnect();
+      window.removeEventListener("resize", loadAndPlay);
+      pauseAll();
+    }, { once: true });
+  };
+
+  document.addEventListener("astro:page-load", initEnderezadoWorkflowVideo);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initEnderezadoWorkflowVideo, { once: true });
+  else initEnderezadoWorkflowVideo();
+</script>
+
+<style>
+  .enderezado-workflow-section { background: var(--ta-surface-accounting-workflow); }
+  .enderezado-workflow-bg { background: var(--ta-surface-accounting-workflow); }
+  .enderezado-workflow-video { display: block; width: 100%; height: 100%; object-fit: contain; background: #040b16; }
+  .enderezado-workflow-video-mobile { display: none; }
+  @media (max-width: 1023px) { .enderezado-workflow-video-desktop { display: none; } .enderezado-workflow-video-mobile { display: block; } }
+</style>

@@ -1,0 +1,188 @@
+---
+import receptionImage from "@images/TA-WhatsApp/Recepcion.png";
+import chatImage from "@images/TA-WhatsApp/ChatWSTA.png";
+import responseImage from "@images/TA-WhatsApp/RespuestaDesdeTA-WS.png";
+import orderImage from "@images/TA-WhatsApp/EnviarOrden-WSTA.png";
+import clientOrderImage from "@images/TA-WhatsApp/RecibirOrden-TA.png";
+import damageReportImage from "@images/TA-WhatsApp/Recibir-MarcacionDannosOrden-Cliente.png";
+import quickReplyImage from "@images/TA-WhatsApp/Respuesta-Rapida-WS-TA.png";
+import notificationImage from "@images/TA-WhatsApp/Notificaciones-WS-TA-Recepcion.png";
+import chevronRightIcon from "@icons/chevron-right.svg?raw";
+
+const cards = [
+  {
+    id: "recepcion",
+    step: "01 · RECEPCIÓN",
+    title: "Inicia la conversación.",
+    description: "Abre el chat del cliente desde la recepción en Taller Alpha.",
+    detail: "Desde la recepción puedes abrir la conversación y escribirle al cliente con el contexto de su servicio.",
+    image: receptionImage,
+    alt: "Botón para abrir el chat del cliente desde la recepción de Taller Alpha"
+  },
+  {
+    id: "mensaje-cliente",
+    step: "02 · MENSAJE DEL CLIENTE",
+    title: "Recibe sus mensajes.",
+    description: "Las conversaciones de tus clientes llegan a Taller Alpha.",
+    detail: "El mensaje del cliente queda disponible en la aplicación para dar seguimiento sin perder el contexto.",
+    image: chatImage,
+    alt: "Mensaje del cliente recibido en Taller Alpha"
+  },
+  {
+    id: "respuesta",
+    step: "03 · RESPUESTA",
+    title: "Responde desde Taller Alpha.",
+    description: "Contesta al cliente sin salir de tu operación.",
+    detail: "Redacta y envía una respuesta desde Taller Alpha para mantener toda la comunicación conectada al servicio.",
+    image: responseImage,
+    alt: "Respuesta enviada desde Taller Alpha"
+  },
+  {
+    id: "enviar-orden",
+    step: "04 · ORDEN",
+    title: "Envía la orden.",
+    description: "Comparte la orden directamente desde Taller Alpha.",
+    detail: "Envía la orden al cliente por WhatsApp desde el flujo de trabajo del taller.",
+    image: orderImage,
+    alt: "Orden enviada al cliente por WhatsApp"
+  },
+  {
+    id: "recibir-orden",
+    step: "05 · WHATSAPP DEL CLIENTE",
+    title: "El cliente recibe la orden.",
+    description: "La orden llega directamente a su WhatsApp.",
+    detail: "El cliente recibe el documento en WhatsApp para revisarlo en el momento que le resulte conveniente.",
+    image: clientOrderImage,
+    alt: "Cliente recibiendo una orden en WhatsApp"
+  },
+  {
+    id: "marcacion-danos",
+    step: "06 · ORDEN Y DAÑOS",
+    title: "Comparte la marcación de daños.",
+    description: "Envía la orden junto con los detalles visuales del vehículo.",
+    detail: "El cliente recibe la orden y la marcación de daños para tener claridad sobre el servicio.",
+    image: damageReportImage,
+    alt: "Orden y marcación de daños recibidas por el cliente"
+  },
+  {
+    id: "respuesta-rapida",
+    step: "07 · RESPUESTA RÁPIDA",
+    title: "Responde más rápido.",
+    description: "Usa respuestas rápidas para ahorrar tiempo.",
+    detail: "Las respuestas rápidas te ayudan a resolver consultas frecuentes sin repetir el mismo mensaje.",
+    image: quickReplyImage,
+    alt: "Respuesta rápida enviada desde Taller Alpha"
+  },
+  {
+    id: "notificaciones",
+    step: "08 · NOTIFICACIONES",
+    title: "Entérate al instante.",
+    description: "Recibe notificaciones de los mensajes de tus clientes.",
+    detail: "Taller Alpha te avisa cuando el cliente escribe para que puedas responder a tiempo.",
+    image: notificationImage,
+    alt: "Notificación de mensaje del cliente recibida en Taller Alpha"
+  }
+] as const;
+---
+
+<section class="ta-wa-feature" aria-labelledby="ta-wa-feature-heading">
+  <div class="ta-wa-feature-intro">
+    <h2 id="ta-wa-feature-heading" data-feature-card-heading>Conecta con tus clientes por WhatsApp.</h2>
+  </div>
+
+  <div class="ta-wa-feature-carousel" data-feature-card-carousel>
+    <div class="ta-wa-feature-track" data-feature-card-track aria-label="Flujo de comunicación por WhatsApp" tabindex="0">
+      {cards.map((card) => (
+        <article class="ta-wa-feature-card" data-feature-card>
+          <div class="ta-wa-feature-card-copy">
+            <p>{card.step}</p>
+            <h3>{card.title}</h3>
+          </div>
+          <img src={card.image.src} width={card.image.width} height={card.image.height} alt={card.alt} loading="lazy" decoding="async" data-feature-card-modal-target={`ta-wa-feature-modal-${card.id}`} />
+          <button class="ta-wa-feature-plus" type="button" data-feature-card-modal-target={`ta-wa-feature-modal-${card.id}`} aria-label={`Ver detalle: ${card.title}`}>
+            <span aria-hidden="true">+</span>
+          </button>
+        </article>
+      ))}
+    </div>
+
+    <div class="ta-wa-feature-controls" aria-label="Controles de tarjetas">
+      <button type="button" data-feature-card-previous aria-label="Tarjeta anterior"><span class="ta-wa-feature-controls-icon ta-wa-feature-controls-icon-left" set:html={chevronRightIcon} /></button>
+      <button type="button" data-feature-card-next aria-label="Siguiente tarjeta"><span class="ta-wa-feature-controls-icon" set:html={chevronRightIcon} /></button>
+    </div>
+
+    {cards.map((card) => (
+      <dialog id={`ta-wa-feature-modal-${card.id}`} class="ta-wa-feature-modal" aria-labelledby={`ta-wa-feature-modal-title-${card.id}`}>
+        <div class="ta-wa-feature-modal-scroll">
+          <button class="ta-wa-feature-modal-close" type="button" data-feature-card-modal-close aria-label="Cerrar detalle">×</button>
+          <header class="ta-wa-feature-modal-header">
+            <p>{card.step}</p>
+            <h2 id={`ta-wa-feature-modal-title-${card.id}`}>{card.title}</h2>
+          </header>
+          <section class="ta-wa-feature-modal-panel">
+            <p><strong>{card.title}</strong> {card.detail}</p>
+            <div>
+              <img src={card.image.src} width={card.image.width} height={card.image.height} alt="" loading="lazy" decoding="async" />
+            </div>
+          </section>
+        </div>
+      </dialog>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { initFeatureCardCarousels } from "@utils/featureCardCarousel";
+
+  document.addEventListener("astro:page-load", initFeatureCardCarousels);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFeatureCardCarousels, { once: true });
+  } else {
+    initFeatureCardCarousels();
+  }
+</script>
+
+<style>
+  .ta-wa-feature { background: #fff; color: #17191c; overflow: hidden; padding: clamp(2.75rem, 5vw, 4.5rem) 0 clamp(3.5rem, 7vw, 6.5rem); }
+  .ta-wa-feature-intro { width: min(calc(100% - 2.5rem), 80rem); margin: 0 auto clamp(2rem, 3.5vw, 3.25rem); padding: 0; text-align: left; }
+  .ta-wa-feature-kicker, .ta-wa-feature-card-copy p, .ta-wa-feature-modal p { color: #008fea; font: 700 .7rem/1.35 "Poppins", Arial, sans-serif; letter-spacing: .15em; margin: 0; }
+  .ta-wa-feature h2 { font: 600 clamp(2rem, 3.6vw, 3.5rem)/1.06 "Poppins", Arial, sans-serif; letter-spacing: -.055em; margin: 0; }
+  .ta-wa-feature-carousel { width: 100%; margin: 0; }
+  .ta-wa-feature-track { display: flex; box-sizing: border-box; width: 100%; gap: 1.25rem; overflow-x: auto; overscroll-behavior-inline: contain; padding: .75rem max(1.25rem, calc((100vw - 1280px) / 2)) 1.25rem; scroll-padding-left: max(1.25rem, calc((100vw - 1280px) / 2)); scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .ta-wa-feature-track::-webkit-scrollbar { display: none; }
+  .ta-wa-feature-card { position: relative; display: flex; flex: 0 0 100%; height: 31.25rem; flex-direction: column; justify-content: space-between; overflow: hidden; border-radius: 1.75rem; background: var(--ta-surface-apple-card, #f5f5f7); color: #fff; scroll-snap-align: start; isolation: isolate; transition: transform .35s cubic-bezier(.2, .65, .3, 1), box-shadow .35s ease; }
+  .ta-wa-feature-card::after { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / .72) 0%, rgb(0 0 0 / .18) 34%, transparent 58%, rgb(0 0 0 / .16) 100%); content: ""; pointer-events: none; }
+  .ta-wa-feature-card-copy { z-index: 2; padding: 1.75rem; pointer-events: none; }
+  .ta-wa-feature-card-copy h3, .ta-wa-feature-modal h3 { font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.08 "Poppins", Arial, sans-serif; letter-spacing: -.045em; margin: .65rem 0 .65rem; }
+  .ta-wa-feature-card-copy span, .ta-wa-feature-modal span { color: #c7cbd0; font: 400 .9rem/1.45 "Poppins", Arial, sans-serif; }
+  .ta-wa-feature-card > img { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; cursor: pointer; object-fit: cover; object-position: center; transform: scale(1.025); }
+  .ta-wa-feature-plus, .ta-wa-feature-controls button, .ta-wa-feature-modal-close { display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; }
+  .ta-wa-feature-plus { position: absolute; z-index: 2; right: 1.25rem; bottom: 1.25rem; width: 2.5rem; height: 2.5rem; background: #3a3a3c; color: #fff; font: 400 1.8rem/1 Arial, sans-serif; transition: background-color .2s ease, transform .2s ease; }
+  .ta-wa-feature-controls { display: flex; width: min(calc(100% - 2.5rem), 80rem); justify-content: flex-end; gap: .65rem; margin: 0 auto; padding: 1.35rem 0 0; }
+  .ta-wa-feature-controls button { width: 2.6rem; height: 2.6rem; background: #dfe4e9; color: #17191c; font-size: 1.2rem; transition: opacity .2s ease; }
+  .ta-wa-feature-controls-icon { display: block; width: 1.25rem; height: 1.25rem; }
+  .ta-wa-feature-controls-icon-left { transform: rotate(180deg); }
+  .ta-wa-feature-controls-icon :global(svg) { display: block; width: 100%; height: 100%; }
+  .ta-wa-feature-controls button:disabled { cursor: default; opacity: .38; }
+  .ta-wa-feature-modal { position: fixed; inset: 0; width: min(92vw, 55rem); max-height: none; overflow: visible; margin: auto; padding: 0; border: 1px solid rgb(0 0 0 / .05); border-radius: 2rem; background: #fff; color: #1d1d1f; box-shadow: 0 1.5rem 5rem rgb(0 0 0 / .24); }
+  .ta-wa-feature-modal[open] { animation: ta-wa-feature-modal-in .3s cubic-bezier(.2, .8, .2, 1) both; }
+  .ta-wa-feature-modal::backdrop { background: rgb(0 0 0 / .4); backdrop-filter: blur(12px); }
+  .ta-wa-feature-modal-scroll { position: relative; padding: clamp(1.5rem, 5vw, 3rem); }
+  .ta-wa-feature-modal-header { padding: .35rem clamp(2.8rem, 6vw, 4.5rem) 1.75rem 0; }
+  .ta-wa-feature-modal-header p { color: #1d1d1f; }
+  .ta-wa-feature-modal-header h2 { color: #1d1d1f; font: 600 clamp(2rem, 4vw, 3.25rem)/1.08 "Poppins", Arial, sans-serif; letter-spacing: -.05em; margin: .6rem 0 0; }
+  .ta-wa-feature-modal-panel { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; border-radius: 1.5rem; background: #f5f5f7; padding: clamp(1.5rem, 5vw, 3rem); }
+  .ta-wa-feature-modal-panel > p { width: 100%; max-width: 40rem; margin: 0; color: #515154; font: 400 clamp(1rem, 1.8vw, 1.125rem)/1.55 "Poppins", Arial, sans-serif; }
+  .ta-wa-feature-modal-panel strong { color: #1d1d1f; font-weight: 600; }
+  .ta-wa-feature-modal-panel > div { display: flex; width: 100%; justify-content: center; overflow: hidden; border-radius: 1.25rem; background: #000; }
+  .ta-wa-feature-modal-panel img { display: block; width: auto; max-width: 100%; height: min(38vh, 22rem); object-fit: contain; }
+  .ta-wa-feature-modal-close { position: absolute; z-index: 2; top: 1.25rem; right: 1.25rem; width: 2.5rem; height: 2.5rem; background: #e8e8ed; color: #3a3a3c; font-size: 1.7rem; }
+  @media (min-width: 640px) { .ta-wa-feature-card { flex-basis: calc((100% - 1.25rem) / 1.92); height: 35rem; } }
+  @media (min-width: 768px) { .ta-wa-feature-card { flex-basis: calc((100% - 2.5rem) / 2.85); height: 37rem; } }
+  @media (min-width: 1200px) { .ta-wa-feature-card { flex-basis: calc((100% - 3.75rem) / 3.8); height: 38rem; } }
+  @media (hover: hover) and (pointer: fine) { .ta-wa-feature-card:hover { transform: translateY(-.4rem); } .ta-wa-feature-plus:hover { background: #515154; transform: scale(1.06); } }
+  @media (max-width: 640px) { .ta-wa-feature-modal { width: min(92vw, 30rem); } .ta-wa-feature-modal-scroll { padding: 1.25rem; } .ta-wa-feature-modal-header { padding: 1.5rem 3.25rem 1.5rem .35rem; } .ta-wa-feature-modal-panel { border-radius: 1.25rem; } }
+  @media (prefers-reduced-motion: reduce) { .ta-wa-feature-track { scroll-behavior: auto; } .ta-wa-feature-card, .ta-wa-feature-plus { transition: none; } .ta-wa-feature-card:hover { transform: none; } }
+  @keyframes ta-wa-feature-modal-in { from { opacity: 0; transform: translateY(.75rem) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+</style>

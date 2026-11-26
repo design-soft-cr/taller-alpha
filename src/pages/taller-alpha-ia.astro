@@ -1,0 +1,67 @@
+---
+import AssignSection from "@components/ia/AssignSection.astro";
+import ComboSection from "@components/ia/ComboSection.astro";
+import DiagnosticSection from "@components/ia/DiagnosticSection.astro";
+import Hero from "@components/ia/Hero.astro";
+import PlanSection from "@components/ia/PlanSection.astro";
+import VideoSection from "@components/ia/VideoSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/IA/IA-BG.png";
+import { getLocale, localeMetadata, translatePath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+import { getIaCopy } from "@i18n/ia";
+
+const locale = getLocale(Astro.currentLocale);
+const copy = getIaCopy(locale);
+const pagePath = translatePath("/taller-alpha-ia/", locale);
+
+const iaBreadcrumbs = [
+  { name: getCommonCopy(locale).footer.links["/"], item: localeMetadata[locale].href },
+  { name: copy.seo.breadcrumb, item: pagePath }
+];
+
+const iaPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: copy.seo.title,
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: copy.seo.schemaSubcategory,
+  operatingSystem: "Web",
+  url: `https://talleralpha.com${pagePath}`,
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: `https://talleralpha.com${translatePath("/precios/", locale)}`
+  },
+  featureList: [
+    copy.seo.features[0],
+    copy.seo.features[1],
+    copy.seo.features[2],
+    copy.seo.features[3],
+    copy.seo.features[4]
+  ],
+  description:
+    copy.seo.description
+};
+---
+
+<MainLayout
+  title={copy.seo.title}
+  description={copy.seo.description}
+  keywords="inteligencia artificial para talleres, IA para talleres mecánicos, IA para talleres automotrices, software con inteligencia artificial para talleres, automatización para talleres, taller alpha ia"
+  ogImage={heroBg.src}
+  ogImageAlt="Inteligencia artificial para talleres con Taller Alpha"
+  breadcrumbs={iaBreadcrumbs}
+  structuredData={iaPageSchema}
+>
+  <Hero />
+  <VideoSection />
+  <DiagnosticSection />
+  <ComboSection />
+  <AssignSection />
+  <PlanSection />
+</MainLayout>

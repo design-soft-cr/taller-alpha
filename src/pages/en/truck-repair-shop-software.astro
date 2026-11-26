@@ -1,0 +1,18 @@
+---
+import Hero from "@components/Camion/Hero.astro";
+import DashboardSection from "@components/Camion/DashboardSection.astro";
+import DescargaAppSection from "@components/Camion/DescargaAppSection.astro";
+import FlujoOperativoSection from "@components/Camion/FlujoOperativoSection.astro";
+import InventarioSection from "@components/Camion/InventarioSection.astro";
+import PersonalizaFlujoSection from "@components/Camion/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/Camion/PuntoVentaSection.astro";
+import RecepcionVehicularSection from "@components/Camion/RecepcionVehicularSection.astro";
+import ReportesSection from "@components/Camion/ReportesSection.astro";
+import TiendaLineaSection from "@components/Camion/TiendaLineaSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Camion/AsistenteIA.png";
+---
+
+<MainLayout title="Truck Repair Shop Software | Taller Alpha" description="Truck repair shop software for heavy-duty repair orders, diesel parts inventory, fleet customer management, technician workflows, invoicing, and reporting." keywords="truck repair shop software, heavy duty repair shop software, diesel shop management software, fleet maintenance shop software" canonical="/en/truck-repair-shop-software/" ogImage={heroBg.src} ogImageAlt="Truck repair shop software by Taller Alpha" breadcrumbs={[{ name: "Home", item: "/en/" }, { name: "Truck Repair Shop Software", item: "/en/truck-repair-shop-software/" }]}>
+  <Hero /><FlujoOperativoSection /><PersonalizaFlujoSection /><InventarioSection /><PuntoVentaSection /><RecepcionVehicularSection /><TiendaLineaSection /><ReportesSection /><DashboardSection /><DescargaAppSection />
+</MainLayout>

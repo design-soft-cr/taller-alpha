@@ -1,0 +1,47 @@
+---
+import PersonalizaFlujoSection from "@components/sections/PersonalizaFlujo.astro";
+import configuracionImg from "@images/PersonalizaFlujo/RV-Configuracion.webp";
+import flujoTrabajoImg from "@images/PersonalizaFlujo/RV-Configuracion-FlujoTrabajo.webp";
+import permisoGestionImg from "@images/PersonalizaFlujo/RV-PermisoGestionTaller.webp";
+
+const slides = [
+  {
+    image: configuracionImg,
+    alt: "Configuración operativa para concesionarios",
+    badge: "Configuración comercial",
+    eyebrow: "Ajustes del sistema",
+    titleHtml: 'Configura procesos del concesionario con <span class="config-highlight">más flexibilidad</span>',
+    text:
+      "Adapta etapas y reglas de trabajo para alinear ventas, postventa, inventario y administración dentro de una sola operación.",
+    position: "object-center"
+  },
+  {
+    image: flujoTrabajoImg,
+    alt: "Flujo de trabajo personalizable para concesionarios",
+    badge: "Proceso personalizado",
+    eyebrow: "Flujo comercial",
+    titleHtml: 'Diseña un recorrido de servicio <span class="config-highlight">más claro</span>',
+    text:
+      "Ajusta el flujo según el tipo de atención, servicio o venta para sostener una experiencia más ordenada dentro del concesionario.",
+    position: "object-center"
+  },
+  {
+    image: permisoGestionImg,
+    alt: "Permisos y control por área para concesionarios",
+    badge: "Accesos por área",
+    eyebrow: "Control administrativo",
+    titleHtml: 'Define accesos por rol con <span class="config-highlight">más seguridad</span>',
+    text:
+      "Controla qué puede ver o editar cada perfil para proteger la operación del concesionario y evitar errores por acceso innecesario.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<PersonalizaFlujoSection
+  titlePrefix="Personaliza la"
+  titleAccent="Operación Comercial"
+  sliderAriaLabel="Personalización del flujo comercial para concesionarios"
+  dotsAriaLabel="Navegación de personalización para concesionarios"
+  slides={slides}
+/>

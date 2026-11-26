@@ -1,0 +1,295 @@
+---
+import { Picture } from "astro:assets";
+import launchIcon from "@icons/launch.svg?raw";
+import rrhhImg from "@images/RRHH/Dashboard-RRHH.png";
+import tiendaImg from "@images/TiendaLinea/Banner-Tienda-Linea-Taller.webp";
+import inventarioImg from "@images/Inventario/TallerAlpha-Inventario-scaled.webp";
+import contabilidadImg from "@images/Contabilidad/Dashboard-Contabilidad.png";
+
+const modules = [
+  {
+    image: inventarioImg,
+    alt: "Software de inventario para talleres mecánicos con control de repuestos, compras y existencias",
+    badge: "Inventario",
+    eyebrow: "Control total de repuestos",
+    titleHtml: 'Sistema de inventario para talleres <span class="premium-modules-accent">sin fugas de dinero</span>',
+    text:
+      "Conoce existencias reales, costos, movimientos y alertas de stock para comprar mejor, vender más y evitar pérdidas por repuestos mal controlados.",
+    href: "/sistema-de-inventario-para-talleres/",
+    cta: "Ver inventario"
+  },
+  {
+    image: rrhhImg,
+    alt: "Software de recursos humanos para talleres con nómina, vacaciones y control de personal",
+    badge: "RRHH",
+    eyebrow: "Personal y nómina",
+    titleHtml: 'Recursos humanos para talleres con <span class="premium-modules-accent">control de nómina y personal</span>',
+    text:
+      "Ordena planillas, vacaciones, permisos, expedientes y rendimiento del equipo desde un módulo conectado con la operación del taller.",
+    href: "/sistema-de-recursos-humanos-para-talleres/",
+    cta: "Ver RRHH"
+  },
+  {
+    image: tiendaImg,
+    alt: "Tienda en línea para talleres con catálogo digital de repuestos y servicios",
+    badge: "Tienda en línea",
+    eyebrow: "Ventas 24/7",
+    titleHtml: 'Tienda online para talleres que vende <span class="premium-modules-accent">repuestos y servicios</span>',
+    text:
+      "Publica un catálogo profesional, recibe pedidos desde web y móvil, y conecta tus ventas digitales con la operación diaria del taller.",
+    href: "/tienda-en-linea/",
+    cta: "Ver tienda en línea"
+  },
+  {
+    image: contabilidadImg,
+    alt: "Software contable para talleres con reportes financieros y centros de costo",
+    badge: "Contabilidad",
+    eyebrow: "Finanzas del taller",
+    titleHtml: 'Contabilidad para talleres con <span class="premium-modules-accent">reportes financieros claros</span>',
+    text:
+      "Controla gastos, centros de costo, reportes contables y rentabilidad sin separar la administración de lo que pasa en el taller.",
+    href: "/software-contable-para-talleres/",
+    cta: "Ver contabilidad"
+  }
+] as const;
+---
+
+<section
+  id="modulos-premium-oferta"
+  class="premium-modules-section relative isolate w-full overflow-hidden py-12 text-white sm:py-14 lg:py-16"
+  aria-labelledby="modulos-premium-title"
+>
+  <div class="premium-modules-bg absolute inset-0 -z-10"></div>
+  <div class="pointer-events-none absolute left-[6%] top-[48%] -z-10 h-[190px] w-[190px] -translate-y-1/2 rounded-full bg-cyan-400/10 blur-[85px] sm:h-[260px] sm:w-[260px]"></div>
+  <div class="pointer-events-none absolute right-[7%] top-[56%] -z-10 h-[210px] w-[210px] -translate-y-1/2 rounded-full bg-sky-500/10 blur-[90px] sm:h-[280px] sm:w-[280px]"></div>
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <p class="inline-flex rounded-full border border-sky-300/20 bg-white/8 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-sky-100 backdrop-blur-md">
+        Software para escalar tu taller
+      </p>
+
+      <h2
+        id="modulos-premium-title"
+        class="mt-4 max-w-6xl text-2xl font-extrabold leading-tight tracking-normal text-white drop-shadow-xl sm:text-3xl md:text-[2rem] lg:text-[2.2rem] xl:text-[2.45rem]"
+      >
+        Módulos premium para talleres mecánicos:
+        <span class="premium-modules-title-accent ml-1 inline-block">inventario, RRHH, tienda en línea y contabilidad</span>
+      </h2>
+
+      <p class="mt-4 max-w-4xl text-sm leading-7 text-slate-200 sm:text-base md:text-lg">
+        Agrega control administrativo a tu operación diaria con herramientas conectadas para vender más, ordenar el personal, controlar repuestos y conocer mejor tus finanzas.
+      </p>
+    </div>
+  </div>
+
+  <div
+    class="relative z-10 mt-9 w-full pb-2 sm:mt-12"
+    data-manual-slider
+    data-manual-slider-align="center"
+  >
+    <div class="overflow-hidden">
+      <ul
+        class="manual-slider-track premium-modules-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2 sm:gap-6"
+        data-manual-slider-track
+        aria-label="Módulos premium para talleres mecánicos con inventario, recursos humanos, tienda en línea y contabilidad"
+      >
+        {modules.map((module, index) => (
+          <li
+            class="premium-module-slide relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 sm:min-h-[33rem]"
+            data-manual-slider-slide
+            data-index={index}
+          >
+            <span class="premium-feature-badge">{module.badge}</span>
+
+            <Picture
+              src={module.image}
+              alt={module.alt}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              class="pointer-events-none h-full w-full object-cover object-center"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : "auto"}
+              widths={[480, 640, 828, 1080, 1280, 1440, 1600]}
+              sizes="(min-width: 1280px) 72vw, (min-width: 1024px) 76vw, 84vw"
+              quality={74}
+              decoding="async"
+            />
+
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/92 via-black/36 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-left sm:p-8 md:p-10">
+              <div class="max-w-3xl">
+                <p class="mb-2 max-w-2xl text-xs font-extrabold uppercase tracking-[0.08em] text-slate-200">
+                  {module.eyebrow}
+                </p>
+                <h3 class="max-w-3xl text-lg font-bold leading-snug text-white sm:text-xl md:text-2xl" set:html={module.titleHtml}></h3>
+                <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-200 sm:text-base">{module.text}</p>
+                <a
+                  href={module.href}
+                  class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/10 px-4 py-3 text-sm font-extrabold text-white backdrop-blur-md transition hover:border-sky-300/55 hover:bg-white/16"
+                  data-astro-prefetch
+                >
+                  <span>{module.cta}</span>
+                  <span class="h-4 w-4 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={launchIcon}></span>
+                </a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center px-4 pb-1">
+      <ul
+        class="premium-modules-dotnav flex max-w-[calc(100vw-2rem)] list-none items-center justify-center gap-1.5 rounded-full px-3 py-2 sm:h-12 sm:gap-3 sm:px-5 sm:py-0"
+        aria-label="Navegación de módulos premium"
+      >
+        {modules.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={["premium-modules-dot", index === 0 && "is-active"]}
+              data-manual-slider-dot
+              aria-label={`Ver módulo ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  import { initManualScrollSliders } from "../../utils/manualSlider";
+
+  const initPremiumModules = () => {
+    initRevealAnimations();
+    initManualScrollSliders();
+  };
+
+  document.addEventListener("astro:page-load", initPremiumModules);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPremiumModules, { once: true });
+  } else {
+    initPremiumModules();
+  }
+</script>
+
+<style>
+  .premium-modules-section {
+    background: #001f4d;
+  }
+
+  .premium-modules-bg {
+    background: linear-gradient(180deg, #001f4d 0%, #00285f 48%, #001f4d 100%);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .manual-slider-track {
+    scroll-snap-type: x mandatory;
+  }
+
+  .premium-modules-track {
+    padding-left: calc(50vw - min(42vw, 34rem));
+    padding-right: calc(50vw - min(42vw, 34rem));
+  }
+
+  .premium-modules-title-accent,
+  .premium-modules-accent {
+    background-image: linear-gradient(90deg, #38bdf8 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .premium-feature-badge {
+    position: absolute;
+    display: inline-flex;
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #000000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .premium-feature-badge::before {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    z-index: -2;
+    background: conic-gradient(transparent 70%, #38bdf8 90%, #60a5fa 100%);
+    animation: rotatePremiumBadge 3s linear infinite;
+  }
+
+  .premium-feature-badge::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .premium-modules-dotnav {
+    background: #2c2c2e;
+  }
+
+  .premium-modules-dot {
+    width: 6px;
+    height: 6px;
+    border: 0;
+    border-radius: 9999px;
+    background: #86868b;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .premium-modules-dot.is-active {
+    width: 24px;
+    border-radius: 4px;
+    background: #ffffff;
+  }
+
+  @keyframes rotatePremiumBadge {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .premium-modules-track {
+      padding-left: calc(50vw - min(42vw, 34rem));
+      padding-right: calc(50vw - min(42vw, 34rem));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .manual-slider-track {
+      scroll-behavior: auto;
+    }
+
+    .premium-feature-badge::before {
+      animation: none;
+    }
+  }
+</style>

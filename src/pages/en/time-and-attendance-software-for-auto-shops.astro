@@ -1,0 +1,14 @@
+---
+import DescargaAppSection from "@components/rrhh/DescargaAppSection.astro";
+import Hero from "@components/marcadas/Hero.astro";
+import SoftwareSection from "@components/marcadas/SoftwareSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Marcadas/Empleado-Identificado.png";
+import { getLocale } from "@i18n/index";
+import { getMarcadasCopy } from "@i18n/marcadas";
+const seo = getMarcadasCopy(getLocale(Astro.currentLocale)).seo;
+const schema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: seo.schemaName, applicationCategory: "BusinessApplication", applicationSubCategory: seo.category, operatingSystem: "Web, iOS, Android", url: seo.url, provider: { "@type": "Organization", name: "Taller Alpha", url: "https://talleralpha.com/" }, offers: { "@type": "Offer", url: seo.pricing }, featureList: seo.features, description: seo.description };
+---
+<MainLayout title={seo.title} description={seo.description} keywords={seo.keywords} canonical={seo.canonical} ogImage={heroBg.src} ogImageAlt={seo.ogAlt} breadcrumbs={seo.breadcrumbs} structuredData={schema}>
+  <Hero /><SoftwareSection /><DescargaAppSection />
+</MainLayout>

@@ -1,0 +1,13 @@
+---
+import entidadesImg from "@images/Entradas/CRM/EntidadFinanciera.webp";
+import FeatureSection from "./FeatureSection.astro";
+import { getLocale } from "@i18n/index";
+import { getCrmCopy } from "@i18n/crm";
+const copy = getCrmCopy(getLocale(Astro.currentLocale)).financial;
+---
+
+<FeatureSection
+  {...copy}
+  image={entidadesImg}
+  surfaceClass="ta-surface-gray-slate"
+/>

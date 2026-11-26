@@ -1,0 +1,27 @@
+---
+import RecepcionVehicularSection from "@components/sections/RecepcionVehicular.astro";
+
+const slideCopy = [
+  { alt: "Registro de cliente al recibir un vehículo en un taller mecánico", badge: "Recepción del vehículo", eyebrow: "Orden mecánica desde el ingreso", titleHtml: "Inicia la orden con el <span class=\"recv-highlight\">cliente correcto</span>", text: "Encuentra el historial del cliente o crea el registro para relacionar desde el inicio el vehículo, el diagnóstico y la reparación solicitada." },
+  { alt: "Clasificación de vehículo para diagnóstico y reparación mecánica", badge: "Vehículo y servicio", eyebrow: "Contexto para el diagnóstico", titleHtml: "Identifica el <span class=\"recv-highlight\">vehículo y su servicio</span>", text: "Registra el tipo de vehículo y el motivo de ingreso para que recepción y técnicos trabajen con el contexto correcto antes de inspeccionarlo." },
+  { alt: "Ficha técnica de vehículo para taller mecánico", badge: "Ficha técnica", eyebrow: "Datos para reparar", titleHtml: "Documenta el estado <span class=\"recv-highlight\">antes de reparar</span>", text: "Guarda placa, kilometraje, combustible y observaciones iniciales para que el diagnóstico y la orden de trabajo tengan una base verificable." },
+  { alt: "Servicios y repuestos asociados a una orden de taller mecánico", badge: "Diagnóstico y presupuesto", eyebrow: "Servicios mecánicos", titleHtml: "Relaciona mano de obra y <span class=\"recv-highlight\">repuestos</span>", text: "Agrega los trabajos mecánicos, mantenimientos y piezas necesarias a la orden para preparar una cotización clara para el cliente." },
+  { alt: "Detalle visual de componentes de vehículo en una orden de taller mecánico", badge: "Inspección visual", eyebrow: "Estado del vehículo", titleHtml: "Registra hallazgos con <span class=\"recv-highlight\">evidencia visual</span>", text: "Documenta componentes, daños previos y observaciones que ayuden al equipo a explicar el diagnóstico y proteger la trazabilidad del ingreso." },
+  { alt: "Registro de abonos en una orden de reparación mecánica", badge: "Abonos y cobros", eyebrow: "Control del presupuesto", titleHtml: "Conserva los <span class=\"recv-highlight\">abonos conectados</span>", text: "Registra anticipos del cliente dentro de la orden para que el presupuesto, la reparación y el cobro final mantengan la misma información." },
+  { alt: "Inspección de componentes al recibir un vehículo en taller mecánico", badge: "Check-in mecánico", eyebrow: "Revisión de ingreso", titleHtml: "Revisa componentes <span class=\"recv-highlight\">antes del trabajo</span>", text: "Marca el estado de luces, llantas, accesorios y elementos visibles para dejar documentado qué condición tenía el vehículo al llegar." },
+  { alt: "Fotografías antes y después de una reparación mecánica", badge: "Fotos de respaldo", eyebrow: "Evidencia de reparación", titleHtml: "Guarda evidencia <span class=\"recv-highlight\">antes y después</span>", text: "Conserva fotografías del ingreso y del trabajo terminado para respaldar el diagnóstico, explicar el servicio y elevar la confianza del cliente." },
+  { alt: "Marcación de daños previos en vehículo recibido por taller mecánico", badge: "Daños previos", eyebrow: "Respaldo de recepción", titleHtml: "Señala daños <span class=\"recv-highlight\">antes de intervenir</span>", text: "Ubica rayones, golpes o detalles previos sobre el vehículo para separar el estado de ingreso de los trabajos que realizará el taller." },
+  { alt: "Firma digital de autorización para una orden de taller mecánico", badge: "Autorización digital", eyebrow: "Ingreso documentado", titleHtml: "Obtén una <span class=\"recv-highlight\">autorización clara</span>", text: "Permite que el cliente valide la recepción y las condiciones iniciales desde la pantalla, dejando un registro digital dentro de la orden." },
+  { alt: "Envío de orden de reparación por WhatsApp desde taller mecánico", badge: "Comunicación al cliente", eyebrow: "Orden por WhatsApp", titleHtml: "Comparte la orden por <span class=\"recv-highlight\">WhatsApp</span>", text: "Envía el comprobante de recepción y el enlace de seguimiento al cliente sin salir de Taller Alpha para reducir llamadas y consultas repetidas." },
+  { alt: "Seguimiento en línea de reparación para cliente de taller mecánico", badge: "Seguimiento de reparación", eyebrow: "Avance visible", titleHtml: "El cliente sigue el avance, <span class=\"recv-highlight\">el equipo repara</span>", text: "El cliente consulta el estado del vehículo desde su teléfono mientras el taller mantiene el foco en el diagnóstico, la reparación y la entrega." }
+] as const;
+---
+
+<RecepcionVehicularSection
+    surfaceClass="ta-surface-gray-edge"
+    titlePrefix="Recepción vehicular"
+    titleAccent="digital y documentada"
+    sliderAriaLabel="Recepción y seguimiento de vehículos en talleres mecánicos"
+    dotsAriaLabel="Navegación de la recepción vehicular para talleres mecánicos"
+    slideCopy={slideCopy}
+/>

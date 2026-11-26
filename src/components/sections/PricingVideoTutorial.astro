@@ -1,0 +1,244 @@
+---
+import { getLocale } from "@i18n/index";
+
+const isEnglish = getLocale(Astro.currentLocale) === "en";
+const copy = isEnglish
+  ? {
+      features: ["Initial setup", "Inventory management", "Vehicle check-in", "Invoicing and cash management"],
+      label: "Official Training",
+      title: "Master Taller Alpha",
+      accent: "step by step",
+      description: "Get to know the platform from the inside. Learn how to configure catalogs, load inventory, create vehicle check-ins, and issue electronic invoices from one platform.",
+      videoTitle: "Taller Alpha implementation course"
+    }
+  : {
+      features: ["Configuración inicial", "Gestión de inventario", "Recepción vehicular", "Facturación y caja"],
+      label: "Capacitación Oficial",
+      title: "Domina Taller Alpha",
+      accent: "paso a paso",
+      description: "Conoce el ecosistema desde adentro. Aprende a configurar catálogos, cargar inventarios, crear recepciones vehiculares y emitir facturas electrónicas desde una sola plataforma.",
+      videoTitle: "Curso de implementación Taller Alpha"
+    };
+---
+
+<section id="talleralpha-video-tutorial" class="ta-video-section ta-surface-graphite">
+  <div class="ta-video-top-glow"></div>
+
+  <div class="ta-video-container">
+    <div class="ta-video-content">
+      <div class="ta-video-label">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="currentColor" d="M24 44c11.046 0 20-8.954 20-20S35.046 4 24 4S4 12.954 4 24s8.954 20 20 20Zm-4-13.072V17.072L32 24l-6 3.464-6 3.464Z"></path>
+        </svg>
+        <span>{copy.label}</span>
+      </div>
+
+      <h2 class="ta-video-title">
+        {copy.title} <br /><span class="ta-video-gradient">{copy.accent}</span>
+      </h2>
+
+      <p class="ta-video-desc">
+        {copy.description}
+      </p>
+
+      <div class="ta-video-features">
+        {copy.features.map((feature) => (
+          <div class="ta-video-feature">
+            <span class="ta-video-check">✓</span>
+            <span>{feature}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="ta-video-wrapper">
+      <div class="ta-video-player-box">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/eX4Jbm0lkiw?rel=0&modestbranding=1"
+          title={copy.videoTitle}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ta-video-section {
+    position: relative;
+    width: 100%;
+    padding: 48px 20px 76px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .ta-video-top-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.82) 50%, transparent 100%);
+    z-index: 3;
+  }
+
+  .ta-video-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
+    gap: 50px;
+    align-items: center;
+  }
+
+  .ta-video-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ta-video-label {
+    color: #e0f2fe;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .ta-video-label svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: #38bdf8;
+  }
+
+  .ta-video-title {
+    color: #f8fafc;
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin: 0 0 20px;
+    letter-spacing: 0;
+  }
+
+  .ta-video-gradient {
+    background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ta-video-desc {
+    color: #cbd5e1;
+    font-size: clamp(0.98rem, 2vw, 1.15rem);
+    line-height: 1.65;
+    margin: 0 0 30px;
+    max-width: 520px;
+  }
+
+  .ta-video-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+  }
+
+  .ta-video-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .ta-video-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 999px;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.12);
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .ta-video-wrapper {
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+  }
+
+  .ta-video-player-box {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 20px;
+    background:
+      radial-gradient(circle at top right, rgba(147, 197, 253, 0.16), transparent 38%),
+      linear-gradient(145deg, rgba(16, 44, 117, 0.9) 0%, rgba(7, 31, 92, 0.88) 100%);
+    border: 1px solid rgba(147, 197, 253, 0.3);
+    box-shadow: 0 25px 55px -20px rgba(0, 31, 96, 0.58), 0 0 40px rgba(56, 189, 248, 0.14);
+    transform: translateZ(0);
+  }
+
+  .ta-video-player-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #38bdf8, transparent, #3b82f6);
+    z-index: -1;
+    border-radius: 20px;
+    opacity: 0.5;
+  }
+
+  .ta-video-player-box iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 20px;
+  }
+
+  @media (max-width: 992px) {
+    .ta-video-container {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .ta-video-content {
+      align-items: center;
+      text-align: center;
+    }
+
+    .ta-video-desc {
+      max-width: 100%;
+    }
+
+    .ta-video-feature {
+      justify-content: center;
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .ta-video-section {
+      padding: 40px 15px 60px;
+    }
+
+    .ta-video-features {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import DashboardSection from "@components/sections/Dashboard.astro";
+import dashboardVistaImg from "@images/Dashboard/DashboardVistaGeneral.png";
+import dashboardMecanicosImg from "@images/Dashboard/DashboardMecanicos.png";
+import dashboardFinanzasImg from "@images/Dashboard/DashboardFinanzas.png";
+import dashboardCitasImg from "@images/Dashboard/DashboardCitas.png";
+
+const slides = [
+  {
+    image: dashboardVistaImg,
+    alt: "Dashboard para taller de camiones con órdenes, avance y flujo operativo",
+    badge: "Vista operativa",
+    eyebrow: "Dashboard para camiones",
+    titleHtml: 'Supervisa órdenes de camiones desde <span class="dash-highlight">un solo panel</span>',
+    text:
+      "Controla recepción, diagnóstico, reparación, pruebas, facturación y entrega de unidades pesadas con una vista clara de la operación diaria."
+  },
+  {
+    image: dashboardMecanicosImg,
+    alt: "Dashboard de mecánicos diésel para taller de camiones",
+    badge: "Mecánicos diésel",
+    eyebrow: "Productividad del equipo",
+    titleHtml: 'Detecta carga de trabajo por técnico <span class="dash-highlight">antes del atraso</span>',
+    text:
+      "Analiza asignaciones, tiempos y avance por mecánico para distribuir mejor reparaciones pesadas, mantenimientos y trabajos urgentes de flota."
+  },
+  {
+    image: dashboardFinanzasImg,
+    alt: "Dashboard financiero para taller de camiones y flotas",
+    badge: "Finanzas de flota",
+    eyebrow: "Rentabilidad y cobros",
+    titleHtml: 'Entiende ingresos y cuentas por cobrar <span class="dash-highlight">por cliente corporativo</span>',
+    text:
+      "Consulta señales financieras, cotizaciones activas, cobros pendientes y ventas para tomar mejores decisiones sobre rentabilidad del taller."
+  },
+  {
+    image: dashboardCitasImg,
+    alt: "Dashboard de citas para mantenimiento de camiones y flotas",
+    badge: "Agenda de unidades",
+    eyebrow: "Planificación diaria",
+    titleHtml: 'Organiza citas y mantenimientos de flota <span class="dash-highlight">sin perder control</span>',
+    text:
+      "Planifica ingresos, unidades en proceso y trabajos programados para reducir saturación de bahías y mejorar tiempos de entrega."
+  }
+] as const;
+---
+
+<DashboardSection
+  titlePrefix="Software con"
+  titleAccent="Dashboard para Taller de Camiones"
+  description="Supervisa órdenes de camiones, bahías, mecánicos diésel, agenda de flotas, ingresos y cuentas por cobrar desde un dashboard pensado para talleres de equipo pesado."
+  surfaceClass="ta-surface-gray-slate"
+  glowClass="bg-slate-400/14"
+  slides={slides}
+/>

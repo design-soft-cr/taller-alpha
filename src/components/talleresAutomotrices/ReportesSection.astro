@@ -1,0 +1,14 @@
+---
+import ReportesSection from "@components/sections/Reportes.astro";
+import reporteMecanicosImg from "@images/Reportes/Reportes-Mecanicos-TallerAlpha-Banner.webp";
+import reporteDetalladoImg from "@images/Reportes/Reporte-Mecanico-Detallado-BG-TA.webp";
+import reporteVehiculoImg from "@images/Reportes/Reporte-Vehiculo-TallerAlpha.webp";
+
+const slides = [
+  { image: reporteMecanicosImg, alt: "Reportes de productividad para talleres automotrices", badge: "Productividad", eyebrow: "Equipo técnico", titleHtml: 'Mide productividad con <span class="rep-highlight">más contexto operativo</span>', text: "Analiza órdenes, horas trabajadas y aporte económico por técnico para entender qué impulsa la rentabilidad del taller automotriz." },
+  { image: reporteDetalladoImg, alt: "Reporte detallado de órdenes y repuestos en talleres automotrices", badge: "Análisis por orden", eyebrow: "Detalle de servicio", titleHtml: 'Revisa cada reparación con <span class="rep-highlight">más profundidad</span>', text: "Consulta tiempos, tareas y repuestos usados en cada orden para tomar decisiones más claras sobre ejecución y control interno." },
+  { image: reporteVehiculoImg, alt: "Reporte PDF para clientes de talleres automotrices", badge: "Entrega documentada", eyebrow: "Confianza del cliente", titleHtml: 'Entrega reportes por vehículo <span class="rep-highlight">más profesionales</span>', text: "Genera PDF con servicios realizados y repuestos instalados para respaldar el cobro y elevar la percepción profesional del taller." }
+] as const;
+---
+
+<ReportesSection titlePrefix="Software de" titleAccent="Reportes para Talleres Automotrices" slides={slides} />

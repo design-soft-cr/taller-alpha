@@ -1,0 +1,791 @@
+---
+import { Image, Picture } from "astro:assets";
+import blogIcon from "@icons/blog.svg?raw";
+import bikeIcon from "@icons/bike.svg?raw";
+import boxesIcon from "@icons/boxes.svg?raw";
+import buildingIcon from "@icons/building.svg?raw";
+import calculatorIcon from "@icons/calculator.svg?raw";
+import carIcon from "@icons/car.svg?raw";
+import costaRicaFlag from "@icons/flag-costa-rica.svg?raw";
+import cartIcon from "@icons/cart.svg?raw";
+import chartIcon from "@icons/chart.svg?raw";
+import closeIcon from "@icons/close.svg?raw";
+import clipboardCheckIcon from "@icons/clipboard-check.svg?raw";
+import contactIcon from "@icons/contact.svg?raw";
+import clockIcon from "@icons/clock.svg?raw";
+import dropletsIcon from "@icons/droplets.svg?raw";
+import helpIcon from "@icons/help.svg?raw";
+import homeIcon from "@icons/home.svg?raw";
+import kanbanIcon from "@icons/kanban.svg?raw";
+import launchIcon from "@icons/launch.svg?raw";
+import menuIcon from "@icons/menu.svg?raw";
+import modulesIcon from "@icons/modules.svg?raw";
+import networkIcon from "@icons/network.svg?raw";
+import paintbrushIcon from "@icons/paintbrush.svg?raw";
+import pricesIcon from "@icons/prices.svg?raw";
+import receiptIcon from "@icons/receipt.svg?raw";
+import solutionsIcon from "@icons/solutions.svg?raw";
+import sparklesIcon from "@icons/sparkles.svg?raw";
+import storeIcon from "@icons/store.svg?raw";
+import tireIcon from "@icons/tire.svg?raw";
+import truckIcon from "@icons/truck.svg?raw";
+import usersIcon from "@icons/users.svg?raw";
+import unitedStatesFlag from "@icons/flag-united-states.svg?raw";
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+import logoImg from "@images/logo-ta-cromo-trans.png";
+import modulesImg from "@images/TA-Inventario-scaled.webp";
+import solutionsImg from "@images/Franquicia-Repuestos-TA-scaled.webp";
+import { demoUrl, navbarMenus, primaryLinks, whatsappNumber } from "./navbar";
+import { getLocale, getLocalizedPath, localeMetadata, translatePath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+
+const locale = getLocale(Astro.currentLocale);
+const homeHref = localeMetadata[locale].href;
+const spanishPath = getLocalizedPath(Astro.url.pathname, "es") ?? "/";
+const englishPath = getLocalizedPath(Astro.url.pathname, "en") ?? "/en/";
+const aiMenuPath = getLocalizedPath("/taller-alpha-ia/", locale) ?? "/taller-alpha-ia/";
+const showLanguagePicker = true;
+
+const common = getCommonCopy(locale);
+const navCopy = {
+  navAria: common.nav.navAria,
+  homeAria: common.nav.homeAria,
+  subtitle: common.nav.subtitle,
+  home: common.nav.home,
+  questions: common.actions.sales,
+  whatsappAria: common.actions.salesAria,
+  demo: common.actions.demo,
+  demoAria: common.actions.demoAria,
+  openMenu: common.nav.openMenu,
+  closeMenu: common.nav.closeMenu
+};
+
+// Estructura (navbar.ts) + textos (i18n/common), unidos por `id` y por `href`.
+const localizedMenus = navbarMenus.map((menu) => ({
+  ...menu,
+  promoHref: translatePath(menu.promoHref, locale),
+  label: common.nav.menus[menu.id].label,
+  promoTitle: common.nav.menus[menu.id].promoTitle,
+  groups: menu.groups.map((group) => ({
+    ...group,
+    title: common.nav.groups[group.id],
+    links: group.links.map((link) => ({
+      href: translatePath(link.href, locale),
+      label: common.nav.links[link.href]
+    }))
+  }))
+}));
+
+const localizedPrimaryLinks = primaryLinks.map((link) => ({
+  href: translatePath(link.href, locale),
+  label: common.nav.links[link.href]
+}));
+
+const localizedWhatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  common.actions.salesMessage
+)}`;
+
+
+const promoImages = {
+  modules: modulesImg,
+  solutions: solutionsImg
+};
+const menuIcons: Record<string, string> = {
+  "Módulos": modulesIcon,
+  "Modules": modulesIcon,
+  "Soluciones": solutionsIcon,
+  "Solutions": solutionsIcon
+};
+const primaryIcons: Record<string, string> = {
+  "/blog/": blogIcon,
+  "/en/blog/": blogIcon,
+  "/precios/": pricesIcon,
+  "/en/pricing/": pricesIcon,
+  "/ayuda/": helpIcon,
+  "/en/help/": helpIcon,
+  "/contacto/": contactIcon,
+  "/en/contact/": contactIcon
+};
+const submenuIconsBySpanishPath: Record<string, string> = {
+  "/software-enderezado-pintura/": paintbrushIcon,
+  "/software-para-recepcion-vehicular/": clipboardCheckIcon,
+  "/modulo-kanban-para-talleres/": kanbanIcon,
+  "/taller-alpha-ia/": sparklesIcon,
+  "/facturacion-electronica-para-talleres/": receiptIcon,
+  "/punto-venta-talleres-mecanicos/": cartIcon,
+  "/sistema-de-inventario-para-talleres/": boxesIcon,
+  "/sistema-de-reportes-para-talleres-mecanicos/": chartIcon,
+  "/software-gestion-taller/": chartIcon,
+  "/crm-para-talleres/": usersIcon,
+  "/software-contable-para-talleres/": calculatorIcon,
+  "/sistema-de-recursos-humanos-para-talleres/": usersIcon,
+  "/control-de-asistencia/": clockIcon,
+  "/sistema-para-talleres-de-motos/": bikeIcon,
+  "/software-taller-camiones/": truckIcon,
+  "/concesionarios/": buildingIcon,
+  "/software-para-talleres-mecanicos/": carIcon,
+  "/software-para-talleres-de-reparacion/": solutionsIcon,
+  "/software-taller-llantas/": tireIcon,
+  "/sistema-y-app-para-lubricentros/": dropletsIcon,
+  "/auto-lavado/": dropletsIcon,
+  "/tienda-en-linea/": storeIcon,
+  "/tienda-de-repuestos/": boxesIcon,
+  "/franquicias/": networkIcon
+};
+// Las rutas cambian por idioma, pero el icono representa el mismo mÃ³dulo o
+// soluciÃ³n. Mantener ambas llaves evita que EN caiga al icono genÃ©rico.
+const submenuIcons: Record<string, string> = Object.fromEntries(
+  Object.entries(submenuIconsBySpanishPath).flatMap(([href, icon]) => [
+    [href, icon],
+    [getLocalizedPath(href, "en") ?? href, icon]
+  ])
+);
+const shouldEagerLoadPromoImages = Astro.url.pathname === "/blog/";
+---
+
+<header class="navbar-shell ta-surface-navbar-glass sticky inset-x-0 top-0 z-[70] shrink-0 shadow-[0_16px_44px_rgba(15,23,42,0.1)] xl:border-b xl:border-white/25">
+  <nav
+    class="relative z-[80] mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8"
+    aria-label={navCopy.navAria}
+  >
+    <a href={homeHref} class="flex shrink-0 items-center gap-3" aria-label={navCopy.homeAria} data-astro-prefetch>
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center" aria-hidden="true">
+        <Image
+          src={logoImg}
+          alt=""
+          width={44}
+          height={41}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="block h-10 w-auto object-contain"
+        />
+      </span>
+      <div class="min-w-0">
+        <p class="whitespace-nowrap text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-white/75">
+          {navCopy.subtitle}
+        </p>
+        <p class="truncate text-lg font-semibold tracking-tight text-white">Taller Alpha</p>
+      </div>
+    </a>
+
+    <ul class="navbar-desktop-navigation hidden items-center gap-0.5 text-sm text-white xl:flex">
+      {localizedMenus.map((menu) => (
+        <li class="group relative flex h-[4.5rem] items-center" data-desktop-nav-item>
+          <button
+            type="button"
+            class="flex items-center gap-1.5 rounded-full px-2 py-2 font-medium transition hover:bg-white/15 hover:text-white"
+            aria-haspopup="true"
+            aria-label={menu.label}
+          >
+            <span class="navbar-item-icon h-4 w-4 shrink-0 text-white/85" aria-hidden="true" set:html={menuIcons[menu.label]}></span>
+            <span>{menu.label}</span>
+            <svg
+              class="h-3.5 w-3.5 text-white/85 transition group-hover:rotate-180"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+
+          <div class="ta-surface-navbar-menu invisible fixed left-1/2 top-[4.7rem] w-max max-w-[min(96vw,70rem)] -translate-x-1/2 translate-y-3 rounded-[1.4rem] border border-slate-400 p-6 opacity-0 shadow-[0_28px_80px_rgba(15,23,42,0.22)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+            <div class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-sky-600/70 to-transparent"></div>
+            <div class="grid items-start gap-8" style={`grid-template-columns: repeat(${menu.groups.length}, minmax(13rem, 1fr)) 18rem;`}>
+              {menu.groups.map((group) => (
+                <section class="min-w-0">
+                  <p class="mb-3 border-b border-slate-300 pb-3 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-sky-700">
+                    {group.title}
+                  </p>
+                  <ul class="space-y-1">
+                    {group.links.map((link) => (
+                      <li>
+                        <a
+                          href={link.href}
+                          class={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm leading-snug text-slate-700 transition hover:bg-slate-950/[0.06] hover:text-slate-950 ${
+                            link.href === aiMenuPath ? "submenu-ia-link" : ""
+                          }`}
+                          aria-label={link.label}
+                          data-astro-prefetch
+                        >
+                          <span
+                            class="submenu-item-icon h-4 w-4 shrink-0 text-sky-700"
+                            aria-hidden="true"
+                            set:html={submenuIcons[link.href] ?? solutionsIcon}
+                          ></span>
+                          <span class={link.href === aiMenuPath ? "submenu-ia-label" : undefined}>
+                            {link.label}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+
+              <div class="self-start overflow-hidden rounded-xl border border-slate-300 bg-white/50">
+                <Picture
+                  src={promoImages[menu.promoImage]}
+                  alt={menu.promoTitle}
+                  formats={["avif", "webp"]}
+                  fallbackFormat="webp"
+                  widths={[288, 576]}
+                  sizes="18rem"
+                  quality={72}
+                  loading={shouldEagerLoadPromoImages ? "eager" : "lazy"}
+                  data-submenu-promo
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                  pictureAttributes={{ class: "block h-40 w-full" }}
+                />
+                <p class="flex min-h-[3.75rem] items-center justify-center whitespace-normal break-words px-4 py-3 text-center text-sm font-bold leading-snug text-slate-950">
+                  {menu.promoTitle}
+                </p>
+              </div>
+            </div>
+          </div>
+        </li>
+      ))}
+
+      {localizedPrimaryLinks.map((link) => (
+        <li class="flex h-[4.5rem] items-center">
+          <a
+            href={link.href}
+            class="inline-flex items-center gap-1.5 rounded-full px-2 py-2 font-medium transition hover:bg-white/15 hover:text-white"
+            data-astro-prefetch
+          >
+            <span class="navbar-item-icon h-4 w-4 shrink-0 text-white/85" aria-hidden="true" set:html={primaryIcons[link.href]}></span>
+            {link.label}
+          </a>
+        </li>
+      ))}
+
+      {showLanguagePicker && (
+        <li class="relative flex h-[4.5rem] shrink-0 items-center">
+          <div class="group relative" tabindex="0">
+            <span class="flex items-center gap-1 rounded-full px-2 py-2 text-sm font-bold tracking-[0.1em] text-white transition group-hover:bg-white/15 group-hover:text-white group-focus:bg-white/15 group-focus:text-white">
+              {locale.toUpperCase()}
+              <svg class="h-3.5 w-3.5 text-white/85 transition group-hover:rotate-180 group-focus:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+            </span>
+            <div class="ta-surface-navbar-menu invisible absolute right-0 top-[3.7rem] z-[90] w-48 translate-y-2 rounded-xl border border-slate-400 p-1.5 opacity-0 shadow-[0_20px_50px_rgba(15,23,42,0.22)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus:visible group-focus:translate-y-0 group-focus:opacity-100">
+              <a href={spanishPath!} hreflang="es-CR" class:list={["flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold transition hover:bg-slate-950/[0.06]", locale === "es" ? "text-sky-950" : "text-slate-700"]} data-astro-prefetch>
+                <span class="h-4 w-4 shrink-0 overflow-hidden rounded-full" aria-hidden="true" set:html={costaRicaFlag}></span><span>ES · Costa Rica</span>
+              </a>
+              <a href={englishPath!} hreflang="en-US" class:list={["flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold transition hover:bg-slate-950/[0.06]", locale === "en" ? "text-sky-950" : "text-slate-700"]} data-astro-prefetch>
+                <span class="h-4 w-4 shrink-0 overflow-hidden rounded-full" aria-hidden="true" set:html={unitedStatesFlag}></span><span>EN · United States</span>
+              </a>
+            </div>
+          </div>
+        </li>
+      )}
+
+      <li class="flex h-[4.5rem] shrink-0 items-center">
+        <a
+          href={localizedWhatsappUrl}
+          target="_blank"
+          rel="noreferrer noopener"
+          class="inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-white transition-colors hover:bg-white/15 hover:text-white"
+          aria-label={navCopy.whatsappAria}
+        >
+          <span
+            aria-hidden="true"
+            class="navbar-whatsapp-icon h-5 w-5 shrink-0 text-[#25D366]"
+            set:html={whatsappIcon}
+          ></span>
+          <span>{navCopy.questions}</span>
+        </a>
+      </li>
+
+      <li class="flex h-[4.5rem] shrink-0 items-center">
+        <a
+          href={demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="button-demo ml-1 font-bold text-white"
+          aria-label={navCopy.demoAria}
+        >
+          <span
+            aria-hidden="true"
+            class="navbar-launch-icon h-4 w-4 shrink-0"
+            set:html={launchIcon}
+          ></span>
+          <span class="whitespace-nowrap">{navCopy.demo}</span>
+        </a>
+      </li>
+    </ul>
+
+    <button
+      type="button"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-white/10 text-white transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white xl:hidden"
+      aria-label={navCopy.openMenu}
+      data-open-label={navCopy.openMenu}
+      data-close-label={navCopy.closeMenu}
+      aria-controls="mobile-navbar"
+      aria-expanded="false"
+      data-mobile-nav-toggle
+    >
+      <span class="relative h-5 w-5" aria-hidden="true">
+        <span
+          class="mobile-nav-icon mobile-nav-icon-menu absolute inset-0"
+          set:html={menuIcon}
+        ></span>
+        <span
+          class="mobile-nav-icon mobile-nav-icon-close absolute inset-0"
+          set:html={closeIcon}
+        ></span>
+      </span>
+    </button>
+  </nav>
+
+  <div
+    id="mobile-navbar"
+    class="mobile-nav-panel ta-surface-navbar-glass invisible pointer-events-none fixed inset-0 z-40 h-[100dvh] overflow-y-auto overscroll-contain px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[calc(5.25rem+env(safe-area-inset-top))] opacity-0 shadow-2xl shadow-slate-950/20 backdrop-blur-xl transition-opacity duration-200 xl:hidden"
+    data-mobile-nav-panel
+  >
+    <ul class="w-full list-none text-left text-sm font-medium text-slate-700">
+      <li class="w-full border-b border-slate-400/60">
+        <a
+          href={homeHref}
+          class="flex items-center justify-between py-4 text-left text-base font-semibold text-slate-800 transition hover:text-sky-800"
+          data-astro-prefetch
+          aria-label={navCopy.home}
+        >
+          <span class="flex items-center gap-3">
+            <span class="navbar-item-icon h-5 w-5 shrink-0 text-sky-700" aria-hidden="true" set:html={homeIcon}></span>
+            <span>{navCopy.home}</span>
+          </span>
+          <span class="text-sky-300">›</span>
+        </a>
+      </li>
+
+      {localizedMenus.map((menu) => (
+        <li class="w-full border-b border-slate-400/60">
+          <details class="group w-full">
+            <summary class="flex w-full cursor-pointer list-none items-center justify-between py-4 text-left text-base font-semibold text-slate-800">
+              <span class="flex items-center gap-3">
+                <span class="navbar-item-icon h-5 w-5 shrink-0 text-sky-700" aria-hidden="true" set:html={menuIcons[menu.label]}></span>
+                <span>{menu.label}</span>
+              </span>
+              <svg
+                class="h-4 w-4 text-sky-700 transition group-open:rotate-180"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+
+            <div class="pb-4 pl-4">
+              {menu.groups.map((group) => (
+                <div class="mb-4 last:mb-0">
+                  <p class="mb-2 text-[0.72rem] font-bold uppercase tracking-[0.16em] text-sky-700">{group.title}</p>
+                  <ul class="space-y-1">
+                    {group.links.map((link) => (
+                      <li>
+                        <a
+                          href={link.href}
+                          class={`flex items-center gap-3 py-2 pr-3 text-sm leading-snug text-slate-700 transition hover:text-slate-950 ${
+                            link.href === aiMenuPath ? "submenu-ia-link" : ""
+                          }`}
+                          aria-label={link.label}
+                          data-astro-prefetch
+                        >
+                          <span
+                            class="submenu-item-icon h-4 w-4 shrink-0 text-sky-700"
+                            aria-hidden="true"
+                            set:html={submenuIcons[link.href] ?? solutionsIcon}
+                          ></span>
+                          <span class={link.href === aiMenuPath ? "submenu-ia-label" : undefined}>
+                            {link.label}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+        </li>
+      ))}
+
+      {localizedPrimaryLinks.map((link) => (
+        <li class="w-full border-b border-slate-400/60">
+          <a
+            href={link.href}
+            class="flex items-center justify-between py-4 text-left text-base font-semibold text-slate-800 transition hover:text-sky-800"
+            data-astro-prefetch
+            aria-label={link.label}
+          >
+            <span class="flex items-center gap-3">
+              <span class="navbar-item-icon h-5 w-5 shrink-0 text-sky-700" aria-hidden="true" set:html={primaryIcons[link.href]}></span>
+              <span>{link.label}</span>
+            </span>
+            <span class="text-sky-300">›</span>
+          </a>
+        </li>
+      ))}
+
+      {showLanguagePicker && (
+        <li class="w-full border-b border-slate-400/60">
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-4 text-left text-base font-semibold text-slate-800 transition hover:text-sky-800">
+              <span>{locale.toUpperCase()}</span>
+              <svg class="h-4 w-4 text-sky-700 transition group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            <div class="space-y-1 pb-4">
+              <a href={spanishPath!} hreflang="es-CR" class="flex items-center gap-3 py-2 text-sm font-semibold text-slate-300 transition hover:text-white" data-astro-prefetch><span class="h-4 w-4 overflow-hidden rounded-full" aria-hidden="true" set:html={costaRicaFlag}></span>ES · Costa Rica</a>
+              <a href={englishPath!} hreflang="en-US" class="flex items-center gap-3 py-2 text-sm font-semibold text-slate-300 transition hover:text-white" data-astro-prefetch><span class="h-4 w-4 overflow-hidden rounded-full" aria-hidden="true" set:html={unitedStatesFlag}></span>EN · United States</a>
+            </div>
+          </details>
+        </li>
+      )}
+
+      <li class="w-full border-b border-slate-400/60">
+        <a
+          href={localizedWhatsappUrl}
+          target="_blank"
+          rel="noreferrer noopener"
+          class="flex items-center justify-start gap-2 py-4 text-left text-base font-semibold text-slate-800 transition hover:text-slate-950"
+          aria-label={navCopy.whatsappAria}
+        >
+          <span
+            aria-hidden="true"
+            class="navbar-whatsapp-icon h-5 w-5 shrink-0 text-[#25D366]"
+            set:html={whatsappIcon}
+          ></span>
+          <span>{navCopy.questions}</span>
+        </a>
+      </li>
+
+      <li class="w-full border-b border-slate-400/60 py-4">
+        <a
+          href={demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="button-demo inline-flex w-fit !justify-start px-4 py-2 text-sm font-bold text-white"
+          aria-label={navCopy.demoAria}
+        >
+          <span
+            aria-hidden="true"
+            class="navbar-launch-icon h-4 w-4 shrink-0"
+            set:html={launchIcon}
+          ></span>
+          <span class="whitespace-nowrap">{navCopy.demo}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const globalNavbarState = globalThis as typeof globalThis & {
+    __tallerAlphaNavbarCleanup?: () => void;
+  };
+
+  const initMobileNavbar = () => {
+    globalNavbarState.__tallerAlphaNavbarCleanup?.();
+
+    const button = document.querySelector<HTMLButtonElement>("[data-mobile-nav-toggle]");
+    const panel = document.querySelector<HTMLElement>("[data-mobile-nav-panel]");
+
+    if (!button || !panel) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    const resetPageScroll = () => {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+      document.body.style.touchAction = "";
+      document.body.style.overscrollBehavior = "";
+    };
+
+    const setOpen = (open: boolean) => {
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      button.setAttribute(
+        "aria-label",
+        open ? button.dataset.closeLabel ?? "Close main menu" : button.dataset.openLabel ?? "Open main menu"
+      );
+      panel.classList.toggle("mobile-nav-panel-open", open);
+      button.classList.toggle("mobile-nav-toggle-open", open);
+      resetPageScroll();
+
+      if (!open) {
+        panel.querySelectorAll<HTMLDetailsElement>("details").forEach((details) => {
+          details.open = false;
+        });
+      }
+    };
+
+    button.addEventListener(
+      "click",
+      () => {
+        setOpen(button.getAttribute("aria-expanded") !== "true");
+      },
+      { signal }
+    );
+
+    panel.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false), { signal });
+    });
+
+    document.querySelectorAll<HTMLElement>("[data-desktop-nav-item]").forEach((menu) => {
+      const loadPromoImage = () => {
+        menu.querySelectorAll<HTMLImageElement>("[data-submenu-promo]").forEach((image) => {
+          image.loading = "eager";
+          image.fetchPriority = "low";
+        });
+      };
+
+      menu.addEventListener("mouseenter", loadPromoImage, { signal });
+      menu.addEventListener("focusin", loadPromoImage, { signal });
+    });
+
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key === "Escape") setOpen(false);
+      },
+      { signal }
+    );
+
+    const desktopQuery = window.matchMedia("(min-width: 1280px)");
+    const handleDesktopChange = (event: MediaQueryListEvent | MediaQueryList) => {
+      if (event.matches) setOpen(false);
+    };
+
+    handleDesktopChange(desktopQuery);
+    desktopQuery.addEventListener("change", handleDesktopChange, { signal });
+
+    globalNavbarState.__tallerAlphaNavbarCleanup = () => {
+      setOpen(false);
+      controller.abort();
+      globalNavbarState.__tallerAlphaNavbarCleanup = undefined;
+    };
+  };
+
+  document.addEventListener("astro:page-load", initMobileNavbar);
+  document.addEventListener("astro:before-swap", () => {
+    globalNavbarState.__tallerAlphaNavbarCleanup?.();
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMobileNavbar, { once: true });
+  } else {
+    initMobileNavbar();
+  }
+</script>
+
+<style>
+  .button-demo {
+    --border-radius: 9999px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 0.62rem 1.05rem;
+    border-radius: var(--border-radius);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border: 1px solid rgba(211, 247, 255, 0.32);
+    background: linear-gradient(135deg, #126f9c 0%, #1787a8 52%, #24a4b7 100%);
+    box-shadow: 0 10px 22px rgba(6, 67, 103, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  }
+
+  .button-demo > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .button-whatsapp-demo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.72rem 1.15rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #128c4a 0%, #25d366 100%);
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .button-whatsapp-demo:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 11px 28px rgba(37, 211, 102, 0.28);
+  }
+
+  .button-demo::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -45%;
+    z-index: 0;
+    width: 28%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.42), transparent);
+    transform: skewX(-22deg);
+    animation: buttonDemoSheen 4.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .button-demo:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(6, 67, 103, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    filter: brightness(1.06);
+  }
+
+  .mobile-nav-panel-open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  .mobile-nav-panel {
+    color: #fff;
+  }
+
+  .mobile-nav-panel .border-slate-400\/60 {
+    border-color: rgb(255 255 255 / 0.25);
+  }
+
+  .mobile-nav-panel .text-slate-800,
+  .mobile-nav-panel .text-slate-700,
+  .mobile-nav-panel .text-slate-300,
+  .mobile-nav-panel a:hover {
+    color: #fff;
+  }
+
+  .mobile-nav-panel .text-sky-700,
+  .mobile-nav-panel .text-sky-300 {
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  .mobile-nav-icon {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .mobile-nav-icon :global(svg),
+  .navbar-item-icon :global(svg),
+  .submenu-item-icon :global(svg),
+  .navbar-launch-icon :global(svg),
+  .navbar-whatsapp-icon :global(svg),
+  .navbar-youtube-icon :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .navbar-whatsapp-icon :global(svg),
+  .navbar-youtube-icon :global(svg) {
+    fill: currentColor;
+  }
+
+  .mobile-nav-icon-close {
+    opacity: 0;
+    transform: rotate(-75deg) scale(0.72);
+  }
+
+  .mobile-nav-toggle-open .mobile-nav-icon-menu {
+    opacity: 0;
+    transform: rotate(75deg) scale(0.72);
+  }
+
+  .mobile-nav-toggle-open .mobile-nav-icon-close {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+
+  .submenu-ia-link {
+    position: relative;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #334155;
+  }
+
+  .submenu-ia-link::before {
+    content: "";
+    position: absolute;
+    inset: auto 12px 5px;
+    height: 1px;
+    z-index: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #38bdf8, #8b5cf6, #f97316, transparent);
+    background-size: 220% 100%;
+    animation: iaNavUnderline 2.8s linear infinite;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  .submenu-ia-link::after {
+    content: none;
+  }
+
+  .submenu-ia-label {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    background: linear-gradient(90deg, #075985 0%, #0284c7 28%, #7c3aed 58%, #c2410c 78%, #075985 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+    animation: iaNavTextShimmer 3.2s linear infinite;
+    text-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button-demo,
+    .button-demo::before,
+    .button-whatsapp-demo,
+    .mobile-nav-panel,
+    .mobile-nav-icon,
+    .submenu-ia-label {
+      transition: none;
+    }
+
+    .button-demo::before,
+    .submenu-ia-link::before,
+    .submenu-ia-label {
+      animation: none;
+    }
+  }
+
+  @keyframes buttonDemoSheen {
+    0%, 58% { left: -45%; }
+    100% { left: 122%; }
+  }
+
+  @keyframes rotateIaNavBadge {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes iaNavUnderline {
+    to {
+      background-position: -220% 0;
+    }
+  }
+
+  @keyframes iaNavTextShimmer {
+    to {
+      background-position: -220% 0;
+    }
+  }
+</style>

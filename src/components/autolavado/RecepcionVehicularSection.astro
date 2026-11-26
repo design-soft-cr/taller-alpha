@@ -1,0 +1,87 @@
+---
+import RecepcionVehicularSection from "@components/sections/RecepcionVehicular.astro";
+import clienteImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Cliente-01.webp";
+import detalleVehiculoImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-DetallerVehiculo-03.webp";
+import serviciosImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Servicios-04.webp";
+import fotosImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-FotosAntesDespues-08.webp";
+import whatsappImg from "@images/RecepcionVehicular/Recepcion-EnviarWhatsapp-11.webp";
+import ordenOnlineDesktopVideo from "@videos/Orden-Online-Web-TallerAlpha.mp4";
+import ordenOnlineMobileVideo from "@videos/Orden-Online-TallerAlpha.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: clienteImg,
+    alt: "Registro de cliente en software para autolavados",
+    badge: "Cliente y placa",
+    eyebrow: "Ingreso del vehículo",
+    titleHtml: 'Recibe al cliente con <span class="recv-highlight">más agilidad</span>',
+    text:
+      "Encuentra al cliente o créalo en segundos para iniciar el servicio de lavado con un check-in más claro y profesional.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: detalleVehiculoImg,
+    alt: "Datos y observaciones del vehículo en autolavados",
+    badge: "Observaciones",
+    eyebrow: "Estado al ingreso",
+    titleHtml: 'Registra detalles del vehículo con <span class="recv-highlight">mejor respaldo</span>',
+    text:
+      "Anota observaciones, suciedad relevante, accesorios o condiciones especiales para dejar más claro el alcance del servicio.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: serviciosImg,
+    alt: "Selección de servicios para autolavados",
+    badge: "Paquetes y extras",
+    eyebrow: "Venta más completa",
+    titleHtml: 'Agrega paquetes y extras con <span class="recv-highlight">menos fricción</span>',
+    text:
+      "Selecciona lavado, encerado, aspirado, detallado u otros extras para cotizar mejor y elevar el valor de cada atención.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: fotosImg,
+    alt: "Fotos de respaldo en autolavados",
+    badge: "Respaldo visual",
+    eyebrow: "Antes y después",
+    titleHtml: 'Guarda fotos del vehículo con <span class="recv-highlight">más confianza</span>',
+    text:
+      "Documenta el estado al ingreso y el resultado final para respaldar mejor el servicio y reforzar la percepción profesional del negocio.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: whatsappImg,
+    alt: "Envío de comprobante por WhatsApp en autolavados",
+    badge: "WhatsApp",
+    eyebrow: "Comunicación directa",
+    titleHtml: 'Comparte la orden por <span class="recv-highlight">WhatsApp</span>',
+    text:
+      "Envía el comprobante o seguimiento al cliente en segundos para mantener una experiencia más clara desde el inicio.",
+    position: "object-center"
+  },
+  {
+    type: "video",
+    desktopVideo: ordenOnlineDesktopVideo,
+    mobileVideo: ordenOnlineMobileVideo,
+    badge: "Seguimiento online",
+    eyebrow: "Estado del servicio",
+    titleHtml: 'El cliente revisa el avance, <span class="recv-highlight">tú entregas mejor</span>',
+    text:
+      "Comparte el estado del vehículo desde el celular para reducir interrupciones y sostener una operación más fluida en el autolavado.",
+    buttonLabel: "Ver Ejemplo en Vivo"
+  }
+] as const;
+---
+
+<RecepcionVehicularSection
+  slides={slides}
+  titlePrefix="Software de"
+  titleAccent="Recepción Vehicular para Autolavados"
+  sliderAriaLabel="Flujo de recepción vehicular para autolavados de Taller Alpha"
+  dotsAriaLabel="Navegación de recepción vehicular para autolavados"
+/>

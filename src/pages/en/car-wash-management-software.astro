@@ -1,0 +1,16 @@
+---
+import DescargaAppSection from "@components/autolavado/DescargaAppSection.astro";
+import FacturacionSection from "@components/autolavado/FacturacionSection.astro";
+import FlujoOperativoSection from "@components/autolavado/FlujoOperativoSection.astro";
+import Hero from "@components/autolavado/Hero.astro";
+import PersonalizaFlujoSection from "@components/autolavado/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/autolavado/PuntoVentaSection.astro";
+import RecepcionVehicularSection from "@components/autolavado/RecepcionVehicularSection.astro";
+import ReportesSection from "@components/autolavado/ReportesSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Autolavado/Autolavado-BG.png";
+---
+
+<MainLayout title="Car Wash Management Software | Taller Alpha" description="Car wash management software for service intake, staff coordination, packages, customer records, invoicing, and reporting." keywords="car wash management software, car wash software, detailing business software, car wash point of sale software" canonical="/en/car-wash-management-software/" ogImage={heroBg.src} ogImageAlt="Car wash management software by Taller Alpha" breadcrumbs={[{ name: "Home", item: "/en/" }, { name: "Car Wash Management Software", item: "/en/car-wash-management-software/" }]}>
+  <Hero /><FlujoOperativoSection /><PersonalizaFlujoSection /><PuntoVentaSection /><RecepcionVehicularSection /><FacturacionSection /><ReportesSection /><DescargaAppSection />
+</MainLayout>

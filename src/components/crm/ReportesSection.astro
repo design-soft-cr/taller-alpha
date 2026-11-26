@@ -1,0 +1,12 @@
+---
+import ReportesSection from "@components/sections/Reportes.astro";
+import reporteMecanicosImg from "@images/Reportes/Reportes-Mecanicos-TallerAlpha-Banner.webp";
+import reporteDetalladoImg from "@images/Reportes/Reporte-Mecanico-Detallado-BG-TA.webp";
+import reporteVehiculoImg from "@images/Reportes/Reporte-Vehiculo-TallerAlpha.webp";
+import { getLocale } from "@i18n/index";
+import { getCrmCopy } from "@i18n/crm";
+const copy = getCrmCopy(getLocale(Astro.currentLocale)).reports;
+const images = [reporteMecanicosImg, reporteDetalladoImg, reporteVehiculoImg];
+const slides = copy.slides.map((slide, index) => ({ ...slide, image: images[index]! }));
+---
+<ReportesSection titlePrefix={copy.titlePrefix} titleAccent={copy.titleAccent} surfaceClass="ta-surface-gray-edge" slides={slides} />

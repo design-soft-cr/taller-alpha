@@ -1,0 +1,49 @@
+---
+import AdministrarSection from "@components/enderezado/AdministrarSection.astro";
+import DescargaAppSection from "@components/enderezado/DescargaAppSection.astro";
+import FacturacionSection from "@components/enderezado/FacturacionSection.astro";
+import Hero from "@components/enderezado/Hero.astro";
+import InventarioSection from "@components/enderezado/InventarioSection.astro";
+import PuntoVentaSection from "@components/enderezado/PuntoVentaSection.astro";
+import ReportesSection from "@components/enderezado/ReportesSection.astro";
+import RepairWorkflowSection from "@components/enderezado/RepairWorkflowSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/EnderezadoPintura/TallerAlpha-Banner-Recepcion-Vehicular.webp";
+import { getLocale } from "@i18n/index";
+import { getEnderezadoCopy } from "@i18n/enderezado";
+
+const seo = getEnderezadoCopy(getLocale(Astro.currentLocale)).seo;
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: seo.schemaName,
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: seo.schemaCategory,
+  operatingSystem: "Web",
+  url: seo.schemaUrl,
+  provider: { "@type": "Organization", name: "Taller Alpha", url: "https://talleralpha.com/" },
+  offers: { "@type": "Offer", url: seo.pricingUrl },
+  featureList: seo.features,
+  description: seo.schemaDescription
+};
+---
+
+<MainLayout
+  title={seo.title}
+  description={seo.description}
+  keywords={seo.keywords}
+  canonical={seo.canonical}
+  ogImage={heroBg.src}
+  ogImageAlt={seo.ogImageAlt}
+  breadcrumbs={seo.breadcrumbs}
+  structuredData={pageSchema}
+>
+  <Hero />
+  <RepairWorkflowSection />
+  <AdministrarSection />
+  <InventarioSection />
+  <FacturacionSection />
+  <PuntoVentaSection />
+  <ReportesSection />
+  <DescargaAppSection />
+</MainLayout>

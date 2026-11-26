@@ -1,0 +1,42 @@
+---
+import TiendaLineaSection from "@components/sections/TiendaLinea.astro";
+import tiendaGeneralImg from "@images/TiendaLinea/TiendaLinea-TA.png";
+import tiendaSyncImg from "@images/TiendaLinea/Banner-Tienda-Linea-Taller.webp";
+import tiendaMovilImg from "@images/TiendaLinea/TiendaLineaWebMovil.png";
+
+const slides = [
+  {
+    image: tiendaGeneralImg,
+    alt: "Tienda en línea para concesionarios con accesorios, repuestos y servicios",
+    badge: "Catálogo online",
+    eyebrow: "Venta digital",
+    titleHtml: 'Vende accesorios y servicios <span class="store-highlight">más allá del mostrador</span>',
+    text:
+      "Publica productos y servicios del concesionario para mantener ventas activas también desde web, incluso fuera del horario comercial."
+  },
+  {
+    image: tiendaSyncImg,
+    alt: "Tienda online sincronizada con inventario en concesionarios",
+    badge: "Inventario conectado",
+    eyebrow: "Operación unificada",
+    titleHtml: 'Sincroniza stock y pedidos <span class="store-highlight">sin doble trabajo</span>',
+    text:
+      "Mantén precios, existencias y pedidos alineados para reducir errores manuales y mejorar la respuesta comercial."
+  },
+  {
+    image: tiendaMovilImg,
+    alt: "Experiencia móvil de tienda online para concesionarios",
+    badge: "Experiencia móvil",
+    eyebrow: "Clientes desde celular",
+    titleHtml: 'Facilita compras desde <span class="store-highlight">el teléfono del cliente</span>',
+    text:
+      "Permite consultar productos, accesorios o servicios desde móvil con una experiencia más ágil para el cliente del concesionario."
+  }
+] as const;
+---
+
+<TiendaLineaSection
+  titlePrefix="Software de"
+  titleAccent="Tienda en Línea para Concesionarios"
+  slides={slides}
+/>

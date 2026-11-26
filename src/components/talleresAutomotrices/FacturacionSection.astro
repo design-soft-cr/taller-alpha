@@ -1,0 +1,14 @@
+---
+import FacturacionSection from "@components/facturacion/TributarioSection.astro";
+import reporteFacturaImg from "@images/Entradas/FacturacionElectronica/Reporte-FacturaElectronica.png";
+import recepcionDocumentosImg from "@images/Entradas/FacturacionElectronica/RecepcionDocumentos-FE.png";
+import reenvioFacturasImg from "@images/Entradas/FacturacionElectronica/Reenvio-Facturas.png";
+
+const slides = [
+  { image: reporteFacturaImg, alt: "Facturación electrónica para talleres automotrices con seguimiento de comprobantes y estados tributarios", badge: "Facturas y estados", eyebrow: "Cobro para talleres automotrices", titleHtml: 'Controla comprobantes con <span class="fe-highlight">más trazabilidad</span>', text: "Supervisa facturas, notas de crédito y estados de envío para mantener cobros más ordenados en un taller automotriz con mayor volumen de órdenes y clientes." },
+  { image: recepcionDocumentosImg, alt: "Recepción de documentos de proveedores y gastos para talleres automotrices", badge: "Compras y gastos", eyebrow: "Administración tributaria", titleHtml: 'Recibe documentos de proveedores <span class="fe-highlight">sin perder control</span>', text: "Valida gastos, compras y documentos de repuestos para que la operación automotriz mantenga respaldo tributario y menos trabajo manual." },
+  { image: reenvioFacturasImg, alt: "Reenvío de facturas por correo y WhatsApp para clientes de talleres automotrices", badge: "Atención al cliente", eyebrow: "Reenvío rápido", titleHtml: 'Reenvía facturas con <span class="fe-highlight">más agilidad comercial</span>', text: "Recupera comprobantes y envíalos de nuevo por correo o WhatsApp para responder rápido a clientes, flotillas o aseguradoras." }
+] as const;
+---
+
+<FacturacionSection titlePrefix="Facturación" titleAccent="Electrónica" slides={slides} />

@@ -1,0 +1,58 @@
+---
+import FlujoOperativoSection from "@components/sections/FlujoOperativo.astro";
+import diagnosticoImg from "@images/FlujoAutomatico/Diagnostico-Orden.webp";
+import presupuestoImg from "@images/FlujoAutomatico/Presupuesto-Orden.webp";
+import asignarResponsableImg from "@images/FlujoAutomatico/Asignar-Responsable-XPaso.webp";
+import terminarOrdenImg from "@images/FlujoAutomatico/Terminar-Orden-Control-calidad.webp";
+
+const slides = [
+  {
+    image: diagnosticoImg,
+    alt: "Diagnóstico inicial para talleres de motos",
+    badge: "Ingreso de la moto",
+    eyebrow: "Recepción y revisión",
+    titleHtml: 'Registra fallas y observaciones con <span class="flow-highlight">más rapidez</span>',
+    text:
+      "Documenta daños, mantenimientos o síntomas mecánicos desde el inicio para que cada orden de motos arranque mejor estructurada.",
+    position: "object-center"
+  },
+  {
+    image: presupuestoImg,
+    alt: "Cotización de repuestos y servicios para motos",
+    badge: "Cotización del trabajo",
+    eyebrow: "Servicios y repuestos",
+    titleHtml: 'Prepara presupuestos de motos con <span class="flow-highlight">más orden</span>',
+    text:
+      "Cotiza repuestos, mano de obra y servicios frecuentes para responder rápido y mantener aprobaciones más ágiles en el taller de motos.",
+    position: "object-center"
+  },
+  {
+    image: asignarResponsableImg,
+    alt: "Asignación de técnicos para talleres de motos",
+    badge: "Técnicos asignados",
+    eyebrow: "Control del avance",
+    titleHtml: 'Distribuye trabajos por técnico con <span class="flow-highlight">más control</span>',
+    text:
+      "Asigna mantenimientos, diagnósticos y reparaciones a cada técnico para sostener una operación más ordenada y productiva.",
+    position: "object-center"
+  },
+  {
+    image: terminarOrdenImg,
+    alt: "Cierre de orden y control de calidad para motos",
+    badge: "Entrega final",
+    eyebrow: "Cierre del servicio",
+    titleHtml: 'Entrega cada moto con <span class="flow-highlight">mejor respaldo</span>',
+    text:
+      "Revisa detalles finales antes de facturar y entregar para mantener una experiencia más profesional en cada servicio realizado.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<FlujoOperativoSection
+  titlePrefix="Automatiza el"
+  titleAccent="Flujo Operativo de tu Taller de Motos"
+  sliderAriaLabel="Flujo operativo para talleres de motos con Taller Alpha"
+  dotsAriaLabel="Navegación del flujo operativo para talleres de motos"
+  slides={slides}
+/>

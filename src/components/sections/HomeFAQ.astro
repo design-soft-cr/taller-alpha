@@ -1,0 +1,235 @@
+---
+import { getLocale } from "@i18n/index";
+import { getHomeCopy } from "@i18n/home";
+
+const copy = getHomeCopy(getLocale(Astro.currentLocale)).faq;
+const faqs = copy.items.map(([question, answer]) => ({ question, answer }));
+---
+
+<section
+  id="preguntas-frecuentes"
+  class="ta-faq-section ta-surface-apple-gray ta-surface-light relative isolate overflow-hidden py-12 text-black sm:py-14 lg:py-16"
+  aria-labelledby="home-faq-title"
+>
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto grid max-w-5xl gap-8">
+      <div>
+        <p class="ta-surface-kicker text-xs font-black uppercase tracking-[0.18em]">
+          {copy.eyebrow}
+        </p>
+        <h2
+          id="home-faq-title"
+          class="ta-display-2xl ta-surface-heading mt-4 max-w-3xl text-2xl font-extrabold leading-tight sm:text-3xl lg:text-[2.35rem]"
+        >
+          {copy.title}
+        </h2>
+        <p class="ta-surface-copy mt-5 max-w-2xl text-base leading-7">
+          {copy.description}
+        </p>
+      </div>
+
+      <div class="w-full space-y-3" data-faq-list>
+        {faqs.map((faq) => (
+          <details class="ta-faq-item group" data-smooth-faq data-state="closed">
+            <summary>
+              <span>{faq.question}</span>
+              <span class="ta-faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div data-faq-content>
+              <p>{faq.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ta-faq-section {
+    margin-top: -1px;
+  }
+
+  .ta-faq-item {
+    border: 1px solid rgba(8, 120, 201, 0.2);
+    border-radius: 1.1rem;
+    background: var(--ta-surface-accounting-cyan-glass);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 10px 24px rgba(8, 81, 142, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .ta-faq-item summary {
+    display: flex;
+    cursor: pointer;
+    list-style: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.2rem;
+    color: #0f172a;
+    font-size: 0.98rem;
+    font-weight: 900;
+    line-height: 1.4;
+  }
+
+  .ta-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ta-faq-item p {
+    margin: 0;
+    padding: 0 1.2rem 1.15rem;
+    color: #475569;
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+
+  .ta-faq-plus {
+    position: relative;
+    height: 1rem;
+    width: 1rem;
+    flex: 0 0 auto;
+  }
+
+  .ta-faq-plus::before,
+  .ta-faq-plus::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 2px;
+    width: 100%;
+    border-radius: 9999px;
+    background: #7dd3fc;
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s ease;
+  }
+
+  .ta-faq-plus::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .ta-faq-item[data-state="open"] .ta-faq-plus::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ta-faq-plus::before,
+    .ta-faq-plus::after {
+      transition: none;
+    }
+  }
+
+  @media (min-width: 2500px) {
+    .ta-faq-section .container > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+      max-width: 110rem;
+    }
+
+    .ta-faq-section #home-faq-title {
+      max-width: none;
+    }
+
+    .ta-faq-section [data-faq-list] {
+      max-width: 88rem;
+    }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  class SmoothFaq {
+    details: HTMLDetailsElement;
+    summary: HTMLElement;
+    content: HTMLElement;
+    animation: Animation | null = null;
+
+    constructor(details: HTMLDetailsElement) {
+      this.details = details;
+      this.summary = details.querySelector("summary") as HTMLElement;
+      this.content = details.querySelector("[data-faq-content]") as HTMLElement;
+      this.summary.addEventListener("click", this.handleClick);
+    }
+
+    handleClick = (event: MouseEvent) => {
+      event.preventDefault();
+
+      if (this.details.dataset.state === "open") {
+        this.close();
+        return;
+      }
+
+      this.details
+        .closest("[data-faq-list]")
+        ?.querySelectorAll<HTMLDetailsElement>("[data-smooth-faq][open]")
+        .forEach((item) => {
+          if (item !== this.details) faqInstances.get(item)?.close();
+        });
+
+      this.open();
+    };
+
+    open() {
+      this.details.dataset.state = "open";
+
+      if (reduceMotion.matches) {
+        this.animation?.cancel();
+        this.finish(true);
+        return;
+      }
+
+      const startHeight = this.details.getBoundingClientRect().height;
+      this.details.open = true;
+      this.animate(startHeight, this.summary.offsetHeight + this.content.offsetHeight, true);
+    }
+
+    close() {
+      if (!this.details.open) return;
+
+      this.details.dataset.state = "closed";
+
+      if (reduceMotion.matches) {
+        this.animation?.cancel();
+        this.finish(false);
+        return;
+      }
+
+      this.animate(this.details.getBoundingClientRect().height, this.summary.offsetHeight, false);
+    }
+
+    animate(startHeight: number, endHeight: number, shouldOpen: boolean) {
+      this.animation?.cancel();
+      this.details.style.overflow = "hidden";
+      this.animation = this.details.animate(
+        { height: [`${startHeight}px`, `${endHeight}px`] },
+        { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+      );
+      this.animation.onfinish = () => this.finish(shouldOpen);
+      this.animation.oncancel = () => {
+        this.animation = null;
+      };
+    }
+
+    finish(shouldOpen: boolean) {
+      this.details.open = shouldOpen;
+      this.details.dataset.state = shouldOpen ? "open" : "closed";
+      this.animation = null;
+      this.details.style.height = "";
+      this.details.style.overflow = "";
+    }
+  }
+
+  const faqInstances = new WeakMap<HTMLDetailsElement, SmoothFaq>();
+  const initializeFaqs = () => {
+    document.querySelectorAll<HTMLDetailsElement>("[data-smooth-faq]").forEach((details) => {
+      if (!faqInstances.has(details)) faqInstances.set(details, new SmoothFaq(details));
+    });
+  };
+
+  initializeFaqs();
+  document.addEventListener("astro:page-load", initializeFaqs);
+</script>

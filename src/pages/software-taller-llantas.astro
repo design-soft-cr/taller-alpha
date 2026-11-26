@@ -1,0 +1,76 @@
+---
+import Hero from "@components/Llantas/Hero.astro";
+import DashboardSection from "@components/Llantas/DashboardSection.astro";
+import DescargaAppSection from "@components/Llantas/DescargaAppSection.astro";
+import FlujoOperativoSection from "@components/Llantas/FlujoOperativoSection.astro";
+import InventarioSection from "@components/Llantas/InventarioSection.astro";
+import PersonalizaFlujoSection from "@components/Llantas/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/Llantas/PuntoVentaSection.astro";
+import RecepcionVehicularSection from "@components/Llantas/RecepcionVehicularSection.astro";
+import ReportesSection from "@components/Llantas/ReportesSection.astro";
+import TiendaLineaSection from "@components/Llantas/TiendaLineaSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Llanta/TallerIA-Llanta.png";
+
+const llantasBreadcrumbs = [
+  { name: "Inicio", item: "/" },
+  { name: "Software para Taller de Llantas", item: "/software-taller-llantas/" }
+];
+
+const llantasPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Software para Taller de Llantas | Taller Alpha",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Software para talleres de llantas, llanteras y venta de neumáticos",
+  operatingSystem: "Web",
+  url: "https://talleralpha.com/software-taller-llantas/",
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: "https://talleralpha.com/precios/"
+  },
+  featureList: [
+    "Inteligencia artificial para diagnóstico de llantas",
+    "Tablero Kanban para talleres de llantas",
+    "Flujo operativo para llanteras",
+    "Flujo de trabajo personalizable para alineamiento y balanceo",
+    "Inventario de llantas por medida, marca y DOT",
+    "Punto de venta para llantas y servicios",
+    "Recepción vehicular para llanteras",
+    "Tienda en línea para venta de llantas",
+    "Reportes para talleres de llantas",
+    "Dashboard para control de ventas y técnicos",
+    "App móvil para gestión de llanteras",
+    "Facturación electrónica para venta de llantas"
+  ],
+  description:
+    "Software para taller de llantas y llanteras con inventario por medida, marca y DOT, punto de venta, recepción vehicular, flujo operativo, tienda en línea, reportes, dashboard, app móvil y facturación electrónica."
+};
+---
+
+<MainLayout
+  title="Software para Taller de Llantas | Taller Alpha"
+  description="Software para taller de llantas y llanteras con inventario por medida, marca y DOT, punto de venta, recepción vehicular, flujo operativo, tienda en línea, reportes, dashboard, app móvil y facturación electrónica."
+  keywords="software para taller de llantas, software para llanteras, sistema para taller de llantas, sistema para venta de llantas, inventario de llantas, punto de venta para llanteras, recepcion vehicular para llanteras, alineamiento y balanceo, tienda en linea para llantas, reportes para llanteras, dashboard para taller de llantas, app para taller de llantas, taller alpha llantas"
+  canonical="/software-taller-llantas/"
+  ogImage={heroBg.src}
+  ogImageAlt="Software para taller de llantas con Taller Alpha"
+  breadcrumbs={llantasBreadcrumbs}
+  structuredData={llantasPageSchema}
+>
+  <Hero />
+  <FlujoOperativoSection />
+  <PersonalizaFlujoSection />
+  <InventarioSection />
+  <PuntoVentaSection />
+  <RecepcionVehicularSection />
+  <TiendaLineaSection />
+  <ReportesSection />
+  <DashboardSection />
+  <DescargaAppSection />
+</MainLayout>

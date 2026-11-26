@@ -1,0 +1,591 @@
+---
+import { Picture } from "astro:assets";
+import diagnosticoImg from "@images/FlujoAutomatico/Diagnostico-Orden.webp";
+import diagnosticoVozImg from "@images/FlujoAutomatico/Diagnostico-Orden-Voz.webp";
+import presupuestoImg from "@images/FlujoAutomatico/Presupuesto-Orden.webp";
+import asistenteIaImg from "@images/FlujoAutomatico/AsistenteAlphaIA.webp";
+import generandoComboImg from "@images/FlujoAutomatico/Generando-Combo-IA.webp";
+import sugerenciaComboImg from "@images/FlujoAutomatico/Sugerencia-Combo-IA.webp";
+import terminarOrdenImg from "@images/FlujoAutomatico/Terminar-Orden-Control-calidad.webp";
+import pruebaCampoImg from "@images/FlujoAutomatico/Prueba-Campo.webp";
+import ajusteFlujoImg from "@images/FlujoAutomatico/Ajuste-Flujo-Trabajo.webp";
+import asignarResponsableImg from "@images/FlujoAutomatico/Asignar-Responsable-XPaso.webp";
+import solicitudAlmacenImg from "@images/FlujoAutomatico/Solicitud-Almacen.webp";
+import ordenCompraImg from "@images/FlujoAutomatico/Orden-Compra.webp";
+import notificacionConfigImg from "@images/FlujoAutomatico/Notificacion-Configuracion.webp";
+import recibirNotificacionesImg from "@images/FlujoAutomatico/Recibir-Notificaciones.webp";
+import { getLocale, translatePath } from "@i18n/index";
+import { getHomeSection } from "@i18n/home";
+import { localizeSolutionProps } from "@i18n/solutionPage";
+
+interface Props {
+  titlePrefix?: string;
+  titleAccent?: string;
+  description?: string;
+  surfaceClass?: string;
+  glowClass?: string;
+  sliderAriaLabel?: string;
+  dotsAriaLabel?: string;
+  stages?: {
+    label: string;
+    detail: string;
+  }[];
+  slides?: {
+    image: any;
+    alt: string;
+    badge: string;
+    eyebrow: string;
+    titleHtml: string;
+    text: string;
+    position?: string;
+    badgeVariant?: string;
+  }[];
+}
+
+const locale = getLocale(Astro.currentLocale);
+const localizedCopy = getHomeSection(locale, "flujoOperativo");
+const solutionProps = localizeSolutionProps(locale, Astro.url.pathname, "flow", Astro.props);
+const {
+  titlePrefix = localizedCopy.titlePrefix,
+  titleAccent = localizedCopy.titleAccent,
+  description,
+  surfaceClass = "ta-surface-cyan-edge-right",
+  glowClass = "bg-cyan-400/10",
+  sliderAriaLabel = localizedCopy.sliderAriaLabel,
+  dotsAriaLabel = localizedCopy.dotsAriaLabel,
+  stages = [],
+  slides: customSlides
+} = solutionProps;
+
+const slides = [
+  {
+    image: diagnosticoImg,
+    position: "object-center"
+  },
+  {
+    image: diagnosticoVozImg,
+    position: "object-center"
+  },
+  {
+    image: presupuestoImg,
+    position: "object-center"
+  },
+  {
+    image: asistenteIaImg,
+    badgeVariant: "flow-feature-badge-ai",
+    position: "object-center"
+  },
+  {
+    image: generandoComboImg,
+    badgeVariant: "flow-feature-badge-ai",
+    position: "object-center"
+  },
+  {
+    image: sugerenciaComboImg,
+    badgeVariant: "flow-feature-badge-ai",
+    position: "object-center"
+  },
+  {
+    image: terminarOrdenImg,
+    position: "object-center"
+  },
+  {
+    image: pruebaCampoImg,
+    position: "object-center"
+  },
+  {
+    image: ajusteFlujoImg,
+    position: "object-center"
+  },
+  {
+    image: asignarResponsableImg,
+    position: "object-center"
+  },
+  {
+    image: solicitudAlmacenImg,
+    position: "object-center"
+  },
+  {
+    image: ordenCompraImg,
+    position: "object-center"
+  },
+  {
+    image: notificacionConfigImg,
+    position: "object-center"
+  },
+  {
+    image: recibirNotificacionesImg,
+    position: "object-center"
+  }
+];
+
+const slidesData = customSlides ?? slides.map((item, index) => ({ ...item, ...localizedCopy.slides[index] }));
+const kanbanHref = translatePath("/modulo-kanban-para-talleres/", locale);
+const aiHref = translatePath("/taller-alpha-ia/", locale);
+---
+
+<section
+  id="flujo-operativo"
+  class:list={["section-flow-carousel", surfaceClass, "ta-surface-light relative isolate w-full overflow-hidden py-12 text-white sm:py-14 lg:py-16"]}
+  aria-labelledby="flujo-operativo-title"
+>
+  <div class:list={["pointer-events-none absolute left-[6%] top-[48%] -z-10 h-[190px] w-[190px] -translate-y-1/2 blur-[85px] sm:h-[260px] sm:w-[260px]", glowClass]}></div>
+  <div class:list={["pointer-events-none absolute right-[7%] top-[56%] -z-10 h-[210px] w-[210px] -translate-y-1/2 blur-[90px] sm:h-[280px] sm:w-[280px]", glowClass]}></div>
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <h2
+        id="flujo-operativo-title"
+        class="ta-display-2xl max-w-6xl text-2xl font-extrabold leading-tight tracking-normal text-white drop-shadow-xl sm:text-3xl md:text-[2rem] lg:text-[2.2rem] xl:text-[2.45rem]"
+      >
+        <span class="animate-text" style="--base-delay: 100ms;">{titlePrefix} </span>
+        <span class="ta-title-accent animate-block inline-block" style="--base-delay: 520ms;">
+          {titleAccent}
+        </span>
+      </h2>
+      {description && <p class="ta-surface-copy mt-4 max-w-3xl text-base leading-7">{description}</p>}
+      <a class="section-contextual-link animate-block" href={kanbanHref} data-astro-prefetch style="--base-delay: 620ms;">
+        {locale === "en" ? "Explore the Kanban board for auto repair shops" : "Conoce el tablero Kanban para talleres"}
+      </a>
+
+      {stages.length > 0 && (
+        <div class="flow-stage-shell animate-block mt-7 w-full" style="--base-delay: 260ms;">
+          <ol class="flow-stage-track no-scrollbar flex list-none overflow-x-auto pb-2" aria-label="Etapas del proceso completo del taller">
+            {stages.map((stage, index) => (
+              <li class="flow-stage-item relative shrink-0">
+                <div class="flow-stage-node">
+                  <span class="flow-stage-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <span class="flow-stage-copy">
+                    <strong>{stage.label}</strong>
+                    <small>{stage.detail}</small>
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </div>
+  </div>
+
+  <div
+    class="animate-block relative z-10 mt-9 w-full pb-2 sm:mt-12"
+    data-manual-slider
+    style="--base-delay: 350ms;"
+  >
+    <div class="overflow-hidden">
+      <ul
+        class="manual-slider-track flow-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2 sm:gap-6"
+        data-manual-slider-track
+        aria-label={sliderAriaLabel}
+      >
+        {slidesData.map((slide, index) => (
+          <li
+            class="flow-slide-card relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 sm:min-h-[33rem]"
+            data-manual-slider-slide
+            data-index={index}
+          >
+            <span class:list={["flow-feature-badge", slide.badgeVariant]}>{slide.badge}</span>
+            <Picture
+              src={slide.image}
+              alt={slide.alt}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              class:list={["h-full w-full object-cover pointer-events-none", slide.position]}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority="auto"
+              widths={[480, 640, 828, 1080, 1280, 1440]}
+              sizes="(min-width: 1280px) 62rem, (min-width: 1024px) 76vw, 84vw"
+              quality={74}
+              decoding="async"
+            />
+
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-left sm:p-8 md:p-10">
+              <p class:list={["flow-eyebrow mb-2 max-w-2xl text-xs font-extrabold uppercase tracking-[0.08em] text-slate-200", slide.badgeVariant === "flow-feature-badge-ai" && "ta-ia-animated"]}>
+                {slide.eyebrow}
+              </p>
+              <h3 class="max-w-3xl text-lg font-bold leading-snug text-white sm:text-xl md:text-2xl">
+                {index === 3 ? (
+                  <a class="flow-card-title-link" href={aiHref} data-astro-prefetch set:html={slide.titleHtml}></a>
+                ) : (
+                  <span set:html={slide.titleHtml}></span>
+                )}
+              </h3>
+              <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-200 sm:text-base">{slide.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center px-4 pb-1">
+      <ul
+        class="flow-dotnav-list flex max-w-[calc(100vw-2rem)] list-none items-center justify-center gap-1.5 rounded-full px-3 py-2 sm:h-12 sm:gap-3 sm:px-5 sm:py-0"
+        aria-label={dotsAriaLabel}
+      >
+        {slidesData.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={["flow-dotnav-button", index === 0 && "is-active"]}
+              data-manual-slider-dot
+              aria-label={locale === "en" ? `View step ${index + 1}` : `Ver paso ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  import { initManualScrollSliders } from "../../utils/manualSlider";
+
+  const initFlujoOperativo = () => {
+    initRevealAnimations();
+    initManualScrollSliders();
+  };
+
+  document.addEventListener("astro:page-load", initFlujoOperativo);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFlujoOperativo, { once: true });
+  } else {
+    initFlujoOperativo();
+  }
+</script>
+
+<style>
+  .section-contextual-link {
+    color: #11141d;
+    font-weight: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: rgb(17 20 29 / 0.65);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.28em;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+
+  .section-contextual-link {
+    margin-top: 1rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .flow-card-title-link {
+    color: #f8fafc;
+    font-weight: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: rgb(248 250 252 / 0.75);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.28em;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+
+  .section-contextual-link:hover {
+    color: #0066cc;
+    text-decoration-color: currentcolor;
+  }
+
+  .flow-card-title-link:hover {
+    color: #7dd3fc;
+    text-decoration-color: currentcolor;
+  }
+
+  @media (min-width: 2500px) {
+    .section-contextual-link {
+      margin-top: 1.35rem;
+      font-size: 1.35rem;
+    }
+
+    .section-flow-carousel > .container > div,
+    #flujo-operativo-title {
+      max-width: none;
+    }
+
+    #flujo-operativo-title {
+      white-space: nowrap;
+    }
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .manual-slider-track {
+    scroll-snap-type: x mandatory;
+  }
+
+  .flow-slider-track {
+    padding-left: calc(50vw - min(42vw, 34rem));
+    padding-right: calc(50vw - min(42vw, 34rem));
+  }
+
+  .flow-title-accent {
+    background-image: linear-gradient(45deg, #21d4fd, #007bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+
+  .flow-title-accent.is-visible {
+    color: transparent;
+  }
+
+  .flow-stage-shell {
+    position: relative;
+    padding: 0.25rem 0;
+  }
+
+  .flow-stage-shell::before,
+  .flow-stage-shell::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 2.5rem;
+    pointer-events: none;
+  }
+
+  .flow-stage-shell::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--ta-surface-cyan-edge-right), transparent);
+  }
+
+  .flow-stage-shell::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--ta-surface-cyan-edge-right), transparent);
+  }
+
+  .flow-stage-track {
+    gap: 0;
+    padding-inline: 1.25rem;
+    scroll-snap-type: x proximity;
+  }
+
+  .flow-stage-item {
+    width: 10.75rem;
+    padding-right: 1.75rem;
+    scroll-snap-align: start;
+  }
+
+  .flow-stage-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.28rem;
+    right: 0.3rem;
+    width: 1.2rem;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(125, 211, 252, 0.75), rgba(96, 165, 250, 0.2));
+  }
+
+  .flow-stage-node {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    text-align: left;
+  }
+
+  .flow-stage-number {
+    display: inline-flex;
+    width: 2.55rem;
+    height: 2.55rem;
+    flex: 0 0 2.55rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    border-radius: 999px;
+    background: linear-gradient(145deg, rgba(14, 165, 233, 0.2), rgba(30, 64, 175, 0.18));
+    color: #bae6fd;
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.08);
+  }
+
+  .flow-stage-copy {
+    min-width: 0;
+    padding-top: 0.08rem;
+  }
+
+  .flow-stage-copy strong,
+  .flow-stage-copy small {
+    display: block;
+  }
+
+  .flow-stage-copy strong {
+    color: #ffffff;
+    font-size: 0.78rem;
+    line-height: 1.2;
+  }
+
+  .flow-stage-copy small {
+    margin-top: 0.28rem;
+    color: #94a3b8;
+    font-size: 0.66rem;
+    line-height: 1.35;
+  }
+
+  @media (min-width: 1280px) {
+    .flow-stage-track {
+      justify-content: center;
+      padding-inline: 0;
+    }
+
+    .flow-stage-item {
+      width: 10%;
+      min-width: 0;
+      padding-right: 1.1rem;
+    }
+
+    .flow-stage-item:not(:last-child)::after {
+      right: 0.08rem;
+      width: 0.9rem;
+    }
+
+    .flow-stage-copy strong {
+      font-size: 0.72rem;
+    }
+
+    .flow-stage-copy small {
+      font-size: 0.61rem;
+    }
+  }
+
+  .flow-dotnav-list {
+    background: #2c2c2e;
+  }
+
+  .flow-feature-badge {
+    position: absolute;
+    display: inline-flex;
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #000000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .flow-feature-badge::before {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    z-index: -2;
+    background: conic-gradient(transparent 70%, #38bdf8 90%, #60a5fa 100%);
+  }
+
+  .flow-feature-badge-ai::before {
+    background: conic-gradient(transparent 52%, #22d3ee 74%, #60a5fa 86%, #2563eb 100%);
+  }
+
+  .flow-feature-badge::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  :global(.flow-highlight) {
+    background: linear-gradient(45deg, #21d4fd, #007bff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+
+  .flow-dotnav-button {
+    width: 6px;
+    height: 6px;
+    border: 0;
+    border-radius: 9999px;
+    background: #86868b;
+    transition: width 0.3s ease, border-radius 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;
+  }
+
+  .flow-dotnav-button.is-active {
+    width: 24px;
+    border-radius: 4px;
+    background: #ffffff;
+  }
+
+  @keyframes rotateFlowBadge {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .flow-slider-track {
+      padding-left: calc(50vw - min(40vw, 38rem));
+      padding-right: calc(50vw - min(40vw, 38rem));
+    }
+
+  }
+
+  @keyframes flow-p1 {
+    from {
+      transform: translate(0, 0);
+    }
+
+    to {
+      transform: translate(-200px, -200px);
+    }
+  }
+
+  @keyframes flow-p2 {
+    from {
+      transform: translate(0, 0);
+    }
+
+    to {
+      transform: translate(200px, 200px);
+    }
+  }
+
+  @keyframes flow-p3 {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-300px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .manual-slider-track {
+      scroll-behavior: auto;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .flow-slider-track {
+      padding-left: calc(50vw - min(38vw, 43rem));
+      padding-right: calc(50vw - min(38vw, 43rem));
+    }
+
+  }
+</style>

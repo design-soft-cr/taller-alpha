@@ -1,0 +1,188 @@
+---
+import { Image } from "astro:assets";
+import { getLocale } from "@i18n/index";
+import { getSolutionExtras } from "@i18n/solutionPage";
+import adaLogo from "@images/ClientesTA/ADA-Automotriz-Logo.png";
+import autoClinicLogo from "@images/ClientesTA/auto-clinic-logo.png";
+import autoCrLogo from "@images/ClientesTA/autocr-logo-1.png";
+import automotricesMskLogo from "@images/ClientesTA/Automotrices-MSK-Logo.png";
+import carMansLogo from "@images/ClientesTA/car-mans-taller-logo.png";
+import centroLlanteroSurLogo from "@images/ClientesTA/Centro-Llantero-Sur-Logo.png";
+import evLabLogo from "@images/ClientesTA/evlab-taller-logo.png";
+import gasPaintLogo from "@images/ClientesTA/gaspaint-logo.png";
+import autoglassLogo from "@images/ClientesTA/Logo-Autoglass.png";
+import luxuryCarLogo from "@images/ClientesTA/LuxuryCar.png";
+import mrAutomotrizLogo from "@images/ClientesTA/MR-AutomotrizTaller.png";
+import mymTallerLogo from "@images/ClientesTA/mym-taller.png";
+import okCarLogo from "@images/ClientesTA/OkCar-Logo.png";
+import rlSolutionsLogo from "@images/ClientesTA/RL-Solutions-Logo.png";
+import tallerSysLogo from "@images/ClientesTA/taller-SYS.png";
+
+const locale = getLocale(Astro.currentLocale);
+const proofCopy = getSolutionExtras(locale).mechanicExtras.socialProof;
+
+const clientLogos = [
+  { image: adaLogo, alt: "Logo de ADA Automotriz, cliente de Taller Alpha" },
+  { image: autoClinicLogo, alt: "Logo de Auto Clinic, cliente de Taller Alpha" },
+  { image: autoCrLogo, alt: "Logo de Auto CR, cliente de Taller Alpha" },
+  { image: automotricesMskLogo, alt: "Logo de Automotrices MSK, cliente de Taller Alpha" },
+  { image: carMansLogo, alt: "Logo de Car Mans, cliente de Taller Alpha" },
+  { image: centroLlanteroSurLogo, alt: "Logo de Centro Llantero Sur, cliente de Taller Alpha" },
+  { image: evLabLogo, alt: "Logo de EV Lab, cliente de Taller Alpha" },
+  { image: gasPaintLogo, alt: "Logo de Gas Paint, cliente de Taller Alpha" },
+  { image: autoglassLogo, alt: "Logo de Autoglass, cliente de Taller Alpha" },
+  { image: luxuryCarLogo, alt: "Logo de Luxury Car, cliente de Taller Alpha" },
+  { image: mrAutomotrizLogo, alt: "Logo de MR Automotriz, cliente de Taller Alpha" },
+  { image: mymTallerLogo, alt: "Logo de MYM Taller, cliente de Taller Alpha" },
+  { image: okCarLogo, alt: "Logo de Ok Car, cliente de Taller Alpha" },
+  { image: rlSolutionsLogo, alt: "Logo de RL Solutions, cliente de Taller Alpha" },
+  { image: tallerSysLogo, alt: "Logo de Taller SYS, cliente de Taller Alpha" }
+] as const;
+
+const marqueeLogos = [...clientLogos, ...clientLogos].map((logo, index) => ({
+  ...logo,
+  isClone: index >= clientLogos.length
+}));
+
+---
+
+<section class="mecanicos-marcas" aria-label={proofCopy.ariaLabel}>
+  <p id="mecanicos-marcas-title" class="mecanicos-marcas-heading ta-display-2xl text-[clamp(1.2rem,3vw,2rem)] font-bold leading-[1.28] tracking-[-0.025em]">
+    {proofCopy.lead} <span class="ta-title-accent">{proofCopy.workshops}</span> {proofCopy.connector} <span class="ta-title-accent">{proofCopy.countries}</span> {proofCopy.suffix}
+  </p>
+
+  <div class="mecanicos-marcas-viewport">
+    <ul class="mecanicos-marcas-track">
+      {marqueeLogos.map((logo) => (
+        <li class="mecanicos-marcas-item" aria-hidden={logo.isClone ? "true" : undefined}>
+          <Image
+            src={logo.image}
+            alt={logo.alt}
+            widths={[180, 240, 360, 480]}
+            sizes="(min-width: 640px) 192px, 136px"
+            format="webp"
+            quality={74}
+            loading="lazy"
+            decoding="async"
+            class="mecanicos-marcas-logo"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .mecanicos-marcas {
+    position: relative;
+    z-index: 1;
+    margin-top: -2px;
+    padding: 4rem 0 4.25rem;
+    background: var(--ta-surface-white);
+  }
+
+  .mecanicos-marcas-heading {
+    margin: 0 auto 2.5rem;
+    padding-inline: 1.25rem;
+    color: #11141d;
+    text-align: center;
+  }
+
+  .mecanicos-marcas-heading .ta-title-accent {
+    font-weight: 800;
+  }
+
+  .mecanicos-marcas-viewport {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  }
+
+  .mecanicos-marcas-track {
+    display: flex;
+    width: max-content;
+    flex-shrink: 0;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: mecanicos-marcas-scroll 38s linear infinite;
+  }
+
+  .mecanicos-marcas-viewport:hover .mecanicos-marcas-track {
+    animation-play-state: paused;
+  }
+
+  .mecanicos-marcas-item {
+    display: flex;
+    width: 8.5rem;
+    height: 4.25rem;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    margin-right: 2rem;
+  }
+
+  .mecanicos-marcas-logo {
+    width: auto;
+    max-width: 100%;
+    max-height: 3.25rem;
+    object-fit: contain;
+    opacity: 0.78;
+    filter: brightness(0);
+    transition: opacity 0.25s ease;
+  }
+
+  .mecanicos-marcas-logo:hover {
+    opacity: 1;
+  }
+
+  @media (min-width: 640px) {
+    .mecanicos-marcas-heading {
+      white-space: nowrap;
+    }
+
+    .mecanicos-marcas-item {
+      width: 12rem;
+      height: 5.5rem;
+      margin-right: 3.5rem;
+    }
+
+    .mecanicos-marcas-logo {
+      max-height: 4.25rem;
+    }
+  }
+
+  @media (min-width: 2500px) {
+    .mecanicos-marcas {
+      padding: 4.75rem 0 5rem;
+    }
+
+    .mecanicos-marcas-heading {
+      margin-bottom: 3rem;
+    }
+
+    .mecanicos-marcas-item {
+      width: 15rem;
+      height: 7rem;
+      margin-right: 4.5rem;
+    }
+
+    .mecanicos-marcas-logo {
+      max-height: 5.35rem;
+    }
+  }
+
+  @keyframes mecanicos-marcas-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mecanicos-marcas-viewport { overflow-x: auto; }
+    .mecanicos-marcas-track { animation: none; }
+    .mecanicos-marcas-logo { transition: none; }
+  }
+</style>

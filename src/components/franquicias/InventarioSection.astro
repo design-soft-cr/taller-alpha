@@ -1,0 +1,52 @@
+---
+import InventarioSection from "@components/sections/Inventario.astro";
+import inventarioMovilImg from "@images/Inventario/Inventario-TA-scaled.webp";
+import inventarioGeneralImg from "@images/Inventario/TallerAlpha-Inventario-scaled.webp";
+import stockAlertasImg from "@images/Inventario/TA-Inventario-scaled.webp";
+import tomaFisicaImg from "@images/Inventario/TallerAlpha-Inventario-Tomafisica.webp";
+
+const slides = [
+  {
+    image: inventarioMovilImg,
+    alt: "Consulta móvil de inventario para franquicias de repuestos",
+    badge: "Consulta inmediata",
+    eyebrow: "Stock desde el celular",
+    titleHtml: 'Revisa existencias por sucursal <span class="inv-highlight">al instante</span>',
+    text:
+      "Consulta inventario desde bodega, mostrador o gerencia para responder más rápido y sostener una operación multisucursal mejor coordinada."
+  },
+  {
+    image: inventarioGeneralImg,
+    alt: "Inventario centralizado de repuestos para franquicias",
+    badge: "Control de stock",
+    eyebrow: "Inventario comercial",
+    titleHtml: 'Ordena repuestos con <span class="inv-highlight">más control central</span>',
+    text:
+      "Supervisa movimientos, existencias y disponibilidad de productos para mantener cada sucursal mejor abastecida y reducir pérdidas por desorden operativo."
+  },
+  {
+    image: stockAlertasImg,
+    alt: "Alertas de stock para franquicias de repuestos",
+    badge: "Reposición inteligente",
+    eyebrow: "Disponibilidad continua",
+    titleHtml: 'Anticipa faltantes con <span class="inv-highlight">más tiempo</span>',
+    text:
+      "Detecta productos críticos antes de afectar ventas o traspasos entre sedes, ayudando a mantener una reposición más ordenada en toda la franquicia."
+  },
+  {
+    image: tomaFisicaImg,
+    alt: "Toma física de inventario para una franquicia de repuestos",
+    badge: "Conteo físico",
+    eyebrow: "Inventario más preciso",
+    titleHtml: 'Haz conteos con <span class="inv-highlight">menos diferencia</span>',
+    text:
+      "Realiza toma física y ajustes de inventario para sostener datos más confiables, mejores cierres y una operación comercial más controlada."
+  }
+] as const;
+---
+
+<InventarioSection
+  titlePrefix="Software de"
+  titleAccent="Inventario para Franquicias de Repuestos"
+  slides={slides}
+/>

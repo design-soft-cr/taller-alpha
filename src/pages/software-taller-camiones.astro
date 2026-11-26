@@ -1,0 +1,79 @@
+---
+import Hero from "@components/Camion/Hero.astro";
+import DashboardSection from "@components/Camion/DashboardSection.astro";
+import DescargaAppSection from "@components/Camion/DescargaAppSection.astro";
+import FlujoOperativoSection from "@components/Camion/FlujoOperativoSection.astro";
+import InventarioSection from "@components/Camion/InventarioSection.astro";
+import PersonalizaFlujoSection from "@components/Camion/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/Camion/PuntoVentaSection.astro";
+import RecepcionVehicularSection from "@components/Camion/RecepcionVehicularSection.astro";
+import ReportesSection from "@components/Camion/ReportesSection.astro";
+import TiendaLineaSection from "@components/Camion/TiendaLineaSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Camion/AsistenteIA.png";
+
+const camionBreadcrumbs = [
+  { name: "Inicio", item: "/" },
+  { name: "Software para Taller de Camiones", item: "/software-taller-camiones/" }
+];
+
+const camionPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Software para Taller de Camiones | Taller Alpha",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Software para talleres de camiones, flotas y equipo pesado",
+  operatingSystem: "Web",
+  url: "https://talleralpha.com/software-taller-camiones/",
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: "https://talleralpha.com/precios/"
+  },
+  featureList: [
+    "Inteligencia artificial para diagnóstico de camiones",
+    "Tablero Kanban para talleres de camiones",
+    "Flujo operativo para talleres de camiones",
+    "Flujo de trabajo personalizable para flotas",
+    "Inventario de repuestos diésel y equipo pesado",
+    "Toma física de inventario con escáner",
+    "Punto de venta para repuestos y servicios diésel",
+    "Recepción vehicular para camiones y flotas",
+    "Tienda en línea para repuestos de camiones",
+    "Reportes para talleres de camiones",
+    "Dashboard para control de flotas y mecánicos diésel",
+    "App móvil para gestión de talleres de camiones",
+    "Pruebas de ruta y diagnóstico en campo",
+    "Notificaciones para administradores de flotas",
+    "Facturación electrónica para órdenes corporativas"
+  ],
+  description:
+    "Software para taller de camiones, flotas y equipo pesado con inteligencia artificial, flujo operativo personalizable, inventario de repuestos diésel, punto de venta, recepción vehicular, tienda en línea, reportes, dashboard, app móvil y facturación electrónica."
+};
+---
+
+<MainLayout
+  title="Software para Taller de Camiones | Taller Alpha"
+  description="Software para taller de camiones, flotas y equipo pesado con inteligencia artificial, flujo operativo personalizable, inventario de repuestos diésel, punto de venta, recepción vehicular, tienda en línea, reportes, dashboard, app móvil y facturación electrónica."
+  keywords="software para taller de camiones, software para talleres de camiones, sistema para taller de camiones, flujo operativo para taller de camiones, punto de venta para taller de camiones, recepcion vehicular para camiones, tienda en linea para repuestos de camiones, reportes para taller de camiones, dashboard para taller de camiones, app para taller de camiones, inventario de repuestos diesel, software para flotas, taller de camiones, taller diesel, mantenimiento de flotas, taller alpha camiones"
+  canonical="/software-taller-camiones/"
+  ogImage={heroBg.src}
+  ogImageAlt="Software para taller de camiones con Taller Alpha"
+  breadcrumbs={camionBreadcrumbs}
+  structuredData={camionPageSchema}
+>
+  <Hero />
+  <FlujoOperativoSection />
+  <PersonalizaFlujoSection />
+  <InventarioSection />
+  <PuntoVentaSection />
+  <RecepcionVehicularSection />
+  <TiendaLineaSection />
+  <ReportesSection />
+  <DashboardSection />
+  <DescargaAppSection />
+</MainLayout>

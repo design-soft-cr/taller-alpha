@@ -1,0 +1,70 @@
+---
+import DescargaAppSection from "@components/kanban/DescargaAppSection.astro";
+import Hero from "@components/kanban/Hero.astro";
+import InventarioSection from "@components/kanban/InventarioSection.astro";
+import PuntoVentaSection from "@components/kanban/PuntoVentaSection.astro";
+import ReportesSection from "@components/kanban/ReportesSection.astro";
+import VideoSection from "@components/kanban/VideoSection.astro";
+import WorkflowSection from "@components/kanban/WorkflowSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Kanban/Tablero-Kanban-Software.webp";
+import { getLocale, localeMetadata, translatePath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+import { getKanbanCopy } from "@i18n/kanban";
+
+const locale = getLocale(Astro.currentLocale);
+const copy = getKanbanCopy(locale);
+const pagePath = translatePath("/modulo-kanban-para-talleres/", locale);
+
+const kanbanBreadcrumbs = [
+  { name: getCommonCopy(locale).footer.links["/"], item: localeMetadata[locale].href },
+  { name: copy.seo.breadcrumb, item: pagePath }
+];
+
+const kanbanPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: copy.seo.title,
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: copy.seo.schemaSubcategory,
+  operatingSystem: "Web",
+  url: `https://talleralpha.com${pagePath}`,
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: `https://talleralpha.com${translatePath("/precios/", locale)}`
+  },
+  featureList: [
+    copy.seo.features[0],
+    copy.seo.features[1],
+    copy.seo.features[2],
+    copy.seo.features[3],
+    copy.seo.features[4],
+    copy.seo.features[5]
+  ],
+  description:
+    copy.seo.schemaDescription
+};
+---
+
+<MainLayout
+  title={copy.seo.metaTitle}
+  description={copy.seo.description}
+  keywords={copy.seo.keywords}
+  ogImage={heroBg.src}
+  ogImageAlt={copy.seo.ogImageAlt}
+  breadcrumbs={kanbanBreadcrumbs}
+  structuredData={kanbanPageSchema}
+>
+  <Hero />
+  <VideoSection />
+  <WorkflowSection />
+  <PuntoVentaSection />
+  <InventarioSection />
+  <ReportesSection />
+  <DescargaAppSection />
+</MainLayout>

@@ -1,0 +1,87 @@
+---
+import RecepcionVehicularSection from "@components/sections/RecepcionVehicular.astro";
+import clienteImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Cliente-01.webp";
+import detalleVehiculoImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-DetallerVehiculo-03.webp";
+import serviciosImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Servicios-04.webp";
+import abonoImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Abono-06.webp";
+import whatsappImg from "@images/RecepcionVehicular/Recepcion-EnviarWhatsapp-11.webp";
+import ordenOnlineDesktopVideo from "@videos/Orden-Online-Web-TallerAlpha.mp4";
+import ordenOnlineMobileVideo from "@videos/Orden-Online-TallerAlpha.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: clienteImg,
+    alt: "Registro de cliente en software para lubricentros",
+    badge: "Cliente y placa",
+    eyebrow: "Ingreso del vehículo",
+    titleHtml: 'Recibe al cliente con <span class="recv-highlight">más rapidez</span>',
+    text:
+      "Encuentra al cliente o créalo en segundos para iniciar cambios de aceite y servicios rápidos con un ingreso más ordenado.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: detalleVehiculoImg,
+    alt: "Kilometraje y detalles de ingreso para lubricentros",
+    badge: "Datos del vehículo",
+    eyebrow: "Checklist inicial",
+    titleHtml: 'Registra kilometraje y estado con <span class="recv-highlight">más claridad</span>',
+    text:
+      "Documenta kilometraje, combustible, observaciones y recomendaciones para que cada servicio del lubricentro quede mejor respaldado.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: serviciosImg,
+    alt: "Selección de servicios para lubricentros",
+    badge: "Aceite y filtros",
+    eyebrow: "Servicios sugeridos",
+    titleHtml: 'Agrega servicios rápidos con <span class="recv-highlight">menos pasos</span>',
+    text:
+      "Selecciona cambio de aceite, filtro, aditivos, revisión básica y otros servicios para cotizar y atender con mayor agilidad.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: abonoImg,
+    alt: "Registro de anticipos en lubricentros",
+    badge: "Abonos y pagos",
+    eyebrow: "Control de caja",
+    titleHtml: 'Controla anticipos con <span class="recv-highlight">más orden</span>',
+    text:
+      "Registra anticipos y aplica cobros de forma clara para evitar diferencias al cierre de caja o al facturar el servicio.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: whatsappImg,
+    alt: "Envío de orden por WhatsApp desde un lubricentro",
+    badge: "WhatsApp",
+    eyebrow: "Comunicación al instante",
+    titleHtml: 'Comparte la orden por <span class="recv-highlight">WhatsApp</span>',
+    text:
+      "Envía el comprobante del servicio o seguimiento al cliente en segundos para reforzar confianza y atención profesional.",
+    position: "object-center"
+  },
+  {
+    type: "video",
+    desktopVideo: ordenOnlineDesktopVideo,
+    mobileVideo: ordenOnlineMobileVideo,
+    badge: "Seguimiento online",
+    eyebrow: "Estado del servicio",
+    titleHtml: 'El cliente sigue su servicio, <span class="recv-highlight">tú ganas tiempo</span>',
+    text:
+      "Muestra el estado del vehículo desde el celular para reducir interrupciones y mantener más enfoque en la operación del lubricentro.",
+    buttonLabel: "Ver Ejemplo en Vivo"
+  }
+] as const;
+---
+
+<RecepcionVehicularSection
+  slides={slides}
+  titlePrefix="Software de"
+  titleAccent="Recepción Vehicular para Lubricentros"
+  sliderAriaLabel="Flujo de recepción vehicular para lubricentros de Taller Alpha"
+  dotsAriaLabel="Navegación de recepción vehicular para lubricentros"
+/>

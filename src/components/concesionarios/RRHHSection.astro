@@ -1,0 +1,42 @@
+---
+import RRHHSection from "@components/rrhh/SoftwareSection.astro";
+import dashboardRrhhImg from "@images/RRHH/Dashboard-RRHH.png";
+import dashboardPlanillaImg from "@images/RRHH/Dashboard-Planilla.png";
+import reporteVacacionesImg from "@images/RRHH/Reporte-Vacaciones.png";
+
+const slides = [
+  {
+    image: dashboardRrhhImg,
+    alt: "Recursos humanos para concesionarios con control de expedientes y personal",
+    badge: "Gestión del equipo",
+    eyebrow: "RRHH para concesionarios",
+    titleHtml: 'Ordena personal administrativo y comercial <span class="rrhh-entry-highlight">desde un solo módulo</span>',
+    text:
+      "Centraliza expedientes, permisos y datos del equipo para administrar mejor vendedores, asesores y personal operativo del concesionario."
+  },
+  {
+    image: dashboardPlanillaImg,
+    alt: "Planilla para concesionarios",
+    badge: "Planilla y pagos",
+    eyebrow: "Nómina del equipo",
+    titleHtml: 'Controla salarios y comisiones con <span class="rrhh-entry-highlight">más claridad</span>',
+    text:
+      "Procesa pagos, deducciones y comisiones con mejor orden para sostener una operación administrativa más confiable."
+  },
+  {
+    image: reporteVacacionesImg,
+    alt: "Vacaciones y permisos para personal de concesionarios",
+    badge: "Vacaciones y permisos",
+    eyebrow: "Planificación del equipo",
+    titleHtml: 'Organiza ausencias con <span class="rrhh-entry-highlight">menos desorden interno</span>',
+    text:
+      "Aprueba solicitudes y controla saldos para que la operación comercial y de postventa no pierda continuidad."
+  }
+] as const;
+---
+
+<RRHHSection
+  titlePrefix="Software de"
+  titleAccent="Recursos Humanos para Concesionarios"
+  slides={slides}
+/>

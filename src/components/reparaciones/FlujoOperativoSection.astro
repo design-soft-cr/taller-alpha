@@ -1,0 +1,58 @@
+---
+import FlujoOperativoSection from "@components/sections/FlujoOperativo.astro";
+import diagnosticoImg from "@images/FlujoAutomatico/Diagnostico-Orden.webp";
+import presupuestoImg from "@images/FlujoAutomatico/Presupuesto-Orden.webp";
+import asignarResponsableImg from "@images/FlujoAutomatico/Asignar-Responsable-XPaso.webp";
+import terminarOrdenImg from "@images/FlujoAutomatico/Terminar-Orden-Control-calidad.webp";
+
+const slides = [
+  {
+    image: diagnosticoImg,
+    alt: "Diagnóstico inicial para talleres de reparación",
+    badge: "Ingreso de la reparación",
+    eyebrow: "Diagnóstico estructurado",
+    titleHtml: 'Registra fallas y observaciones con <span class="flow-highlight">más orden</span>',
+    text:
+      "Documenta daños, síntomas y trabajos solicitados desde el primer contacto para que cada reparación arranque con mejor contexto técnico y comercial.",
+    position: "object-center"
+  },
+  {
+    image: presupuestoImg,
+    alt: "Cotización de servicios y repuestos para talleres de reparación",
+    badge: "Presupuesto del trabajo",
+    eyebrow: "Servicios y repuestos",
+    titleHtml: 'Prepara cotizaciones con <span class="flow-highlight">más rapidez</span>',
+    text:
+      "Cotiza mano de obra, repuestos y procesos clave para responder más rápido al cliente y mantener aprobaciones mejor organizadas.",
+    position: "object-center"
+  },
+  {
+    image: asignarResponsableImg,
+    alt: "Asignación de técnicos y responsables en un taller de reparación",
+    badge: "Responsables por etapa",
+    eyebrow: "Control del avance",
+    titleHtml: 'Distribuye trabajos con <span class="flow-highlight">más control operativo</span>',
+    text:
+      "Asigna responsables por fase para sostener una reparación más ordenada, reducir tiempos muertos y mejorar la coordinación interna.",
+    position: "object-center"
+  },
+  {
+    image: terminarOrdenImg,
+    alt: "Cierre de orden y verificación final en talleres de reparación",
+    badge: "Entrega final",
+    eyebrow: "Cierre del servicio",
+    titleHtml: 'Entrega cada reparación con <span class="flow-highlight">mejor respaldo</span>',
+    text:
+      "Revisa detalles finales antes del cobro y la entrega para que el cierre sea más profesional y con menos retrabajos.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<FlujoOperativoSection
+  titlePrefix="Automatiza el"
+  titleAccent="Flujo Operativo de tu Taller de Reparación"
+  sliderAriaLabel="Flujo operativo para talleres de reparación con Taller Alpha"
+  dotsAriaLabel="Navegación del flujo operativo para talleres de reparación"
+  slides={slides}
+/>

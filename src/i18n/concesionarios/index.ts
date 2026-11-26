@@ -1,0 +1,1 @@
+import type {Dictionary,Locale} from "../index"; import es,{type ConcesionariosCopy} from "./es"; import en from "./en"; const dictionaries:Dictionary<ConcesionariosCopy>={es,en}; export const getConcesionariosCopy=(locale:Locale)=>dictionaries[locale];

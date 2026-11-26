@@ -1,0 +1,110 @@
+# Taller Alpha Register - Perfil de Contexto para IA
+
+Versión: 3.0.0
+Última actualización: 2026-03-26
+Idioma principal: Español (LATAM)
+Región objetivo: Costa Rica y Latinoamérica
+Propietario: Taller Alpha / DesignSoft CR
+
+## Propósito
+Este archivo concentra el contexto clave del repositorio para asistentes de IA, búsqueda semántica y flujos tipo RAG.
+Su objetivo es acelerar respuestas correctas, localizar secciones de código con precisión y mantener coherencia funcional y de contenido.
+
+## Contexto del producto
+Taller Alpha es un ERP para talleres automotrices, talleres de motos y talleres de enderezado y pintura.
+Este repositorio implementa la página de registro y activación de licencia.
+
+Objetivos principales:
+- Capturar datos del negocio y del usuario administrador.
+- Guiar al usuario mediante un formulario de varios pasos.
+- Mostrar secciones de confianza y propuesta de valor.
+- Impulsar la activación con apoyo por WhatsApp.
+
+## Mapa del repositorio
+- index.php
+Descripción: página principal, estructura de secciones, formulario y contenido.
+
+- Controller/RegisterController.php
+Descripción: acceso a datos y orquestación del flujo de registro en backend.
+
+- constant.php
+Descripción: constantes globales (identificadores y valores base).
+
+- public/css/styles.css
+Descripción: estilos principales de la interfaz y secciones del landing.
+
+- public/js/script.js
+Descripción: interacciones frontend (navegación, stepper, animaciones e inicializadores).
+
+- public/default_image/
+Descripción: imágenes locales usadas por secciones del sitio.
+
+## Áreas funcionales
+- Header sticky y navegación responsive.
+- Formulario de registro multi-step (Negocio, País, Usuario).
+- Validaciones y avance por pasos.
+- Secciones de marketing y confianza (hero, logos, funcionalidades, FAQ).
+- Llamados a la acción por WhatsApp para soporte comercial y activación.
+
+## Estrategia de búsqueda para IA
+Para recuperar contexto de forma efectiva:
+- Priorizar IDs, clases y nombres de función exactos.
+- Combinar luego con términos de negocio en español.
+- Buscar variantes con y sin tildes cuando aplique.
+
+Anclas técnicas prioritarias:
+- register-form-section
+- ta-logos-section
+- initializeMultiStepForm
+- validate_company_info
+- dynamic-workshop-type
+- stepper-item
+
+Anclas de negocio prioritarias:
+- registro de licencia
+- activación de licencia / activacion de licencia
+- talleres automotrices
+- facturación electrónica / facturacion electronica
+- órdenes de trabajo / ordenes de trabajo
+- inventario
+- recordatorios por WhatsApp
+
+Anclas de confianza y contenido:
+- TallerAlpha-Logos
+- Talleres exitosos
+- Contactar a Ventas
+
+## Guía para asistentes de IA
+- Responder en español por defecto.
+- Mantener redacción clara, profesional y orientada a acción.
+- Sustentar respuestas con evidencia del repositorio cuando sea posible.
+- Cuidar ortografía y tildes en todo texto visible al usuario.
+- Mantener CSS y JS separados del HTML inline, salvo instrucción explícita.
+
+## Reglas de seguridad para cambios
+- No modificar lógica de negocio fuera del alcance solicitado.
+- Preservar IDs y clases existentes, salvo solicitud directa de refactor.
+- Aplicar cambios mínimos (diff pequeño y controlado).
+- Priorizar activos locales antes de usar URLs externas.
+
+## Checklist de calidad
+Antes de cerrar un cambio generado por IA:
+- Verificar que no existan errores de sintaxis.
+- Revisar ortografía y acentuación en español.
+- Confirmar comportamiento responsive en móvil y desktop.
+- Mantener accesibilidad básica (alt, jerarquía de títulos, atributos ARIA relevantes).
+- Validar rutas de imágenes y recursos locales.
+
+## Terminología canónica
+Usar estas formas como referencia principal:
+- Talleres
+- Países
+- Vehículos
+- Órdenes
+- Latinoamérica
+- Tecnología
+- detrás
+
+## Límite de cumplimiento
+Este archivo es únicamente un artefacto de contexto para IA.
+No debe incluir secretos, credenciales, tokens ni datos privados de clientes.

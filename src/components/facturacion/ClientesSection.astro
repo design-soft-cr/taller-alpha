@@ -1,0 +1,174 @@
+---
+import { Image, Picture } from "astro:assets";
+import adaLogo from "@images/ClientesTA/ADA-Automotriz-Logo.png";
+import autoClinicLogo from "@images/ClientesTA/auto-clinic-logo.png";
+import autoCrLogo from "@images/ClientesTA/autocr-logo-1.png";
+import automotricesMskLogo from "@images/ClientesTA/Automotrices-MSK-Logo.png";
+import carMansLogo from "@images/ClientesTA/car-mans-taller-logo.png";
+import centroLlanteroSurLogo from "@images/ClientesTA/Centro-Llantero-Sur-Logo.png";
+import evLabLogo from "@images/ClientesTA/evlab-taller-logo.png";
+import gasPaintLogo from "@images/ClientesTA/gaspaint-logo.png";
+import autoglassLogo from "@images/ClientesTA/Logo-Autoglass.png";
+import luxuryCarLogo from "@images/ClientesTA/LuxuryCar.png";
+import mrAutomotrizLogo from "@images/ClientesTA/MR-AutomotrizTaller.png";
+import mymTallerLogo from "@images/ClientesTA/mym-taller.png";
+import okCarLogo from "@images/ClientesTA/OkCar-Logo.png";
+import rlSolutionsLogo from "@images/ClientesTA/RL-Solutions-Logo.png";
+import tallerSysLogo from "@images/ClientesTA/taller-SYS.png";
+import talleresOverviewImg from "@images/ClientesTA/TallerAlpha-Logos.png";
+import { getLocale } from "@i18n/index";
+import { getFacturacionCopy } from "@i18n/facturacion";
+
+const copy = getFacturacionCopy(getLocale(Astro.currentLocale));
+const locale = getLocale(Astro.currentLocale);
+const clientLogoAlt = (alt: string) =>
+  locale === "en" ? alt.replace(/^Logo de (.*), cliente de Taller Alpha$/, "$1 logo, Taller Alpha customer") : alt;
+
+const clientLogos = [
+  { image: adaLogo, alt: "Logo de ADA Automotriz, cliente de Taller Alpha" },
+  { image: autoClinicLogo, alt: "Logo de Auto Clinic, cliente de Taller Alpha" },
+  { image: autoCrLogo, alt: "Logo de Auto CR, cliente de Taller Alpha" },
+  { image: automotricesMskLogo, alt: "Logo de Automotrices MSK, cliente de Taller Alpha" },
+  { image: carMansLogo, alt: "Logo de Car Mans, cliente de Taller Alpha" },
+  { image: centroLlanteroSurLogo, alt: "Logo de Centro Llantero Sur, cliente de Taller Alpha" },
+  { image: evLabLogo, alt: "Logo de EV Lab, cliente de Taller Alpha" },
+  { image: gasPaintLogo, alt: "Logo de Gas Paint, cliente de Taller Alpha" },
+  { image: autoglassLogo, alt: "Logo de Autoglass, cliente de Taller Alpha" },
+  { image: luxuryCarLogo, alt: "Logo de Luxury Car, cliente de Taller Alpha" },
+  { image: mrAutomotrizLogo, alt: "Logo de MR Automotriz, cliente de Taller Alpha" },
+  { image: mymTallerLogo, alt: "Logo de MYM Taller, cliente de Taller Alpha" },
+  { image: okCarLogo, alt: "Logo de Ok Car, cliente de Taller Alpha" },
+  { image: rlSolutionsLogo, alt: "Logo de RL Solutions, cliente de Taller Alpha" },
+  { image: tallerSysLogo, alt: "Logo de Taller SYS, cliente de Taller Alpha" }
+] as const;
+
+const mobileMarqueeLogos = [...clientLogos, ...clientLogos].map((logo, index) => ({
+  ...logo,
+  isClone: index >= clientLogos.length
+}));
+---
+
+<section
+  id="facturacion-clientes"
+  class="section-clientes-ta relative isolate w-full overflow-hidden py-12 text-white sm:py-14 lg:py-16"
+  aria-labelledby="facturacion-clientes-title"
+>
+  <div class="clientes-ta-bg-base absolute inset-0 -z-10"></div>
+  <div class="pointer-events-none absolute left-[8%] top-[24%] -z-10 h-[190px] w-[190px] rounded-full bg-cyan-400/12 blur-[88px] sm:h-[250px] sm:w-[250px]"></div>
+  <div class="pointer-events-none absolute right-[10%] bottom-[18%] -z-10 h-[210px] w-[210px] rounded-full bg-blue-500/12 blur-[92px] sm:h-[280px] sm:w-[280px]"></div>
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <p class="clientes-ta-kicker animate-block" style="--base-delay: 80ms;">
+        {copy.clients.kicker}
+      </p>
+
+      <h2
+        id="facturacion-clientes-title"
+        class="mt-3 max-w-5xl text-2xl font-extrabold leading-tight tracking-normal text-white drop-shadow-xl sm:text-3xl md:text-[2rem] lg:text-[2.2rem] xl:text-[2.45rem]"
+      >
+        <span class="animate-text" style="--base-delay: 120ms;">{copy.clients.title} </span>
+        <span class="clientes-ta-title-accent animate-block ml-2 inline-block" style="--base-delay: 460ms;">
+          Taller Alpha
+        </span>
+      </h2>
+
+      <p
+        class="animate-block mt-4 max-w-4xl text-sm leading-7 text-slate-200 sm:text-base md:text-lg"
+        style="--base-delay: 220ms;"
+      >
+        {copy.clients.description}
+      </p>
+    </div>
+
+    <div class="animate-block mt-8 hidden md:block lg:mt-10" style="--base-delay: 320ms;">
+      <Picture
+        src={talleresOverviewImg}
+        alt={copy.clients.logosAlt}
+        formats={["avif", "webp"]}
+        fallbackFormat="webp"
+        widths={[720, 960, 1280, 1600]}
+        sizes="(min-width: 1280px) 1100px, (min-width: 768px) 88vw, 100vw"
+        quality={74}
+        loading="lazy"
+        decoding="async"
+        class="clientes-ta-overview-image w-full object-contain"
+      />
+    </div>
+
+    <div class="animate-block mt-8 md:hidden" style="--base-delay: 320ms;">
+      <div class="relative overflow-hidden py-4">
+        <ul
+          class="clientes-ta-logo-marquee flex w-max list-none items-center gap-4 px-4"
+          aria-label={copy.clients.aria}
+        >
+          {mobileMarqueeLogos.map((logo) => (
+            <li
+              class="clientes-ta-logo-item flex h-24 w-40 shrink-0 items-center justify-center px-4 py-3"
+              aria-hidden={logo.isClone ? "true" : undefined}
+            >
+              <Image
+                src={logo.image}
+                alt={logo.isClone ? "" : clientLogoAlt(logo.alt)}
+                widths={[120, 180, 240]}
+                sizes="160px"
+                format="webp"
+                quality={74}
+                loading="lazy"
+                decoding="async"
+                class="clientes-ta-logo-image max-h-12 w-auto object-contain"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+
+  const initFacturacionClientes = () => {
+    initRevealAnimations();
+  };
+
+  document.addEventListener("astro:page-load", initFacturacionClientes);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFacturacionClientes, { once: true });
+  } else {
+    initFacturacionClientes();
+  }
+</script>
+
+<style>
+  .section-clientes-ta { background: var(--ta-surface-graphite); margin-top: -1px; }
+  .clientes-ta-bg-base { background: var(--ta-surface-graphite); }
+  .clientes-ta-kicker {
+    margin: 0;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #93c5fd;
+  }
+  .clientes-ta-title-accent {
+    background-image: linear-gradient(90deg, #38bdf8 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+  .clientes-ta-overview-image,
+  .clientes-ta-logo-image { filter: brightness(0) invert(1) opacity(0.92); }
+  .clientes-ta-logo-marquee { animation: clientes-ta-marquee 44s linear infinite; }
+  @keyframes clientes-ta-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (min-width: 1024px) {
+  }
+  @keyframes clientes-ta-p1 { from { transform: translate(0, 0); } to { transform: translate(-200px, -200px); } }
+  @keyframes clientes-ta-p2 { from { transform: translate(0, 0); } to { transform: translate(200px, 200px); } }
+  @keyframes clientes-ta-p3 { from { transform: translateY(0); } to { transform: translateY(-300px); } }
+  @media (prefers-reduced-motion: reduce) {
+  }
+</style>

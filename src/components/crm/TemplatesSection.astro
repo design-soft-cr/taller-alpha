@@ -1,0 +1,14 @@
+---
+import plantillasImg from "@images/Entradas/CRM/PlantillaComunicacion.webp";
+import FeatureSection from "./FeatureSection.astro";
+import { getLocale } from "@i18n/index";
+import { getCrmCopy } from "@i18n/crm";
+const copy = getCrmCopy(getLocale(Astro.currentLocale)).templates;
+---
+
+<FeatureSection
+  {...copy}
+  image={plantillasImg}
+  imageLeft={true}
+  surfaceClass="ta-surface-gray-edge"
+/>

@@ -1,0 +1,35 @@
+---
+import EnderezadoPinturaSection from "@components/sections/EnderezadoPintura.astro";
+import epImage from "@images/EnderezadoPintura/Recepcion-Seleccionar-EnderezadoYPintura-05.png";
+import epDesktopVideo from "@videos/Recepcion-Facturacion-Enderezado-Pintura.mp4";
+import epMobileVideo from "@videos/Enderezado-Pintura-Talleralpha-movil.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: epImage,
+    alt: "Cotización visual de daños para motos",
+    badge: "Cotización visual",
+    eyebrow: "Colisiones y carenados",
+    titleHtml: 'Cotiza daños de motos con <span class="ep-highlight">más precisión</span>',
+    text:
+      "Selecciona piezas afectadas, carenados y trabajos de pintura para generar cotizaciones más claras en servicios de colisión o estética."
+  },
+  {
+    type: "video",
+    desktopVideo: epDesktopVideo,
+    mobileVideo: epMobileVideo,
+    badge: "Seguimiento del proceso",
+    eyebrow: "Control del trabajo",
+    titleHtml: 'Asigna técnicos y controla tiempos con <span class="ep-highlight">más orden</span>',
+    text:
+      "Da seguimiento a trabajos de enderezado y pintura en motos para reducir retrasos y cuidar mejor la rentabilidad del servicio."
+  }
+] as const;
+---
+
+<EnderezadoPinturaSection
+  titlePrefix="Software de"
+  titleAccent="Enderezado y Pintura para Talleres de Motos"
+  slides={slides}
+/>

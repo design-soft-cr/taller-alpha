@@ -1,0 +1,61 @@
+---
+import HelpHub from "@components/help/HelpHub.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import { getLocale } from "@i18n/index";
+
+const locale = getLocale(Astro.currentLocale);
+const isEnglish = locale === "en";
+
+const spanishBreadcrumbs = [
+  { name: "Inicio", item: "/" },
+  { name: "Ayuda", item: "/ayuda/" }
+];
+
+const helpBreadcrumbs = isEnglish
+  ? [
+      { name: "Home", item: "/en/" },
+      { name: "Help", item: "/en/help/" }
+    ]
+  : spanishBreadcrumbs;
+
+const spanishStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Centro de Ayuda de Taller Alpha",
+  description:
+    "Centro de ayuda con tutoriales de Taller Alpha para app móvil y plataforma web, además de canales directos de soporte, ventas, seguimiento y cobros.",
+  url: "https://talleralpha.com/ayuda/",
+  inLanguage: "es",
+  about: {
+    "@type": "SoftwareApplication",
+    name: "Taller Alpha",
+    applicationCategory: "BusinessApplication"
+  }
+};
+
+const helpStructuredData = isEnglish
+  ? {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Taller Alpha Help Center",
+      description: "Tutorials, updates, and support channels for Taller Alpha users.",
+      url: "https://talleralpha.com/en/help/",
+      inLanguage: "en-US",
+      about: {
+        "@type": "SoftwareApplication",
+        name: "Taller Alpha",
+        applicationCategory: "BusinessApplication"
+      }
+    }
+  : spanishStructuredData;
+---
+
+<MainLayout
+  title={isEnglish ? "Taller Alpha Help Center" : "Centro de Ayuda y Tutoriales | Taller Alpha"}
+  description={isEnglish ? "Learn Taller Alpha with mobile app and web platform tutorials, searchable videos, and direct support, sales, follow-up, and billing channels." : "Aprende a usar Taller Alpha con tutoriales de app móvil y plataforma web, buscador de videos y canales directos de soporte, ventas, seguimiento y cobros."}
+  keywords={isEnglish ? "Taller Alpha help center, Taller Alpha tutorials, auto repair shop software support, repair order software tutorials" : "ayuda Taller Alpha, tutoriales Taller Alpha, soporte Taller Alpha, centro de ayuda taller mecánico, videos software automotriz, soporte software para talleres"}
+  breadcrumbs={helpBreadcrumbs}
+  structuredData={helpStructuredData}
+>
+  <HelpHub />
+</MainLayout>

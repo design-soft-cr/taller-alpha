@@ -1,0 +1,93 @@
+---
+import BestSoftwareVideoSection from "@components/oferta/BestSoftwareVideoSection.astro";
+import FeatureLibrarySection from "@components/oferta/FeatureLibrarySection.astro";
+import Hero from "@components/oferta/Hero.astro";
+import OfertaPricingPlans from "@components/oferta/OfertaPricingPlans.astro";
+import PremiumModulesSection from "@components/oferta/PremiumModulesSection.astro";
+import RRHHHighlightSection from "@components/oferta/RRHHHighlightSection.astro";
+import ControlAsistencia from "@components/sections/ControlAsistencia.astro";
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import FlujoOperativo from "@components/sections/FlujoOperativo.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import PersonalizaFlujo from "@components/sections/PersonalizaFlujo.astro";
+import TiendaLinea from "@components/sections/TiendaLinea.astro";
+import blackFridayImg from "@images/taller-black-promo.png";
+
+const blackFridaySchema = {
+  "@context": "https://schema.org",
+  "@type": "Offer",
+  name: "Black Friday Taller Alpha",
+  url: "https://talleralpha.com/blackfriday/",
+  availability: "https://schema.org/InStock",
+  priceCurrency: "USD",
+  itemOffered: {
+    "@type": "SoftwareApplication",
+    name: "Taller Alpha",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web, iOS, Android",
+    description:
+      "Promocion Black Friday de Taller Alpha para digitalizar talleres automotrices con recepcion vehicular, inventario, facturacion, reportes, RRHH y app movil."
+  },
+  seller: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  }
+};
+---
+
+<MainLayout
+  title="Black Friday Taller Alpha | Software para Talleres"
+  description="Black Friday de Taller Alpha para automatizar tu taller con recepcion vehicular, inventario, facturacion, reportes, RRHH, tienda en linea y app movil."
+  keywords="black friday taller alpha, black friday software para talleres, descuento software taller mecanico, promocion software automotriz, oferta black friday taller mecanico"
+  canonical="/blackfriday/"
+  ogImage="/og/ThumnailTA.png"
+  ogImageAlt="Taller Alpha, sistema para talleres mecánicos con inteligencia artificial"
+  noindex={true}
+  structuredData={blackFridaySchema}
+>
+  <Hero
+    sectionId="blackfriday-hero"
+    promoImage={blackFridayImg}
+    promoAlt="Black Friday Taller Alpha"
+    badgePrefix="Black Friday"
+    titleHtml='Menos desorden más <span>carros facturados</span>'
+    subtitle="Centraliza recepciones, repuestos y facturación en un solo sistema para no perder trabajos ni dinero."
+    timerTitle="Tiempo restante para activar tu precio Black Friday:"
+    whatsappText="Hola, vengo de la campaña Black Friday de Taller Alpha y quiero agendar una demo gratis."
+    trustText="Oferta por tiempo limitado. Activación acompañada por el equipo de Taller Alpha."
+    plansHref="#oferta2026"
+  />
+  <FlujoOperativo
+    titlePrefix="Automatiza tu"
+    titleAccent="taller en Black Friday"
+    sliderAriaLabel="Flujo operativo para talleres en Black Friday Taller Alpha"
+    dotsAriaLabel="Navegacion del flujo operativo Black Friday"
+  />
+  <PersonalizaFlujo
+    titlePrefix="Personaliza el"
+    titleAccent="flujo de trabajo antes de cerrar el año"
+    sliderAriaLabel="Personalizacion del flujo de trabajo en Black Friday Taller Alpha"
+    dotsAriaLabel="Navegacion de personalizacion Black Friday"
+  />
+  <BestSoftwareVideoSection />
+  <FeatureLibrarySection />
+  <PremiumModulesSection />
+  <OfertaPricingPlans />
+  <RRHHHighlightSection />
+  <ControlAsistencia
+    titlePrefix="Controla"
+    titleAccent="marcadas, asistencia y horas del equipo"
+    description="Aprovecha Black Friday para llevar entradas, salidas, horas extras y asistencia del personal del taller a un sistema digital conectado con recursos humanos."
+  />
+  <TiendaLinea
+    titlePrefix="Vende mas con"
+    titleAccent="tienda en linea para talleres"
+    description="Publica repuestos y servicios con una tienda en linea conectada a tu operacion para abrir nuevos canales de venta durante la temporada."
+  />
+  <DescargaApp
+    titlePrefix="Lleva tu taller"
+    titleAccent="en la app de Taller Alpha"
+    description="Consulta ordenes, clientes, inventario, reportes y seguimiento del equipo desde el celular o navegador web."
+  />
+</MainLayout>

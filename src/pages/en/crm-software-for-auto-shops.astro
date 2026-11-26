@@ -1,0 +1,22 @@
+---
+import CollabSection from "@components/crm/CollabSection.astro";
+import DescargaAppSection from "@components/crm/DescargaAppSection.astro";
+import FinancialSection from "@components/crm/FinancialSection.astro";
+import Hero from "@components/crm/Hero.astro";
+import InventarioSection from "@components/crm/InventarioSection.astro";
+import InventorySyncSection from "@components/crm/InventorySyncSection.astro";
+import PipelineSection from "@components/crm/PipelineSection.astro";
+import PuntoVentaSection from "@components/crm/PuntoVentaSection.astro";
+import ReportesSection from "@components/crm/ReportesSection.astro";
+import TemplatesSection from "@components/crm/TemplatesSection.astro";
+import AssignSection from "@components/crm/AssignSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/CRM/CRM-BG-TA.webp";
+import { getLocale } from "@i18n/index";
+import { getCrmCopy } from "@i18n/crm";
+const seo = getCrmCopy(getLocale(Astro.currentLocale)).seo;
+const schema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: seo.schemaName, applicationCategory: "BusinessApplication", applicationSubCategory: seo.category, operatingSystem: "Web, iOS, Android", url: seo.url, provider: { "@type": "Organization", name: "Taller Alpha", url: "https://talleralpha.com/" }, offers: { "@type": "Offer", url: seo.pricing }, featureList: seo.features, description: seo.description };
+---
+<MainLayout title={seo.title} description={seo.description} keywords={seo.keywords} canonical={seo.canonical} ogImage={heroBg.src} ogImageAlt={seo.ogAlt} breadcrumbs={seo.breadcrumbs} structuredData={schema}>
+  <Hero /><PipelineSection /><AssignSection /><CollabSection /><TemplatesSection /><FinancialSection /><InventorySyncSection /><InventarioSection /><PuntoVentaSection /><ReportesSection /><DescargaAppSection />
+</MainLayout>

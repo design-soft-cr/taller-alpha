@@ -1,0 +1,1 @@
+import type {Dictionary,Locale} from "../index"; import es,{type AutolavadoCopy} from "./es"; import en from "./en"; const dictionaries:Dictionary<AutolavadoCopy>={es,en}; export const getAutolavadoCopy=(locale:Locale)=>dictionaries[locale];

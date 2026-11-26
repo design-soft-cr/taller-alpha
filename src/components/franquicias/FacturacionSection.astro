@@ -1,0 +1,42 @@
+---
+import FacturacionSection from "@components/facturacion/TributarioSection.astro";
+import reporteFacturaImg from "@images/Entradas/FacturacionElectronica/Reporte-FacturaElectronica.png";
+import recepcionDocumentosImg from "@images/Entradas/FacturacionElectronica/RecepcionDocumentos-FE.png";
+import prorrataImg from "@images/Entradas/FacturacionElectronica/Prorrata.png";
+
+const slides = [
+  {
+    image: reporteFacturaImg,
+    alt: "Facturación electrónica para franquicias de repuestos con control de comprobantes por sucursal",
+    badge: "Comprobantes",
+    eyebrow: "Facturación centralizada",
+    titleHtml: 'Controla documentos con <span class="fe-highlight">más trazabilidad</span>',
+    text:
+      "Supervisa facturas, notas de crédito y estados tributarios para mantener una operación comercial más ordenada entre sedes, cajas y equipos administrativos."
+  },
+  {
+    image: recepcionDocumentosImg,
+    alt: "Recepción de documentos de proveedores para franquicias de repuestos",
+    badge: "Compras y gastos",
+    eyebrow: "Administración financiera",
+    titleHtml: 'Recibe compras y gastos <span class="fe-highlight">sin perder visibilidad</span>',
+    text:
+      "Valida documentos de proveedores y compras de inventario para sostener un mejor control financiero dentro de una franquicia con varias sucursales."
+  },
+  {
+    image: prorrataImg,
+    alt: "Cálculos tributarios y cierres para franquicias de repuestos",
+    badge: "Cierre tributario",
+    eyebrow: "Más precisión",
+    titleHtml: 'Respalda cierres con <span class="fe-highlight">más consistencia</span>',
+    text:
+      "Automatiza cálculos tributarios y mejora la revisión de cierres para reducir trabajo manual y mantener información más confiable en toda la red comercial."
+  }
+] as const;
+---
+
+<FacturacionSection
+  titlePrefix="Software de"
+  titleAccent="Facturación Electrónica para Franquicias"
+  slides={slides}
+/>

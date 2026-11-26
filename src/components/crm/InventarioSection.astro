@@ -1,0 +1,13 @@
+---
+import InventarioSection from "@components/sections/Inventario.astro";
+import inventarioGeneralImg from "@images/Inventario/TallerAlpha-Inventario-scaled.webp";
+import stockAlertasImg from "@images/Inventario/TA-Inventario-scaled.webp";
+import inventarioMovilImg from "@images/Inventario/Inventario-TA-scaled.webp";
+import tomaFisicaImg from "@images/Inventario/TallerAlpha-Inventario-Tomafisica.webp";
+import { getLocale } from "@i18n/index";
+import { getCrmCopy } from "@i18n/crm";
+const copy = getCrmCopy(getLocale(Astro.currentLocale)).inventory;
+const images = [inventarioMovilImg, inventarioGeneralImg, stockAlertasImg, tomaFisicaImg];
+const slides = copy.slides.map((slide, index) => ({ ...slide, image: images[index]! }));
+---
+<InventarioSection titlePrefix={copy.titlePrefix} titleAccent={copy.titleAccent} surfaceClass="ta-surface-gray-gradient" slides={slides} />

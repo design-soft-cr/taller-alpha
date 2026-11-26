@@ -1,0 +1,17 @@
+---
+import ContabilidadSection from "@components/reparaciones/ContabilidadSection.astro";
+import CRMSection from "@components/reparaciones/CRMSection.astro";
+import DescargaAppSection from "@components/reparaciones/DescargaAppSection.astro";
+import FlujoOperativoSection from "@components/reparaciones/FlujoOperativoSection.astro";
+import Hero from "@components/reparaciones/Hero.astro";
+import InventarioSection from "@components/reparaciones/InventarioSection.astro";
+import PersonalizaFlujoSection from "@components/reparaciones/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/reparaciones/PuntoVentaSection.astro";
+import ReportesSection from "@components/reparaciones/ReportesSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Reparaciones/Taller-Reparacion-Hero.png";
+---
+
+<MainLayout title="Automotive Repair Management Software | Taller Alpha" description="Automotive repair management software that standardizes repair workflows, technician coordination, customer updates, invoicing, and reporting." keywords="automotive repair management software, automotive repair software, repair shop workflow software, vehicle repair management system" canonical="/en/automotive-repair-management-software/" ogImage={heroBg.src} ogImageAlt="Automotive repair management software by Taller Alpha" breadcrumbs={[{ name: "Home", item: "/en/" }, { name: "Automotive Repair Management Software", item: "/en/automotive-repair-management-software/" }]}>
+  <Hero /><FlujoOperativoSection /><PersonalizaFlujoSection /><PuntoVentaSection /><InventarioSection /><ReportesSection /><CRMSection /><ContabilidadSection /><DescargaAppSection />
+</MainLayout>

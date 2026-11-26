@@ -1,0 +1,404 @@
+---
+import { Image, Picture } from "astro:assets";
+import appStoreImg from "@images/download-on-the-apple-app-store.webp";
+import googlePlayImg from "@images/download-on-the-google-play-store.webp";
+import logoImg from "@images/logo/talleralpha_bg.webp";
+import costaRicaFlag from "@icons/flag-costa-rica.svg";
+import unitedStatesFlag from "@icons/flag-united-states.svg";
+import { footerGroups, footerQuickLinks, primaryLinks } from "./footer";
+import { getLocale, localeMetadata, translatePath } from "@i18n/index";
+import { getCommonCopy } from "@i18n/common";
+
+const currentYear = new Date().getFullYear();
+const googlePlayUrl = "https://play.google.com/store/apps/details?id=com.designsoftcr.talleralpha";
+const appStoreUrl = "https://apps.apple.com/cr/app/taller-alpha/id1466265703";
+
+const baseNavigationLinks = footerQuickLinks.filter((link) =>
+  ["/", "/blog/", "/precios/", "/ayuda/", "/contacto/"].includes(link.href)
+);
+
+const baseResourceLinks = footerGroups.flatMap((group) => group.links).slice(0, 4);
+const shouldEagerLoadLogo = Astro.url.pathname === "/blog/";
+const locale = getLocale(Astro.currentLocale);
+const homeHref = localeMetadata[locale].href;
+const common = getCommonCopy(locale);
+const globalCopy = common;
+const footerCopy = common.footer;
+const showLanguagePicker = true;
+const countryFlagIcon = locale === "en" ? unitedStatesFlag : costaRicaFlag;
+const salesWhatsappMessage = common.actions.salesMessage;
+
+// Estructura (footer.ts) + textos (i18n/common), unidos por `href`.
+const navigationLinks = baseNavigationLinks.map((link) => ({
+  href: link.href === "/" ? homeHref : translatePath(link.href, locale),
+  label: common.footer.links[link.href]
+}));
+
+const resourceLinks = baseResourceLinks.map((link) => ({
+  href: translatePath(link.href, locale),
+  label: common.footer.links[link.href]
+}));
+
+const localizedPrimaryLinks = primaryLinks.map((link) => ({
+  href: translatePath(link.href, locale),
+  label: common.footer.links[link.href]
+}));
+
+const accessLinks = [
+  { href: "https://demo.talleralpha.com/", label: common.actions.demo, external: true },
+  {
+    href: `https://wa.me/50664387319?text=${encodeURIComponent(salesWhatsappMessage)}`,
+    label: common.actions.sales,
+    external: true
+  },
+  {
+    href: translatePath("/contacto/", locale),
+    label: common.actions.contact,
+    external: false
+  }
+];
+
+---
+
+<footer class="ta-surface-footer-soft relative overflow-hidden border-t border-sky-200/30">
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(96,165,250,0.08),transparent_30%),radial-gradient(circle_at_86%_35%,rgba(29,78,216,0.12),transparent_34%)]"></div>
+  <div class="pointer-events-none absolute left-[-8%] top-[-20%] h-[320px] w-[320px] rounded-full bg-sky-300/10 blur-[120px] sm:h-[420px] sm:w-[420px]"></div>
+  <div class="pointer-events-none absolute bottom-[-24%] right-[-10%] h-[360px] w-[360px] rounded-full bg-sky-200/10 blur-[140px] sm:h-[460px] sm:w-[460px]"></div>
+  <div
+    data-footer-sparkles-root
+    class="pointer-events-none absolute inset-0 overflow-hidden opacity-100 transition-opacity duration-700"
+    aria-hidden="true"
+  >
+    <div class="absolute inset-x-[12%] top-0 h-[2px] bg-gradient-to-r from-transparent via-blue-300 to-transparent blur-sm"></div>
+    <div class="absolute inset-x-[12%] top-0 h-px bg-gradient-to-r from-transparent via-sky-200 to-transparent"></div>
+    <div class="absolute inset-x-[34%] top-0 h-[5px] bg-gradient-to-r from-transparent via-sky-400 to-transparent blur-md"></div>
+    <div class="absolute inset-x-[34%] top-0 h-px bg-gradient-to-r from-transparent via-blue-300 to-transparent"></div>
+    <canvas data-footer-sparkles-canvas class="absolute inset-0 h-full w-full"></canvas>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,transparent_0%,rgba(13,29,43,0.1)_38%,rgba(13,29,43,0.3)_100%)]"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-[95rem] px-4 sm:px-6 lg:px-8 xl:px-12">
+    <div class="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.1fr_0.74fr_0.9fr_0.68fr_1.32fr] lg:gap-10 lg:py-16 xl:grid-cols-[1.2fr_0.75fr_0.95fr_0.7fr_1.45fr]">
+      <div class="space-y-6">
+        <a href={homeHref} aria-label={footerCopy.homeAria} class="group inline-flex items-center gap-3" data-astro-prefetch>
+          <Picture
+            src={logoImg}
+            alt={footerCopy.logoAlt}
+            formats={["avif", "webp"]}
+            fallbackFormat="webp"
+            widths={[48, 96]}
+            sizes="48px"
+            quality={80}
+            loading={shouldEagerLoadLogo ? "eager" : "lazy"}
+            fetchpriority={shouldEagerLoadLogo ? "low" : undefined}
+            decoding="async"
+            class="aspect-square h-full w-full rounded-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+            pictureAttributes={{ class: "inline-flex aspect-square h-12 w-12 shrink-0 overflow-hidden rounded-full" }}
+          />
+          <div>
+            <p class="text-[0.57rem] font-medium uppercase tracking-[0.24em] text-slate-200 sm:text-[0.6rem]">
+              {footerCopy.product}
+            </p>
+            <p class="text-lg font-semibold tracking-tight text-white">Taller Alpha</p>
+          </div>
+        </a>
+
+        <p class="max-w-md text-sm font-medium leading-relaxed text-slate-100 sm:text-base">
+          {footerCopy.description}
+        </p>
+
+        {showLanguagePicker && (
+          <button
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-2 text-sm font-semibold text-slate-200 transition hover:border-sky-300/30 hover:bg-sky-400/10 hover:text-white"
+            data-language-preference-open
+          >
+            <span class="inline-flex h-5 w-5 shrink-0 overflow-hidden rounded-full border border-white/70 shadow-sm" aria-hidden="true">
+              <Image src={countryFlagIcon} alt="" class="h-full w-full" widths={[20, 40]} sizes="20px" />
+            </span>
+            {globalCopy.language.footerAction}
+            <svg class="h-3.5 w-3.5 text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+          </button>
+        )}
+      </div>
+
+      <div class="space-y-4">
+        <p class="text-sm font-semibold uppercase tracking-[0.22em] text-sky-100">
+          {footerCopy.navigation}
+        </p>
+        <ul class="space-y-3">
+          {navigationLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-label={link.label}
+                class="text-sm font-medium text-slate-100 transition hover:text-white sm:text-[0.95rem]"
+                data-astro-prefetch={link.href.startsWith("/") ? "" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="space-y-4">
+        <p class="text-sm font-semibold uppercase tracking-[0.22em] text-sky-100">
+          {footerCopy.solutions}
+        </p>
+        <ul class="space-y-3">
+          {resourceLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-label={link.label}
+                class="text-sm font-medium leading-relaxed text-slate-100 transition hover:text-white sm:text-[0.95rem]"
+                data-astro-prefetch
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="space-y-4">
+        <p class="text-sm font-semibold uppercase tracking-[0.22em] text-sky-100">
+          {footerCopy.access}
+        </p>
+        <ul class="space-y-3">
+          {accessLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-label={link.label}
+                class="text-sm font-medium text-slate-100 transition hover:text-white sm:text-[0.95rem]"
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noreferrer noopener" : undefined}
+                data-astro-prefetch={link.external ? undefined : ""}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="group relative h-fit min-w-0 self-start overflow-hidden rounded-[1.5rem] border border-blue-400/15 bg-white/[0.035] p-5 shadow-[0_20px_50px_rgba(2,6,23,0.18)] backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 sm:p-6 lg:min-w-[21rem]">
+        <div class="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-blue-300/90 to-transparent"></div>
+        <div class="pointer-events-none absolute -right-10 top-8 h-32 w-32 rounded-full bg-blue-400/10 blur-3xl transition-opacity duration-300 group-hover:opacity-100"></div>
+        <p class="text-sm font-semibold uppercase tracking-[0.22em] text-sky-100">
+          {footerCopy.download}
+        </p>
+        <h3 class="mt-3 max-w-[16rem] text-lg font-bold leading-tight text-white sm:max-w-none sm:text-xl">
+          {footerCopy.appTitle}
+        </h3>
+        <p class="mt-3 text-sm font-medium leading-relaxed text-slate-100">
+          {footerCopy.appDescription}
+        </p>
+
+        <div class="mt-5 flex flex-nowrap items-center gap-2.5 sm:gap-3">
+          <a
+            href={googlePlayUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            class="shrink-0 transition-transform duration-300 hover:scale-[1.03] hover:-translate-y-0.5 active:scale-95"
+          >
+            <Picture
+              src={googlePlayImg}
+              alt={footerCopy.googlePlayAlt}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              widths={[112, 168, 224, 280]}
+              sizes="(min-width: 640px) 140px, 112px"
+              quality={76}
+              loading="lazy"
+              decoding="async"
+              class="h-full w-auto"
+              pictureAttributes={{ class: "block h-8 w-auto sm:h-10" }}
+            />
+          </a>
+          <a
+            href={appStoreUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            class="shrink-0 transition-transform duration-300 hover:scale-[1.03] hover:-translate-y-0.5 active:scale-95"
+          >
+            <Picture
+              src={appStoreImg}
+              alt={footerCopy.appStoreAlt}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              widths={[112, 168, 224, 280]}
+              sizes="(min-width: 640px) 140px, 112px"
+              quality={76}
+              loading="lazy"
+              decoding="async"
+              class="h-full w-auto"
+              pictureAttributes={{ class: "block h-8 w-auto sm:h-10" }}
+            />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-4 border-t border-sky-200/30 py-6 text-sm text-slate-100 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <p>&copy; {currentYear} Taller Alpha. {footerCopy.rights}</p>
+        <p class="mt-1 text-slate-200">
+          {footerCopy.management}
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-x-4 gap-y-2">
+        {localizedPrimaryLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-slate-100 transition hover:text-white"
+            data-astro-prefetch
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  type FooterSparkle = {
+    x: number;
+    y: number;
+    radius: number;
+    speed: number;
+    alpha: number;
+    phase: number;
+    drift: number;
+  };
+
+  function initFooterSparkles() {
+    const root = document.querySelector<HTMLElement>("[data-footer-sparkles-root]");
+    const canvas = root?.querySelector<HTMLCanvasElement>("[data-footer-sparkles-canvas]");
+
+    if (!root || !canvas || canvas.dataset.sparklesReady === "true") return;
+    canvas.dataset.sparklesReady = "true";
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      root.classList.remove("opacity-0");
+      root.classList.add("opacity-100");
+      return;
+    }
+
+    const context = canvas.getContext("2d");
+    if (!context) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let animationFrame = 0;
+    let isVisible = false;
+    let lastTime = performance.now();
+    let sparkles: FooterSparkle[] = [];
+
+    const createSparkle = (): FooterSparkle => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: 0.45 + Math.random() * 1.15,
+      speed: 4 + Math.random() * 12,
+      alpha: 0.28 + Math.random() * 0.72,
+      phase: Math.random() * Math.PI * 2,
+      drift: -0.18 + Math.random() * 0.36
+    });
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const density = Math.min(110, Math.max(42, Math.floor((width * height) / 1800)));
+      sparkles = Array.from({ length: density }, createSparkle);
+    };
+
+    const draw = (time: number) => {
+      if (!isVisible) return;
+
+      const delta = Math.min(34, time - lastTime) / 1000;
+      lastTime = time;
+
+      context.clearRect(0, 0, width, height);
+
+      for (const sparkle of sparkles) {
+        sparkle.y -= sparkle.speed * delta;
+        sparkle.x += sparkle.drift;
+        sparkle.phase += delta * 2.6;
+
+        if (sparkle.y < -8) {
+          sparkle.y = height + Math.random() * 18;
+          sparkle.x = Math.random() * width;
+        }
+
+        if (sparkle.x < -8) sparkle.x = width + 8;
+        if (sparkle.x > width + 8) sparkle.x = -8;
+
+        const flicker = 0.38 + Math.sin(sparkle.phase) * 0.28;
+        const opacity = Math.max(0.12, Math.min(0.95, sparkle.alpha * flicker));
+
+        context.beginPath();
+        context.fillStyle = `rgba(226, 241, 255, ${opacity})`;
+        context.shadowColor = "rgba(96, 165, 250, 0.7)";
+        context.shadowBlur = 8;
+        context.arc(sparkle.x, sparkle.y, sparkle.radius, 0, Math.PI * 2);
+        context.fill();
+      }
+
+      context.shadowBlur = 0;
+      animationFrame = requestAnimationFrame(draw);
+    };
+
+    const start = () => {
+      if (isVisible) return;
+      isVisible = true;
+      lastTime = performance.now();
+      root.classList.remove("opacity-0");
+      root.classList.add("opacity-100");
+      animationFrame = requestAnimationFrame(draw);
+    };
+
+    const stop = () => {
+      isVisible = false;
+      if (animationFrame) cancelAnimationFrame(animationFrame);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          start();
+        } else {
+          stop();
+        }
+      },
+      { threshold: 0.08 }
+    );
+
+    resize();
+    observer.observe(root);
+    window.addEventListener("resize", resize, { passive: true });
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        stop();
+        observer.disconnect();
+        window.removeEventListener("resize", resize);
+      },
+      { once: true }
+    );
+  }
+
+  document.addEventListener("astro:page-load", initFooterSparkles);
+  initFooterSparkles();
+</script>

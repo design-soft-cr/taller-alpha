@@ -1,0 +1,88 @@
+---
+import FlujoOperativoSection from "@components/sections/FlujoOperativo.astro";
+import { getLocale } from "@i18n/index";
+import recepcionImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-FotosAntesDespues-08.webp";
+import diagnosticoImg from "@images/FlujoAutomatico/Diagnostico-Orden.webp";
+import presupuestoImg from "@images/FlujoAutomatico/Presupuesto-Orden.webp";
+import asignarResponsableImg from "@images/FlujoAutomatico/Asignar-Responsable-XPaso.webp";
+import pruebaCampoImg from "@images/FlujoAutomatico/Prueba-Campo.webp";
+import facturarImg from "@images/Entradas/Mecanicos/Facturar.png";
+
+const slides = [
+  {
+    image: recepcionImg,
+    alt: "Recepción digital de un vehículo en un taller mecánico",
+    badge: "Recepción",
+    eyebrow: "Ingreso del vehículo",
+    titleHtml: 'Recibe cada vehículo con <span class="flow-highlight">evidencia completa</span>',
+    text:
+      "Registra al cliente, kilometraje, daños, fotografías, servicios solicitados y firma para iniciar el trabajo con información clara.",
+    position: "object-center"
+  },
+  {
+    image: diagnosticoImg,
+    alt: "Diagnóstico digital para talleres mecánicos",
+    badge: "Diagnóstico",
+    eyebrow: "Revisión mecánica",
+    titleHtml: 'Documenta fallas y crea una <span class="flow-highlight">orden clara</span>',
+    text:
+      "Registra síntomas, observaciones y hallazgos para que el equipo trabaje con el mismo contexto técnico desde el inicio.",
+    position: "object-center"
+  },
+  {
+    image: presupuestoImg,
+    alt: "Cotización para servicios de taller mecánico",
+    badge: "Presupuesto",
+    eyebrow: "Cotización y aprobación",
+    titleHtml: 'Cotiza repuestos y mano de obra para <span class="flow-highlight">obtener aprobación</span>',
+    text:
+      "Convierte el diagnóstico en una propuesta detallada y comparte la información necesaria para que el cliente revise el trabajo.",
+    position: "object-center"
+  },
+  {
+    image: asignarResponsableImg,
+    alt: "Asignación de responsables por etapa en talleres mecánicos",
+    badge: "Reparación",
+    eyebrow: "Control del trabajo",
+    titleHtml: 'Controla técnicos, tareas, repuestos y <span class="flow-highlight">estados</span>',
+    text:
+      "Asigna responsables por etapa, solicita piezas al almacén y visualiza el avance de cada reparación sin depender de papel o mensajes dispersos.",
+    position: "object-center"
+  },
+  {
+    image: pruebaCampoImg,
+    alt: "Control de calidad y prueba final en taller mecánico",
+    badge: "Control de calidad",
+    eyebrow: "Validación y prueba final",
+    titleHtml: 'Comprueba la reparación antes de <span class="flow-highlight">entregar</span>',
+    text:
+      "Documenta las pruebas de campo, valida el resultado y devuelve la orden al flujo si todavía existe algún detalle pendiente.",
+    position: "object-center"
+  },
+  {
+    image: facturarImg,
+    alt: "Facturación y cierre de una orden de trabajo para taller mecánico",
+    badge: "Entrega",
+    eyebrow: "Facturación y seguimiento",
+    titleHtml: 'Factura, entrega y conserva el <span class="flow-highlight">historial</span>',
+    text:
+      "Convierte el trabajo terminado en una factura, registra el cobro y conserva servicios y repuestos dentro del historial del vehículo.",
+    position: "object-center"
+  }
+] as const;
+
+const description = getLocale(Astro.currentLocale) === "en"
+  ? "Follow each repair order from vehicle check-in and diagnosis through estimates, technician assignment, delivery, and payment."
+  : "Sigue cada orden de trabajo del taller mecánico desde la recepción y el diagnóstico hasta la cotización, la reparación y el cobro.";
+
+---
+
+<FlujoOperativoSection
+    surfaceClass="ta-surface-cyan-edge-right"
+    titlePrefix="De la recepción"
+    titleAccent="a la entrega"
+    description={description}
+    sliderAriaLabel="Flujo operativo para talleres mecánicos con Taller Alpha"
+    dotsAriaLabel="Navegación del flujo operativo para talleres mecánicos"
+    slides={slides}
+/>

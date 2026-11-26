@@ -1,0 +1,153 @@
+---
+import { Picture } from "astro:assets";
+import dashboardNeedImg from "@images/Entradas/Contabilidad/Dashboard-Contabilidad-Necesidad.png";
+import chartIcon from "@icons/chart.svg?raw";
+import searchIcon from "@icons/search.svg?raw";
+import { getLocale } from "@i18n/index";
+import { getContabilidadCopy } from "@i18n/contabilidad";
+
+const copy = getContabilidadCopy(getLocale(Astro.currentLocale));
+---
+
+<section class="accounting-need-section ta-surface-accounting-cyan relative isolate overflow-hidden py-16 text-black sm:py-20 lg:py-24" aria-labelledby="accounting-need-title">
+  <div class="pointer-events-none absolute inset-0 -z-10 accounting-need-bg ta-surface-accounting-cyan" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute left-[6%] top-[48%] -z-10 h-[190px] w-[190px] -translate-y-1/2 rounded-full bg-cyan-400/10 blur-[85px] sm:h-[260px] sm:w-[260px]" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute right-[7%] top-[56%] -z-10 h-[210px] w-[210px] -translate-y-1/2 rounded-full bg-sky-500/10 blur-[90px] sm:h-[280px] sm:w-[280px]" aria-hidden="true"></div>
+
+  <div class="container mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="accounting-need-content mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-16 lg:gap-y-2">
+      <div class="accounting-need-copy max-w-xl">
+        <h2 id="accounting-need-title" class="text-balance text-3xl font-black leading-tight tracking-tight text-black sm:text-4xl lg:text-[2.2rem]">
+          {copy.problems.titlePrefix}<br class="hidden lg:block" /> <span class="ta-title-accent">{copy.problems.titleAccent}</span>
+        </h2>
+        <p class="mt-5 text-pretty text-base leading-8 text-black sm:text-lg">
+          {copy.problems.description}
+        </p>
+      </div>
+
+      <ul class="accounting-need-list grid list-none gap-3" aria-label={copy.problems.aria}>
+        <li class="accounting-need-item">
+          <div class="accounting-need-item-title">
+            <span class="accounting-need-icon" aria-hidden="true" set:html={searchIcon}></span>
+            <strong>{copy.problems.cards[0].title}</strong>
+          </div>
+          <p>{copy.problems.cards[0].text}</p>
+        </li>
+        <li class="accounting-need-item">
+          <div class="accounting-need-item-title">
+            <span class="accounting-need-icon" aria-hidden="true" set:html={chartIcon}></span>
+            <strong>{copy.problems.cards[1].title}</strong>
+          </div>
+          <p>{copy.problems.cards[1].text}</p>
+        </li>
+      </ul>
+
+      <div class="accounting-need-media relative">
+        <div class="absolute -inset-5 -z-10 rounded-[2.25rem] bg-sky-400/20 blur-3xl" aria-hidden="true"></div>
+        <div class="overflow-hidden rounded-[1.75rem] border border-white/15 bg-slate-950/35 p-2 shadow-[0_28px_70px_rgba(0,0,0,0.32)] sm:rounded-[2rem] sm:p-3">
+          <Picture
+            src={dashboardNeedImg}
+            alt={copy.problems.imageAlt}
+            formats={["avif", "webp"]}
+            fallbackFormat="png"
+            widths={[640, 828, 1080, 1280, 1536]}
+            sizes="(min-width: 1024px) 55vw, 100vw"
+            quality={78}
+            loading="eager"
+            decoding="async"
+            class="block aspect-[3/2] w-full rounded-[1.2rem] object-cover sm:rounded-[1.45rem]"
+          />
+        </div>
+        <div class="accounting-need-caption absolute bottom-4 left-4 right-4 rounded-2xl border border-white/50 bg-slate-950/82 px-4 py-3 text-left text-sm text-slate-200 shadow-xl backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-xs">
+          <strong class="block text-white">{copy.problems.cards[2].title}</strong>
+          <span class="mt-0.5 block leading-5">{copy.problems.cards[2].text}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .accounting-need-item {
+    color: #334155;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .accounting-need-item-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .accounting-need-item strong {
+    color: #0f172a;
+  }
+
+  .accounting-need-item p {
+    margin: 0.35rem 0 0;
+  }
+
+  .accounting-need-icon {
+    display: inline-flex;
+    height: 1.4rem;
+    width: 1.4rem;
+    align-items: center;
+    justify-content: center;
+    color: #0878c9;
+  }
+
+  .accounting-need-icon :global(svg) {
+    height: 1.4rem;
+    width: 1.4rem;
+    stroke-width: 1.9;
+  }
+
+  .accounting-need-content {
+    grid-template-areas:
+      "copy"
+      "media"
+      "list";
+  }
+
+  .accounting-need-copy { grid-area: copy; }
+  .accounting-need-list { grid-area: list; }
+  .accounting-need-media { grid-area: media; }
+
+  .accounting-need-bg {
+    background: var(--ta-surface-accounting-cyan);
+  }
+
+  .accounting-need-section {
+    background: var(--ta-surface-accounting-cyan);
+  }
+
+  @media (min-width: 1024px) {
+    .accounting-need-content {
+      grid-template-areas:
+        "copy media"
+        "list media";
+    }
+  }
+
+  @keyframes accounting-need-p1 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-200px, -200px); }
+  }
+
+  @keyframes accounting-need-p2 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(200px, 200px); }
+  }
+
+  @keyframes accounting-need-p3 {
+    from { transform: translateY(0); }
+    to { transform: translateY(-300px); }
+  }
+
+  @media (min-width: 640px) {
+    .accounting-need-item {
+      font-size: 1rem;
+    }
+  }
+</style>

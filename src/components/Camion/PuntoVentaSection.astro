@@ -1,0 +1,62 @@
+---
+import PuntoVentaSection from "@components/sections/PuntoVenta.astro";
+import posGeneralImg from "@images/Entradas/Camion/SistemaPos-TA-Camiones.png";
+import posTabletImg from "@images/Entradas/Camion/SistemaPos-Web-AppTablet-Camiones.png";
+import posMovilImg from "@images/Entradas/Camion/SistemaPos-Web-app-Camiones.png";
+import posDesktopVideo from "@videos/TallerAlpha-PuntoVentaWeb.mp4";
+import posMobileVideo from "@videos/TallerAlpha-PuntoVenta.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: posGeneralImg,
+    alt: "Software de punto de venta para taller de camiones con cobros, repuestos diésel y facturación",
+    badge: "Punto de venta",
+    eyebrow: "Cobros para taller de camiones",
+    titleHtml: 'Cobra repuestos y servicios diésel con <span class="pos-highlight">más rapidez</span>',
+    text:
+      "Registra ventas de filtros, aceites, mano de obra, repuestos pesados y servicios de mantenimiento desde una pantalla preparada para el ritmo de un taller de camiones.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: posTabletImg,
+    alt: "Punto de venta para taller de camiones en computadora y tablet",
+    badge: "Web y tablet",
+    eyebrow: "Mostrador y recepción",
+    titleHtml: 'Vende desde computadora o tablet <span class="pos-highlight">en recepción y bodega</span>',
+    text:
+      "Atiende administradores de flota, choferes y clientes corporativos desde caja, mostrador o bodega para consultar saldos, aplicar pagos y cerrar ventas con menos fricción.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: posMovilImg,
+    alt: "Punto de venta web y móvil para facturar servicios de camiones desde el taller",
+    badge: "Web y móvil",
+    eyebrow: "Cobro desde cualquier área",
+    titleHtml: 'Factura y cobra desde el <span class="pos-highlight">área de trabajo</span>',
+    text:
+      "Usa el punto de venta desde móvil o web para facturar repuestos, servicios, abonos y órdenes rápidas sin depender de una sola estación dentro del taller.",
+    position: "object-center"
+  },
+  {
+    type: "video",
+    desktopVideo: posDesktopVideo,
+    mobileVideo: posMobileVideo,
+    badge: "Proceso de compra",
+    eyebrow: "Facturación de repuestos y servicios",
+    titleHtml: 'Completa ventas de flota en <span class="pos-highlight">menos tiempo</span>',
+    text:
+      "Selecciona repuestos diésel, servicios y método de pago para cerrar ventas o abonos de órdenes de camiones sin atrasar caja, bodega ni recepción."
+  }
+] as const;
+---
+
+<PuntoVentaSection
+  titlePrefix="Software de"
+  titleAccent="Punto de Venta para Taller de Camiones"
+  surfaceClass="ta-surface-gray-gradient"
+  glowClass="bg-slate-400/14"
+  slides={slides}
+/>

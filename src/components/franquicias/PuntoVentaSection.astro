@@ -1,0 +1,46 @@
+---
+import PuntoVentaSection from "@components/sections/PuntoVenta.astro";
+import posGeneralImg from "@images/PuntoVenta/SistemaPos-TA.webp";
+import posTabletImg from "@images/PuntoVenta/SistemaPos-Web-AppTablet.webp";
+import posDesktopVideo from "@videos/TallerAlpha-PuntoVentaWeb.mp4";
+import posMobileVideo from "@videos/TallerAlpha-PuntoVenta.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: posGeneralImg,
+    alt: "Punto de venta para franquicias de repuestos con cobro de productos, accesorios y control por sucursal",
+    badge: "Caja y mostrador",
+    eyebrow: "Venta de repuestos",
+    titleHtml: 'Cobra repuestos con <span class="pos-highlight">más orden entre sucursales</span>',
+    text:
+      "Registra ventas, combos, accesorios y cobros desde una misma experiencia de punto de venta para mantener procesos más consistentes en cada sede."
+  },
+  {
+    type: "image",
+    image: posTabletImg,
+    alt: "Punto de venta en computadora y tablet para franquicias de repuestos",
+    badge: "Escritorio y tablet",
+    eyebrow: "Atención comercial",
+    titleHtml: 'Atiende mejor desde <span class="pos-highlight">mostrador, caja o tablet</span>',
+    text:
+      "Usa computadora o tablet para responder consultas, cobrar más rápido y sostener una atención comercial más fluida en toda la franquicia."
+  },
+  {
+    type: "video",
+    desktopVideo: posDesktopVideo,
+    mobileVideo: posMobileVideo,
+    badge: "Cierre de venta",
+    eyebrow: "Facturación y cobro",
+    titleHtml: 'Completa ventas en <span class="pos-highlight">menos pasos</span>',
+    text:
+      "Finaliza pagos y genera comprobantes con un flujo más claro para reducir fricción en caja y mejorar la velocidad de atención en cada punto de venta."
+  }
+] as const;
+---
+
+<PuntoVentaSection
+  titlePrefix="Software de"
+  titleAccent="Punto de Venta para Repuestos"
+  slides={slides}
+/>

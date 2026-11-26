@@ -1,0 +1,18 @@
+---
+import Hero from "@components/Llantas/Hero.astro";
+import DashboardSection from "@components/Llantas/DashboardSection.astro";
+import DescargaAppSection from "@components/Llantas/DescargaAppSection.astro";
+import FlujoOperativoSection from "@components/Llantas/FlujoOperativoSection.astro";
+import InventarioSection from "@components/Llantas/InventarioSection.astro";
+import PersonalizaFlujoSection from "@components/Llantas/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/Llantas/PuntoVentaSection.astro";
+import RecepcionVehicularSection from "@components/Llantas/RecepcionVehicularSection.astro";
+import ReportesSection from "@components/Llantas/ReportesSection.astro";
+import TiendaLineaSection from "@components/Llantas/TiendaLineaSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Llanta/TallerIA-Llanta.png";
+---
+
+<MainLayout title="Tire Shop Software | Taller Alpha" description="Tire shop software for tire inventory, service orders, point of sale, customer management, invoicing, and operational reporting." keywords="tire shop software, tire store management software, tire inventory software, tire service shop software" canonical="/en/tire-shop-software/" ogImage={heroBg.src} ogImageAlt="Tire shop software by Taller Alpha" breadcrumbs={[{ name: "Home", item: "/en/" }, { name: "Tire Shop Software", item: "/en/tire-shop-software/" }]}>
+  <Hero /><FlujoOperativoSection /><PersonalizaFlujoSection /><InventarioSection /><PuntoVentaSection /><RecepcionVehicularSection /><TiendaLineaSection /><ReportesSection /><DashboardSection /><DescargaAppSection />
+</MainLayout>

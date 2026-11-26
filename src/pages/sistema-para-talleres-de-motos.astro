@@ -1,0 +1,78 @@
+---
+import ContabilidadSection from "@components/talleresMoto/ContabilidadSection.astro";
+import ControlAsistenciaSection from "@components/talleresMoto/ControlAsistenciaSection.astro";
+import CRMSection from "@components/talleresMoto/CRMSection.astro";
+import DescargaAppSection from "@components/talleresMoto/DescargaAppSection.astro";
+import EnderezadoPinturaSection from "@components/talleresMoto/EnderezadoPinturaSection.astro";
+import FlujoOperativoSection from "@components/talleresMoto/FlujoOperativoSection.astro";
+import Hero from "@components/talleresMoto/Hero.astro";
+import InventarioSection from "@components/talleresMoto/InventarioSection.astro";
+import PersonalizaFlujoSection from "@components/talleresMoto/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/talleresMoto/PuntoVentaSection.astro";
+import RRHHSection from "@components/talleresMoto/RRHHSection.astro";
+import RecepcionVehicularSection from "@components/talleresMoto/RecepcionVehicularSection.astro";
+import ReportesSection from "@components/talleresMoto/ReportesSection.astro";
+import TiendaLineaSection from "@components/talleresMoto/TiendaLineaSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/TallerMoto/Banner-TallerAlpha-Moto.webp";
+
+const motosBreadcrumbs = [
+  { name: "Inicio", item: "/" },
+  { name: "Sistema para Talleres de Motos", item: "/sistema-para-talleres-de-motos/" }
+];
+
+const motosPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Sistema para Talleres de Motos | Taller Alpha",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Software para talleres de motos",
+  operatingSystem: "Web",
+  url: "https://talleralpha.com/sistema-para-talleres-de-motos/",
+  provider: {
+    "@type": "Organization",
+    name: "Taller Alpha",
+    url: "https://talleralpha.com/"
+  },
+  offers: {
+    "@type": "Offer",
+    url: "https://talleralpha.com/precios/"
+  },
+  featureList: [
+    "Recepción de motos",
+    "Flujo operativo automatizado",
+    "Flujo de trabajo personalizable",
+    "Punto de venta",
+    "Inventario para motos",
+    "CRM, RRHH y reportes"
+  ],
+  description:
+    "Sistema para talleres de motos con recepción, flujo operativo, facturación, punto de venta, inventario, CRM, RRHH, contabilidad, reportes y app móvil desde una sola plataforma."
+};
+---
+
+<MainLayout
+  title="Sistema para Talleres de Motos | Taller Alpha"
+  description="Sistema para talleres de motos con recepción, flujo operativo, facturación, punto de venta, inventario, CRM, RRHH, contabilidad, reportes y app móvil desde una sola plataforma."
+  keywords="sistema para talleres de motos, software para taller de motos, recepcion de motos, inventario para motos, facturacion para taller de motos, taller alpha motos"
+  canonical="/sistema-para-talleres-de-motos/"
+  ogImage={heroBg.src}
+  ogImageAlt="Sistema para talleres de motos con Taller Alpha"
+  breadcrumbs={motosBreadcrumbs}
+  structuredData={motosPageSchema}
+>
+  <Hero />
+  <FlujoOperativoSection />
+  <PersonalizaFlujoSection />
+  <RecepcionVehicularSection />
+  <PuntoVentaSection />
+  <EnderezadoPinturaSection />
+  <InventarioSection />
+  <TiendaLineaSection />
+  <CRMSection />
+  <RRHHSection />
+  <ControlAsistenciaSection />
+  <ContabilidadSection />
+  <ReportesSection />
+  <DescargaAppSection />
+</MainLayout>

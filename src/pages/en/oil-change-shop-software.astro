@@ -1,0 +1,16 @@
+---
+import DescargaAppSection from "@components/lubricentros/DescargaAppSection.astro";
+import FlujoOperativoSection from "@components/lubricentros/FlujoOperativoSection.astro";
+import Hero from "@components/lubricentros/Hero.astro";
+import InventarioSection from "@components/lubricentros/InventarioSection.astro";
+import PersonalizaFlujoSection from "@components/lubricentros/PersonalizaFlujoSection.astro";
+import PuntoVentaSection from "@components/lubricentros/PuntoVentaSection.astro";
+import RecepcionVehicularSection from "@components/lubricentros/RecepcionVehicularSection.astro";
+import ReportesSection from "@components/lubricentros/ReportesSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Entradas/Lubricentro/Lubricentro-scaled.webp";
+---
+
+<MainLayout title="Oil Change Shop Software | Taller Alpha" description="Oil change shop software for quick-lube workflows, service history, inventory, customer follow-up, invoicing, and reporting." keywords="oil change shop software, quick lube software, lube shop management software, oil change management system" canonical="/en/oil-change-shop-software/" ogImage={heroBg.src} ogImageAlt="Oil change shop software by Taller Alpha" breadcrumbs={[{ name: "Home", item: "/en/" }, { name: "Oil Change Shop Software", item: "/en/oil-change-shop-software/" }]}>
+  <Hero /><FlujoOperativoSection /><PersonalizaFlujoSection /><PuntoVentaSection /><RecepcionVehicularSection /><InventarioSection /><ReportesSection /><DescargaAppSection />
+</MainLayout>

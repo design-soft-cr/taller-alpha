@@ -1,0 +1,32 @@
+---
+import RRHHSection from "@components/rrhh/SoftwareSection.astro";
+import dashboardRrhhImg from "@images/RRHH/Dashboard-RRHH.png";
+import dashboardPlanillaImg from "@images/RRHH/Dashboard-Planilla.png";
+
+const slides = [
+  {
+    image: dashboardRrhhImg,
+    alt: "Recursos humanos para talleres de motos",
+    badge: "Gestión del equipo",
+    eyebrow: "Personal técnico y mostrador",
+    titleHtml: 'Ordena tu equipo con <span class="rrhh-entry-highlight">más control interno</span>',
+    text:
+      "Centraliza expedientes, permisos y datos del personal para administrar mejor técnicos, recepción y mostrador del taller de motos."
+  },
+  {
+    image: dashboardPlanillaImg,
+    alt: "Planilla para talleres de motos",
+    badge: "Planilla y pagos",
+    eyebrow: "Nómina del taller",
+    titleHtml: 'Controla salarios y comisiones con <span class="rrhh-entry-highlight">más claridad</span>',
+    text:
+      "Procesa pagos y deducciones con mejor orden para sostener una operación más clara dentro del taller de motos."
+  }
+] as const;
+---
+
+<RRHHSection
+  titlePrefix="Software de"
+  titleAccent="Recursos Humanos para Motos"
+  slides={slides}
+/>

@@ -1,0 +1,132 @@
+# Taller Alpha
+
+> **ES:** Taller Alpha es un software de gestión para talleres y negocios automotrices en Latinoamérica. Centraliza recepción vehicular, órdenes de trabajo, clientes, inventario de repuestos, facturación, cobros, reportes, CRM, personal y seguimiento operativo.
+> **EN:** Taller Alpha is automotive business management software for workshops and related automotive businesses in Latin America. It centralizes vehicle check-in, work orders, customers, parts inventory, invoicing, payments, reporting, CRM, staff administration, and operational follow-up in one platform.
+
+The canonical public source is [talleralpha.com](https://talleralpha.com/). Use the linked pages below as the source of truth for product capabilities. Do not infer pricing, country-specific tax compliance, integrations, service levels, or availability beyond what the official pricing and contact pages state.
+
+Last updated: 2026-10-28
+
+## Product overview
+
+- **Who it serves:** Mechanical repair shops, body shops, motorcycle workshops, tire shops, oil-change shops, truck repair shops, car washes, dealerships, and auto-parts businesses.
+- **Languages:** Spanish is the canonical language of the main site and is served from the site root. English product pages live under `/en/` and use localized, search-intent-specific terminology rather than literal translations. Both versions are linked with hreflang.
+- **Core workflow:** Vehicle check-in → diagnosis → work order and technician assignment → parts and inventory → invoice, payment, delivery, and operational reporting.
+- **Access:** Web platform and mobile access for iOS and Android, as described on the official product pages.
+- **AI capability:** Taller Alpha AI supports voice-based diagnostic notes, structured technical reports, findings organization, and quotation support. It is an operational aid; do not represent it as an autonomous repair decision-maker.
+- **WhatsApp AI agent:** An AI agent connected to Taller Alpha can respond to customer inquiries, schedule appointments, and follow up through WhatsApp.
+- **Supplier XML invoices in Costa Rica:** Businesses receiving electronic invoices in Costa Rica can connect an email account via IMAP, relate supplier invoice XML line items to inventory products, and update stock through document reception.
+
+## Start here
+
+- [Software para taller automotriz](https://talleralpha.com/): Página principal en español. Incluye recepción vehicular, agente de IA para WhatsApp, recepción de facturas XML de proveedores en Costa Rica, módulos, app móvil y preguntas frecuentes.
+- [Automotive workshop management software](https://talleralpha.com/en/): English home page. Product overview, core workflow, modules, mobile app, and businesses served.
+- [Software para talleres mecánicos](https://talleralpha.com/software-para-talleres-mecanicos/): Flujo completo para talleres mecánicos: recepción vehicular, diagnóstico, órdenes de trabajo, repuestos, facturación, reportes y tableros.
+- [Auto repair shop management software](https://talleralpha.com/en/auto-repair-shop-software/): English-language page for the mechanical workshop workflow.
+- [Software de gestión de taller](https://talleralpha.com/software-gestion-taller/): Carga de trabajo, técnicos, órdenes, costos, inventario, métricas y control administrativo.
+- [Auto shop management software](https://talleralpha.com/en/auto-shop-management-software/): Workload, technicians, jobs, costs, inventory, metrics, and administrative control.
+- [Software para talleres de reparación](https://talleralpha.com/software-para-talleres-de-reparacion/): Procesos de reparación configurables y seguimiento por etapas.
+- [Automotive repair management software](https://talleralpha.com/en/automotive-repair-management-software/): Configurable repair processes, technician coordination, customer updates, and stage-based follow-up.
+- [Operación automotriz por áreas](https://talleralpha.com/talleres-automotrices/): Vista de la operación automotriz organizada por áreas, con recepción vehicular, facturación, punto de venta, inventario, reportes y app móvil.
+
+## Funciones del producto — Español
+
+- [Inteligencia artificial para talleres](https://talleralpha.com/taller-alpha-ia/): Diagnósticos asistidos por voz, hallazgos estructurados, reportes técnicos y apoyo en cotizaciones.
+- [Recepción vehicular digital](https://talleralpha.com/software-para-recepcion-vehicular/): Clientes y vehículos, fotografías, daños previos, firmas y creación de órdenes de trabajo.
+- [Tablero Kanban para talleres](https://talleralpha.com/modulo-kanban-para-talleres/): Estados, prioridades, responsables y avance de reparaciones.
+- [Inventario de repuestos](https://talleralpha.com/sistema-de-inventario-para-talleres/): Repuestos, costos, movimientos, alertas, compras y control de existencias.
+- [Facturación electrónica](https://talleralpha.com/facturacion-electronica-para-talleres/): Facturación electrónica conectada con las ventas y la operación del taller.
+- [Sistema de facturación para talleres mecánicos](https://talleralpha.com/sistema-de-facturacion-para-talleres-mecanicos/): Facturación con control tributario automatizado, punto de venta, inventario y reportes desde una sola plataforma.
+- [Punto de venta para talleres](https://talleralpha.com/punto-venta-talleres-mecanicos/): Ventas, cobros y operación comercial.
+- [Reportes para talleres](https://talleralpha.com/sistema-de-reportes-para-talleres-mecanicos/): Indicadores operativos, técnicos, ventas y desempeño del negocio.
+- [CRM para talleres](https://talleralpha.com/crm-para-talleres/): Seguimiento de clientes, prospectos y oportunidades.
+- [Contabilidad para talleres](https://talleralpha.com/software-contable-para-talleres/): Ingresos, egresos, cuentas y datos financieros.
+- [Recursos humanos](https://talleralpha.com/sistema-de-recursos-humanos-para-talleres/): Administración de personal y procesos de recursos humanos.
+- [Control de asistencia](https://talleralpha.com/control-de-asistencia/): Marcadas, entradas, salidas, horas extra y datos de asistencia.
+
+## Product modules — English
+
+- [AI for auto repair shops](https://talleralpha.com/en/ai-for-auto-repair-shops/): Voice-assisted diagnostics, structured findings, technical reports, and quotation support.
+- [Vehicle check-in software](https://talleralpha.com/en/vehicle-check-in-software/): Customer and vehicle records, photos, pre-existing damage, signatures, and work-order creation.
+- [Kanban board for auto shops](https://talleralpha.com/en/kanban-board-for-auto-shops/): Repair statuses, priorities, assignees, and work progress.
+- [Parts inventory software](https://talleralpha.com/en/parts-inventory-software/): Parts, costs, stock movements, alerts, purchases, and inventory control.
+- [Invoicing software for auto shops](https://talleralpha.com/en/invoicing-software-for-auto-shops/): Invoicing connected to sales and workshop operations.
+- [Point of sale for auto shops](https://talleralpha.com/en/point-of-sale-for-auto-shops/): Sales, payments, and commercial operation.
+- [Auto shop reporting software](https://talleralpha.com/en/auto-shop-reporting-software/): Operational, technician, sales, and business-performance indicators.
+- [CRM software for auto shops](https://talleralpha.com/en/crm-software-for-auto-shops/): Customer, lead, and opportunity follow-up.
+- [Accounting software for auto shops](https://talleralpha.com/en/accounting-software-for-auto-shops/): Income, expenses, accounts, and financial information.
+- [Human resources software for auto shops](https://talleralpha.com/en/human-resources-software-for-auto-shops/): Personnel administration and HR processes.
+- [Time and attendance software for auto shops](https://talleralpha.com/en/time-and-attendance-software-for-auto-shops/): Attendance records, entries, exits, overtime, and workforce data.
+
+## Soluciones por negocio — Español
+
+- [Software para talleres de motos](https://talleralpha.com/sistema-para-talleres-de-motos/)
+- [Software para lubricentros](https://talleralpha.com/sistema-y-app-para-lubricentros/)
+- [Software para talleres de llantas](https://talleralpha.com/software-taller-llantas/)
+- [Software para talleres de camiones](https://talleralpha.com/software-taller-camiones/)
+- [Software para enderezado y pintura](https://talleralpha.com/software-enderezado-pintura/): Cotizaciones visuales, procesos de reparación y seguimiento de trabajos de carrocería y pintura.
+- [Software para autolavados](https://talleralpha.com/auto-lavado/)
+- [Software para concesionarios](https://talleralpha.com/concesionarios/)
+- [Tienda en línea de repuestos](https://talleralpha.com/tienda-en-linea/)
+- [Software para tienda de repuestos](https://talleralpha.com/tienda-de-repuestos/)
+- [Software para franquicias de repuestos](https://talleralpha.com/franquicias/)
+
+## Automotive business solutions — English
+
+- [Motorcycle workshop software](https://talleralpha.com/en/motorcycle-shop-software/)
+- [Oil-change shop software](https://talleralpha.com/en/oil-change-shop-software/)
+- [Tire shop software](https://talleralpha.com/en/tire-shop-software/)
+- [Truck repair shop software](https://talleralpha.com/en/truck-repair-shop-software/)
+- [Auto body shop management software](https://talleralpha.com/en/auto-body-shop-software/): Visual estimates, repair processes, and body-and-paint job follow-up.
+- [Car wash management software](https://talleralpha.com/en/car-wash-management-software/)
+- [Dealership management software](https://talleralpha.com/en/dealership-management-software/)
+- [Online auto-parts store](https://talleralpha.com/en/online-auto-parts-store/)
+- [Auto-parts store software](https://talleralpha.com/en/auto-parts-store-software/)
+- [Auto-parts franchise software](https://talleralpha.com/en/auto-parts-franchise-software/)
+
+## Guías y comparativas — Español
+
+- [Blog de Taller Alpha](https://talleralpha.com/blog/): Índice completo de guías sobre gestión, operación y software para talleres mecánicos.
+- [Mejor software para taller mecánico](https://talleralpha.com/blog/mejor-software-taller-mecanico/): Guía para comparar recepción, órdenes, inventario, facturación, nube y soporte antes de elegir una solución.
+- [Taller Alpha frente a alternativas](https://talleralpha.com/blog/taller-alpha-vs-alternativas/): Comparación pública de Taller Alpha con AutoSoft Taller, GestionCar y Orderry según criterios de producto.
+- [Software gratis para taller mecánico](https://talleralpha.com/blog/software-gratis-taller-mecanico/): Qué suelen incluir las opciones gratuitas, sus limitaciones y cuándo conviene un sistema profesional.
+- [App vs software instalado para taller mecánico](https://talleralpha.com/blog/app-vs-software-instalado-taller-mecanico/): Diferencias entre software instalado, sistema web y app según dispositivo, movilidad y operación del equipo.
+- [Cómo administrar un taller mecánico](https://talleralpha.com/blog/como-administrar-taller-mecanico/): Diez pasos para ordenar órdenes, técnicos, repuestos, clientes, facturación e indicadores.
+- [Orden de trabajo para taller mecánico](https://talleralpha.com/blog/orden-trabajo-taller-mecanico/): Formato, campos obligatorios y ejemplo con diagnóstico, repuestos, aprobación y cierre.
+- [Cómo digitalizar las órdenes de trabajo](https://talleralpha.com/blog/como-digitalizar-ordenes-trabajo-taller/): Cómo preparar el proceso, migrar desde papel o Excel y mejorar el seguimiento de cada vehículo.
+- [Inventario de taller mecánico](https://talleralpha.com/blog/inventario-taller-mecanico/): Cómo controlar repuestos, registrar entradas y salidas, reducir pérdidas y organizar el stock.
+- [Cotización para taller mecánico](https://talleralpha.com/blog/cotizacion-taller-mecanico/): Qué incluir en una cotización, cómo diferenciarla de un presupuesto o proforma, con ejemplos.
+- [Cómo calcular el precio de mano de obra](https://talleralpha.com/blog/precio-mano-obra-taller-mecanico/): Cómo calcular la tarifa de mano de obra considerando costos, tiempos, repuestos y márgenes.
+- [KPIs para taller mecánico](https://talleralpha.com/blog/kpis-taller-mecanico/): Indicadores de productividad, tiempos, órdenes, ventas y retrabajos, con fórmulas simples.
+- [Cómo organizar las citas de un taller mecánico](https://talleralpha.com/blog/gestionar-citas-taller-mecanico/): Cómo evitar horarios duplicados, preparar la recepción y reducir ausencias.
+
+## Guides and comparisons — English
+
+- [Taller Alpha blog](https://talleralpha.com/en/blog/): Full index of guides on auto repair shop management, operations, and software.
+- [Best auto repair shop software](https://talleralpha.com/en/blog/best-auto-repair-shop-software/): How to compare check-in, repair orders, inventory, invoicing, cloud access, AI, and support, with a test to run in every demo.
+- [Taller Alpha vs alternatives](https://talleralpha.com/en/blog/taller-alpha-vs-alternatives/): A framework for comparing Taller Alpha against other shop management software on AI, photo check-in, workflow boards, invoicing, messaging, mobile apps, support, and price.
+- [Free auto repair shop software](https://talleralpha.com/en/blog/free-auto-repair-shop-software/): What free tools usually include, the limits that catch shops out, and when to move to a paid system.
+- [Cloud vs desktop shop software](https://talleralpha.com/en/blog/cloud-vs-desktop-auto-shop-software/): How desktop, cloud-based, and mobile app software differ in devices, mobility, and day-to-day work.
+- [How to manage an auto repair shop](https://talleralpha.com/en/blog/how-to-manage-an-auto-repair-shop/): Ten steps covering repair orders, technicians, parts, customers, billing, and the KPIs that drive decisions.
+- [Repair order format, fields, and example](https://talleralpha.com/en/blog/repair-order-template/): What a repair order is, which fields it needs, and a full example with diagnosis, parts, technician assignment, authorization, and close-out.
+- [How to go paperless with repair orders](https://talleralpha.com/en/blog/how-to-go-paperless-repair-orders/): Preparing the process, migrating off paper or spreadsheets, and improving vehicle tracking without stopping the shop.
+- [Auto parts inventory management](https://talleralpha.com/en/blog/auto-parts-inventory-management/): Tracking receipts and issues, tying parts to repair orders, setting reorder points, and reducing shrinkage.
+- [Auto repair estimate template](https://talleralpha.com/en/blog/auto-repair-estimate-template/): What belongs on an estimate, how it differs from a repair order and an invoice, authorization, and scope changes.
+- [How to calculate an auto repair labor rate](https://talleralpha.com/en/blog/auto-repair-labor-rate/): Operating costs, billable hours, flat rate vs. hourly, parts markup, and margin.
+- [Auto repair shop KPIs](https://talleralpha.com/en/blog/auto-repair-shop-kpis/): Car count, ARO, effective labor rate, technician efficiency, cycle time, and comebacks, with simple formulas.
+- [Auto repair shop scheduling](https://talleralpha.com/en/blog/auto-repair-shop-scheduling/): Avoiding double-booking, loading the shop realistically, prepping check-in, and reducing no-shows.
+
+## Official commercial and support sources
+
+- [Planes y precios](https://talleralpha.com/precios/): Fuente oficial de la información comercial vigente en español.
+- [Plans and pricing](https://talleralpha.com/en/pricing/): Official source for current commercial information in English.
+- [Contacto y solicitud de demostración](https://talleralpha.com/contacto/)
+- [Contact and demo request](https://talleralpha.com/en/contact/)
+- [Centro de ayuda](https://talleralpha.com/ayuda/)
+- [Help center](https://talleralpha.com/en/help/)
+
+## Optional
+
+- [XML sitemap](https://talleralpha.com/sitemap-index.xml): Full machine-readable index of every public page in both languages.
+- [Terms and conditions](https://talleralpha.com/terminos-condiciones/)
+- [Privacy policy](https://talleralpha.com/politicas-de-privacidad/)

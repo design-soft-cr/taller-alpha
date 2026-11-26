@@ -1,0 +1,12 @@
+---
+import ManualSlider from "./ManualSlider.astro";
+import productivityImg from "@images/GestionTaller/reporte-productividad.webp";
+import detailImg from "@images/GestionTaller/reporte-detallado.webp";
+import vehicleImg from "@images/GestionTaller/reporte-vehiculo.webp";
+import { getLocale } from "@i18n/index";
+import { getGestionTallerCopy } from "@i18n/gestionTaller";
+const copy = getGestionTallerCopy(getLocale(Astro.currentLocale)).reports;
+const images = [productivityImg, detailImg, vehicleImg];
+const slides = copy.slides.map((slide, index) => ({ ...slide, image: images[index]! }));
+---
+<ManualSlider sectionId="reportes-gestion" titlePrefix={copy.titlePrefix} titleAccent={copy.titleAccent} description={copy.description} slides={slides} sliderAriaLabel={copy.sliderAriaLabel} />

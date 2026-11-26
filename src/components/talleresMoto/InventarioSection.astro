@@ -1,0 +1,32 @@
+---
+import InventarioSection from "@components/sections/Inventario.astro";
+import inventarioMovilImg from "@images/Inventario/Inventario-TA-scaled.webp";
+import stockAlertasImg from "@images/Inventario/TA-Inventario-scaled.webp";
+
+const slides = [
+  {
+    image: inventarioMovilImg,
+    alt: "Inventario móvil para talleres de motos",
+    badge: "Consulta rápida",
+    eyebrow: "Repuestos para motos",
+    titleHtml: 'Revisa existencias con <span class="inv-highlight">más rapidez</span>',
+    text:
+      "Consulta aceites, llantas, pastillas, cadenas y repuestos desde el celular para responder más rápido en el taller de motos."
+  },
+  {
+    image: stockAlertasImg,
+    alt: "Alertas de inventario para talleres de motos",
+    badge: "Stock crítico",
+    eyebrow: "Reposición inteligente",
+    titleHtml: 'Evita faltantes de repuestos con <span class="inv-highlight">más anticipación</span>',
+    text:
+      "Recibe alertas antes de afectar mantenimientos o reparaciones para sostener una operación de motos más estable."
+  }
+] as const;
+---
+
+<InventarioSection
+  titlePrefix="Software de"
+  titleAccent="Inventario para Talleres de Motos"
+  slides={slides}
+/>

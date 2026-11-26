@@ -1,0 +1,202 @@
+---
+import { Image } from "astro:assets";
+
+import tallerAlphaLogo from "@images/TA-WhatsApp/talleralpha-logo.png";
+import whatsappAlphaLogo from "@images/TA-WhatsApp/whatsapp_alpha.png";
+import whatsappLogo from "@images/TA-WhatsApp/whatsapp-logo.png";
+
+const tiles = [
+  { image: tallerAlphaLogo, alt: "Logo de Taller Alpha" },
+  { image: whatsappAlphaLogo, alt: "Mensaje enviado desde Taller Alpha" },
+  { image: whatsappLogo, alt: "Logo de WhatsApp" }
+] as const;
+
+const headline = "Comunica cada avance de tu taller por WhatsApp.";
+---
+
+<section
+  class="ta-wa-scroll"
+  data-horizontal-scroll
+  data-horizontal-scroll-scrub="0.7"
+  data-horizontal-scroll-min-width="768"
+  aria-labelledby="ta-wa-scroll-headline"
+>
+  <div class="ta-wa-scroll-viewport" data-horizontal-scroll-stage>
+    <div class="ta-wa-scroll-track">
+      <div class="ta-wa-scroll-moving" data-horizontal-scroll-track>
+      <div class="ta-wa-scroll-media">
+        {tiles.map((tile) => (
+          <div class="ta-wa-scroll-tile">
+            <Image
+              src={tile.image}
+              alt={tile.alt}
+              widths={[240, 320, 480, 640]}
+              sizes="(min-width: 768px) 260px, 150px"
+              format="webp"
+              quality={82}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        ))}
+      </div>
+
+      <p id="ta-wa-scroll-headline" class="ta-wa-scroll-headline">{headline}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initHorizontalScroll } from "@utils/horizontalScroll";
+
+  document.addEventListener("astro:page-load", initHorizontalScroll);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initHorizontalScroll, { once: true });
+  } else {
+    initHorizontalScroll();
+  }
+</script>
+
+<style>
+  .ta-wa-scroll {
+    position: relative;
+    background: #fff;
+    color: #17191c;
+    padding: 2rem 0;
+  }
+
+  .ta-wa-scroll-viewport {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .ta-wa-scroll-track {
+    display: flex;
+    width: 100%;
+  }
+
+  .ta-wa-scroll-moving {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    padding-inline: 1.25rem;
+  }
+
+  .ta-wa-scroll-media {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: .85rem;
+  }
+
+  .ta-wa-scroll-tile {
+    flex-shrink: 0;
+    width: clamp(5rem, 22vw, 8rem);
+  }
+
+  .ta-wa-scroll-tile img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .ta-wa-scroll-headline {
+    flex-shrink: 0;
+    margin: 0;
+    color: #17191c;
+    font-family: "Poppins", Arial, "SF Pro Display", "Helvetica Neue", Helvetica, sans-serif;
+    font-size: clamp(1.9rem, 7.4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -.045em;
+    line-height: 1.06;
+    text-align: center;
+    text-wrap: balance;
+    user-select: none;
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .ta-wa-scroll {
+      height: auto;
+      padding: clamp(3rem, 6vw, 5rem) 0;
+    }
+
+    .ta-wa-scroll-viewport {
+      position: static;
+      width: 100%;
+      height: auto;
+    }
+
+    .ta-wa-scroll-track {
+      align-items: center;
+      height: auto;
+    }
+
+    .ta-wa-scroll-moving {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      width: max-content;
+      gap: 3rem;
+      padding-inline: 6vw 12vw;
+      will-change: transform;
+    }
+
+    .ta-wa-scroll-media {
+      gap: 1.5rem;
+    }
+
+    .ta-wa-scroll-tile {
+      width: clamp(8.5rem, 11.5vw, 11.5rem);
+    }
+
+    .ta-wa-scroll-headline {
+      margin-top: 0;
+      padding-inline: 2.5rem;
+      font-size: clamp(2.8rem, 6vw, 6rem);
+      letter-spacing: -.055em;
+      line-height: 1.02;
+      text-align: left;
+      white-space: nowrap;
+    }
+  }
+
+  /* En laptops el titular conserva el recorrido horizontal sin desbordarse. */
+  @media (min-width: 768px) and (max-width: 1440px) and (max-height: 900px) {
+    .ta-wa-scroll-headline {
+      font-size: clamp(2.4rem, 4.6vw, 4rem);
+      line-height: 1.04;
+    }
+  }
+
+  @media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+    .ta-wa-scroll {
+      height: auto;
+      padding: 3.75rem 0;
+    }
+
+    .ta-wa-scroll-viewport {
+      position: static;
+      height: auto;
+    }
+
+    .ta-wa-scroll-track {
+      flex-direction: column;
+      width: 100%;
+      padding-inline: 2rem;
+    }
+
+    .ta-wa-scroll-headline {
+      max-width: 55rem;
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      text-align: center;
+      white-space: normal;
+    }
+  }
+</style>

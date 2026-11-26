@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import MainLayout from "@layouts/MainLayout.astro";
+import notFoundImage from "@images/IMAGEN-PARA-404.png";
+import { getLocale, translatePath } from "@i18n/index";
+import { getNotFoundCopy } from "@i18n/notFound";
+
+const locale = getLocale(Astro.currentLocale);
+const copy = getNotFoundCopy(locale);
+const homeHref = translatePath("/", locale);
+const contactHref = translatePath("/contacto/", locale);
+const canonical = locale === "en" ? "/en/404/" : "/404/";
+---
+
+<MainLayout title={copy.seo.title} description={copy.seo.description} canonical={canonical} noindex={true}>
+  <main class="ta-surface-gray-deep ta-surface-light relative isolate overflow-hidden">
+    <div class="pointer-events-none absolute -left-40 top-24 h-96 w-96 rounded-full bg-slate-400/20 blur-[120px]"></div>
+    <div class="pointer-events-none absolute -right-32 bottom-8 h-96 w-96 rounded-full bg-sky-300/25 blur-[120px]"></div>
+    <div class="relative mx-auto grid min-h-[calc(100svh-5rem)] w-full max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6 lg:px-12 lg:py-24">
+      <div class="relative z-10 text-center lg:text-left">
+        <p class="ta-title-accent text-7xl font-black leading-none tracking-[-0.08em] sm:text-8xl lg:text-[9rem]">{copy.code}</p>
+        <h1 class="ta-surface-heading mt-5 text-balance text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">{copy.title}</h1>
+        <p class="ta-surface-copy mx-auto mt-6 max-w-xl text-pretty text-base leading-7 sm:text-lg sm:leading-8 lg:mx-0">{copy.description}</p>
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+          <a href={homeHref} class="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-700 px-6 py-3.5 font-bold text-white shadow-lg shadow-sky-900/15 transition duration-300 hover:-translate-y-0.5 hover:bg-sky-800">{copy.home}<span aria-hidden="true">→</span></a>
+          <a href={contactHref} class="inline-flex items-center justify-center rounded-xl border border-slate-400/60 bg-white/65 px-6 py-3.5 font-bold text-slate-900 shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-sky-600 hover:text-sky-800">{copy.contact}</a>
+        </div>
+        <section aria-labelledby="help-title" class="ta-glass-card mt-8 rounded-2xl border border-white/70 p-5 text-left shadow-[0_18px_45px_rgba(15,23,42,0.1)] sm:p-6">
+          <div class="flex items-start gap-3"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-700 text-sm font-black text-white">?</span><div><h2 id="help-title" class="ta-surface-heading text-xl font-black tracking-tight">{copy.helpTitle}</h2><ul class="mt-3 space-y-2.5 text-sm leading-6 text-slate-800">{copy.helpItems.map((item) => <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-700"></span>{item}</li>)}</ul></div></div>
+        </section>
+      </div>
+      <div class="relative mx-auto flex w-full max-w-3xl items-center justify-center lg:justify-end">
+        <div class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-300/30 blur-[90px] sm:h-96 sm:w-96"></div>
+        <Image src={notFoundImage} alt={copy.imageAlt} class="h-auto w-full object-contain drop-shadow-[0_24px_32px_rgba(15,23,42,0.18)]" loading="eager" fetchpriority="high" widths={[480,720,960,1200]} sizes="(min-width: 1024px) 52vw, 92vw" />
+      </div>
+    </div>
+  </main>
+</MainLayout>

@@ -1,0 +1,61 @@
+---
+import PuntoVentaSection from "@components/sections/PuntoVenta.astro";
+import posGeneralImg from "@images/PuntoVenta/SistemaPos-TA.webp";
+import posTabletImg from "@images/PuntoVenta/SistemaPos-Web-AppTablet.webp";
+import posMovilImg from "@images/PuntoVenta/SistemaPos-Web-app.webp";
+import posDesktopVideo from "@videos/TallerAlpha-PuntoVentaWeb.mp4";
+import posMobileVideo from "@videos/TallerAlpha-PuntoVenta.mp4";
+import { getLocale } from "@i18n/index";
+import { getPuntoVentaCopy } from "@i18n/puntoVenta";
+
+const copy = getPuntoVentaCopy(getLocale(Astro.currentLocale));
+
+const slides = [
+  {
+    type: "image",
+    image: posGeneralImg,
+    alt: copy.pos.slides[0].alt,
+    badge: copy.pos.slides[0].badge,
+    eyebrow: copy.pos.slides[0].eyebrow,
+    titleHtml: copy.pos.slides[0].titleHtml,
+    text:
+      copy.pos.slides[0].text
+  },
+  {
+    type: "image",
+    image: posTabletImg,
+    alt: copy.pos.slides[1].alt,
+    badge: copy.pos.slides[1].badge,
+    eyebrow: "Cobro flexible",
+    titleHtml: copy.pos.slides[1].titleHtml,
+    text:
+      copy.pos.slides[1].text
+  },
+  {
+    type: "image",
+    image: posMovilImg,
+    alt: copy.pos.slides[2].alt,
+    badge: copy.pos.slides[2].badge,
+    eyebrow: copy.pos.slides[2].eyebrow,
+    titleHtml: copy.pos.slides[2].titleHtml,
+    text:
+      copy.pos.slides[2].text
+  },
+  {
+    type: "video",
+    desktopVideo: posDesktopVideo,
+    mobileVideo: posMobileVideo,
+    badge: copy.pos.slides[3].badge,
+    eyebrow: copy.pos.slides[3].eyebrow,
+    titleHtml: copy.pos.slides[3].titleHtml,
+    text:
+      copy.pos.slides[3].text
+  }
+] as const;
+---
+
+<PuntoVentaSection
+  titlePrefix={copy.hero.titlePrefix}
+  titleAccent={copy.seo.breadcrumb}
+  slides={slides}
+/>

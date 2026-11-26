@@ -1,0 +1,46 @@
+---
+import ReportesSection from "@components/sections/Reportes.astro";
+import reporteMecanicosImg from "@images/Reportes/Reportes-Mecanicos-TallerAlpha-Banner.webp";
+import reporteDetalladoImg from "@images/Reportes/Reporte-Mecanico-Detallado-BG-TA.webp";
+import reporteVehiculoImg from "@images/Reportes/Reporte-Vehiculo-TallerAlpha.webp";
+import { getLocale } from "@i18n/index";
+import { getPuntoVentaCopy } from "@i18n/puntoVenta";
+
+const copy = getPuntoVentaCopy(getLocale(Astro.currentLocale));
+
+const slides = [
+  {
+    image: reporteMecanicosImg,
+    alt: copy.reports.slides[0].alt,
+    badge: copy.reports.slides[0].badge,
+    eyebrow: copy.reports.slides[0].eyebrow,
+    titleHtml: copy.reports.slides[0].titleHtml,
+    text:
+      copy.reports.slides[0].text
+  },
+  {
+    image: reporteDetalladoImg,
+    alt: copy.reports.slides[1].alt,
+    badge: copy.reports.slides[1].badge,
+    eyebrow: copy.reports.slides[1].eyebrow,
+    titleHtml: copy.reports.slides[1].titleHtml,
+    text:
+      copy.reports.slides[1].text
+  },
+  {
+    image: reporteVehiculoImg,
+    alt: copy.reports.slides[2].alt,
+    badge: copy.reports.slides[2].badge,
+    eyebrow: copy.reports.slides[2].eyebrow,
+    titleHtml: copy.reports.slides[2].titleHtml,
+    text:
+      copy.reports.slides[2].text
+  }
+] as const;
+---
+
+<ReportesSection
+  titlePrefix={copy.hero.titlePrefix}
+  titleAccent={copy.reports.titleAccent}
+  slides={slides}
+/>

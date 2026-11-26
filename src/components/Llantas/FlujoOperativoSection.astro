@@ -1,0 +1,58 @@
+---
+import FlujoOperativoSection from "@components/sections/FlujoOperativo.astro";
+import diagnosticoImg from "@images/FlujoAutomatico/Diagnostico-Orden.webp";
+import presupuestoImg from "@images/FlujoAutomatico/Presupuesto-Orden.webp";
+import asignarResponsableImg from "@images/FlujoAutomatico/Asignar-Responsable-XPaso.webp";
+import pruebaCampoImg from "@images/FlujoAutomatico/Prueba-Campo.webp";
+
+const slides = [
+  {
+    image: diagnosticoImg,
+    alt: "Diagnóstico digital para taller de llantas",
+    badge: "Ingreso del vehículo",
+    eyebrow: "Recepción de llantas",
+    titleHtml: 'Registra desgaste, vibración y medidas con <span class="flow-highlight">más orden</span>',
+    text:
+      "Documenta el estado de las llantas, observaciones del cliente, medidas, marca, DOT y servicio solicitado para iniciar cada orden con datos claros.",
+    position: "object-center"
+  },
+  {
+    image: presupuestoImg,
+    alt: "Cotización para venta de llantas, alineamiento y balanceo",
+    badge: "Cotización rápida",
+    eyebrow: "Venta y servicios",
+    titleHtml: 'Convierte el diagnóstico en <span class="flow-highlight">presupuesto listo</span>',
+    text:
+      "Cotiza llantas, montaje, balanceo, alineamiento, válvulas y servicios relacionados para responder rápido y cerrar más ventas.",
+    position: "object-center"
+  },
+  {
+    image: asignarResponsableImg,
+    alt: "Asignación de técnicos para taller de llantas",
+    badge: "Técnicos asignados",
+    eyebrow: "Control de rampas",
+    titleHtml: 'Asigna técnicos y bahías con <span class="flow-highlight">menos desorden</span>',
+    text:
+      "Distribuye cambios de llantas, revisión, alineamiento y balanceo entre técnicos para evitar atrasos en rampas y equipos.",
+    position: "object-center"
+  },
+  {
+    image: pruebaCampoImg,
+    alt: "Prueba de manejo y control de calidad para taller de llantas",
+    badge: "Prueba final",
+    eyebrow: "Alineamiento y balanceo",
+    titleHtml: 'Valida vibraciones y desgaste con <span class="flow-highlight">mejor respaldo</span>',
+    text:
+      "Registra prueba de manejo, resultados de alineamiento y observaciones finales para entregar el vehículo con más confianza.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<FlujoOperativoSection
+  titlePrefix="Automatiza el"
+  titleAccent="Flujo Operativo de tu Taller de Llantas"
+  sliderAriaLabel="Flujo operativo para talleres de llantas con Taller Alpha"
+  dotsAriaLabel="Navegación del flujo operativo para talleres de llantas"
+  slides={slides}
+/>

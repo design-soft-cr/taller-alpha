@@ -1,0 +1,45 @@
+---
+import InventarioSection from "@components/sections/Inventario.astro";
+import inventarioWebImg from "@images/Entradas/Llanta/Inventario-web.png";
+import inventarioTabletImg from "@images/Entradas/Llanta/Inventario-tablet.png";
+import tomaFisicaImg from "@images/Entradas/Llanta/TomaFisica.png";
+
+const slides = [
+  {
+    image: inventarioWebImg,
+    alt: "Software de inventario para taller de llantas con medidas, marcas y DOT",
+    badge: "Control de inventario",
+    eyebrow: "Medidas, marcas y DOT",
+    titleHtml: 'Controla llantas por <span class="inv-highlight">medida, marca y DOT</span>',
+    text:
+      "Administra existencias de neumáticos, costos, ubicaciones, medidas, marcas y rotación para responder rápido cuando el cliente pregunta por stock.",
+    position: "object-center"
+  },
+  {
+    image: inventarioTabletImg,
+    alt: "Inventario en tablet para taller de llantas",
+    badge: "Consulta en sitio",
+    eyebrow: "Bodega y mostrador",
+    titleHtml: 'Consulta stock desde recepción, bodega o <span class="inv-highlight">área de servicio</span>',
+    text:
+      "Revisa disponibilidad desde tablet o móvil para no perder ventas ni caminar a bodega cada vez que un cliente pide una medida específica.",
+    position: "object-center"
+  },
+  {
+    image: tomaFisicaImg,
+    alt: "Toma física con escáner para inventario de llantas",
+    badge: "Conteo y escáner",
+    eyebrow: "Inventario exacto",
+    titleHtml: 'Haz toma física con <span class="inv-highlight">menos errores manuales</span>',
+    text:
+      "Escanea códigos, actualiza existencias y audita llantas para mantener ventas, compras y bodega alineadas.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<InventarioSection
+  titlePrefix="Software de"
+  titleAccent="Inventario para Taller de Llantas"
+  slides={slides}
+/>

@@ -1,0 +1,32 @@
+---
+import ReportesSection from "@components/sections/Reportes.astro";
+import reporteMecanicosImg from "@images/Reportes/Reportes-Mecanicos-TallerAlpha-Banner.webp";
+import reporteVehiculoImg from "@images/Reportes/Reporte-Vehiculo-TallerAlpha.webp";
+
+const slides = [
+  {
+    image: reporteMecanicosImg,
+    alt: "Reportes para talleres de motos",
+    badge: "Productividad",
+    eyebrow: "Técnicos y órdenes",
+    titleHtml: 'Mide productividad con <span class="rep-highlight">más visión operativa</span>',
+    text:
+      "Consulta órdenes, horas y aporte económico para saber qué impulsa resultados dentro del taller de motos."
+  },
+  {
+    image: reporteVehiculoImg,
+    alt: "Reporte por moto y cliente",
+    badge: "Reporte al cliente",
+    eyebrow: "Servicio documentado",
+    titleHtml: 'Entrega reportes por moto <span class="rep-highlight">más profesionales</span>',
+    text:
+      "Genera reportes claros de servicios y repuestos para respaldar el cobro y mejorar la confianza del cliente."
+  }
+] as const;
+---
+
+<ReportesSection
+  titlePrefix="Software de"
+  titleAccent="Reportes para Talleres de Motos"
+  slides={slides}
+/>

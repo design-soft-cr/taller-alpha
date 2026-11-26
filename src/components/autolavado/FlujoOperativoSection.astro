@@ -1,0 +1,58 @@
+---
+import FlujoOperativoSection from "@components/sections/FlujoOperativo.astro";
+import diagnosticoImg from "@images/FlujoAutomatico/Diagnostico-Orden.webp";
+import presupuestoImg from "@images/FlujoAutomatico/Presupuesto-Orden.webp";
+import asignarResponsableImg from "@images/FlujoAutomatico/Asignar-Responsable-XPaso.webp";
+import recibirNotificacionesImg from "@images/FlujoAutomatico/Recibir-Notificaciones.webp";
+
+const slides = [
+  {
+    image: diagnosticoImg,
+    alt: "Recepción rápida para autolavados",
+    badge: "Ingreso del vehículo",
+    eyebrow: "Check-in ágil",
+    titleHtml: 'Recibe cada vehículo con <span class="flow-highlight">más rapidez</span>',
+    text:
+      "Registra datos básicos, observaciones y tipo de servicio desde un flujo pensado para autolavados con alta rotación diaria.",
+    position: "object-center"
+  },
+  {
+    image: presupuestoImg,
+    alt: "Selección de paquetes y extras para autolavados",
+    badge: "Paquetes y extras",
+    eyebrow: "Venta más clara",
+    titleHtml: 'Arma paquetes de lavado con <span class="flow-highlight">menos pasos</span>',
+    text:
+      "Combina lavado, aspirado, encerado, detallado y extras para cotizar mejor y aumentar el ticket promedio sin fricción.",
+    position: "object-center"
+  },
+  {
+    image: asignarResponsableImg,
+    alt: "Asignación de responsables por etapa en autolavados",
+    badge: "Equipo asignado",
+    eyebrow: "Control de operación",
+    titleHtml: 'Distribuye tareas con <span class="flow-highlight">más orden</span>',
+    text:
+      "Asigna responsables por lavado, secado, detallado o entrega para mantener una operación más organizada en horas pico.",
+    position: "object-center"
+  },
+  {
+    image: recibirNotificacionesImg,
+    alt: "Alertas de avance y entrega para autolavados",
+    badge: "Seguimiento del servicio",
+    eyebrow: "Avisos en tiempo real",
+    titleHtml: 'Mantén al equipo informado <span class="flow-highlight">sin perder ritmo</span>',
+    text:
+      "Recibe avisos por cambios de estado, servicios listos o tiempos pendientes para acelerar la entrega y cuidar la experiencia del cliente.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<FlujoOperativoSection
+  titlePrefix="Automatiza el"
+  titleAccent="Flujo Operativo de tu Autolavado"
+  sliderAriaLabel="Flujo operativo para autolavados con Taller Alpha"
+  dotsAriaLabel="Navegación del flujo operativo para autolavados"
+  slides={slides}
+/>

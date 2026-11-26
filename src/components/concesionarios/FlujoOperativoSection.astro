@@ -1,0 +1,58 @@
+---
+import FlujoOperativoSection from "@components/sections/FlujoOperativo.astro";
+import diagnosticoImg from "@images/FlujoAutomatico/Diagnostico-Orden.webp";
+import presupuestoImg from "@images/FlujoAutomatico/Presupuesto-Orden.webp";
+import solicitudAlmacenImg from "@images/FlujoAutomatico/Solicitud-Almacen.webp";
+import recibirNotificacionesImg from "@images/FlujoAutomatico/Recibir-Notificaciones.webp";
+
+const slides = [
+  {
+    image: diagnosticoImg,
+    alt: "Registro de solicitudes y servicios para concesionarios",
+    badge: "Ingreso comercial",
+    eyebrow: "Sala y postventa",
+    titleHtml: 'Organiza cada solicitud con <span class="flow-highlight">más contexto comercial</span>',
+    text:
+      "Centraliza la información del cliente, vehículo y servicio para que ventas y postventa trabajen con un flujo más claro desde el inicio.",
+    position: "object-center"
+  },
+  {
+    image: presupuestoImg,
+    alt: "Cotización de servicios y repuestos para concesionarios",
+    badge: "Cotización y cierre",
+    eyebrow: "Ventas y servicios",
+    titleHtml: 'Genera propuestas con <span class="flow-highlight">más agilidad</span>',
+    text:
+      "Prepara cotizaciones de accesorios, repuestos o servicios para responder más rápido y sostener una atención comercial más profesional.",
+    position: "object-center"
+  },
+  {
+    image: solicitudAlmacenImg,
+    alt: "Solicitud interna de repuestos en concesionarios",
+    badge: "Stock conectado",
+    eyebrow: "Inventario y mostrador",
+    titleHtml: 'Conecta ventas y bodega <span class="flow-highlight">sin doble trabajo</span>',
+    text:
+      "Solicita repuestos y accesorios desde el flujo operativo para que el concesionario mantenga disponibilidad y mejor control interno.",
+    position: "object-center"
+  },
+  {
+    image: recibirNotificacionesImg,
+    alt: "Notificaciones operativas para concesionarios",
+    badge: "Seguimiento comercial",
+    eyebrow: "Alertas del equipo",
+    titleHtml: 'Mantén al equipo informado en <span class="flow-highlight">tiempo real</span>',
+    text:
+      "Activa avisos sobre cambios de estado, entregas o tareas pendientes para coordinar mejor al personal administrativo y comercial.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<FlujoOperativoSection
+  titlePrefix="Automatiza la"
+  titleAccent="Operación de tu Concesionario"
+  sliderAriaLabel="Operación digital para concesionarios con Taller Alpha"
+  dotsAriaLabel="Navegación de la operación del concesionario"
+  slides={slides}
+/>

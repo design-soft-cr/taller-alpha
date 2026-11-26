@@ -1,0 +1,32 @@
+---
+import TiendaLineaSection from "@components/sections/TiendaLinea.astro";
+import tiendaGeneralImg from "@images/TiendaLinea/TiendaLinea-TA.png";
+import tiendaMovilImg from "@images/TiendaLinea/TiendaLineaWebMovil.png";
+
+const slides = [
+  {
+    image: tiendaGeneralImg,
+    alt: "Tienda en línea para talleres de motos",
+    badge: "Catálogo online",
+    eyebrow: "Venta digital para motos",
+    titleHtml: 'Vende accesorios y repuestos <span class="store-highlight">todo el día</span>',
+    text:
+      "Publica llantas, cascos, aceites, accesorios y servicios para mantener ventas activas también desde la web."
+  },
+  {
+    image: tiendaMovilImg,
+    alt: "Experiencia móvil de tienda online para motos",
+    badge: "Compra desde el celular",
+    eyebrow: "Clientes móviles",
+    titleHtml: 'Facilita pedidos desde <span class="store-highlight">el teléfono del cliente</span>',
+    text:
+      "Permite consultar productos y solicitar repuestos o accesorios desde celular con una experiencia más ágil para clientes de motos."
+  }
+] as const;
+---
+
+<TiendaLineaSection
+  titlePrefix="Software de"
+  titleAccent="Tienda en Línea para Talleres de Motos"
+  slides={slides}
+/>

@@ -1,0 +1,2 @@
+import type { TalleresMotoCopy } from "./es";
+const en:TalleresMotoCopy={profile:{business:"Motorcycle Shop",subject:"motorcycle",plural:"motorcycles",description:"Manage motorcycle intake, repair orders, technicians, parts, invoicing, customer follow-up, and reporting from one connected platform.",features:["Motorcycle check-in","Repair orders and invoicing","Parts inventory and reports"]}}; export default en;

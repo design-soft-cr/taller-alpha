@@ -1,0 +1,50 @@
+---
+import DescargaAppSection from "@components/sections/DescargaApp.astro";
+import appleSlideImg from "@images/DescargaApp-Apple.png";
+import googleSlideImg from "@images/DescargaApp-Google.png";
+import webSlideImg from "@images/VistaWebTA.png";
+
+const slides = [
+  {
+    image: appleSlideImg,
+    alt: "App para talleres mecánicos en iPhone",
+    badge: "App Store",
+    eyebrow: "Taller mecánico en iPhone",
+    titleHtml: 'Consulta órdenes y clientes <span class="download-highlight">desde iPhone</span>',
+    text:
+      "Usa la app de Taller Alpha para revisar diagnósticos, órdenes y seguimiento de clientes del taller mecánico desde cualquier lugar.",
+    position: "object-center",
+    type: "apple"
+  },
+  {
+    image: googleSlideImg,
+    alt: "App para talleres mecánicos en Android",
+    badge: "Google Play",
+    eyebrow: "Operación mecánica móvil",
+    titleHtml: 'Lleva tu operación <span class="download-highlight">en Android</span>',
+    text:
+      "Consulta el estado del taller, revisa trabajos en proceso y responde más rápido desde Android cuando estás fuera del escritorio.",
+    position: "object-center",
+    type: "google"
+  },
+  {
+    image: webSlideImg,
+    alt: "Acceso web para talleres mecánicos con Taller Alpha",
+    badge: "Acceso web",
+    eyebrow: "Web para escritorio",
+    titleHtml: 'Trabaja también <span class="download-highlight">desde la web</span>',
+    text:
+      "Accede desde navegador para coordinar cobros, inventario, reportes y operación del taller mecánico con una vista más completa.",
+    position: "object-center",
+    type: "web"
+  }
+] as const;
+---
+
+<DescargaAppSection
+    surfaceClass="ta-surface-gray-slate"
+    titlePrefix="Consulta el taller desde"
+    titleAccent="web y app móvil"
+    description="Descarga la app para taller mecánico en App Store o Google Play, o accede desde navegador para gestionar diagnósticos, órdenes, clientes, inventario y cobros desde cualquier dispositivo."
+    slides={slides}
+/>

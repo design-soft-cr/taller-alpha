@@ -1,0 +1,21 @@
+---
+import MainLayout from "@layouts/MainLayout.astro";
+import MosaicHeroSection from "@components/prueba/MosaicHeroSection.astro";
+import MarcasTA from "@components/prueba/MarcasTA.astro";
+import WhatsAppMessagingSection from "@components/prueba/WhatsAppMessagingSection.astro";
+import WhatsAppClientMessagingSection from "@components/prueba/WhatsAppClientMessagingSection.astro";
+import MechanicSequenceSection from "@components/prueba/MechanicSequenceSection.astro";
+---
+
+<MainLayout
+  title="Prueba de hero mosaico | Taller Alpha"
+  description="Página de prueba del hero mosaico con scroll pineado en GSAP ScrollTrigger."
+  canonical="/prueba/"
+  noindex={true}
+>
+  <MosaicHeroSection />
+  <MarcasTA />
+  <WhatsAppMessagingSection />
+  <WhatsAppClientMessagingSection />
+  <MechanicSequenceSection />
+</MainLayout>

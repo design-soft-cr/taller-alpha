@@ -1,0 +1,50 @@
+---
+import DescargaAppSection from "@components/sections/DescargaApp.astro";
+import appleSlideImg from "@images/DescargaApp-Apple.png";
+import googleSlideImg from "@images/DescargaApp-Google.png";
+import webSlideImg from "@images/VistaWebTA.png";
+
+const slides = [
+  {
+    image: appleSlideImg,
+    alt: "App Taller Alpha para gestionar taller de camiones desde iPhone",
+    badge: "App Store",
+    eyebrow: "App para iPhone",
+    titleHtml: 'Gestiona órdenes de camiones <span class="download-highlight">desde iPhone</span>',
+    text:
+      "Consulta órdenes, clientes, repuestos, notificaciones y avances del taller de camiones desde la app móvil de Taller Alpha.",
+    position: "object-center",
+    type: "apple"
+  },
+  {
+    image: googleSlideImg,
+    alt: "App Taller Alpha para gestionar taller de camiones desde Android",
+    badge: "Google Play",
+    eyebrow: "App para Android",
+    titleHtml: 'Lleva el control del taller <span class="download-highlight">en Android</span>',
+    text:
+      "Da seguimiento a reparaciones, inventario, pruebas y notificaciones desde cualquier área del taller o mientras coordinas trabajos de flota.",
+    position: "object-center",
+    type: "google"
+  },
+  {
+    image: webSlideImg,
+    alt: "Acceso web de Taller Alpha para taller de camiones desde computadora",
+    badge: "Acceso web",
+    eyebrow: "Compatible con navegador",
+    titleHtml: 'Administra tu taller de camiones <span class="download-highlight">desde la web</span>',
+    text:
+      "Usa Taller Alpha en navegador para gestionar órdenes, inventario, punto de venta, reportes y dashboard desde una computadora.",
+    position: "object-center",
+    type: "web"
+  }
+] as const;
+---
+
+<DescargaAppSection
+  titlePrefix="Descarga la"
+  titleAccent="App para Taller de Camiones"
+  description="Descarga la app para taller de camiones en iPhone o Android, o accede desde navegador web para gestionar órdenes, clientes, inventario, reportes y operación diaria desde cualquier dispositivo."
+  surfaceClass="ta-surface-gray-edge"
+  slides={slides}
+/>

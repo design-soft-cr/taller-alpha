@@ -1,0 +1,47 @@
+---
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+import youtubeIcon from "@icons/youtube.svg?raw";
+import { demoWhatsappUrl, whatsappNumber, youtubePlaylistUrl } from "@components/layout/navbar";
+import { getLocale, translatePath } from "@i18n/index";
+import { getHomeCopy } from "@i18n/home";
+
+const locale = getLocale(Astro.currentLocale);
+const copy = getHomeCopy(locale).cta;
+const localizedDemoWhatsappUrl = locale === "en"
+  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi, I found Taller Alpha through your website and would like to request a product demo.")}`
+  : demoWhatsappUrl;
+const pricingHref = translatePath("/precios/", locale);
+const titleParts = locale === "en"
+  ? { prefix: "See how ", brand: "Taller Alpha", middle: " fits your ", keyword: "auto repair shop" }
+  : { prefix: "Conoce ", brand: "Taller Alpha", middle: " aplicado a tu ", keyword: "negocio automotriz" };
+---
+
+<section class="home-cta-section ta-surface-download-deep ta-surface-light relative isolate overflow-hidden px-4 py-14 text-black sm:px-6 sm:py-16 lg:px-12" aria-labelledby="home-commercial-cta-title">
+  <div class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-400/10 blur-[110px]"></div>
+  <div class="mx-auto max-w-7xl border-y border-slate-600/15 py-11 text-center sm:py-14">
+    <p class="animate-block text-xs font-extrabold uppercase tracking-[.18em] text-sky-300" style="--base-delay: 60ms;">{copy.eyebrow}</p>
+    <h2 id="home-commercial-cta-title" class="ta-display-2xl animate-block mx-auto mt-3 max-w-5xl text-2xl font-extrabold leading-tight sm:text-3xl lg:text-[2.35rem]" style="--base-delay: 120ms;"><span>{titleParts.prefix}</span><span class="ta-title-accent">{titleParts.brand}</span><span>{titleParts.middle}</span><span class="ta-title-accent">{titleParts.keyword}</span></h2>
+    <p class="animate-block mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base" style="--base-delay: 260ms;">{copy.description}</p>
+    <div class="animate-block mt-7 flex flex-wrap items-center justify-center gap-3" style="--base-delay: 380ms;">
+      <a href={localizedDemoWhatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 py-3 text-sm font-extrabold text-white shadow-[0_12px_28px_rgba(37,211,102,.22)] transition hover:-translate-y-0.5 hover:bg-[#20bd5a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5cf18f]" aria-label={copy.demoLabel}>
+        <span class="h-5 w-5 [&>svg]:block [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" aria-hidden="true" set:html={whatsappIcon}></span>
+        {copy.demo}
+      </a>
+      <a href={youtubePlaylistUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-sky-700/20 bg-white/80 px-6 py-3 text-sm font-bold text-[#062b5e] shadow-[0_8px_20px_rgba(34,74,112,.1)] transition hover:-translate-y-0.5 hover:border-sky-600/35 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+        <span class="h-5 w-5 text-[#ff365f] [&>svg]:block [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" aria-hidden="true" set:html={youtubeIcon}></span>
+        {copy.video}
+      </a>
+    </div>
+    <a href={pricingHref} data-astro-prefetch class="ta-surface-link animate-block mt-5 inline-flex items-center text-sm font-extrabold transition" style="--base-delay: 460ms;">
+      <span class="underline underline-offset-4">{copy.pricing}</span><svg class="ml-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5"></path></svg>
+    </a>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  const initHomeCommercialCta = () => initRevealAnimations();
+  document.addEventListener("astro:page-load", initHomeCommercialCta);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initHomeCommercialCta, { once: true });
+  else initHomeCommercialCta();
+</script>

@@ -1,0 +1,353 @@
+---
+import { Image } from "astro:assets";
+import mastercardIcon from "@icons/mastercard.svg?raw";
+import paypalIcon from "@icons/paypal.svg?raw";
+import visaIcon from "@icons/visa.svg?raw";
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+import taLogo from "@images/logo-ta-cromo-trans.png";
+import { getLocale } from "@i18n/index";
+
+const isEnglish = getLocale(Astro.currentLocale) === "en";
+const copy = isEnglish
+  ? {
+      payment: "100% secure and encrypted payments. No hidden fees or forced contracts.",
+      title: "What happens after payment?",
+      descriptionBefore: "Your payment is secure. After you pay, send the receipt directly through WhatsApp and our team will ",
+      descriptionHighlight: "activate your system in minutes",
+      descriptionAfter: ". Need another payment method? Contact us at ",
+      sendProof: "Send receipt",
+      proofMessage: "Hi, I just purchased a Taller Alpha plan and would like to send my payment receipt."
+    }
+  : {
+      payment: "Pagos 100% seguros y cifrados. Sin costos ocultos ni contratos forzosos.",
+      title: "¿Qué pasa después de pagar?",
+      descriptionBefore: "Tu dinero está seguro. Al realizar el pago, envíanos el comprobante directo por WhatsApp y nuestro equipo ",
+      descriptionHighlight: "activará tu sistema en minutos",
+      descriptionAfter: ". ¿Necesitas otro medio de pago? Contáctanos al ",
+      sendProof: "Enviar Comprobante",
+      proofMessage: "Hola, acabo de realizar una compra en los planes de Taller Alpha y quiero enviar mi comprobante de pago."
+    };
+const proofHref = `https://api.whatsapp.com/send?phone=50663376336&text=${encodeURIComponent(copy.proofMessage)}`;
+---
+
+<section id="ta-mini-cta-section" class="ta-support-cta-section ta-surface-graphite">
+  <div class="ta-support-container">
+    <div class="ta-support-block">
+      <div class="ta-payment-details-row">
+        <div class="ta-payment-text">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 2 4 5.5v6.2c0 4.9 3.4 9.5 8 10.8 4.6-1.3 8-5.9 8-10.8V5.5L12 2Zm3.7 7.7-4.5 4.5a1 1 0 0 1-1.4 0l-1.9-1.9 1.4-1.4 1.2 1.2 3.8-3.8 1.4 1.4Z"></path>
+          </svg>
+          <span>{copy.payment}</span>
+        </div>
+
+        <div class="ta-payment-images">
+          <span class="ta-payment-logo ta-payment-logo-visa" aria-label="Visa" set:html={visaIcon}></span>
+          <span class="ta-payment-logo ta-payment-logo-mastercard" aria-label="Mastercard" set:html={mastercardIcon}></span>
+          <span class="ta-payment-logo ta-payment-logo-paypal" aria-label="PayPal" set:html={paypalIcon}></span>
+        </div>
+      </div>
+
+      <div class="ta-contact-row">
+        <div class="ta-contact-avatar-wrap">
+          <Image
+            src={taLogo}
+            alt="Taller Alpha"
+            class="ta-contact-avatar"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="ta-contact-text">
+          <div class="ta-contact-title">{copy.title}</div>
+          <div class="ta-contact-desc">
+            {copy.descriptionBefore}<span>{copy.descriptionHighlight}</span>{copy.descriptionAfter}<a href="https://wa.me/50664387319" target="_blank" rel="noopener noreferrer nofollow" class="ta-contact-link-phone">+506 6438 7319</a>.
+          </div>
+        </div>
+
+        <div class="ta-contact-actions">
+          <a href={proofHref} class="ta-cta-whatsapp-pulse" target="_blank" rel="noopener noreferrer nofollow">
+            <span class="ta-cta-whatsapp-icon" set:html={whatsappIcon}></span>
+            <span>{copy.sendProof}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes taPulseGreen {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+    70% { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+  }
+
+  .ta-support-cta-section {
+    position: relative;
+    margin-top: -1px;
+    padding: 0 20px 60px;
+    overflow: hidden;
+    color: #ffffff;
+    width: 100%;
+  }
+
+  .ta-support-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 5;
+    padding-top: 60px;
+  }
+
+  .ta-support-block {
+    text-align: center;
+    padding: 35px 40px;
+    position: relative;
+    z-index: 5;
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(8, 24, 68, 0.94) 0%, rgba(4, 15, 48, 0.92) 100%);
+    border: 1px solid rgba(147, 197, 253, 0.2);
+    box-shadow: 0 20px 62px -22px rgba(0, 18, 68, 0.68);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .ta-payment-details-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .ta-payment-text {
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    text-align: left;
+  }
+
+  .ta-payment-text svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: #10b981;
+    flex-shrink: 0;
+  }
+
+  .ta-payment-images {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 10px 24px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .ta-payment-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+  }
+
+  .ta-payment-logo :global(svg) {
+    display: block;
+    height: 24px;
+    width: auto;
+  }
+
+  .ta-payment-logo-visa :global(svg) {
+    height: 18px;
+  }
+
+  .ta-payment-logo-paypal :global(svg) {
+    height: 25px;
+  }
+
+  .ta-contact-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    text-align: left;
+  }
+
+  .ta-contact-avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  :global(.ta-contact-avatar) {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    object-fit: contain;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(96, 165, 250, 0.55);
+    box-shadow: 0 14px 34px rgba(37, 99, 235, 0.24);
+    display: block;
+  }
+
+  .ta-contact-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ta-contact-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+  }
+
+  .ta-contact-desc {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #94a3b8;
+  }
+
+  .ta-contact-desc span,
+  .ta-contact-link-phone {
+    font-weight: 700;
+    color: #60a5fa;
+    text-decoration: none;
+  }
+
+  .ta-contact-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .ta-cta-whatsapp-pulse {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
+    color: #ffffff;
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0 10px 25px -8px rgba(22, 163, 74, 0.6);
+    transition: all 0.3s ease;
+    animation: taPulseGreen 2s infinite;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+  .ta-cta-whatsapp-icon {
+    display: inline-flex;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .ta-cta-whatsapp-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  .ta-cta-whatsapp-pulse:hover {
+    transform: translateY(-2px);
+    animation: none;
+    background: linear-gradient(90deg, #16a34a 0%, #15803d 100%);
+    box-shadow: 0 15px 30px -8px rgba(22, 163, 74, 0.8);
+  }
+
+  @media (max-width: 1023px) {
+    .ta-payment-details-row {
+      flex-direction: column;
+      text-align: center;
+      justify-content: center;
+    }
+
+    .ta-payment-text {
+      text-align: center;
+      justify-content: center;
+    }
+
+    .ta-contact-row {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .ta-contact-text {
+      align-items: center;
+    }
+
+    .ta-contact-actions {
+      width: 100%;
+      max-width: 300px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .ta-support-cta-section {
+      padding: 0 15px 60px;
+    }
+
+    .ta-support-container {
+      padding-top: 40px;
+    }
+
+    .ta-support-block {
+      padding: 30px 20px;
+    }
+
+    .ta-payment-text {
+      font-size: 0.9rem;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ta-payment-images {
+      padding: 8px 20px;
+      gap: 15px;
+    }
+
+    .ta-payment-logo :global(svg) {
+      max-height: 20px;
+    }
+
+    .ta-contact-title {
+      font-size: 1.15rem;
+    }
+
+    .ta-contact-desc {
+      font-size: 0.95rem;
+      text-align: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ta-support-cta-section::before,
+    .ta-support-cta-section::after,
+    .ta-cta-whatsapp-pulse {
+      animation: none;
+    }
+  }
+</style>

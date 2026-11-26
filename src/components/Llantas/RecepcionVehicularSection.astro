@@ -1,0 +1,86 @@
+---
+import RecepcionVehicularSection from "@components/sections/RecepcionVehicular.astro";
+import clienteImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Cliente-01.webp";
+import tipoVehiculoImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Tipo-Vehiculo-02.webp";
+import detalleVehiculoImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-DetallerVehiculo-03.webp";
+import serviciosImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Servicios-04.webp";
+import fotosImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-FotosAntesDespues-08.webp";
+import firmaImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Firma-10.webp";
+
+const slides = [
+  {
+    type: "image",
+    image: clienteImg,
+    alt: "Recepción de clientes en taller de llantas",
+    badge: "Cliente",
+    eyebrow: "Recepción de llantera",
+    titleHtml: 'Registra clientes y vehículos con <span class="recv-highlight">más rapidez</span>',
+    text:
+      "Encuentra clientes existentes o crea nuevos registros para iniciar cambios de llantas, alineamiento, balanceo o revisión desde una orden clara.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: tipoVehiculoImg,
+    alt: "Clasificación de vehículo en taller de llantas",
+    badge: "Tipo de vehículo",
+    eyebrow: "Datos del servicio",
+    titleHtml: 'Clasifica el vehículo para recomendar <span class="recv-highlight">mejores llantas</span>',
+    text:
+      "Registra tipo de vehículo y contexto del servicio para cotizar medidas, marcas y trabajos relacionados con mayor precisión.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: detalleVehiculoImg,
+    alt: "Datos técnicos de vehículo en taller de llantas",
+    badge: "Datos técnicos",
+    eyebrow: "Ficha del vehículo",
+    titleHtml: 'Documenta placa, kilometraje y <span class="recv-highlight">estado inicial</span>',
+    text:
+      "Registra datos clave y observaciones de ingreso para respaldar el servicio y dejar trazabilidad del trabajo realizado.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: serviciosImg,
+    alt: "Asignación de servicios para taller de llantas",
+    badge: "Servicios",
+    eyebrow: "Venta y mano de obra",
+    titleHtml: 'Agrega llantas, balanceo y <span class="recv-highlight">alineamiento</span>',
+    text:
+      "Incluye productos y servicios desde la recepción para que la orden conecte venta, inventario, técnico y facturación.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: fotosImg,
+    alt: "Evidencia fotográfica de llantas y vehículo en llantera",
+    badge: "Evidencia visual",
+    eyebrow: "Respaldo del ingreso",
+    titleHtml: 'Documenta desgaste y daños con <span class="recv-highlight">fotos</span>',
+    text:
+      "Registra estado de llantas, aros, golpes o desgaste irregular para explicar recomendaciones y reducir reclamos.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: firmaImg,
+    alt: "Firma digital de autorización para taller de llantas",
+    badge: "Firma digital",
+    eyebrow: "Autorización",
+    titleHtml: 'Cierra la recepción con <span class="recv-highlight">firma digital</span>',
+    text:
+      "Permite que el cliente autorice servicios, condiciones y presupuesto desde pantalla antes de iniciar el trabajo.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<RecepcionVehicularSection
+  titlePrefix="Software de"
+  titleAccent="Recepción Vehicular para Taller de Llantas"
+  sliderAriaLabel="Recepción vehicular para talleres de llantas con Taller Alpha"
+  dotsAriaLabel="Navegación de recepción vehicular para llantas"
+  slides={slides}
+/>

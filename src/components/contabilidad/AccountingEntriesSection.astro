@@ -1,0 +1,143 @@
+---
+import { Picture } from "astro:assets";
+import clipboardCheckIcon from "@icons/clipboard-check.svg?raw";
+import receiptIcon from "@icons/receipt.svg?raw";
+import entriesImg from "@images/Entradas/Contabilidad/AsientoyContabilizacion-AsientosDiario.png";
+import documentsImg from "@images/Entradas/Contabilidad/AsientoyContabilizacion-ContabilizacionDocumentos.png";
+import { getLocale } from "@i18n/index";
+import { getContabilidadCopy } from "@i18n/contabilidad";
+
+const copy = getContabilidadCopy(getLocale(Astro.currentLocale));
+---
+
+<section class="accounting-workflow ta-surface-accounting-workflow relative isolate overflow-hidden py-16 text-black sm:py-20 lg:py-24" aria-labelledby="accounting-workflow-title">
+  <div class="accounting-workflow-bg ta-surface-accounting-workflow absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="container mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="accounting-workflow-layout mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-6" data-accounting-workflow>
+      <div class="accounting-workflow-intro">
+        <h2 id="accounting-workflow-title" class="text-balance text-3xl font-black leading-tight tracking-tight text-black sm:text-4xl lg:text-[2.7rem]">{copy.entries.titlePrefix} <span class="ta-title-accent">{copy.entries.titleAccent}</span></h2>
+        <p class="mt-5 max-w-xl text-pretty text-base leading-8 text-black sm:text-lg">{copy.entries.description}</p>
+      </div>
+
+      <div class="accounting-workflow-tabs grid items-start gap-3" role="tablist" aria-label={copy.entries.aria}>
+        <button type="button" class="accounting-workflow-tab is-active" role="tab" aria-selected="true" data-accounting-tab="entries">
+          <span class="accounting-workflow-tab-icon" aria-hidden="true" set:html={clipboardCheckIcon}></span><span class="min-w-0 text-left"><strong>{copy.entries.cards[0].title}</strong><span>{copy.entries.cards[0].subtitle}</span></span>
+        </button>
+        <button type="button" class="accounting-workflow-tab" role="tab" aria-selected="false" data-accounting-tab="documents">
+          <span class="accounting-workflow-tab-icon" aria-hidden="true" set:html={receiptIcon}></span><span class="min-w-0 text-left"><strong>{copy.entries.cards[1].title}</strong><span>{copy.entries.cards[1].subtitle}</span></span>
+        </button>
+      </div>
+
+      <div class="accounting-workflow-details" aria-live="polite">
+        <div data-accounting-copy="entries"><p class="text-sm font-extrabold uppercase tracking-[0.12em] text-sky-700">{copy.entries.cards[0].title}</p><p class="mt-2 max-w-xl text-base leading-7 text-slate-700">{copy.entries.cards[0].text}</p></div>
+        <div class="hidden" data-accounting-copy="documents"><p class="text-sm font-extrabold uppercase tracking-[0.12em] text-sky-700">Contabilización de documentos</p><p class="mt-2 max-w-xl text-base leading-7 text-slate-700">{copy.entries.cards[1].text}</p></div>
+      </div>
+
+      <div class="accounting-workflow-media relative" data-accounting-media>
+        <div class="absolute -inset-5 -z-10 rounded-[2.25rem] bg-sky-400/15 blur-3xl" aria-hidden="true"></div>
+        <div class="overflow-hidden rounded-[1.75rem] border border-white/15 bg-slate-950/45 p-2 shadow-[0_28px_70px_rgba(0,0,0,.34)] sm:rounded-[2rem] sm:p-3">
+          <div class="accounting-image-stage">
+            <Picture data-accounting-image="entries" src={entriesImg} alt={copy.entries.cards[0].alt} formats={["avif", "webp"]} fallbackFormat="png" widths={[640, 828, 1080, 1280, 1536]} sizes="(min-width: 1024px) 50vw, 100vw" quality={76} loading="lazy" decoding="async" class="accounting-workflow-image is-active" />
+            <Picture data-accounting-image="documents" src={documentsImg} alt={copy.entries.cards[1].alt} formats={["avif", "webp"]} fallbackFormat="png" widths={[640, 828, 1080, 1280, 1536]} sizes="(min-width: 1024px) 50vw, 100vw" quality={76} loading="lazy" decoding="async" class="accounting-workflow-image" />
+          </div>
+        </div>
+        <div class="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-xl border border-sky-100 bg-white px-3 py-2 text-xs font-extrabold text-slate-900 shadow-lg sm:bottom-6 sm:left-6" data-accounting-label>
+          <span class="h-4 w-4 text-sky-600 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" data-accounting-label-icon="entries" set:html={clipboardCheckIcon}></span>
+          <span class="hidden h-4 w-4 text-sky-600 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" data-accounting-label-icon="documents" set:html={receiptIcon}></span>
+          <span data-accounting-label-text>{copy.entries.cards[0].title}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const initAccountingWorkflow = () => {
+    document.querySelectorAll<HTMLElement>("[data-accounting-workflow]").forEach((workflow) => {
+      if (workflow.dataset.accountingWorkflowReady === "true") return;
+      workflow.dataset.accountingWorkflowReady = "true";
+      const tabs = Array.from(workflow.querySelectorAll<HTMLButtonElement>("[data-accounting-tab]"));
+      const copies = Array.from(workflow.querySelectorAll<HTMLElement>("[data-accounting-copy]"));
+      const images = Array.from(workflow.querySelectorAll<HTMLElement>("[data-accounting-image]"));
+      const labelText = workflow.querySelector<HTMLElement>("[data-accounting-label-text]");
+      const labelIcons = Array.from(workflow.querySelectorAll<HTMLElement>("[data-accounting-label-icon]"));
+      const media = workflow.querySelector<HTMLElement>("[data-accounting-media]");
+      let activeIndex = 0;
+      let rotationId: number | undefined;
+      let resumeId: number | undefined;
+      let visible = false;
+
+      const activate = (selected: string | undefined) => {
+        tabs.forEach((item) => { const active = item.dataset.accountingTab === selected; item.classList.toggle("is-active", active); item.setAttribute("aria-selected", String(active)); });
+        copies.forEach((copy) => copy.classList.toggle("hidden", copy.dataset.accountingCopy !== selected));
+        images.forEach((image) => image.classList.toggle("is-active", image.dataset.accountingImage === selected));
+        if (labelText) labelText.textContent = selected === "documents" ? "Documentos pendientes" : "Asientos contables";
+        labelIcons.forEach((icon) => icon.classList.toggle("hidden", icon.dataset.accountingLabelIcon !== selected));
+      };
+
+      const startRotation = () => {
+        if (rotationId || !visible || tabs.length < 2) return;
+        rotationId = window.setInterval(() => {
+          activeIndex = (activeIndex + 1) % tabs.length;
+          activate(tabs[activeIndex]?.dataset.accountingTab);
+        }, 8000);
+      };
+
+      const stopRotation = () => {
+        if (rotationId) window.clearInterval(rotationId);
+        rotationId = undefined;
+      };
+
+      const resumeRotation = () => {
+        if (resumeId) window.clearTimeout(resumeId);
+        resumeId = window.setTimeout(startRotation, 8000);
+      };
+
+      tabs.forEach((tab, index) => tab.addEventListener("click", () => {
+        activeIndex = index;
+        activate(tab.dataset.accountingTab);
+        stopRotation();
+        resumeRotation();
+      }));
+
+      media?.addEventListener("pointerenter", stopRotation);
+      media?.addEventListener("pointerleave", startRotation);
+      workflow.addEventListener("focusin", stopRotation);
+      workflow.addEventListener("focusout", startRotation);
+
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry?.isIntersecting ?? false;
+        if (visible) startRotation(); else stopRotation();
+      }, { threshold: 0.25 });
+      observer.observe(workflow);
+    });
+  };
+  document.addEventListener("astro:page-load", initAccountingWorkflow);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAccountingWorkflow, { once: true }); else initAccountingWorkflow();
+</script>
+
+<style>
+  .accounting-workflow-bg { background: var(--ta-surface-accounting-workflow); }
+  .accounting-workflow-layout { grid-template-areas: "intro" "media" "details" "tabs"; }
+  .accounting-workflow-intro { grid-area: intro; }
+  .accounting-workflow-media { grid-area: media; }
+  .accounting-workflow-details { grid-area: details; }
+  .accounting-workflow-tabs { grid-area: tabs; }
+  .accounting-workflow-tab { position:relative; display:grid; grid-template-columns:2.75rem minmax(0,1fr); gap:.9rem; align-items:center; width:fit-content; max-width:100%; overflow:hidden; border:1px solid rgba(8,81,142,.14); border-radius:1rem; padding:1rem; color:#334155; background:rgba(255,255,255,.72); transition:background .18s ease,border-color .18s ease,transform .18s ease; }
+  .accounting-workflow-tab::before { position:absolute; inset:0 auto 0 0; width:3px; background:#7dd3fc; content:""; opacity:0; transition:opacity .18s ease; }
+  .accounting-workflow-tab:hover { border-color:rgba(8,120,201,.35); background:rgba(255,255,255,.92); transform:translateX(2px); }
+  .accounting-workflow-tab.is-active { border-color:rgba(8,120,201,.44); background:linear-gradient(90deg,rgba(186,230,253,.62),rgba(255,255,255,.8)); }
+  .accounting-workflow-tab.is-active::before { opacity:1; }
+  .accounting-workflow-tab strong { display:block; color:#0f172a; font-size:.95rem; }
+  .accounting-workflow-tab span span { display:block; margin-top:.12rem; font-size:.82rem; line-height:1.35; }
+  .accounting-workflow-tab-icon { display:inline-flex; height:2.75rem; width:2.75rem; align-items:center; justify-content:center; border-radius:.85rem; color:#0066cc; background:rgba(125,211,252,.2); }
+  .accounting-workflow-tab-icon :global(svg) { height:1.25rem; width:1.25rem; }
+  .accounting-image-stage { position:relative; aspect-ratio:4 / 3; overflow:hidden; border-radius:1.2rem; background:#07182f; }
+  .accounting-workflow-image { position:absolute; inset:0; display:block; height:100%; width:100%; object-fit:cover; object-position:center; opacity:0; transform:scale(1.015); transition:opacity 720ms cubic-bezier(.22,1,.36,1),transform 900ms cubic-bezier(.22,1,.36,1); will-change:opacity,transform; }
+  .accounting-workflow-image.is-active { opacity:1; transform:scale(1); }
+  @media (prefers-reduced-motion:reduce) { .accounting-workflow-image { transition:none; } }
+  @media (min-width:640px) { .accounting-image-stage { border-radius:1.45rem; } }
+  @media (min-width:1024px) {
+    .accounting-workflow-layout { grid-template-areas: "media intro" "media tabs" "media details"; }
+  }
+</style>

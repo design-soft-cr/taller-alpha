@@ -1,0 +1,49 @@
+---
+import DescargaAppSection from "@components/sections/DescargaApp.astro";
+import appleSlideImg from "@images/DescargaApp-Apple.png";
+import googleSlideImg from "@images/DescargaApp-Google.png";
+import webSlideImg from "@images/VistaWebTA.png";
+
+const slides = [
+  {
+    image: appleSlideImg,
+    alt: "App Taller Alpha para taller de llantas desde iPhone",
+    badge: "App Store",
+    eyebrow: "App para iPhone",
+    titleHtml: 'Gestiona tu llantera <span class="download-highlight">desde iPhone</span>',
+    text:
+      "Consulta órdenes, clientes, inventario, ventas y notificaciones desde la app móvil de Taller Alpha.",
+    position: "object-center",
+    type: "apple"
+  },
+  {
+    image: googleSlideImg,
+    alt: "App Taller Alpha para taller de llantas desde Android",
+    badge: "Google Play",
+    eyebrow: "App para Android",
+    titleHtml: 'Lleva el control del taller <span class="download-highlight">en Android</span>',
+    text:
+      "Da seguimiento a ventas de llantas, servicios, inventario y trabajos pendientes desde cualquier área de la llantera.",
+    position: "object-center",
+    type: "google"
+  },
+  {
+    image: webSlideImg,
+    alt: "Acceso web de Taller Alpha para taller de llantas",
+    badge: "Acceso web",
+    eyebrow: "Compatible con navegador",
+    titleHtml: 'Administra tu taller de llantas <span class="download-highlight">desde la web</span>',
+    text:
+      "Usa Taller Alpha desde computadora para gestionar órdenes, inventario, punto de venta, reportes y dashboard.",
+    position: "object-center",
+    type: "web"
+  }
+] as const;
+---
+
+<DescargaAppSection
+  titlePrefix="Descarga la"
+  titleAccent="App para Taller de Llantas"
+  description="Descarga la app para taller de llantas en iPhone o Android, o accede desde navegador web para gestionar órdenes, clientes, inventario, ventas y operación diaria desde cualquier dispositivo."
+  slides={slides}
+/>

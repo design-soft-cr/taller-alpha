@@ -1,0 +1,42 @@
+---
+import InventarioSection from "@components/sections/Inventario.astro";
+import inventarioMovilImg from "@images/Inventario/Inventario-TA-scaled.webp";
+import inventarioGeneralImg from "@images/Inventario/TallerAlpha-Inventario-scaled.webp";
+import tomaFisicaImg from "@images/Inventario/TallerAlpha-Inventario-Tomafisica.webp";
+
+const slides = [
+  {
+    image: inventarioMovilImg,
+    alt: "Consulta móvil de inventario para lubricentros",
+    badge: "Consulta inmediata",
+    eyebrow: "Aceites y filtros",
+    titleHtml: 'Revisa existencias con <span class="inv-highlight">más rapidez</span>',
+    text:
+      "Consulta aceite, filtros, aditivos y consumibles desde recepción o bodega para responder más rápido al cliente.",
+  },
+  {
+    image: inventarioGeneralImg,
+    alt: "Control de inventario de aceites y filtros para lubricentros",
+    badge: "Control de stock",
+    eyebrow: "Operación diaria",
+    titleHtml: 'Evita faltantes en horas pico con <span class="inv-highlight">mejor control</span>',
+    text:
+      "Mantén orden sobre rotación, costos y movimientos para que el lubricentro no se detenga por falta de insumos clave.",
+  },
+  {
+    image: tomaFisicaImg,
+    alt: "Toma física de inventario para lubricentros",
+    badge: "Conteo y ajuste",
+    eyebrow: "Bodega más precisa",
+    titleHtml: 'Actualiza inventario con <span class="inv-highlight">menos errores</span>',
+    text:
+      "Haz conteos físicos y ajustes de stock para alinear bodega, punto de venta y servicios rápidos con mayor precisión.",
+  }
+] as const;
+---
+
+<InventarioSection
+  titlePrefix="Software de"
+  titleAccent="Inventario para Lubricentros"
+  slides={slides}
+/>

@@ -1,0 +1,159 @@
+---
+import MainLayout from "@layouts/MainLayout.astro";
+import privacySource from "../legal/privacy-source.txt?raw";
+
+const privacyText = privacySource
+  .replaceAll("DESIGN AND SOFTWARE DEVELOPMENT S.A", "Taller Alpha")
+  .replaceAll("Design and Software Development S.A", "Taller Alpha")
+  .replaceAll("DesignSoft", "Taller Alpha")
+  .trim();
+---
+
+<MainLayout
+  title="Políticas de Privacidad | Taller Alpha"
+  description="Políticas de privacidad de Taller Alpha."
+  canonical="/politicas-de-privacidad/"
+>
+  <section class="legal-section">
+    <div class="legal-top-glow"></div>
+    <div class="legal-band"></div>
+
+    <div class="legal-container">
+      <div class="legal-header">
+        <div class="legal-header-row">
+          <div class="legal-logo-wrapper">
+            <img src="/logos/talleralpha_bg.png" alt="Logo Taller Alpha" class="legal-logo" />
+          </div>
+          <h1 class="legal-title">
+            Políticas de <span class="legal-highlight">Privacidad</span>
+          </h1>
+        </div>
+        <p class="legal-kicker">Información legal</p>
+      </div>
+
+      <article class="legal-copy" aria-label="Políticas de privacidad de Taller Alpha">
+        {privacyText}
+      </article>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .legal-section {
+    background:
+      radial-gradient(1200px 700px at 50% -10%, rgba(0, 122, 255, .32), transparent 55%),
+      radial-gradient(900px 600px at 90% 20%, rgba(0, 212, 255, .22), transparent 60%),
+      radial-gradient(1000px 600px at 10% 80%, rgba(0, 60, 255, .16), transparent 60%),
+      linear-gradient(180deg, #000A25 0%, #00081f 35%, #001244 100%);
+    padding: 60px 20px 80px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: #e2e8f0;
+  }
+  .legal-top-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, rgba(0, 122, 255, .8) 50%, transparent 100%);
+    z-index: 2;
+  }
+  .legal-band {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 40% at 20% 30%, rgba(0, 122, 255, 0.15), transparent),
+      radial-gradient(ellipse 40% 30% at 80% 70%, rgba(34, 211, 238, 0.1), transparent);
+    z-index: 1;
+    pointer-events: none;
+    filter: blur(80px);
+  }
+  .legal-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .legal-header {
+    text-align: left;
+    margin-bottom: 24px;
+  }
+  .legal-header-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 15px !important;
+    flex-wrap: nowrap !important;
+  }
+  .legal-logo-wrapper {
+    width: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    max-height: 52px !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 0 15px rgba(0, 122, 255, 0.4) !important;
+  }
+  .legal-logo {
+    display: block !important;
+    width: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    max-height: 52px !important;
+    object-fit: cover !important;
+  }
+  .legal-kicker {
+    margin: 0.8rem 0;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #93c5fd;
+  }
+  .legal-title {
+    font-size: clamp(1.5rem, 2.5vw, 2.1rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    color: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+  .legal-highlight {
+    background: linear-gradient(135deg, #007AFF 0%, #00D4FF 50%, #4A9AFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .legal-copy {
+    white-space: pre-line;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+    background: rgba(0, 10, 30, 0.4);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    color: #cbd5e1;
+  }
+  @keyframes legal-p1 { from { transform: translate(0, 0) } to { transform: translate(-200px, -200px) } }
+  @keyframes legal-p2 { from { transform: translate(0, 0) } to { transform: translate(200px, 200px) } }
+  @keyframes legal-p3 { from { transform: translateY(0) } to { transform: translateY(-300px) } }
+  @media (max-width: 768px) {
+    .legal-section { padding: 40px 15px; }
+    .legal-copy { padding: 20px; font-size: 15px; }
+    .legal-header-row { gap: 10px !important; }
+    .legal-title { font-size: 1.2rem !important; line-height: 1.1 !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+  }
+</style>

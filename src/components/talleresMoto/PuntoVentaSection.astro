@@ -1,0 +1,35 @@
+---
+import PuntoVentaSection from "@components/sections/PuntoVenta.astro";
+import posGeneralImg from "@images/PuntoVenta/SistemaPos-TA.webp";
+import posDesktopVideo from "@videos/TallerAlpha-PuntoVentaWeb.mp4";
+import posMobileVideo from "@videos/TallerAlpha-PuntoVenta.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: posGeneralImg,
+    alt: "Punto de venta para talleres de motos con cobro de repuestos y servicios",
+    badge: "Caja para motos",
+    eyebrow: "Cobro y mostrador",
+    titleHtml: 'Cobra servicios y repuestos con <span class="pos-highlight">más agilidad</span>',
+    text:
+      "Factura cambios de aceite, llantas, cadenas, repuestos y mano de obra desde un punto de venta pensado para talleres de motos."
+  },
+  {
+    type: "video",
+    desktopVideo: posDesktopVideo,
+    mobileVideo: posMobileVideo,
+    badge: "Cierre del servicio",
+    eyebrow: "Facturación rápida",
+    titleHtml: 'Cierra órdenes de motos en <span class="pos-highlight">menos pasos</span>',
+    text:
+      "Convierte el trabajo realizado en factura lista para cobrar y mantén una atención más fluida en recepción o mostrador."
+  }
+] as const;
+---
+
+<PuntoVentaSection
+  titlePrefix="Software de"
+  titleAccent="Punto de Venta para Talleres de Motos"
+  slides={slides}
+/>

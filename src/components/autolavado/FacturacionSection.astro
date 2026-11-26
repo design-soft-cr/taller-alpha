@@ -1,0 +1,42 @@
+---
+import FacturacionSection from "@components/facturacion/TributarioSection.astro";
+import reporteFacturaImg from "@images/Entradas/FacturacionElectronica/Reporte-FacturaElectronica.png";
+import recepcionDocumentosImg from "@images/Entradas/FacturacionElectronica/RecepcionDocumentos-FE.png";
+import reenvioFacturasImg from "@images/Entradas/FacturacionElectronica/Reenvio-Facturas.png";
+
+const slides = [
+  {
+    image: reporteFacturaImg,
+    alt: "Facturación para autolavados con control de comprobantes",
+    badge: "Comprobantes",
+    eyebrow: "Cobro del servicio",
+    titleHtml: 'Controla facturas con <span class="fe-highlight">más trazabilidad</span>',
+    text:
+      "Supervisa facturas, notas de crédito y estados de envío para mantener más orden en los cobros diarios del autolavado."
+  },
+  {
+    image: recepcionDocumentosImg,
+    alt: "Recepción de gastos y compras para autolavados",
+    badge: "Compras y gastos",
+    eyebrow: "Administración operativa",
+    titleHtml: 'Recibe gastos y compras <span class="fe-highlight">sin perder control</span>',
+    text:
+      "Valida documentos de proveedores, insumos y compras del negocio para sostener una operación más respaldada y clara."
+  },
+  {
+    image: reenvioFacturasImg,
+    alt: "Reenvío de facturas a clientes de autolavados",
+    badge: "Atención al cliente",
+    eyebrow: "Comprobante disponible",
+    titleHtml: 'Reenvía comprobantes con <span class="fe-highlight">más agilidad</span>',
+    text:
+      "Envía o recupera facturas por correo o WhatsApp para responder rápido al cliente y reforzar una experiencia más profesional."
+  }
+] as const;
+---
+
+<FacturacionSection
+  titlePrefix="Software de"
+  titleAccent="Facturación para Autolavados"
+  slides={slides}
+/>

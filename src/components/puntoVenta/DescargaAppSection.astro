@@ -1,0 +1,52 @@
+---
+import DescargaAppSection from "@components/sections/DescargaApp.astro";
+import appleSlideImg from "@images/DescargaApp-Apple.png";
+import googleSlideImg from "@images/DescargaApp-Google.png";
+import webSlideImg from "@images/VistaWebTA.png";
+import { getLocale } from "@i18n/index";
+import { getPuntoVentaCopy } from "@i18n/puntoVenta";
+
+const copy = getPuntoVentaCopy(getLocale(Astro.currentLocale));
+
+const slides = [
+  {
+    image: appleSlideImg,
+    alt: copy.download.slides[0].alt,
+    badge: copy.download.slides[0].badge,
+    eyebrow: copy.download.slides[0].eyebrow,
+    titleHtml: copy.download.slides[0].titleHtml,
+    text:
+      copy.download.slides[0].text,
+    position: "object-center",
+    type: "apple"
+  },
+  {
+    image: googleSlideImg,
+    alt: copy.download.slides[1].alt,
+    badge: copy.download.slides[1].badge,
+    eyebrow: copy.download.slides[1].eyebrow,
+    titleHtml: copy.download.slides[1].titleHtml,
+    text:
+      copy.download.slides[1].text,
+    position: "object-center",
+    type: "google"
+  },
+  {
+    image: webSlideImg,
+    alt: copy.download.slides[2].alt,
+    badge: copy.download.slides[2].badge,
+    eyebrow: copy.download.slides[2].eyebrow,
+    titleHtml: copy.download.slides[2].titleHtml,
+    text:
+      copy.download.slides[2].text,
+    position: "object-center",
+    type: "web"
+  }
+] as const;
+---
+
+<DescargaAppSection
+  titlePrefix={copy.download.titlePrefix}
+  titleAccent={copy.download.titleAccent}
+  slides={slides}
+/>

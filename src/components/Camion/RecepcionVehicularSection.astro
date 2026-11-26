@@ -1,0 +1,88 @@
+---
+import RecepcionVehicularSection from "@components/sections/RecepcionVehicular.astro";
+import clienteImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Cliente-01.webp";
+import tipoVehiculoImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Tipo-Vehiculo-02.webp";
+import detalleVehiculoImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-DetallerVehiculo-03.webp";
+import serviciosImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Servicios-04.webp";
+import fotosImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-FotosAntesDespues-08.webp";
+import firmaImg from "@images/RecepcionVehicular/Recepcion-Seleccionar-Firma-10.webp";
+
+const slides = [
+  {
+    type: "image",
+    image: clienteImg,
+    alt: "Recepción de clientes y administradores de flota en taller de camiones",
+    badge: "Cliente y flota",
+    eyebrow: "Recepción corporativa",
+    titleHtml: 'Registra clientes, choferes y <span class="recv-highlight">empresas de transporte</span>',
+    text:
+      "Identifica rápidamente al cliente, la empresa, el contacto autorizado y la unidad de flota para que cada recepción de camión quede mejor respaldada desde el inicio.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: tipoVehiculoImg,
+    alt: "Selección de tipo de vehículo pesado en software para taller de camiones",
+    badge: "Tipo de unidad",
+    eyebrow: "Clasificación de equipo pesado",
+    titleHtml: 'Clasifica camiones, cabezales y <span class="recv-highlight">vehículos pesados</span>',
+    text:
+      "Adapta la orden al tipo de unidad que ingresa al taller para ordenar mejor diagnósticos, inspecciones, mantenimientos y trabajos de flota.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: detalleVehiculoImg,
+    alt: "Datos técnicos de camión, placa, kilometraje y estado inicial en recepción",
+    badge: "Datos técnicos",
+    eyebrow: "Ficha del camión",
+    titleHtml: 'Documenta placa, kilometraje y <span class="recv-highlight">estado inicial</span>',
+    text:
+      "Registra datos clave del camión como placa, marca, kilometraje, combustible, observaciones del chofer y condición de ingreso para trabajar con información completa.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: serviciosImg,
+    alt: "Asignación de servicios y repuestos para reparación de camiones",
+    badge: "Servicios y repuestos",
+    eyebrow: "Orden de trabajo",
+    titleHtml: 'Agrega mantenimientos y repuestos <span class="recv-highlight">a la orden</span>',
+    text:
+      "Incluye servicios diésel, mano de obra, filtros, aceites, frenos, suspensión y repuestos de alto tonelaje para cotizar y reparar con más orden.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: fotosImg,
+    alt: "Evidencia fotográfica para recepción y entrega de camiones",
+    badge: "Evidencia visual",
+    eyebrow: "Respaldo del servicio",
+    titleHtml: 'Respalda cada recepción con <span class="recv-highlight">fotos y evidencia</span>',
+    text:
+      "Documenta el estado del camión al ingreso y el resultado final para reducir reclamos, mejorar transparencia y respaldar el trabajo ante administradores de flota.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: firmaImg,
+    alt: "Firma digital de autorización para recepción de camiones en taller",
+    badge: "Firma digital",
+    eyebrow: "Autorización de ingreso",
+    titleHtml: 'Cierra la recepción con <span class="recv-highlight">autorización digital</span>',
+    text:
+      "Permite que el cliente, chofer o encargado firme la orden desde pantalla para confirmar condiciones de ingreso, servicios solicitados y términos de trabajo.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<RecepcionVehicularSection
+  titlePrefix="Software de"
+  titleAccent="Recepción Vehicular para Camiones"
+  sliderAriaLabel="Recepción vehicular para talleres de camiones con Taller Alpha"
+  dotsAriaLabel="Navegación de recepción vehicular para camiones"
+  surfaceClass="ta-surface-gray-edge"
+  glowClass="bg-slate-400/14"
+  slides={slides}
+/>

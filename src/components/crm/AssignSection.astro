@@ -1,0 +1,13 @@
+---
+import asignarImg from "@images/Entradas/CRM/AsignarProspectoTA.webp";
+import FeatureSection from "./FeatureSection.astro";
+import { getLocale } from "@i18n/index";
+import { getCrmCopy } from "@i18n/crm";
+const copy = getCrmCopy(getLocale(Astro.currentLocale)).assign;
+---
+
+<FeatureSection
+  {...copy}
+  image={asignarImg}
+  surfaceClass="ta-surface-silver"
+/>

@@ -1,0 +1,46 @@
+---
+import PuntoVentaSection from "@components/sections/PuntoVenta.astro";
+import posGeneralImg from "@images/PuntoVenta/SistemaPos-TA.webp";
+import posTabletImg from "@images/PuntoVenta/SistemaPos-Web-AppTablet.webp";
+import posDesktopVideo from "@videos/TallerAlpha-PuntoVentaWeb.mp4";
+import posMobileVideo from "@videos/TallerAlpha-PuntoVenta.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: posGeneralImg,
+    alt: "Punto de venta para lubricentros con cobro de cambios de aceite y filtros",
+    badge: "Caja del lubricentro",
+    eyebrow: "Cobro de servicios rápidos",
+    titleHtml: 'Cobra cambios de aceite con <span class="pos-highlight">más velocidad</span>',
+    text:
+      "Factura aceite, filtros, aditivos y mano de obra desde una sola pantalla para acelerar el cobro sin desordenar la operación.",
+  },
+  {
+    type: "image",
+    image: posTabletImg,
+    alt: "Punto de venta en tablet para lubricentros",
+    badge: "Mostrador y recepción",
+    eyebrow: "Atención más ágil",
+    titleHtml: 'Atiende y cobra desde <span class="pos-highlight">tablet o escritorio</span>',
+    text:
+      "Usa computadora o tablet para revisar servicios, aplicar promociones y cerrar ventas rápidas con una mejor experiencia para el cliente.",
+  },
+  {
+    type: "video",
+    desktopVideo: posDesktopVideo,
+    mobileVideo: posMobileVideo,
+    badge: "Cierre del servicio",
+    eyebrow: "Facturación y pago",
+    titleHtml: 'Convierte la orden en <span class="pos-highlight">cobro listo</span>',
+    text:
+      "Finaliza el servicio, registra el método de pago y entrega el comprobante sin frenar el ritmo del lubricentro."
+  }
+] as const;
+---
+
+<PuntoVentaSection
+  titlePrefix="Software de"
+  titleAccent="Punto de Venta para Lubricentros"
+  slides={slides}
+/>

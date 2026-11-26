@@ -1,0 +1,12 @@
+---
+import ControlAsistencia from "@components/sections/ControlAsistencia.astro";
+import { getLocale } from "@i18n/index";
+import { getMarcadasCopy } from "@i18n/marcadas";
+const copy = getMarcadasCopy(getLocale(Astro.currentLocale)).software;
+---
+
+<ControlAsistencia
+  titlePrefix={copy.titlePrefix}
+  titleAccent={copy.titleAccent}
+  description={copy.description}
+/>

@@ -1,0 +1,48 @@
+---
+import InventarioSection from "@components/sections/Inventario.astro";
+import { getLocale } from "@i18n/index";
+import inventarioMovilImg from "@images/Inventario/Inventario-TA-scaled.webp";
+import stockAlertasImg from "@images/Inventario/TA-Inventario-scaled.webp";
+import tomaFisicaImg from "@images/Inventario/TallerAlpha-Inventario-Tomafisica.webp";
+
+const slides = [
+  {
+    image: inventarioMovilImg,
+    alt: "Inventario móvil para talleres mecánicos",
+    badge: "Consulta móvil",
+    eyebrow: "Repuestos al instante",
+    titleHtml: 'Consulta existencias con <span class="inv-highlight">más rapidez</span>',
+    text:
+      "Revisa disponibilidad de filtros, aceites, frenos y repuestos clave desde el celular para responder rápido dentro del taller mecánico."
+  },
+  {
+    image: stockAlertasImg,
+    alt: "Alertas de inventario para talleres mecánicos",
+    badge: "Stock crítico",
+    eyebrow: "Reposición inteligente",
+    titleHtml: 'Evita faltantes con <span class="inv-highlight">alertas oportunas</span>',
+    text:
+      "Detecta productos con baja existencia antes de afectar mantenimientos, reparaciones o entregas para sostener una operación más estable."
+  },
+  {
+    image: tomaFisicaImg,
+    alt: "Toma física de inventario para taller mecánico",
+    badge: "Conteo y escaneo",
+    eyebrow: "Bodega ordenada",
+    titleHtml: 'Actualiza repuestos con <span class="inv-highlight">menos errores</span>',
+    text:
+      "Escanea, cuenta y sincroniza repuestos con ventas y órdenes para mantener la bodega del taller mecánico más precisa."
+  }
+] as const;
+const description = getLocale(Astro.currentLocale) === "en"
+  ? "Track parts inventory, stock levels, and movements for repairs and sales in your auto repair shop."
+  : "Controla el inventario de repuestos, las existencias y los movimientos para las reparaciones y ventas de tu taller mecánico.";
+---
+
+<InventarioSection
+    surfaceClass="ta-surface-silver"
+    titlePrefix="Inventario de repuestos"
+    titleAccent="bajo control"
+    description={description}
+    slides={slides}
+/>

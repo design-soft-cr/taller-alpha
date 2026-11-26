@@ -1,0 +1,48 @@
+---
+import DescargaAppSection from "@components/sections/DescargaApp.astro";
+import appleSlideImg from "@images/DescargaApp-Apple.png";
+import googleSlideImg from "@images/DescargaApp-Google.png";
+import webSlideImg from "@images/VistaWebTA.png";
+
+const slides = [
+  {
+    image: appleSlideImg,
+    alt: "App de Taller Alpha en iPhone para talleres de reparación",
+    badge: "App Store",
+    eyebrow: "Reparaciones en iPhone",
+    titleHtml: 'Da seguimiento al taller <span class="download-highlight">desde iPhone</span>',
+    text:
+      "Consulta órdenes, clientes y cobros desde iPhone para mantener continuidad entre recepción, piso de trabajo y administración.",
+    position: "object-center",
+    type: "apple"
+  },
+  {
+    image: googleSlideImg,
+    alt: "Aplicación de Taller Alpha en Android para talleres de reparación",
+    badge: "Google Play",
+    eyebrow: "Reparaciones en Android",
+    titleHtml: 'Mantén el control <span class="download-highlight">desde Android</span>',
+    text:
+      "Usa Android para revisar seguimientos, responder más rápido y mantener visible la información clave del vehículo y del servicio.",
+    position: "object-center",
+    type: "google"
+  },
+  {
+    image: webSlideImg,
+    alt: "Acceso web de Taller Alpha para gestionar reparaciones desde computadora",
+    badge: "Acceso web",
+    eyebrow: "Trabajo en escritorio",
+    titleHtml: 'Opera también <span class="download-highlight">desde la web</span>',
+    text:
+      "Accede a Taller Alpha desde navegador para trabajar flujo operativo, caja, inventario y reportes con una experiencia completa en escritorio.",
+    position: "object-center",
+    type: "web"
+  }
+] as const;
+---
+
+<DescargaAppSection
+  titlePrefix="Descarga la"
+  titleAccent="App para Talleres de Reparación"
+  slides={slides}
+/>

@@ -1,0 +1,14 @@
+---
+import DescargaAppSection from "@components/franquicias/DescargaAppSection.astro";
+import FacturacionSection from "@components/franquicias/FacturacionSection.astro";
+import Hero from "@components/franquicias/Hero.astro";
+import InventarioSection from "@components/franquicias/InventarioSection.astro";
+import PuntoVentaSection from "@components/franquicias/PuntoVentaSection.astro";
+import ReportesSection from "@components/franquicias/ReportesSection.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import heroBg from "@images/Franquicia-Repuestos-TA-scaled.webp";
+---
+
+<MainLayout title="Auto Parts Franchise Software | Taller Alpha" description="Auto parts franchise software for multi-location workflows, inventory visibility, sales control, team coordination, and reporting." keywords="auto parts franchise software, multi location auto parts software, automotive franchise management software, parts store reporting software" canonical="/en/auto-parts-franchise-software/" ogImage={heroBg.src} ogImageAlt="Auto parts franchise software by Taller Alpha" breadcrumbs={[{ name: "Home", item: "/en/" }, { name: "Auto Parts Franchise Software", item: "/en/auto-parts-franchise-software/" }]}>
+  <Hero /><PuntoVentaSection /><FacturacionSection /><InventarioSection /><ReportesSection /><DescargaAppSection />
+</MainLayout>

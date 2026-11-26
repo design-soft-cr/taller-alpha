@@ -1,0 +1,56 @@
+---
+import InventarioSection from "@components/sections/Inventario.astro";
+import inventarioGeneralImg from "@images/Inventario/TallerAlpha-Inventario-scaled.webp";
+import stockAlertasImg from "@images/Inventario/TA-Inventario-scaled.webp";
+import inventarioMovilImg from "@images/Inventario/Inventario-TA-scaled.webp";
+import tomaFisicaImg from "@images/Inventario/TallerAlpha-Inventario-Tomafisica.webp";
+import { getLocale } from "@i18n/index";
+import { getPuntoVentaCopy } from "@i18n/puntoVenta";
+
+const copy = getPuntoVentaCopy(getLocale(Astro.currentLocale));
+
+const slides = [
+  {
+    image: inventarioMovilImg,
+    alt: copy.inventory.slides[0].alt,
+    badge: copy.inventory.slides[0].badge,
+    eyebrow: copy.inventory.slides[0].eyebrow,
+    titleHtml: copy.inventory.slides[0].titleHtml,
+    text:
+      copy.inventory.slides[0].text
+  },
+  {
+    image: inventarioGeneralImg,
+    alt: copy.inventory.slides[1].alt,
+    badge: copy.inventory.slides[1].badge,
+    eyebrow: copy.inventory.slides[1].eyebrow,
+    titleHtml: copy.inventory.slides[1].titleHtml,
+    text:
+      copy.inventory.slides[1].text
+  },
+  {
+    image: stockAlertasImg,
+    alt: copy.inventory.slides[2].alt,
+    badge: copy.inventory.slides[2].badge,
+    eyebrow: copy.inventory.slides[2].eyebrow,
+    titleHtml: copy.inventory.slides[2].titleHtml,
+    text:
+      copy.inventory.slides[2].text
+  },
+  {
+    image: tomaFisicaImg,
+    alt: copy.inventory.slides[3].alt,
+    badge: copy.inventory.slides[3].badge,
+    eyebrow: copy.inventory.slides[3].eyebrow,
+    titleHtml: copy.inventory.slides[3].titleHtml,
+    text:
+      copy.inventory.slides[3].text
+  }
+] as const;
+---
+
+<InventarioSection
+  titlePrefix={copy.hero.titlePrefix}
+  titleAccent={copy.inventory.titleAccent}
+  slides={slides}
+/>

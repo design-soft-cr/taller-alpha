@@ -1,0 +1,47 @@
+---
+import PersonalizaFlujoSection from "@components/sections/PersonalizaFlujo.astro";
+import configuracionImg from "@images/PersonalizaFlujo/RV-Configuracion.webp";
+import flujoTrabajoImg from "@images/PersonalizaFlujo/RV-Configuracion-FlujoTrabajo.webp";
+import adminNotificacionesImg from "@images/PersonalizaFlujo/RV-Configuracion-AdminNotificaciones.webp";
+
+const slides = [
+  {
+    image: configuracionImg,
+    alt: "Configuración de procesos para lubricentros",
+    badge: "Operación adaptable",
+    eyebrow: "Ajustes del servicio",
+    titleHtml: 'Configura tu lubricentro con <span class="config-highlight">más precisión</span>',
+    text:
+      "Ajusta pasos, tiempos y acciones para que la plataforma refleje mejor el ritmo de cambios de aceite, filtros e inspección rápida.",
+    position: "object-center"
+  },
+  {
+    image: flujoTrabajoImg,
+    alt: "Flujo de trabajo personalizable para lubricentros",
+    badge: "Proceso rápido",
+    eyebrow: "Servicios express",
+    titleHtml: 'Define un flujo de atención <span class="config-highlight">más eficiente</span>',
+    text:
+      "Ordena recepción, revisión, servicio, cobro y entrega con un flujo claro para evitar cuellos de botella en horas de mayor demanda.",
+    position: "object-center"
+  },
+  {
+    image: adminNotificacionesImg,
+    alt: "Notificaciones automáticas para lubricentros",
+    badge: "Avisos automáticos",
+    eyebrow: "Coordinación del equipo",
+    titleHtml: 'Activa alertas internas con <span class="config-highlight">mejor seguimiento</span>',
+    text:
+      "Recibe avisos por cambios de estado, tiempos de atención o tareas pendientes para sostener una operación más ordenada.",
+    position: "object-center"
+  }
+] as const;
+---
+
+<PersonalizaFlujoSection
+  titlePrefix="Personaliza la"
+  titleAccent="Operación de tu Lubricentro"
+  sliderAriaLabel="Personalización del flujo operativo para lubricentros"
+  dotsAriaLabel="Navegación de personalización para lubricentros"
+  slides={slides}
+/>

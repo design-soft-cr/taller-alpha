@@ -1,0 +1,21 @@
+---
+import diagnosticImage from "@images/Entradas/IA/GenerandoSugerenciaTA-IA.png";
+import ImageFeatureSection from "./ImageFeatureSection.astro";
+import { getLocale } from "@i18n/index";
+import { getIaCopy } from "@i18n/ia";
+
+const copy = getIaCopy(getLocale(Astro.currentLocale));
+---
+
+<ImageFeatureSection
+  id="ia-diagnostico"
+  badge={copy.diagnostic.badge}
+  title={copy.diagnostic.title}
+  highlight={copy.diagnostic.highlight}
+  summary={copy.diagnostic.summary}
+  cardTitle={copy.seo.features[0]}
+  cardText={copy.diagnostic.cardText}
+  image={diagnosticImage}
+  imageAlt={copy.diagnostic.imageAlt}
+  surfaceClass="ta-surface-cyan-mist"
+/>

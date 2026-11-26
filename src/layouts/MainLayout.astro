@@ -1,0 +1,345 @@
+---
+import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import Navbar from "@components/layout/Navbar.astro";
+import Footer from "@components/layout/Footer.astro";
+import LanguageSwitcher from "@components/i18n/LanguageSwitcher.astro";
+import WhatsappFloating from "@components/ui/WhatsappFloating.astro";
+import { getAlternates, getCanonicalPath, getLocale, localeMetadata } from "@i18n/index";
+
+interface BreadcrumbItem {
+  name: string;
+  item?: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  canonical?: string;
+  noindex?: boolean;
+  robotsDirective?: string;
+  lang?: string;
+  appendSiteName?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+  alternates?: Array<{ hrefLang: string; href: string }>;
+  isHomePage?: boolean;
+}
+
+const currentUrl = Astro.url;
+const site = Astro.site ?? new URL(currentUrl.origin);
+const hasSite = Boolean(Astro.site);
+const siteName = "Taller Alpha";
+const themeColor = "#ffffff";
+const logoPath = "/logos/talleralpha_bg.png";
+const defaultOgImagePath = "/og/ThumnailTA.png";
+const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || "";
+const googleAdsId = import.meta.env.PUBLIC_GOOGLE_ADS_ID || "";
+const googleAdsRemarketingEnabled = import.meta.env.PUBLIC_GOOGLE_ADS_REMARKETING === "true";
+const hasGtag = Boolean(gaMeasurementId || googleAdsId);
+const gtagScriptSrc = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId || googleAdsId)}`;
+const shouldAutoLoadGtag = Boolean(gaMeasurementId || (googleAdsId && googleAdsRemarketingEnabled));
+const gtagBootstrapScript = [
+  "window.dataLayer = window.dataLayer || [];",
+  "function gtag(){dataLayer.push(arguments);}",
+  `window.__taGtagSrc = ${JSON.stringify(gtagScriptSrc)};`,
+  "window.__taLoadGtag = window.__taLoadGtag || function(){",
+  "  if (window.__taGtagLoading || document.querySelector('script[data-ta-gtag]')) return;",
+  "  window.__taGtagLoading = true;",
+  "  var script = document.createElement('script');",
+  "  script.async = true;",
+  "  script.src = window.__taGtagSrc;",
+  "  script.setAttribute('data-ta-gtag', 'true');",
+  "  script.onload = function(){ window.__taGtagLoaded = true; };",
+  "  document.head.appendChild(script);",
+  "};",
+  "gtag('js', new Date());",
+  gaMeasurementId ? `gtag('config', ${JSON.stringify(gaMeasurementId)});` : "",
+  googleAdsId && googleAdsRemarketingEnabled ? `gtag('config', ${JSON.stringify(googleAdsId)});` : ""
+]
+  .filter(Boolean)
+  .join("\n");
+const gtagLazyLoadScript = [
+  "(() => {",
+  "  const load = () => window.__taLoadGtag?.();",
+  "  const loadOnce = () => {",
+  "    load();",
+  "    cleanup();",
+  "  };",
+  "  const cleanup = () => {",
+  "    window.removeEventListener('pointerdown', loadOnce);",
+  "    window.removeEventListener('keydown', loadOnce);",
+  "    window.removeEventListener('scroll', loadOnce);",
+  "    window.removeEventListener('mousemove', loadOnce);",
+  "    window.removeEventListener('touchstart', loadOnce);",
+  "  };",
+  "  window.addEventListener('pointerdown', loadOnce, { once: true, passive: true });",
+  "  window.addEventListener('keydown', loadOnce, { once: true });",
+  "  window.addEventListener('scroll', loadOnce, { once: true, passive: true });",
+  "  window.addEventListener('mousemove', loadOnce, { once: true, passive: true });",
+  "  window.addEventListener('touchstart', loadOnce, { once: true, passive: true });",
+  "  window.setTimeout(loadOnce, 15000);",
+  "})();"
+].join("\n");
+
+const normalizeMetaText = (value: string) => value.replace(/\s+/g, " ").trim();
+
+/**
+ * Senales de idioma derivadas del idioma activo y de `localizedRoutes`.
+ * Una pagina ya no tiene que acordarse de declarar `lang`, `canonical` ni
+ * `alternates`: si esta en la tabla de rutas, salen solos y son reciprocos.
+ * Cualquiera de los tres se puede sobreescribir por props si hace falta.
+ */
+const locale = getLocale(Astro.currentLocale);
+
+const {
+  title = "Software de Gestión para Talleres | Taller Alpha",
+  description = "Software de gestión para talleres con recepción vehicular, tablero Kanban, facturación 4.4, cobros, inventario, reportes y más.",
+  keywords = "software de gestión para talleres, recepción vehicular, tablero Kanban para talleres, sistema de facturación para talleres, sistema de inventario para talleres, software contable para talleres, Taller Alpha",
+  ogImage = defaultOgImagePath,
+  ogImageAlt = "Software de gestión para talleres con Taller Alpha",
+  canonical = getCanonicalPath(currentUrl.pathname, locale),
+  noindex = false,
+  robotsDirective,
+  lang = localeMetadata[locale].htmlLang,
+  appendSiteName = true,
+  breadcrumbs = [],
+  structuredData = [],
+  alternates = getAlternates(currentUrl.pathname),
+  isHomePage = false
+} = Astro.props satisfies Props;
+
+// Una pagina excluida del indice no declara hreflang.
+const hreflangAlternates = noindex ? [] : alternates;
+
+const normalizedTitle = normalizeMetaText(title);
+const normalizedDescription = normalizeMetaText(description);
+const normalizedKeywords = normalizeMetaText(keywords);
+const normalizedOgImageAlt = normalizeMetaText(ogImageAlt);
+const titleHasBrand = normalizedTitle.toLowerCase().includes(siteName.toLowerCase());
+const pageTitle = appendSiteName && !titleHasBrand ? `${normalizedTitle} | ${siteName}` : normalizedTitle;
+const pageName = pageTitle.replace(new RegExp(`\\s*\\|\\s*${siteName}$`, "i"), "").trim();
+const canonicalUrl = hasSite ? new URL(canonical, site).toString() : canonical;
+const ogUrl = hasSite ? canonicalUrl : currentUrl.pathname;
+const ogImageUrl = hasSite ? new URL(ogImage, site).toString() : ogImage;
+const robots = robotsDirective ?? (noindex
+  ? "noindex, nofollow, noarchive, nosnippet, noimageindex"
+  : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
+const siteRootUrl = hasSite ? new URL("/", site).toString() : currentUrl.origin;
+const organizationId = `${siteRootUrl}#organization`;
+const websiteId = `${siteRootUrl}#website`;
+const webPageId = `${canonicalUrl}#webpage`;
+const sitemapUrl = hasSite ? new URL("/sitemap-index.xml", site).toString() : "/sitemap-index.xml";
+const isEnglish = lang.toLowerCase().startsWith("en");
+const ogLocale = lang.replace("-", "_");
+const organizationDescription = isEnglish
+  ? "Taller Alpha develops management software for auto repair shops and automotive service businesses."
+  : "Taller Alpha desarrolla software de gestión para talleres automotrices y negocios de servicio vehicular.";
+const organizationImageUrl = hasSite
+  ? new URL(defaultOgImagePath, site).toString()
+  : defaultOgImagePath;
+const effectiveBreadcrumbs =
+  noindex || isHomePage
+    ? []
+    : breadcrumbs.length > 0
+      ? breadcrumbs
+      : currentUrl.pathname !== "/"
+      ? [
+          { name: isEnglish ? "Home" : "Inicio", item: isEnglish ? "/en/" : "/" },
+          { name: pageName, item: canonical }
+        ]
+      : [];
+const breadcrumbSchema = effectiveBreadcrumbs.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: effectiveBreadcrumbs.map((breadcrumb, index) => {
+        const item = breadcrumb.item
+          ? hasSite
+            ? new URL(breadcrumb.item, site).toString()
+            : breadcrumb.item
+          : canonicalUrl;
+
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          name: breadcrumb.name,
+          item
+        };
+      })
+    }
+  : null;
+const normalizedStructuredData = Array.isArray(structuredData)
+  ? structuredData
+  : structuredData
+    ? [structuredData]
+    : [];
+const siteStructuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": websiteId,
+    name: siteName,
+    url: siteRootUrl,
+    publisher: {
+      "@id": organizationId
+    },
+    inLanguage: lang
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": organizationId,
+    name: siteName,
+    description: organizationDescription,
+    url: siteRootUrl,
+    image: organizationImageUrl,
+    logo: hasSite ? new URL(logoPath, site).toString() : logoPath,
+    knowsAbout: isEnglish
+      ? ["auto repair shop management", "digital vehicle check-in", "repair orders", "AI for repair shops", "parts inventory", "automotive point of sale", "repair shop invoicing", "repair shop reporting", "automotive CRM", "time and attendance", "human resources", "repair shop accounting"]
+      : ["gestión de talleres", "recepción vehicular digital", "órdenes de trabajo para talleres", "inteligencia artificial para talleres", "inventario de repuestos", "punto de venta para talleres", "facturación para talleres", "reportes para talleres", "CRM para talleres", "control de asistencia para talleres", "recursos humanos para talleres", "contabilidad para talleres"],
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+50664387319",
+      contactType: "sales"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": webPageId,
+    name: pageTitle,
+    description: normalizedDescription,
+    headline: pageTitle,
+    url: canonicalUrl,
+    inLanguage: lang,
+    primaryImageOfPage: ogImageUrl,
+    about: {
+      "@id": organizationId
+    },
+    publisher: {
+      "@id": organizationId
+    },
+    isPartOf: {
+      "@id": websiteId
+    }
+  },
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...normalizedStructuredData
+];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <ClientRouter />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={themeColor} />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content={robots} />
+    <meta name="googlebot" content={robots} />
+    <meta name="description" content={normalizedDescription} />
+    <meta name="keywords" content={normalizedKeywords} />
+    <meta name="author" content={siteName} />
+    <meta name="application-name" content={siteName} />
+    <meta name="apple-mobile-web-app-title" content={siteName} />
+
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={canonicalUrl} />
+    {hreflangAlternates.map((alternate) => (
+      <link rel="alternate" hreflang={alternate.hrefLang} href={hasSite ? new URL(alternate.href, site).toString() : alternate.href} />
+    ))}
+    <link rel="sitemap" href={sitemapUrl} />
+    <link rel="describedby" type="text/markdown" href="/llms.txt" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+
+    <style is:inline>
+      html { background: #ffffff; }
+      body { background-color: #ffffff; }
+      main { min-width: 0; max-width: 100%; overflow-x: clip; }
+    </style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content={ogLocale} />
+    {hreflangAlternates.filter((alternate) => alternate.hrefLang !== "x-default" && alternate.hrefLang !== lang).map((alternate) => (
+      <meta property="og:locale:alternate" content={alternate.hrefLang.replace("-", "_")} />
+    ))}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={normalizedDescription} />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={normalizedOgImageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={normalizedDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={normalizedOgImageAlt} />
+
+    {siteStructuredData.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    {hasGtag && <script is:inline set:html={gtagBootstrapScript} />}
+
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-screen flex-col bg-white">
+    <Navbar />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <LanguageSwitcher />
+    <WhatsappFloating />
+
+    {shouldAutoLoadGtag && <script is:inline set:html={gtagLazyLoadScript} />}
+
+    <script>
+      import { initAnalyticsClickTracking } from "../utils/analytics";
+
+      document.addEventListener("astro:page-load", initAnalyticsClickTracking);
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAnalyticsClickTracking, { once: true });
+      } else {
+        initAnalyticsClickTracking();
+      }
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    background-color: #ffffff;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+    animation-timing-function: ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.01ms;
+    }
+  }
+</style>

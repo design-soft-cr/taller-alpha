@@ -1,0 +1,60 @@
+---
+import PuntoVentaSection from "@components/sections/PuntoVenta.astro";
+import posGeneralImg from "@images/Entradas/Llanta/SistemaPos-TA-Llantas.png";
+import posTabletImg from "@images/Entradas/Llanta/SistemaPos-Web-AppTablet-Llantas.png";
+import posMovilImg from "@images/Entradas/Llanta/SistemaPos-Web-app-Llantas.png";
+import posDesktopVideo from "@videos/TallerAlpha-PuntoVentaWeb.mp4";
+import posMobileVideo from "@videos/TallerAlpha-PuntoVenta.mp4";
+
+const slides = [
+  {
+    type: "image",
+    image: posGeneralImg,
+    alt: "Software de punto de venta para taller de llantas",
+    badge: "Punto de venta",
+    eyebrow: "Cobros para llanteras",
+    titleHtml: 'Cobra llantas y servicios con <span class="pos-highlight">más rapidez</span>',
+    text:
+      "Registra venta de neumáticos, montaje, balanceo, alineamiento, válvulas y mano de obra desde una pantalla pensada para llanteras.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: posTabletImg,
+    alt: "Punto de venta para taller de llantas en computadora y tablet",
+    badge: "Web y tablet",
+    eyebrow: "Recepción y mostrador",
+    titleHtml: 'Vende desde computadora o tablet <span class="pos-highlight">en mostrador</span>',
+    text:
+      "Consulta stock, aplica métodos de pago, registra abonos y factura ventas desde recepción, caja o bodega.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: posMovilImg,
+    alt: "Punto de venta móvil para taller de llantas",
+    badge: "Web y móvil",
+    eyebrow: "Cobro desde cualquier área",
+    titleHtml: 'Factura desde móvil o web <span class="pos-highlight">sin detener el servicio</span>',
+    text:
+      "Cobra repuestos, servicios y ventas rápidas sin depender de una sola estación dentro del taller de llantas.",
+    position: "object-center"
+  },
+  {
+    type: "video",
+    desktopVideo: posDesktopVideo,
+    mobileVideo: posMobileVideo,
+    badge: "Proceso de compra",
+    eyebrow: "Facturación en segundos",
+    titleHtml: 'Completa ventas de llantas en <span class="pos-highlight">tiempo récord</span>',
+    text:
+      "Selecciona productos o servicios, aplica método de pago y finaliza la venta para reducir filas y acelerar caja."
+  }
+] as const;
+---
+
+<PuntoVentaSection
+  titlePrefix="Software de"
+  titleAccent="Punto de Venta para Taller de Llantas"
+  slides={slides}
+/>
