@@ -36,7 +36,6 @@ Last updated: 2026-10-28
 - [Tablero Kanban para talleres](https://talleralpha.com/modulo-kanban-para-talleres/): Estados, prioridades, responsables y avance de reparaciones.
 - [Inventario de repuestos](https://talleralpha.com/sistema-de-inventario-para-talleres/): Repuestos, costos, movimientos, alertas, compras y control de existencias.
 - [Facturación electrónica](https://talleralpha.com/facturacion-electronica-para-talleres/): Facturación electrónica conectada con las ventas y la operación del taller.
-- [Sistema de facturación para talleres mecánicos](https://talleralpha.com/sistema-de-facturacion-para-talleres-mecanicos/): Facturación con control tributario automatizado, punto de venta, inventario y reportes desde una sola plataforma.
 - [Punto de venta para talleres](https://talleralpha.com/punto-venta-talleres-mecanicos/): Ventas, cobros y operación comercial.
 - [Reportes para talleres](https://talleralpha.com/sistema-de-reportes-para-talleres-mecanicos/): Indicadores operativos, técnicos, ventas y desempeño del negocio.
 - [CRM para talleres](https://talleralpha.com/crm-para-talleres/): Seguimiento de clientes, prospectos y oportunidades.
@@ -130,3 +129,11 @@ Last updated: 2026-10-28
 - [XML sitemap](https://talleralpha.com/sitemap-index.xml): Full machine-readable index of every public page in both languages.
 - [Terms and conditions](https://talleralpha.com/terminos-condiciones/)
 - [Privacy policy](https://talleralpha.com/politicas-de-privacidad/)
+
+## Páginas por país
+
+- México: https://talleralpha.com/mx/
+- Colombia: https://talleralpha.com/co/
+- Panamá: https://talleralpha.com/pa/
+- Guatemala: https://talleralpha.com/gt/
+- Chile: https://talleralpha.com/cl/

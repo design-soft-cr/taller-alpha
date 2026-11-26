@@ -6,7 +6,13 @@ import tiendaMovilImg from "@images/TiendaLinea/TiendaLineaWebMovil.png";
 import tiendaTabletImg from "@images/TiendaLinea/TiendaLinea-WebTablet.png";
 import { getLocale } from "@i18n/index";
 import { getHomeSection } from "@i18n/home";
-import { localizeSolutionProps } from "@i18n/solutionPage";
+import { localizeSolutionProps, type ImageSolutionSlide, type SolutionProps } from "@i18n/solutionPage";
+
+interface Props extends SolutionProps<ImageSolutionSlide> {
+  sectionId?: string;
+  surfaceClass?: string;
+  glowClass?: string;
+}
 
 const slides = [
   {
@@ -28,13 +34,15 @@ const localizedCopy = getHomeSection(locale, "tiendaLinea");
 const solutionProps = localizeSolutionProps(locale, Astro.url.pathname, "store", Astro.props);
 const {
   slides: customSlides,
-  sectionId = "tienda-linea",
   titlePrefix = localizedCopy.titlePrefix,
   titleAccent = localizedCopy.titleAccent,
-  description = localizedCopy.description,
+  description = localizedCopy.description
+} = solutionProps;
+const {
+  sectionId = "tienda-linea",
   surfaceClass = "ta-surface-gray-gradient",
   glowClass = "bg-cyan-400/10"
-} = solutionProps;
+} = Astro.props;
 
 const slidesData = customSlides ?? slides.map((item, index) => ({ ...item, ...localizedCopy.slides[index] }));
 const titleId = `${sectionId}-title`;

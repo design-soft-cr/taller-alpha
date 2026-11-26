@@ -1,10 +1,10 @@
-import type { Translation } from "../index";
+import type { TranslationWithSlideTuples } from "../index";
 
 /** Textos de la página en español. Define la forma que debe cumplir el inglés. */
 const es = {
     seo: {
       title: "Sistema de Inventario para Talleres | Taller Alpha",
-      description: "Software de control de inventario para talleres mecánicos y automotrices que ayuda a mantener repuestos exactos, recibir alertas de bajo stock y conectar existencias con compras, órdenes y facturación.",
+      description: "Software de inventario para talleres mecánicos y automotrices: control de repuestos, alertas de bajo stock y conexión con compras y órdenes.",
       keywords: "sistema de inventario para talleres, software de inventario para taller mecánico, control de repuestos para talleres, inventario automotriz, alertas de stock para talleres, taller alpha inventario",
       ogImageAlt: "Sistema de inventario para talleres con Taller Alpha",
       breadcrumb: "Sistema de Inventario para Talleres",
@@ -312,6 +312,6 @@ const es = {
     }
   } as const;
 
-export type InventarioCopy = Translation<typeof es>;
+export type InventarioCopy = TranslationWithSlideTuples<"pos", typeof es>;
 
 export default es;

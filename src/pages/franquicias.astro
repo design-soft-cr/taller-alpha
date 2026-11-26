@@ -5,6 +5,7 @@ import Hero from "@components/franquicias/Hero.astro";
 import InventarioSection from "@components/franquicias/InventarioSection.astro";
 import PuntoVentaSection from "@components/franquicias/PuntoVentaSection.astro";
 import ReportesSection from "@components/franquicias/ReportesSection.astro";
+import RelatedSolutionLink from "@components/ui/RelatedSolutionLink.astro";
 import MainLayout from "@layouts/MainLayout.astro";
 import heroBg from "@images/Franquicia-Repuestos-TA-scaled.webp";
 
@@ -38,13 +39,13 @@ const franquiciasPageSchema = {
     "App móvil y acceso web"
   ],
   description:
-    "Software para franquicias de repuestos con punto de venta, facturación electrónica, inventario centralizado, reportes y app móvil para controlar varias sucursales."
+    "Software para franquicias de repuestos: punto de venta, facturación electrónica, inventario centralizado, reportes y app móvil por sucursal."
 };
 ---
 
 <MainLayout
   title="Software para Franquicias de Repuestos | Taller Alpha"
-  description="Software para franquicias de repuestos con punto de venta, facturación electrónica, inventario centralizado, reportes y app móvil para controlar varias sucursales."
+  description="Software para franquicias de repuestos: punto de venta, facturación electrónica, inventario centralizado, reportes y app móvil por sucursal."
   keywords="software para franquicias de repuestos, sistema para franquicias de repuestos, punto de venta multisucursal, inventario centralizado de repuestos, facturación electrónica para franquicias, taller alpha franquicias"
   canonical="/franquicias/"
   ogImage={heroBg.src}
@@ -57,5 +58,6 @@ const franquiciasPageSchema = {
   <FacturacionSection />
   <InventarioSection />
   <ReportesSection />
+  <RelatedSolutionLink href="/talleres-automotrices/" label="Ver cómo organizar la operación automotriz por áreas" />
   <DescargaAppSection />
 </MainLayout>

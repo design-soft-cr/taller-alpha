@@ -1,10 +1,10 @@
-import type { Translation } from "../index";
+import type { TranslationWithSlideTuples } from "../index";
 
 /** Textos de la página en español. Define la forma que debe cumplir el inglés. */
 const es = {
     seo: {
       title: "Software de Recepción Vehicular para Talleres | Taller Alpha",
-      description: "Software de recepción vehicular para talleres mecánicos y automotrices que ayuda a registrar clientes, partes, servicios, daños, fotos y firma digital desde una sola plataforma.",
+      description: "Software de recepción vehicular para talleres mecánicos y automotrices: registra clientes, servicios, daños, fotos y firma digital.",
       schemaDescription: "Software de recepción vehicular para talleres mecánicos y automotrices que ayuda a registrar clientes, partes, servicios, daños, fotos y firmas desde una sola plataforma.",
       keywords: "software de recepción vehicular, recepción vehicular para talleres, sistema de recepción para taller mecánico, software automotriz recepción vehicular, taller alpha recepción vehicular",
       ogImageAlt: "Software de recepción vehicular para talleres con Taller Alpha",
@@ -186,6 +186,6 @@ const es = {
     }
   } as const;
 
-export type RecepcionCopy = Translation<typeof es>;
+export type RecepcionCopy = TranslationWithSlideTuples<"pos", typeof es>;
 
 export default es;

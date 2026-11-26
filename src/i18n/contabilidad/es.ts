@@ -4,7 +4,7 @@ import type { Translation } from "../index";
 const es = {
     seo: {
       title: "Software Contable para Talleres | Taller Alpha",
-      description: "Software contable para talleres mecánicos y automotrices que ayuda a controlar ingresos, gastos, cuentas por cobrar, balances y movimientos financieros desde una sola plataforma.",
+      description: "Software contable para talleres mecánicos y automotrices: controla ingresos, gastos, cuentas por cobrar, balances y movimientos.",
       keywords: "software contable para talleres, contabilidad para taller mecánico, software contable automotriz, cuentas por cobrar para talleres, control financiero para talleres, taller alpha contabilidad",
       ogImageAlt: "Software contable para talleres con Taller Alpha",
       breadcrumb: "Software Contable para Talleres",

@@ -16,30 +16,12 @@ import notificacionConfigImg from "@images/FlujoAutomatico/Notificacion-Configur
 import recibirNotificacionesImg from "@images/FlujoAutomatico/Recibir-Notificaciones.webp";
 import { getLocale, translatePath } from "@i18n/index";
 import { getHomeSection } from "@i18n/home";
-import { localizeSolutionProps } from "@i18n/solutionPage";
+import { localizeSolutionProps, type ImageSolutionSlide, type SolutionProps } from "@i18n/solutionPage";
 
-interface Props {
-  titlePrefix?: string;
-  titleAccent?: string;
-  description?: string;
+interface Props extends SolutionProps<ImageSolutionSlide> {
   surfaceClass?: string;
   glowClass?: string;
-  sliderAriaLabel?: string;
-  dotsAriaLabel?: string;
-  stages?: {
-    label: string;
-    detail: string;
-  }[];
-  slides?: {
-    image: any;
-    alt: string;
-    badge: string;
-    eyebrow: string;
-    titleHtml: string;
-    text: string;
-    position?: string;
-    badgeVariant?: string;
-  }[];
+  stages?: readonly { label: string; detail: string }[];
 }
 
 const locale = getLocale(Astro.currentLocale);
@@ -49,13 +31,15 @@ const {
   titlePrefix = localizedCopy.titlePrefix,
   titleAccent = localizedCopy.titleAccent,
   description,
-  surfaceClass = "ta-surface-cyan-edge-right",
-  glowClass = "bg-cyan-400/10",
   sliderAriaLabel = localizedCopy.sliderAriaLabel,
   dotsAriaLabel = localizedCopy.dotsAriaLabel,
-  stages = [],
   slides: customSlides
 } = solutionProps;
+const {
+  surfaceClass = "ta-surface-cyan-edge-right",
+  glowClass = "bg-cyan-400/10",
+  stages = []
+} = Astro.props;
 
 const slides = [
   {

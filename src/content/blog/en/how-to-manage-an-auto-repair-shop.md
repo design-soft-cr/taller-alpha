@@ -1,4 +1,5 @@
 ---
+seoTitle: "How to Manage an Auto Repair Shop: 10 Steps"
 title: "How to Manage an Auto Repair Shop: 10 Steps to More Control and Profit"
 description: "Learn how to manage an auto repair shop with a clear process for repair orders, technicians, parts, customers, billing and the KPIs that drive decisions."
 excerpt: "Ten practical steps to organize the operation, cut comebacks, and make decisions with real numbers instead of guesswork."

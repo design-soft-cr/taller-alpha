@@ -7,7 +7,13 @@ import dashboardFinanzasImg from "@images/Dashboard/DashboardFinanzas.png";
 import dashboardCitasImg from "@images/Dashboard/DashboardCitas.png";
 import { getLocale } from "@i18n/index";
 import { getHomeSection } from "@i18n/home";
-import { localizeSolutionProps } from "@i18n/solutionPage";
+import { localizeSolutionProps, type ImageSolutionSlide, type SolutionProps } from "@i18n/solutionPage";
+
+interface Props extends SolutionProps<ImageSolutionSlide> {
+  surfaceClass?: string;
+  surfaceTextClass?: string;
+  glowClass?: string;
+}
 
 const slides = [
   {
@@ -36,10 +42,10 @@ const {
   titleAccent = localizedCopy.titleAccent,
   description = localizedCopy.description
 } = solutionProps;
+const surfaceClass = Astro.props.surfaceClass ?? "ta-surface-apple-gray";
+const surfaceTextClass = Astro.props.surfaceTextClass ?? "ta-surface-light";
+const glowClass = Astro.props.glowClass ?? "bg-cyan-400/10";
 
-const surfaceClass = solutionProps.surfaceClass ?? "ta-surface-apple-gray";
-const surfaceTextClass = solutionProps.surfaceTextClass ?? "ta-surface-light";
-const glowClass = solutionProps.glowClass ?? "bg-cyan-400/10";
 const slidesData = customSlides ?? slides.map((item, index) => ({ ...item, ...localizedCopy.slides[index] }));
 ---
 

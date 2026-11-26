@@ -11,7 +11,9 @@ import portalImg from "@images/Entradas/Marcadas/PortalColaborador-App.png";
 import tableroImg from "@images/Entradas/Marcadas/TableroAsistencia.png";
 import { getLocale } from "@i18n/index";
 import { getHomeSection } from "@i18n/home";
-import { localizeSolutionProps } from "@i18n/solutionPage";
+import { localizeSolutionProps, type ImageSolutionSlide, type SolutionProps } from "@i18n/solutionPage";
+
+type Props = SolutionProps<ImageSolutionSlide>;
 
 const slides = [
   {

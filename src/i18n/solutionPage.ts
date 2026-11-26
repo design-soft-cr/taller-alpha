@@ -1,3 +1,4 @@
+import type { ImageMetadata } from "astro";
 import { translatePath, type Locale } from "./index";
 import { getCommonCopy } from "./common";
 import { getTalleresMotoCopy } from "./talleresMoto";
@@ -11,6 +12,50 @@ import { getAutolavadoCopy } from "./autolavado";
 import { getTiendaLineaCopy } from "./tiendaLinea";
 import { getRepuestosCopy } from "./repuestos";
 import { getFranquiciasCopy } from "./franquicias";
+
+export interface SolutionSlide {
+  badge: string;
+  eyebrow: string;
+  titleHtml: string;
+  text: string;
+  href?: string;
+  textHtml?: string;
+  buttonLabel?: string;
+  ctaLabel?: string;
+}
+
+export interface ImageSolutionSlide extends SolutionSlide {
+  image: ImageMetadata;
+  alt: string;
+  position?: string;
+  badgeVariant?: string;
+}
+
+export type MediaSolutionSlide =
+  | (ImageSolutionSlide & { type: "image" })
+  | (SolutionSlide & { type: "video"; desktopVideo: string; mobileVideo: string; alt?: string });
+
+type LocalizableSlide = Omit<SolutionSlide, "eyebrow" | "text"> & {
+  alt?: string;
+  eyebrow?: string;
+  text?: string;
+};
+
+// Only translated fields widen to string. Media types and layout fields keep their original types.
+type LocalizedSlide<Slide extends LocalizableSlide> = LocalizableSlide & {
+  [Key in keyof Slide]: Key extends keyof LocalizableSlide ? Slide[Key] | string : Slide[Key];
+};
+
+export interface SolutionProps<Slide extends LocalizableSlide> {
+  titlePrefix?: string;
+  titleAccent?: string;
+  description?: string;
+  sliderAriaLabel?: string;
+  dotsAriaLabel?: string;
+  slides?: readonly Slide[];
+}
+
+type SolutionPropsWithSlides<Slide extends LocalizableSlide> = SolutionProps<Slide> & { slides: readonly Slide[] };
 
 export type SolutionSection =
   | "flow"
@@ -125,9 +170,11 @@ const titleFor = (section: SolutionSection, profile: Profile) => {
   return titles[section];
 };
 
+type SlideTemplate = { badge: string; eyebrow: string; lead: string; accent: string; text: string };
+
 const slideTemplates = (section: SolutionSection, profile: Profile) => {
   const { business, subject, plural } = profile;
-  const templates: Record<SolutionSection, Array<{ badge: string; eyebrow: string; lead: string; accent: string; text: string }>> = {
+  const templates: Record<SolutionSection, [SlideTemplate, ...SlideTemplate[]]> = {
     flow: [
       { badge: "Digital intake", eyebrow: "A clearer starting point", lead: `Document each ${subject}`, accent: "with complete context", text: `Capture the information your team needs before work begins and keep every ${subject} connected to one organized order.` },
       { badge: "Estimate", eyebrow: "Services and parts", lead: "Build estimates", accent: "with fewer manual steps", text: `Combine labor, services, and parts in a professional estimate that is easier for customers and teams to understand.` },
@@ -224,41 +271,50 @@ const slideTemplates = (section: SolutionSection, profile: Profile) => {
   return templates[section];
 };
 
-export const localizeSolutionProps = <T extends Record<string, any>>(
+export function localizeSolutionProps<Slide extends LocalizableSlide>(
   locale: Locale,
   pathname: string,
   section: SolutionSection,
-  props: T
-): T => {
+  props: SolutionPropsWithSlides<Slide>
+): SolutionPropsWithSlides<LocalizedSlide<Slide>>;
+export function localizeSolutionProps<Slide extends LocalizableSlide>(
+  locale: Locale,
+  pathname: string,
+  section: SolutionSection,
+  props: SolutionProps<Slide>
+): SolutionProps<LocalizedSlide<Slide>>;
+export function localizeSolutionProps(
+  locale: Locale,
+  pathname: string,
+  section: SolutionSection,
+  props: SolutionProps<LocalizableSlide>
+): SolutionProps<LocalizableSlide> {
   if (locale !== "en") return props;
   const profile = getSolutionProfile(pathname);
   if (!profile) return props;
 
   const title = titleFor(section, profile);
   const templates = slideTemplates(section, profile);
-  const customSlides = Array.isArray(props.slides)
-    ? props.slides.map((slide: Record<string, any>, index: number) => {
-        const template = templates[index % templates.length]!;
-        return {
-          ...slide,
-          ...(typeof slide.href === "string" && slide.href.startsWith("https://wa.me/")
-            ? { href: localizeSolutionWhatsappUrl(locale, slide.href) }
-            : {}),
-          ...(typeof slide.href === "string" && slide.href.startsWith("/")
-            ? { href: translatePath(slide.href, locale) }
-            : {}),
-          alt: `${profile.business} software: ${template.badge.toLowerCase()}`,
-          badge: template.badge,
-          eyebrow: template.eyebrow,
-          titleHtml: `${template.lead} <span class="ta-title-accent font-extrabold">${template.accent}</span>`,
-          text: template.text,
-          ...(slide.textHtml ? { textHtml: template.text } : {}),
-          ...(slide.eyebrow ? { eyebrow: template.eyebrow } : {}),
-          ...(slide.buttonLabel ? { buttonLabel: locale === "en" ? "View Live Example" : slide.buttonLabel } : {}),
-          ...(slide.ctaLabel ? { ctaLabel: "Contact Sales" } : {})
-        };
-      })
-    : props.slides;
+  const customSlides = props.slides?.map((slide, index) => {
+    const template = templates[index % templates.length] ?? templates[0];
+    return {
+      ...slide,
+      ...(typeof slide.href === "string" && slide.href.startsWith("https://wa.me/")
+        ? { href: localizeSolutionWhatsappUrl(locale, slide.href) }
+        : {}),
+      ...(typeof slide.href === "string" && slide.href.startsWith("/")
+        ? { href: translatePath(slide.href, locale) }
+        : {}),
+      alt: `${profile.business} software: ${template.badge.toLowerCase()}`,
+      badge: template.badge,
+      eyebrow: template.eyebrow,
+      titleHtml: `${template.lead} <span class="ta-title-accent font-extrabold">${template.accent}</span>`,
+      text: template.text,
+      ...(slide.textHtml ? { textHtml: template.text } : {}),
+      ...(slide.buttonLabel ? { buttonLabel: "View Live Example" } : {}),
+      ...(slide.ctaLabel ? { ctaLabel: "Contact Sales" } : {})
+    };
+  });
 
   return {
     ...props,
@@ -266,5 +322,5 @@ export const localizeSolutionProps = <T extends Record<string, any>>(
     ...(customSlides ? { slides: customSlides } : {}),
     sliderAriaLabel: `${profile.business} ${section} software features`,
     dotsAriaLabel: `${profile.business} ${section} carousel navigation`
-  } as T;
-};
+  };
+}

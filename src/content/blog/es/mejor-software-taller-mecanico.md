@@ -177,7 +177,7 @@ No todos los negocios trabajan de la misma manera. La solución debe adaptarse a
     <span>Revisa primero la solución para talleres mecánicos, sus procesos y las funciones disponibles.</span>
   </div>
   <div class="article-inline-cta__actions">
-    <a href="/" data-astro-prefetch>Conocer la solución <span class="article-inline-cta__arrow" aria-hidden="true">→</span></a>
+    <a href="/" data-astro-prefetch>Conoce el software para taller automotriz <span class="article-inline-cta__arrow" aria-hidden="true">→</span></a>
   </div>
 </aside>
 

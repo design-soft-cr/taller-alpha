@@ -6,7 +6,9 @@ import reenvioFacturasImg from "@images/Entradas/FacturacionElectronica/Reenvio-
 import reporteFacturaImg from "@images/Entradas/FacturacionElectronica/Reporte-FacturaElectronica.png";
 import { getLocale } from "@i18n/index";
 import { getFacturacionCopy } from "@i18n/facturacion";
-import { localizeSolutionProps } from "@i18n/solutionPage";
+import { localizeSolutionProps, type ImageSolutionSlide, type SolutionProps } from "@i18n/solutionPage";
+
+type Props = SolutionProps<ImageSolutionSlide>;
 
 const locale = getLocale(Astro.currentLocale);
 const copy = getFacturacionCopy(locale);

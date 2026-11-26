@@ -9,6 +9,7 @@ import PuntoVentaSection from "@components/concesionarios/PuntoVentaSection.astr
 import ReportesSection from "@components/concesionarios/ReportesSection.astro";
 import RRHHSection from "@components/concesionarios/RRHHSection.astro";
 import TiendaLineaSection from "@components/concesionarios/TiendaLineaSection.astro";
+import RelatedSolutionLink from "@components/ui/RelatedSolutionLink.astro";
 import MainLayout from "@layouts/MainLayout.astro";
 import heroBg from "@images/Entradas/Concesionario/Concesionarios-TA-scaled.webp";
 
@@ -43,13 +44,13 @@ const concesionariosPageSchema = {
     "Tienda en línea y app móvil"
   ],
   description:
-    "Software para concesionarios de autos con ventas, inventario, facturación, reportes, tienda en línea, recursos humanos y operación comercial desde una sola plataforma."
+    "Software para concesionarios de autos: ventas, inventario, facturación, reportes, tienda en línea y recursos humanos en una sola plataforma."
 };
 ---
 
 <MainLayout
   title="Software para Concesionarios | Taller Alpha"
-  description="Software para concesionarios de autos con ventas, inventario, facturación, reportes, tienda en línea, recursos humanos y operación comercial desde una sola plataforma."
+  description="Software para concesionarios de autos: ventas, inventario, facturación, reportes, tienda en línea y recursos humanos en una sola plataforma."
   keywords="software para concesionarios, sistema para concesionarios de autos, inventario de vehículos, facturación para concesionarios, punto de venta para concesionarios, taller alpha concesionarios"
   canonical="/concesionarios/"
   ogImage={heroBg.src}
@@ -66,5 +67,6 @@ const concesionariosPageSchema = {
   <ReportesSection />
   <TiendaLineaSection />
   <RRHHSection />
+  <RelatedSolutionLink href="/talleres-automotrices/" label="Ver cómo organizar la operación automotriz por áreas" />
   <DescargaAppSection />
 </MainLayout>

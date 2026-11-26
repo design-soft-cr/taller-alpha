@@ -4,7 +4,7 @@ import type { PuntoVentaCopy } from "./es";
 const en: PuntoVentaCopy = {
     seo: {
       title: "Point of Sale for Auto Repair Shops | Taller Alpha",
-      description: "Point-of-sale software for auto repair shops. Bill labor, parts and deposits faster, with tighter commercial control and a direct link to invoicing, inventory and reporting.",
+      description: "Point-of-sale software for auto repair shops. Bill labor, parts and deposits faster, linked to invoicing, inventory and reporting.",
       keywords: "point of sale for auto repair shops, auto shop POS software, repair shop checkout, parts and labor billing, shop counter software, automotive POS",
       ogImageAlt: "Point of sale for auto repair shops with Taller Alpha",
       breadcrumb: "Point of Sale for Auto Repair Shops",

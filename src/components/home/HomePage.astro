@@ -1,0 +1,114 @@
+---
+import { markets, type MarketSlug } from "@i18n/markets";
+import { regionalizeText } from "@utils/regionalize";
+import Hero from "@components/sections/Hero.astro";
+import ErpComienzo from "@components/sections/ErpComienzo.astro";
+import MarcasTA from "@components/sections/MarcasTA.astro";
+import RecepcionXml from "@components/sections/RecepcionXmlLaptop.astro";
+import ErpModulos from "@components/sections/ErpModulos.astro";
+import FlujoOperativo from "@components/sections/FlujoOperativo.astro";
+import Inventario from "@components/sections/Inventario.astro";
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import HomeFAQ from "@components/sections/HomeFAQ.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import Reportes from "@components/sections/Reportes.astro";
+import { getHomeCopy } from "@i18n/home";
+import { homeAlternates, homePath, type PublishedHome } from "@i18n/regions";
+
+interface Props {
+  home: PublishedHome;
+}
+
+const { home } = Astro.props;
+const isEnglish = home.slug === "en";
+const market = home.slug in markets ? markets[home.slug as MarketSlug] : undefined;
+const sections = market?.sections;
+const copy = getHomeCopy(isEnglish ? "en" : "es");
+const canonical = homePath(home);
+const url = new URL(canonical, Astro.site ?? Astro.url);
+
+const localizedHomeSoftwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": `${url}#software`,
+  name: "Taller Alpha",
+  url: url.href,
+  mainEntityOfPage: { "@id": `${url}#webpage` },
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: sections ? home.hero.h1 : isEnglish ? "Auto repair shop management software" : "Software para taller automotriz",
+  applicationSuite: "Taller Alpha",
+  operatingSystem: "Web, iOS, Android",
+  keywords: home.seo.keywords.split(", "),
+  audience: {
+    "@type": "BusinessAudience",
+    audienceType: sections ? sections.audience : isEnglish
+      ? "Auto repair shops, motorcycle repair shops, quick-lube centers, collision shops, tire shops, car washes, auto parts stores, dealerships, fleets, and franchises"
+      : "Talleres de servicio automotor, talleres mecánicos, talleres de motos, lubricentros, enderezado y pintura, llantas, autolavados, tiendas de repuestos, concesionarios, flotillas y franquicias"
+  },
+  about: sections ? [home.hero.h1, sections.flow.titlePrefix, `${sections.inventory.titlePrefix} ${sections.inventory.titleAccent}`, sections.modules.bodywork, sections.modules.sales, "Recepción vehicular digital", "Reportes del taller"].map(name => ({ "@type": "Thing", name })) : isEnglish
+    ? [
+        { "@type": "Thing", name: "Auto repair shop management software" },
+        { "@type": "Thing", name: "Auto repair workflow software" },
+        { "@type": "Thing", name: "Repair order software" },
+        { "@type": "Thing", name: "Digital vehicle check-in" },
+        { "@type": "Thing", name: "AI for auto repair shops" },
+        { "@type": "Thing", name: "Parts inventory" },
+        { "@type": "Thing", name: "Automotive point of sale" },
+        { "@type": "Thing", name: "Repair shop invoicing" },
+        { "@type": "Thing", name: "Repair shop reporting" }
+      ]
+    : [
+        { "@type": "Thing", name: "Software para taller automotriz" },
+        { "@type": "Thing", name: "Gestión de órdenes de trabajo" },
+        { "@type": "Thing", name: "Recepción vehicular digital" },
+        { "@type": "Thing", name: "Inteligencia artificial para talleres" },
+        { "@type": "Thing", name: "Inventario de repuestos" },
+        { "@type": "Thing", name: "Punto de venta para talleres" },
+        { "@type": "Thing", name: "Facturación para talleres" },
+        { "@type": "Thing", name: "Reportes para talleres" }
+      ],
+  provider: { "@id": new URL("/#organization", url).href },
+  featureList: market ? home.features.map(feature => regionalizeText(feature, { ...market, name: home.name, currency: home.currency }).replace("Órdenes de trabajo", sections?.flow.titlePrefix ?? "Órdenes de trabajo")) : home.features,
+  description: home.seo.description,
+  inLanguage: home.hreflang,
+  ...(!isEnglish && { areaServed: { "@type": "Country", name: home.name } })
+};
+
+const localizedHomeFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${url}#faq`,
+  url: url.href,
+  inLanguage: home.hreflang,
+  mainEntity: home.faq.items.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer }
+  }))
+};
+---
+
+<MainLayout
+  title={home.seo.title}
+  description={home.seo.description}
+  keywords={home.seo.keywords}
+  ogImage={home.openGraph.image}
+  ogImageAlt={home.openGraph.imageAlt}
+  lang={home.hreflang}
+  canonical={canonical}
+  alternates={homeAlternates}
+  appendSiteName={false}
+  isHomePage={true}
+  structuredData={[localizedHomeSoftwareSchema, localizedHomeFaqSchema]}
+>
+  <Hero h1={home.hero.h1} description={home.hero.description} chapters={sections?.chapters} />
+  <ErpComienzo regionalCopy={sections?.agent} />
+  <MarcasTA regionalCopy={sections?.brands} />
+  {home.showXmlReception && <RecepcionXml />}
+  {home.showErpModules && <ErpModulos regionalCopy={sections?.modules} />}
+  <FlujoOperativo titlePrefix={sections?.flow.titlePrefix ?? copy.sections.flujoOperativo.homeTitlePrefix} titleAccent={sections?.flow.titleAccent ?? copy.sections.flujoOperativo.homeTitleAccent} description={sections?.flow.description ?? copy.sections.flujoOperativo.homeDescription} />
+  <Inventario titlePrefix={sections?.inventory.titlePrefix ?? copy.sections.inventario.homeTitlePrefix} titleAccent={sections?.inventory.titleAccent ?? copy.sections.inventario.homeTitleAccent} description={sections?.inventory.description ?? copy.sections.inventario.homeDescription} />
+  <Reportes titlePrefix={sections?.reports.titlePrefix ?? copy.sections.reportes.homeTitlePrefix} titleAccent={sections?.reports.titleAccent ?? copy.sections.reportes.homeTitleAccent} description={sections?.reports.description ?? copy.sections.reportes.homeDescription} />
+  <DescargaApp surfaceClass="ta-surface-silver" titlePrefix={sections?.download.titlePrefix} titleAccent={sections?.download.titleAccent} description={sections?.download.description} />
+  <HomeFAQ faq={home.faq} ownContent={Boolean(market)} />
+</MainLayout>

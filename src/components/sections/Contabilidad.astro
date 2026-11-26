@@ -9,7 +9,13 @@ import periodoContableImg from "@images/Contabilidad/Periodo-Contable.png";
 import tiposDiarioImg from "@images/Contabilidad/01Tipo-Datos.png";
 import { getLocale } from "@i18n/index";
 import { getHomeCopy, getHomeSection } from "@i18n/home";
-import { localizeSolutionProps } from "@i18n/solutionPage";
+import { localizeSolutionProps, type ImageSolutionSlide, type SolutionProps } from "@i18n/solutionPage";
+
+interface Props extends SolutionProps<ImageSolutionSlide> {
+  excludeDashboard?: boolean;
+  surfaceClass?: string;
+  surfaceTextClass?: string;
+}
 
 const slides = [
   {
@@ -40,11 +46,13 @@ const solutionProps = localizeSolutionProps(locale, Astro.url.pathname, "account
 const {
   slides: customSlides,
   titlePrefix = localizedCopy.titlePrefix,
-  titleAccent = localizedCopy.titleAccent,
+  titleAccent = localizedCopy.titleAccent
+} = solutionProps;
+const {
   excludeDashboard = false,
   surfaceClass = "ta-surface-apple-gray",
   surfaceTextClass = "ta-surface-light"
-} = solutionProps;
+} = Astro.props;
 
 const localizedSlides = customSlides ?? slides.map((item, index) => ({ ...item, ...localizedCopy.slides[index] }));
 const slidesData = excludeDashboard ? localizedSlides.slice(1) : localizedSlides;

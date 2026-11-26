@@ -1,13 +1,13 @@
 ---
-import { Image, Picture } from "astro:assets";
+import { Picture } from "astro:assets";
 import appStoreImg from "@images/download-on-the-apple-app-store.webp";
 import googlePlayImg from "@images/download-on-the-google-play-store.webp";
 import logoImg from "@images/logo/talleralpha_bg.webp";
-import costaRicaFlag from "@icons/flag-costa-rica.svg";
-import unitedStatesFlag from "@icons/flag-united-states.svg";
 import { footerGroups, footerQuickLinks, primaryLinks } from "./footer";
 import { getLocale, localeMetadata, translatePath } from "@i18n/index";
 import { getCommonCopy } from "@i18n/common";
+import { publishedHomes, homePath } from "@i18n/regions";
+import LanguageSwitcher from "@components/i18n/LanguageSwitcher.astro";
 
 const currentYear = new Date().getFullYear();
 const googlePlayUrl = "https://play.google.com/store/apps/details?id=com.designsoftcr.talleralpha";
@@ -20,12 +20,10 @@ const baseNavigationLinks = footerQuickLinks.filter((link) =>
 const baseResourceLinks = footerGroups.flatMap((group) => group.links).slice(0, 4);
 const shouldEagerLoadLogo = Astro.url.pathname === "/blog/";
 const locale = getLocale(Astro.currentLocale);
-const homeHref = localeMetadata[locale].href;
+const currentHome = publishedHomes.find((home) => homePath(home) === Astro.url.pathname.replace(/\/?$/, "/"));
+const homeHref = currentHome ? homePath(currentHome) : localeMetadata[locale].href;
 const common = getCommonCopy(locale);
-const globalCopy = common;
 const footerCopy = common.footer;
-const showLanguagePicker = true;
-const countryFlagIcon = locale === "en" ? unitedStatesFlag : costaRicaFlag;
 const salesWhatsappMessage = common.actions.salesMessage;
 
 // Estructura (footer.ts) + textos (i18n/common), unidos por `href`.
@@ -107,19 +105,7 @@ const accessLinks = [
           {footerCopy.description}
         </p>
 
-        {showLanguagePicker && (
-          <button
-            type="button"
-            class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-2 text-sm font-semibold text-slate-200 transition hover:border-sky-300/30 hover:bg-sky-400/10 hover:text-white"
-            data-language-preference-open
-          >
-            <span class="inline-flex h-5 w-5 shrink-0 overflow-hidden rounded-full border border-white/70 shadow-sm" aria-hidden="true">
-              <Image src={countryFlagIcon} alt="" class="h-full w-full" widths={[20, 40]} sizes="20px" />
-            </span>
-            {globalCopy.language.footerAction}
-            <svg class="h-3.5 w-3.5 text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
-          </button>
-        )}
+        <LanguageSwitcher placement="footer" />
       </div>
 
       <div class="space-y-4">

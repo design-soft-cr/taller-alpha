@@ -16,7 +16,13 @@ import ordenOnlineDesktopVideo from "@videos/Orden-Online-Web-TallerAlpha.mp4";
 import ordenOnlineMobileVideo from "@videos/Orden-Online-TallerAlpha.mp4";
 import { getLocale, translatePath } from "@i18n/index";
 import { getHomeSection } from "@i18n/home";
-import { localizeSolutionProps } from "@i18n/solutionPage";
+import { localizeSolutionProps, type ImageSolutionSlide, type MediaSolutionSlide, type SolutionProps } from "@i18n/solutionPage";
+
+interface Props extends SolutionProps<MediaSolutionSlide> {
+  slideCopy?: readonly Partial<Pick<ImageSolutionSlide, "alt" | "badge" | "eyebrow" | "titleHtml" | "text">>[];
+  surfaceClass?: string;
+  glowClass?: string;
+}
 
 const liveExampleUrl =
   "https://dev.designsoftcr.com/qa_talleralpha/public/repair_order/get_repair_order_by_hash_key?hash_key=%242y%2410%248FPiveSA1wbKE4cAaXw93eO9J3LC9TEpj.nZv9Ba0hlPXRZt8YL1q";
@@ -89,14 +95,16 @@ const localizedCopy = getHomeSection(locale, "recepcionVehicular");
 const solutionProps = localizeSolutionProps(locale, Astro.url.pathname, "reception", Astro.props);
 const {
   slides: customSlides,
-  slideCopy,
   titlePrefix = localizedCopy.titlePrefix,
   titleAccent = localizedCopy.titleAccent,
   sliderAriaLabel = localizedCopy.sliderAriaLabel,
-  dotsAriaLabel = localizedCopy.dotsAriaLabel,
+  dotsAriaLabel = localizedCopy.dotsAriaLabel
+} = solutionProps;
+const {
+  slideCopy,
   surfaceClass = "ta-surface-gray-edge",
   glowClass = "bg-cyan-400/10"
-} = solutionProps;
+} = Astro.props;
 
 const slidesData = customSlides ?? slides.map((item, index) => ({
   ...item,

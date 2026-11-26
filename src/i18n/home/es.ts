@@ -1,4 +1,4 @@
-import type { Translation } from "../index";
+import type { Translation, TranslationTuple } from "../index";
 
 /**
  * Todos los textos de la Home en español.
@@ -13,12 +13,12 @@ import type { Translation } from "../index";
  */
 const es = {
   seo: {
-    title: "Software para Taller Automotriz | Taller Alpha",
+    title: "Software para Taller Automotriz en Costa Rica | Taller Alpha",
     description:
-      "Software para taller automotriz con órdenes, recepción vehicular, inventario, facturación, cobros, reportes, IA y app móvil para controlar tu operación.",
+      "Software para taller automotriz en Costa Rica: recepción, órdenes de trabajo, inventario, facturación 4.4, IA y WhatsApp en una sola plataforma.",
     keywords:
-      "software para taller automotriz, sistema para taller automotriz, programa para taller automotriz, gestión de taller automotriz, Taller Alpha",
-    ogImageAlt: "Software para taller automotriz con Taller Alpha"
+      "software para taller automotriz en Costa Rica, software para taller automotriz, sistema para taller automotriz, programa para taller automotriz, gestión de taller automotriz, Taller Alpha, facturación electrónica 4.4 para talleres",
+    ogImageAlt: "Software para taller automotriz en Costa Rica de Taller Alpha"
   },
 
   hero: {
@@ -30,14 +30,14 @@ const es = {
     description:
       "Taller Alpha es un software para taller automotriz que centraliza órdenes de trabajo, recepción vehicular, clientes, inventario, facturación, cobros y reportes. Usa IA para documentar diagnósticos y cotizaciones, y controla la operación desde web, iOS y Android.",
     showcase: {
-      keyword: "Software para Taller Automotriz",
+      keyword: "Software para Taller Automotriz en Costa Rica",
       statement: "Tú diriges el taller. Taller Alpha lo impulsa con IA.",
       description:
-        "Taller Alpha es un software para taller automotriz que conecta órdenes de trabajo, clientes, inventario de repuestos, facturación y cobros. Usa IA para diagnósticos y cotizaciones, y comunica avances por WhatsApp.",
+        "Taller Alpha es un software para taller automotriz que conecta órdenes de trabajo, clientes, inventario de repuestos, facturación electrónica 4.4 y cobros. Usa IA para diagnósticos y cotizaciones, y comunica avances por WhatsApp.",
       cta: "Pruébalo gratis",
       advisor: "Hablar con un asesor",
       advisorAria: "Hablar con un asesor de Taller Alpha por WhatsApp",
-      note: "Desde US$50 al mes. Implementación y capacitación incluidas."
+      note: "Planes desde US$50 al mes. Implementación y capacitación incluidas."
     },
     socialProof: {
       lead: "Más de",
@@ -106,18 +106,20 @@ const es = {
 
   faq: {
     eyebrow: "Preguntas frecuentes",
-    title: "Preguntas sobre software para taller automotriz",
+    title: "Preguntas frecuentes",
     description:
       "Respuestas rápidas sobre citas, vehículos, técnicos, repuestos, ventas y reportes en Taller Alpha.",
     items: [
       ["¿Por qué elegir Taller Alpha para tu taller automotriz?", "Taller Alpha reúne recepción vehicular, órdenes de trabajo, inventario de repuestos, facturación y cobros en una plataforma. Además, integra herramientas de IA y un agente para WhatsApp, con acceso desde la web y la app móvil para mantener conectado al equipo."],
       ["¿Qué hace el agente de IA para talleres por WhatsApp?", "El agente de IA conectado a Taller Alpha responde consultas, agenda citas y da seguimiento a clientes por WhatsApp con información del taller, como órdenes, disponibilidad y repuestos."],
-      ["¿Qué incluye el software para taller automotriz de Taller Alpha?", "Taller Alpha integra recepción vehicular, órdenes de trabajo, inventario de repuestos, facturación, punto de venta y reportes. También permite consultar la operación desde la web y la app móvil."],
+      ["¿Qué incluye el software para taller automotriz de Taller Alpha?", "Taller Alpha integra recepción vehicular, órdenes de trabajo, inventario de repuestos, facturación electrónica 4.4, punto de venta y reportes. También permite consultar la operación desde la web y la app móvil."],
       ["¿Taller Alpha usa inteligencia artificial para diagnósticos y cotizaciones?", "Sí. El Asistente Alpha IA analiza observaciones del técnico, datos del vehículo y la hoja de trabajo para apoyar servicios, productos y cotizaciones. También permite dictado de voz a texto para agilizar diagnósticos y notas técnicas."],
       ["¿El software permite administrar citas y recepción vehicular?", "Sí. Incluye agenda de citas, filtros, notificaciones, enlaces de agenda en línea, reagendamiento, recepción vehicular digital, escaneo de placa y órdenes con evidencias."],
-      ["¿Qué módulos administrativos incluye Taller Alpha?", "Incluye facturación, ventas, punto de venta, inventario, cuentas por cobrar, reportes, dashboard, CRM, contabilidad, recursos humanos y control de asistencia."],
+      ["¿Qué módulos administrativos incluye Taller Alpha?", "Incluye facturación electrónica 4.4, ventas, punto de venta, inventario, cuentas por cobrar, reportes, dashboard, CRM, contabilidad, recursos humanos y control de asistencia."],
       ["¿Taller Alpha funciona para talleres con operación móvil o varias áreas?", "Sí. Incluye app móvil, accesos por rol, permisos configurables, notificaciones y herramientas para coordinar diferentes áreas del taller."],
-      ["¿Taller Alpha sirve para talleres de enderezado y pintura?", "Sí. Taller Alpha ayuda a cotizar daños y organizar reparaciones de enderezado y pintura, también conocidas como chapistería y pintura en algunos países, junto con las órdenes, el inventario y la facturación del taller."]
+      ["¿Taller Alpha sirve para talleres de enderezado y pintura?", "Sí. Taller Alpha ayuda a cotizar daños y organizar reparaciones de enderezado y pintura, también conocidas como chapistería y pintura en algunos países, junto con las órdenes, el inventario y la facturación del taller."],
+      ["¿Taller Alpha incluye facturación electrónica 4.4 para talleres en Costa Rica?", "Sí. Taller Alpha incluye facturación electrónica con la versión 4.4 de los comprobantes electrónicos que se usa en Costa Rica ante el Ministerio de Hacienda, dentro de la misma plataforma que reúne órdenes de trabajo, inventario y cobros."],
+      ["¿Para qué sirven los códigos CABYS en el inventario del taller?", "El Catálogo de Bienes y Servicios (CABYS) clasifica los productos y servicios que se incluyen en los comprobantes electrónicos. En Taller Alpha puedes asignar el código CABYS a los productos del inventario. También puedes relacionar las líneas de los XML de facturas de proveedores con tus productos para actualizar existencias."]
     ]
   },
 
@@ -451,9 +453,34 @@ const es = {
 } as const;
 
 /** Forma que debe cumplir cualquier traducción de la Home. */
-export type HomeCopy = Translation<typeof es>;
+export type HomeCopy = Translation<typeof es> & {
+  readonly cases: { readonly cards: TranslationTuple<typeof es.cases.cards> };
+  readonly sections: {
+    readonly crm: { readonly slides: TranslationTuple<typeof es.sections.crm.slides> };
+  };
+};
 
 /** Claves de sección disponibles en la Home. */
 export type HomeSectionKey = keyof typeof es.sections;
+
+export const mechanicSoftwareLink = {
+  intro: "Para ver cómo se aplica a las reparaciones del día a día, explora el",
+  label: "software para taller mecánico"
+};
+
+export const homeSolutionLinks = [
+  { label: "Recepción vehicular digital", href: "/software-para-recepcion-vehicular/" },
+  { label: "Tablero Kanban para talleres", href: "/modulo-kanban-para-talleres/" },
+  { label: "Inteligencia artificial para talleres", href: "/taller-alpha-ia/" },
+  { label: "Inventario de repuestos", href: "/sistema-de-inventario-para-talleres/" },
+  { label: "Facturación electrónica 4.4", href: "/facturacion-electronica-para-talleres/" },
+  { label: "Punto de venta", href: "/punto-venta-talleres-mecanicos/" },
+  { label: "CRM para talleres", href: "/crm-para-talleres/" },
+  { label: "Reportes del taller", href: "/sistema-de-reportes-para-talleres-mecanicos/" },
+  { label: "Talleres de motos", href: "/sistema-para-talleres-de-motos/" },
+  { label: "Enderezado y pintura", href: "/software-enderezado-pintura/" },
+  { label: "Lubricentros", href: "/sistema-y-app-para-lubricentros/" },
+  { label: "Precios", href: "/precios/" }
+] as const;
 
 export default es;

@@ -46,4 +46,10 @@ const es = {
 } as const;
 
 export type MecanicosCopy = Translation<typeof es>;
+
+export const automotiveSoftwareLink = {
+  intro: "Para explorar todos los módulos de la plataforma, conoce el",
+  label: "software para taller automotriz"
+};
+
 export default es;

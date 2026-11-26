@@ -70,3 +70,19 @@ export const getPostAlternates = async (
     { hrefLang: "x-default", href: spanish }
   ];
 };
+
+/**
+ * Los `count` artículos siguientes en un anillo ordenado por slug: así cada
+ * artículo recibe exactamente `count` enlaces y ninguno queda aislado.
+ */
+export const getRelatedPosts = async (post: BlogPost, count = 3): Promise<BlogPost[]> => {
+  const posts = (await getPosts(postLocale(post))).sort((a, b) => a.id.localeCompare(b.id));
+  const start = posts.findIndex((candidate) => candidate.id === post.id);
+
+  if (start < 0) return [];
+
+  return Array.from(
+    { length: Math.min(count, posts.length - 1) },
+    (_, offset) => posts[(start + offset + 1) % posts.length]
+  );
+};

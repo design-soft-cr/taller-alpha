@@ -1,0 +1,43 @@
+---
+import { homePath, publishedRegions } from "@i18n/regions";
+import costaRica from "@icons/flag-costa-rica.svg?raw";
+import mexico from "@icons/flag-mexico.svg?raw";
+import colombia from "@icons/flag-colombia.svg?raw";
+import panama from "@icons/flag-panama.svg?raw";
+import guatemala from "@icons/flag-guatemala.svg?raw";
+import chile from "@icons/flag-chile.svg?raw";
+
+const countryDetails: Record<string, { flag: string; description: string }> = {
+  "": { flag: costaRica, description: "Emite factura electrónica 4.4. También cuentas con recepción de XML de proveedores y códigos CABYS." },
+  mx: { flag: mexico, description: "Emite facturas electrónicas CFDI para tu taller en México." },
+  co: { flag: colombia, description: "Emite factura electrónica para tu taller en Colombia (DIAN)." },
+  pa: { flag: panama, description: "Facturación electrónica para los cobros de tu taller en Panamá (DGI)." },
+  gt: { flag: guatemala, description: "Emite factura electrónica FEL para tu taller en Guatemala." },
+  cl: { flag: chile, description: "Emite factura electrónica para tu taller en Chile (SII)." }
+};
+const countries = publishedRegions.filter((region) => Object.hasOwn(countryDetails, region.slug));
+---
+
+<section class="bg-white py-12 text-slate-950 sm:py-16" aria-labelledby="facturacion-paises-title">
+  <div class="container mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-12">
+    <h2 id="facturacion-paises-title" class="text-2xl font-extrabold leading-tight sm:text-3xl">Facturación electrónica por país</h2>
+    <p class="mt-4 max-w-3xl text-base leading-7 text-slate-700">Taller Alpha emite factura electrónica en estos seis países. Los requisitos de activación se confirman con un asesor.</p>
+    <ul class="mt-8 grid list-none grid-cols-1 gap-x-8 gap-y-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      {countries.map((country) => (
+        <li class="min-w-0 border-t border-slate-300 pt-4">
+          <h3 class="flex items-center gap-2 text-lg font-bold">
+            <span class="country-flag" aria-hidden="true" set:html={countryDetails[country.slug].flag}></span>
+            {country.name}
+          </h3>
+          <p class="mt-2 text-sm leading-6 text-slate-700">{countryDetails[country.slug].description}</p>
+          <a class="group mt-2 inline-flex min-h-11 items-center gap-1.5 font-semibold text-sky-800 transition-colors hover:text-sky-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800" href={homePath(country)}>Conoce Taller Alpha en {country.name}<span aria-hidden="true" class="transition-transform group-hover:translate-x-1 motion-reduce:transform-none">→</span></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .country-flag { display: inline-flex; width: 1.5rem; height: 1.5rem; flex: none; overflow: hidden; border-radius: 50%; }
+  .country-flag :global(svg) { width: 100%; height: 100%; }
+</style>

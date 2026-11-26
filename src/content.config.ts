@@ -19,6 +19,8 @@ const blog = defineCollection({
     z.object({
       title: z.string(),
       h1: z.string().optional(),
+      /** Titulo corto para buscadores cuando `title` supera 65 caracteres. */
+      seoTitle: z.string().optional(),
       description: z.string(),
       excerpt: z.string(),
       pubDate: z.coerce.date(),

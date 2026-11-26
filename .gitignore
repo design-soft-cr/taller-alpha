@@ -31,3 +31,6 @@ pnpm-debug.log*
 .codex/
 .vscode/
 .pnpm-store/
+.mcp.json
+borradores-og/
+.playwright-mcp/

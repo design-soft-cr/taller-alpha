@@ -4,7 +4,7 @@ import type { RecepcionCopy } from "./es";
 const en: RecepcionCopy = {
     seo: {
       title: "Vehicle Check-In Software for Auto Repair Shops | Taller Alpha",
-      description: "Vehicle check-in software for auto repair shops. Capture customers, parts, services, damage, photos and a digital signature from one platform, and cut disputes at delivery.",
+      description: "Vehicle check-in software for auto repair shops: capture customers, services, damage, photos and digital signatures to avoid delivery disputes.",
       schemaDescription: "Vehicle check-in software for auto repair shops that helps capture customers, parts, services, damage, photos and signatures from a single platform.",
       keywords: "vehicle check-in software, digital vehicle inspection software, DVI software, auto repair check-in, vehicle intake software, repair shop check-in app",
       ogImageAlt: "Vehicle check-in software for auto repair shops with Taller Alpha",

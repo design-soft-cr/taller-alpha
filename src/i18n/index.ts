@@ -59,6 +59,18 @@ export type Translation<T> = T extends string
           ? { readonly [Key in keyof T]: Translation<T[Key]> }
           : T;
 
+/** Traduce un arreglo de posiciones fijas y conserva el tipo de cada posición. */
+export type TranslationTuple<T extends readonly unknown[]> = {
+  readonly [Index in keyof T]: Translation<T[Index]>;
+};
+
+export type TranslationWithSlideTuples<
+  Section extends string,
+  T extends Record<Section, { readonly slides: readonly unknown[] }>
+> = Translation<T> & {
+  readonly [Key in Section]: { readonly slides: TranslationTuple<T[Key]["slides"]> };
+};
+
 /** Diccionario de un namespace para todos los idiomas soportados. */
 export type Dictionary<Copy> = Record<Locale, Copy>;
 

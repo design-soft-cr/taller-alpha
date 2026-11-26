@@ -1,5 +1,33 @@
 // @ts-nocheck
 const activeRoots = new WeakMap();
+const pendingLaptops = new WeakMap();
+
+const prepareLaptop = (root) => {
+  const template = root.querySelector("template[data-xr-laptop-template]");
+  if (!template || pendingLaptops.has(root)) return;
+
+  let observer;
+  const insert = () => {
+    observer?.disconnect();
+    pendingLaptops.delete(root);
+    if (root.isConnected && template.isConnected) {
+      template.replaceWith(template.content.cloneNode(true));
+    }
+  };
+
+  // Handle restored scroll positions and anchor navigation before the first paint.
+  const bounds = root.getBoundingClientRect();
+  if (!("IntersectionObserver" in window) || (bounds.top <= window.innerHeight + 2000 && bounds.bottom >= -2000)) {
+    insert();
+    return;
+  }
+
+  observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) insert();
+  }, { rootMargin: "2000px 0px" });
+  pendingLaptops.set(root, () => observer.disconnect());
+  observer.observe(root);
+};
 
 const T0 = -16;
 const T1 = 88;
@@ -180,10 +208,10 @@ const setup = (root) => {
     return [pill, handler];
   });
 
-  const viewObserver = new IntersectionObserver((entries) => {
+  const viewObserver = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     inView = entries[entries.length - 1].isIntersecting;
     if (inView) onShow();
-  }, { rootMargin: "300px 0px" });
+  }, { rootMargin: "300px 0px" }) : null;
 
   const sizeObserver = new ResizeObserver(onResize);
 
@@ -191,7 +219,7 @@ const setup = (root) => {
 
   measure();
   current = progress();
-  viewObserver.observe(root);
+  viewObserver?.observe(root);
   sizeObserver.observe(document.body);
   sizeObserver.observe(track);
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -204,7 +232,7 @@ const setup = (root) => {
 
   activeRoots.set(root, () => {
     cancelAnimationFrame(tickId);
-    viewObserver.disconnect();
+    viewObserver?.disconnect();
     sizeObserver.disconnect();
     window.removeEventListener("scroll", onScroll);
     window.removeEventListener("pageshow", onShow);
@@ -217,10 +245,17 @@ const setup = (root) => {
 let swapBound = false;
 
 export const initRecepcionXml = () => {
-  document.querySelectorAll("[data-recepcion-xml]").forEach(setup);
+  document.querySelectorAll("[data-recepcion-xml]").forEach((root) => {
+    prepareLaptop(root);
+    setup(root);
+  });
   if (swapBound) return;
   swapBound = true;
   document.addEventListener("astro:before-swap", () => {
-    document.querySelectorAll("[data-recepcion-xml]").forEach((root) => activeRoots.get(root)?.());
+    document.querySelectorAll("[data-recepcion-xml]").forEach((root) => {
+      pendingLaptops.get(root)?.();
+      pendingLaptops.delete(root);
+      activeRoots.get(root)?.();
+    });
   });
 };

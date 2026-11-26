@@ -28,7 +28,7 @@ const breadcrumbs = [{ name: copy.index.breadcrumbHome, item: "/" }, { name: cop
 ---
 
 <BlogLayouts
-  title={post.data.title}
+  title={post.data.seoTitle ?? post.data.title}
   description={post.data.description}
   keywords={post.data.keywords}
   canonical={canonical}

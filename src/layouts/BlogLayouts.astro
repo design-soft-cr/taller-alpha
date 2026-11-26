@@ -1,24 +1,16 @@
 ---
 import { Image } from "astro:assets";
+import type { ComponentProps } from "astro/types";
 import type { CollectionEntry } from "astro:content";
 import MainLayout from "./MainLayout.astro";
 import launchIcon from "@icons/launch.svg?raw";
 import whatsappIcon from "@icons/whatsapp.svg?raw";
 import { getLocale } from "@i18n/index";
 import { getBlogCopy } from "@i18n/blog";
-import { blogIndexPath } from "@lib/blog";
+import { blogIndexPath, getRelatedPosts, postPath } from "@lib/blog";
 
 type Heading = { depth: number; slug: string; text: string };
-type BreadcrumbItem = { name: string; item?: string };
-type StructuredData = Record<string, unknown> | Array<Record<string, unknown>>;
-
-interface Props {
-  title?: string;
-  description?: string;
-  keywords?: string;
-  canonical?: string;
-  breadcrumbs?: BreadcrumbItem[];
-  structuredData?: StructuredData;
+interface Props extends ComponentProps<typeof MainLayout> {
   post: CollectionEntry<"blog">;
   headings: Heading[];
   articleHeading: string;
@@ -26,9 +18,10 @@ interface Props {
   updatedLabel?: string;
 }
 
-const { post, headings, articleHeading, publishedLabel, updatedLabel, ...layoutProps } = Astro.props as Props & Record<string, unknown>;
+const { post, headings, articleHeading, publishedLabel, updatedLabel, ...layoutProps } = Astro.props;
 const locale = getLocale(Astro.currentLocale);
 const copy = getBlogCopy(locale).article;
+const relatedPosts = await getRelatedPosts(post);
 const tocHeadings = headings.filter((heading) => heading.depth === 2);
 const whatsappDemoUrl = `https://wa.me/50664387319?text=${encodeURIComponent(copy.whatsappMessage)}`;
 const showGuideProgress = post.data.translationKey === "shop-kpis";
@@ -65,6 +58,17 @@ const showGuideProgress = post.data.translationKey === "shop-kpis";
       <div class="article-body min-w-0 text-left"><slot /></div>
       {tocHeadings.length > 0 && <aside class="hidden lg:block" aria-label={copy.tocAria} data-guide-progress={showGuideProgress ? "true" : undefined}><div class="sticky top-28 rounded-2xl border border-white/[.08] bg-white/[.035] p-5"><p class="text-xs font-black uppercase tracking-[.18em] text-sky-300">{copy.tocLabel}</p><nav class="mt-4"><ol class="space-y-3 border-l border-white/10 pl-4">{tocHeadings.map((heading) => <li><a href={`#${heading.slug}`} class="block text-sm font-medium leading-5 text-slate-400 transition hover:text-white" data-toc-link>{heading.text}</a></li>)}</ol></nav></div></aside>}
     </div>
+
+    {relatedPosts.length > 0 && (
+      <nav class="mx-auto max-w-5xl px-4 pb-12 sm:px-6 lg:px-8" aria-labelledby="article-related-title">
+        <h2 id="article-related-title" class="text-2xl font-black">{copy.relatedTitle}</h2>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-3">
+          {relatedPosts.map((related) => (
+            <li><a href={postPath(related)} class="block h-full rounded-2xl border border-white/[.08] bg-white/[.035] p-5 text-sm font-bold leading-6 text-sky-100 transition hover:border-sky-300/50 hover:text-white" data-astro-prefetch>{related.data.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+    )}
 
     <section class="bg-slate-950 px-4 pb-20 sm:px-6 sm:pb-24" aria-labelledby="article-cta-title"><div class="mx-auto grid max-w-5xl items-center gap-8 rounded-[2rem] bg-[linear-gradient(135deg,rgba(15,23,42,.96),rgba(8,47,73,.72))] p-7 sm:p-10 lg:grid-cols-[1fr_auto]"><div><div class="inline-flex items-center gap-2 rounded-full bg-emerald-400/[.08] px-3 py-1.5 text-xs font-black uppercase tracking-[.16em] text-emerald-300"><span class="h-4 w-4 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={whatsappIcon}></span>{copy.whatsappSupport}</div><h2 id="article-cta-title" class="mt-5 max-w-2xl text-3xl font-black leading-tight sm:text-4xl">{copy.ctaTitle}</h2><p class="mt-4 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">{copy.ctaDescription}</p></div><a href={whatsappDemoUrl} class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-sky-500 px-6 py-4 text-sm font-black text-white"><span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={launchIcon}></span>{copy.ctaButton}</a></div><div class="mx-auto mt-8 flex max-w-5xl justify-center"><a href={blogIndexPath(locale)} class="font-black text-sky-200" data-astro-prefetch>← {copy.backToBlog}</a></div></section>
   </article>

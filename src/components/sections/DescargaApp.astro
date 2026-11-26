@@ -7,13 +7,19 @@ import googleSlideImg from "@images/DescargaApp-Google.png";
 import webSlideImg from "@images/VistaWebTA.png";
 import androidIcon from "@icons/android.svg?raw";
 import appleIcon from "@icons/apple.svg?raw";
-import chromeIcon from "@icons/chrome.svg?raw";
-import edgeIcon from "@icons/edge.svg?raw";
-import firefoxIcon from "@icons/firefox.svg?raw";
-import safariIcon from "@icons/safari.svg?raw";
+import chromeIcon from "@icons/chrome.svg?url&no-inline";
+import edgeIcon from "@icons/edge.svg?url&no-inline";
+import firefoxIcon from "@icons/firefox.svg?url&no-inline";
+import safariIcon from "@icons/safari.svg?url&no-inline";
 import { getLocale } from "@i18n/index";
 import { getHomeCopy, getHomeSection } from "@i18n/home";
-import { localizeSolutionProps } from "@i18n/solutionPage";
+import { localizeSolutionProps, type ImageSolutionSlide, type SolutionProps } from "@i18n/solutionPage";
+
+type DownloadSlide = ImageSolutionSlide & { type: "apple" | "google" | "web" };
+
+interface Props extends SolutionProps<DownloadSlide> {
+  surfaceClass?: string;
+}
 
 const appStoreUrl = "https://apps.apple.com/cr/app/taller-alpha/id1466265703";
 const googlePlayUrl = "https://play.google.com/store/apps/details?id=com.designsoftcr.talleralpha";
@@ -54,9 +60,9 @@ const {
   titleAccent = localizedCopy.titleAccent,
   description = localizedCopy.description
 } = solutionProps;
+const surfaceClass = Astro.props.surfaceClass ?? "ta-surface-accounting-cyan";
 
-const surfaceClass = solutionProps.surfaceClass ?? "ta-surface-accounting-cyan";
-const isHome = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
+const isHome = /^\/(?:(?:en|mx|co|pa|gt|cl)\/?)?$/.test(Astro.url.pathname);
 
 const slidesData = customSlides ?? downloadSlides.map((item, index) => ({ ...item, ...localizedCopy.slides[index] }));
 ---
@@ -193,7 +199,7 @@ const slidesData = customSlides ?? downloadSlides.map((item, index) => ({ ...ite
                     <div class="browser-icons" role="group" aria-label={downloadCopy.browsersAria}>
                       {browserItems.map((browser) => (
                         <span class:list={["browser-icon", browser.recommended && "browser-icon-recommended"]} title={browser.label}>
-                          <span class="h-full w-full [&>svg]:h-full [&>svg]:w-full" set:html={browser.icon}></span>
+                          <img src={browser.icon} alt="" width="32" height="32" draggable="false" loading="lazy" decoding="async" class="h-full w-full" />
                         </span>
                       ))}
                     </div>

@@ -1,11 +1,11 @@
-import type { Translation } from "../index";
+import type { TranslationWithSlideTuples } from "../index";
 
 /** Textos de la página en español. Define la forma que debe cumplir el inglés. */
 const es = {
     seo: {
       title: "Facturación Electrónica para Talleres | Taller Alpha",
       metaTitle: "Facturación Electrónica para Talleres Mecánicos | Taller Alpha",
-      description: "Software de facturación electrónica para talleres mecánicos y automotrices que ayuda a cobrar con más orden, emitir facturas válidas y controlar pagos, abonos y cierres desde una sola plataforma.",
+      description: "Software de facturación electrónica para talleres mecánicos y automotrices: emite facturas y controla pagos, abonos y cierres de caja.",
       keywords: "facturación electrónica para talleres, sistema de facturación para taller mecánico, software de facturación para talleres automotrices, punto de venta para talleres, facturar en taller mecánico, taller alpha facturación",
       ogImageAlt: "Facturación electrónica para talleres mecánicos con Taller Alpha",
       breadcrumb: "Facturación Electrónica para Talleres",
@@ -96,35 +96,35 @@ const es = {
       ]
     },
     tax: {
-      badgePrefix: "Control Tributario",
-      badgeAccent: "Automatizado",
-      description: "Ordena la facturación electrónica de tu taller con seguimiento de comprobantes, recepción de documentos, reenvío de facturas y cálculos tributarios más claros.",
-      sliderAria: "Control tributario automatizado con reportes de facturas, recepción de gastos, reenvío de comprobantes y prorrata de IVA",
-      dotsAria: "Navegación de control tributario automatizado",
+      badgePrefix: "Control Tributario Automatizado en",
+      badgeAccent: "Costa Rica",
+      description: "En Costa Rica, ordena la facturación electrónica de tu taller con seguimiento de comprobantes, recepción de documentos de proveedores, reenvío de facturas y cálculos tributarios más claros.",
+      sliderAria: "Control tributario en Costa Rica con reportes de facturas, recepción de gastos, reenvío de comprobantes y prorrata de IVA",
+      dotsAria: "Navegación de control tributario en Costa Rica",
       slides: [
         {
-          alt: "Reporte de facturas electrónicas para talleres con seguimiento del estado de comprobantes, notas de crédito y descargas PDF o XML",
+          alt: "Reporte de facturas electrónicas en Costa Rica con seguimiento de comprobantes, notas de crédito y descargas PDF o XML",
           badge: "Reporte de facturas",
           eyebrow: "Control tributario",
           titleHtml: "Da seguimiento a tus <span class=\"fe-highlight\">facturas electrónicas</span>",
           text: "Monitorea el estado de comprobantes, notas de crédito y documentos emitidos para detectar rechazos, validar envíos y descargar PDF o XML con más rapidez."
         },
         {
-          alt: "Recepción y aceptación de documentos electrónicos de proveedores para talleres con validación tributaria",
+          alt: "Recepción y aceptación de documentos electrónicos de proveedores en Costa Rica con validación tributaria",
           badge: "Recepción de gastos",
           eyebrow: "Administración de compras",
           titleHtml: "Recibe y valida <span class=\"fe-highlight\">documentos de proveedores</span>",
           text: "Controla compras y gastos del taller con recepción y aceptación de facturas electrónicas de proveedores, manteniendo mejor orden tributario y administrativo."
         },
         {
-          alt: "Reenvío rápido de facturas electrónicas por correo o WhatsApp para clientes de talleres mecánicos y automotrices",
+          alt: "Reenvío de facturas electrónicas por correo o WhatsApp para talleres en Costa Rica",
           badge: "Reenvío de correos",
           eyebrow: "Atención al cliente",
           titleHtml: "Reenvía facturas con <span class=\"fe-highlight\">menos fricción</span>",
           text: "Encuentra comprobantes ya emitidos y reenvíalos por correo o WhatsApp para responder más rápido al cliente y mantener mejor trazabilidad documental."
         },
         {
-          alt: "Cálculo automático de prorrata de IVA para talleres con facturación electrónica y control tributario",
+          alt: "Cálculo automático de prorrata de IVA para talleres en Costa Rica",
           badge: "Prorrata de IVA",
           eyebrow: "Cálculos contables",
           titleHtml: "Automatiza la <span class=\"fe-highlight\">prorrata del IVA</span>",
@@ -281,6 +281,6 @@ const es = {
     }
   } as const;
 
-export type FacturacionCopy = Translation<typeof es>;
+export type FacturacionCopy = TranslationWithSlideTuples<"pos" | "reports", typeof es>;
 
 export default es;

@@ -52,8 +52,10 @@ const setup = (root) => {
   var DSH = (function(){
     var root = $("#dsh"), box = $("#dash");
     var W0 = 1665, H0 = 1141;
-    var MONEY = function(n){ return "₡" + (Math.round(n * 100) / 100).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
-    var MONEY0 = function(n){ return "₡" + Math.round(n).toLocaleString("en-US") + ".00"; };
+    var regional = document.documentElement.dataset;
+    var regionalMoney = function(n){ var decimals = Number(regional.moneyDecimals); return regional.moneySymbol + (n * Number(regional.moneyFactor)).toLocaleString(regional.numberLocale, {minimumFractionDigits: decimals, maximumFractionDigits: decimals}); };
+    var MONEY = function(n){ if (regional.moneySymbol) return regionalMoney(n); return "₡" + (Math.round(n * 100) / 100).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+    var MONEY0 = function(n){ if (regional.moneySymbol) return regionalMoney(n); return "₡" + Math.round(n).toLocaleString("en-US") + ".00"; };
     var pad = function(n){ return ("0" + n).slice(-2); };
     var now = new Date(), MM = pad(now.getMonth() + 1), YY = now.getFullYear(), TODAY = pad(now.getDate()) + " / " + MM + " / " + YY;
     var eOut = function(t){ return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); };
@@ -101,7 +103,7 @@ const setup = (root) => {
     function footRow(id, parts){
       var el = $("#" + id), html = "";
       parts.forEach(function(p, i){
-        html += '<span class="dt" style="background:' + p.c + '"></span><span class="lbx">' + p.l + '</span><b data-f="' + i + '">₡0.00</b><span class="n">' + p.ic + '<span data-fn="' + i + '">0</span></span>';
+        html += '<span class="dt" style="background:' + p.c + '"></span><span class="lbx">' + p.l + '</span><b data-f="' + i + '">' + MONEY(0) + '</b><span class="n">' + p.ic + '<span data-fn="' + i + '">0</span></span>';
       });
       el.innerHTML = html;
       F[id] = {m: $$("[data-f]", el).map(function(e){ return {el: e, v: 0}; }), n: $$("[data-fn]", el).map(function(e){ return {el: e, v: 0}; }), pct: parts.map(function(p){ return !!p.pct; })};
@@ -162,7 +164,7 @@ const setup = (root) => {
       GY.forEach(function(y, i){ g += '<line x1="' + XL + '" x2="' + XR + '" y1="' + y + '" y2="' + y + '" stroke="' + (i === 1 ? "#C9CED8" : "#ECEFF4") + '" stroke-width="' + (i === 1 ? 1.4 : 1) + '"/>'; });
       for (var i = 0; i < 10; i++){ var x = X0 + i * DX; g += '<line x1="' + x + '" x2="' + x + '" y1="' + (Y0 - 4) + '" y2="' + (Y0 + 4) + '" stroke="#C9CED8"/>'; }
       $("#dGrid").innerHTML = g;
-      $("#dYl").innerHTML = GY.map(function(y){ return '<text x="149" y="' + (y + 4.5) + '" text-anchor="end">₡0.00</text>'; }).join("");
+      $("#dYl").innerHTML = GY.map(function(y){ return '<text x="149" y="' + (y + 4.5) + '" text-anchor="end">' + MONEY(0) + '</text>'; }).join("");
       $("#dXl").innerHTML = new Array(10).join(",").split(",").map(function(_, i){ return '<text x="' + (X0 + i * DX) + '" y="378" text-anchor="middle"></text>'; }).join("");
       var pts = "";
       ["c", "g", "pe", "t"].forEach(function(k){

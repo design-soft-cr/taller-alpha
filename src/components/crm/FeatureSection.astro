@@ -7,14 +7,14 @@ interface Props {
   badge: string;
   title: string;
   highlight?: string;
-  paragraphs: string[];
+  paragraphs: readonly string[];
   image: ImageMetadata;
   imageAlt: string;
   imageLeft?: boolean;
   surfaceClass?: string;
   cardTitle?: string;
   cardText?: string;
-  bullets?: string[];
+  bullets?: readonly string[];
 }
 
 const {

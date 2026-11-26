@@ -1,7 +1,7 @@
 ---
 title: "How to Calculate the Labor Rate for an Auto Repair Shop"
 h1: "How to set labor rates and pricing without quoting blind"
-description: "Learn how to calculate an auto repair shop labor rate: operating costs, billable hours, flat rate vs. hourly, parts markup and margin — without copying someone else's door rate."
+description: "Calculate your auto repair shop labor rate using operating costs, billable hours, flat rate vs. hourly, parts markup and margin."
 excerpt: "A practical guide to turning costs, time and specialization into a price list you can review and explain with confidence."
 pubDate: 2026-08-28T19:00:00-06:00
 updatedDate: 2026-08-28T19:00:00-06:00

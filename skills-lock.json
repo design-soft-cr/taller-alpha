@@ -1,257 +1,418 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
+    "animate": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/animate/SKILL.md",
+      "computedHash": "c622e29fa956aea703dc4e2b8726d9a017d438beb284a60bc3fdb2540c602102"
+    },
+    "animate-expo": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/animate-expo/SKILL.md",
+      "computedHash": "f221c9cfe03d9255ac3e2383bfb8b1481036142fe2fe9567403eb071d21092bb"
+    },
+    "animation-performance": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/animation-performance/SKILL.md",
+      "computedHash": "1ff92f577fc2b7781ed622fd4eb5e514c252cf5cb95c3661743cd127ee01290a"
+    },
+    "animation-vocabulary": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/animation-vocabulary/SKILL.md",
+      "computedHash": "e1d19134dc63dfb09379f7b42557b63b6123becdd36d15bae991d0b6ca5b2110"
+    },
+    "apple-design": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/apple-design/SKILL.md",
+      "computedHash": "163ba8b42c7d9d5ccb08674266d4727c9ec610b9d876c906b1f29ce5e0d933da"
+    },
+    "ask-emil": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/ask-emil/SKILL.md",
+      "computedHash": "e7a92fe034a4151a27fbe2fad8813ffd18a9c98d6db8689930a1fdb3a7d536f5"
+    },
+    "ask-sonner": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/ask-sonner/SKILL.md",
+      "computedHash": "9e82788679f5f71c9e0686b66200565c3f4e47037a06b9d1e94567ed42361bbc"
+    },
     "audit": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/audit/SKILL.md",
-      "computedHash": "4ca5d5a0f53ee4398dc406609d48750801dcfa602f8dd5fa32d4212a22e15c36"
+      "computedHash": "2a1524d0af5ba2b7da57d990825f82d627ac5b1f2ff78070e9f7a2364bc92458"
+    },
+    "break-ui": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/break-ui/SKILL.md",
+      "computedHash": "f089f3663e197fb4e106249df70e815a96e3236520a2e1c0919d1694816baca8"
+    },
+    "choreograph": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/choreograph/SKILL.md",
+      "computedHash": "a33a7cf57eacff502f833778eed62244fb5a890bb25124dacde73bcf8716218c"
+    },
+    "chrome-extensions": {
+      "source": "GoogleChrome/modern-web-guidance",
+      "commit": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "sourceType": "github",
+      "skillPath": "skills/chrome-extensions/SKILL.md",
+      "computedHash": "802ef1e0135ebd69e0eec533914754ba8ed0f080af86e55400de6e7fb22e6bae"
     },
     "compare": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/compare/SKILL.md",
-      "computedHash": "82a4dee0556bf08eb72376c73e696d896ff4d9e6486c95d2b80bfb8411be0395"
+      "computedHash": "687435f38cdb0c7e66dfc55fae41ad06006ab53ff579854f5a7c99b7a371ea79"
+    },
+    "design-taste-frontend": {
+      "source": "Leonxlnx/taste-skill",
+      "commit": "d1a2bb41d927083ac7118f60cfc9cdf711810ea0",
+      "sourceType": "github",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "computedHash": "b10eab0a9684cd09cf34c31ef04a3bf530a5f4404422f9c520d42372d670c7fc"
+    },
+    "emil-design-eng": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "computedHash": "e1b377ccde1d32743d1d3f7d8626629deb8055c9114d180c184697928cc66cc6"
+    },
+    "find-animation-opportunities": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/find-animation-opportunities/SKILL.md",
+      "computedHash": "9ec1c8c622b2c3caf9bda1712440e25dd4f9bc6da1207db4fa80b784aa319186"
     },
     "fix": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/fix/SKILL.md",
-      "computedHash": "b9b51f923e450d9ab67cac02d0a77a3ed24d3e01722ccecfc5a071b99f3c1fc2"
+      "computedHash": "3cd603d497beda72dba4ad9b4227dd4f69af398e0a591d8af7b2e8169f8a9945"
     },
     "geo": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/geo/SKILL.md",
-      "computedHash": "3fbba4679604b556046ee51ca1a11b7d7f0058854ee0ba86ac7e4c80aac13b08"
+      "computedHash": "af617e9b5d8154fbc11c4c6917ffaa776e7cfe059ecbcdf4ebfa23758073a0f6"
+    },
+    "gestures": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/gestures/SKILL.md",
+      "computedHash": "f17aa90d244bed37d09a608f9b8f58cd7a8dd6b9ff1a06fe2217f6f242c624f7"
     },
     "gsap-core": {
       "source": "greensock/gsap-skills",
       "sourceType": "github",
       "skillPath": "skills/gsap-core/SKILL.md",
-      "computedHash": "b891c9ed42d9319685250231085ebe21538f2c844613b277b9dd2b3ff529a542"
+      "computedHash": "dfc8ba849fa8b81c8cc60964ee2a5fa8db4b2a2611801cf549a5b267b8284fa5"
     },
     "gsap-frameworks": {
       "source": "greensock/gsap-skills",
       "sourceType": "github",
       "skillPath": "skills/gsap-frameworks/SKILL.md",
-      "computedHash": "08b3917649997d53f94a9831b5db21afafafc89ee3a9a020d2471c69c336bdd6"
+      "computedHash": "25f2f1f85c3d7a6431623c50e894af58213cc96d4e6660564be80ca011b883f6"
     },
     "gsap-performance": {
       "source": "greensock/gsap-skills",
       "sourceType": "github",
       "skillPath": "skills/gsap-performance/SKILL.md",
-      "computedHash": "da73dbf11663abb1a880e1796367f84b19877db4a16186b36d1dce96fe0ce983"
+      "computedHash": "4dd4382cad329927a248fbe55c426901f2bf4f5c598db6ef5ec38c19861b829f"
     },
     "gsap-plugins": {
       "source": "greensock/gsap-skills",
       "sourceType": "github",
       "skillPath": "skills/gsap-plugins/SKILL.md",
-      "computedHash": "50a320904c3053a1a7d01ea95235944814d18c0b5958f17e38046504aa6078a8"
+      "computedHash": "328b52a98e9704c0349ba2cee23a6a92376c06b6b1fd3e60e5c20395b55e25e8"
     },
     "gsap-react": {
       "source": "greensock/gsap-skills",
       "sourceType": "github",
       "skillPath": "skills/gsap-react/SKILL.md",
-      "computedHash": "255206fb6a4a079ad73b4a12e7c63197dc451a8549c7ac4e852b50ff74ef3bd6"
+      "computedHash": "35fd08f2cbfc945f1a8cdd39e232882a19e27781a4043ee1bc71f65432f03389"
     },
     "gsap-scrolltrigger": {
       "source": "greensock/gsap-skills",
       "sourceType": "github",
       "skillPath": "skills/gsap-scrolltrigger/SKILL.md",
-      "computedHash": "358dd3381c74fc4be8db5a94e0cd008bf0fa7c1ccd45999671b0d61b9d9ffd9b"
+      "computedHash": "c29c5a0fb1506a7f577fe68282eafc6df14b8d2b8ecd24f1f05836f5a0957b67"
     },
     "gsap-timeline": {
       "source": "greensock/gsap-skills",
       "sourceType": "github",
       "skillPath": "skills/gsap-timeline/SKILL.md",
-      "computedHash": "e7c07909bb427f74e1bda1ff716bd97ae166269382f7abbd649c0d1ba8f6e0ec"
+      "computedHash": "622140f48b7aa6bcf2f4d4c050b8fa20effa533688a1650854f5ffc1be169a0b"
     },
     "gsap-utils": {
       "source": "greensock/gsap-skills",
       "sourceType": "github",
       "skillPath": "skills/gsap-utils/SKILL.md",
-      "computedHash": "72af4a036d417d6eaef7478eca2f28e760631fb78db822ba34a9c706797aab62"
+      "computedHash": "d05b56284eea0118d481b8c673aff27cae66199282995bfe78315785f561002d"
+    },
+    "improve-animations": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/improve-animations/SKILL.md",
+      "computedHash": "5c33add82a79754bec0d7ee3376525e24e77b34575d5ae29d0c204f730356eab"
+    },
+    "learn-taste": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/learn-taste/SKILL.md",
+      "computedHash": "edaec540d02abdad48727b7d769574d0ee42e79304826c899a7aba90ef0197c1"
+    },
+    "mobile-native": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/mobile-native/SKILL.md",
+      "computedHash": "2f55a258f185314d585cb6a3514a66c15e9cfc8cd45c936284c4fb7374603d7e"
+    },
+    "modern-web-guidance": {
+      "source": "GoogleChrome/modern-web-guidance",
+      "commit": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "sourceType": "github",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "computedHash": "1a97aea5d1c5abbf1b7b022ae7a2833a014627f741ba3cbd8cb6249a3ab359db"
+    },
+    "pick-ui-library": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/pick-ui-library/SKILL.md",
+      "computedHash": "3bc44e7faccb949583f4af6c8a15b5a50acc04a5e656f5168a96e5aa43e9f3cd"
+    },
+    "prototype": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/prototype/SKILL.md",
+      "computedHash": "00fb13a91dbb746e2be91ae4dd67c4cc1f9907351f2d404a0cc6c849be1ebd95"
+    },
+    "remove-animations": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/remove-animations/SKILL.md",
+      "computedHash": "22491898575c9eed57fc1add66a072bfb5ed2cc946289c54f41c3d10b6be4204"
+    },
+    "review-animations": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/review-animations/SKILL.md",
+      "computedHash": "50f1de2394b88bb3433eca1e30da6866a4e310963d872a66af20ca77fd77f07d"
     },
     "score": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/score/SKILL.md",
-      "computedHash": "12c8a1952090572af3d1b7a16c5b614b1a8e9bf9b7c5e1278015d454a13f88c0"
+      "computedHash": "b6bbe0be8d2b4494d5298028c73d6f8c9279e10b4978c4e2e992e558b07cb1d6"
     },
     "seo-agent-readiness": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-agent-readiness/SKILL.md",
-      "computedHash": "cd9e89287610dbddfaaa6518d6f083806e29440e123fc887519879ffb2f669fa"
+      "computedHash": "33f3fda47e6db19cb74150fc558ad5bf67b7e65f9a3da578c0e156ba5634c346"
     },
     "seo-ai-crawlers": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-ai-crawlers/SKILL.md",
-      "computedHash": "f583a715e78edbc9b897ed078196d6efcc48e0ff5cf0e33c6f3ea31cce616ab6"
+      "computedHash": "1a0afecf17e6d74ee882ca81fd30db45e8e981b886ec1b53e92d8e7ab927f4ff"
     },
     "seo-ai-discovery": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-ai-discovery/SKILL.md",
-      "computedHash": "b5e65bd83b6961d5db083d7d528cccc54624917f21dbf4cd93db1242d823f024"
+      "computedHash": "d558abf9571f83082d7ec8b5fa21fb7ea745db0a83a47cf25bf88c69e05b6291"
     },
     "seo-core-web-vitals": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-core-web-vitals/SKILL.md",
-      "computedHash": "7a42b8eeeddbe29481d0108aff61ae3b8dfd05af89e6654469961b90646f09a8"
+      "computedHash": "706154284426da2c7fb369e4fddb1a541af7517e690177e1241e1c301c26c135"
     },
     "seo-crawl-render": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-crawl-render/SKILL.md",
-      "computedHash": "a1fa1ce893ff7eb7544cd3311801b6e4e06537bbc85859c118aa19e340befddb"
+      "computedHash": "c03f273a82528ca4c6b0893eaeca583403d2a45cee6b1682afd9b5f414d08094"
     },
     "seo-crawlability": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-crawlability/SKILL.md",
-      "computedHash": "ebd282e30040d02a6d2d1211d06f3cfa461dc1b1f2333dcba5d2af5ea8005f54"
+      "computedHash": "a9d0343cf2cce6bc3d6d1a339d7e399f235cc44b6e7965ad656527728fb92edd"
     },
     "seo-ecommerce": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-ecommerce/SKILL.md",
-      "computedHash": "32bae5b38598cb7fd93cbb1f84cc4818c3da81c9f4f491166a707a830ad2693f"
+      "computedHash": "6a5cea17d611468b767600da53226e839688e1b77ba1dbeb186e55f4b25e43d7"
     },
     "seo-eeat": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-eeat/SKILL.md",
-      "computedHash": "8bc05339bfccaa0ea19131cff580c3a1a3955fd1b166928b9b4418b8c5a07171"
+      "computedHash": "49252407923b45de2a0129d81ddaa2b38f9d523e468296861245abceaaa950c6"
     },
     "seo-entity-linking": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-entity-linking/SKILL.md",
-      "computedHash": "c682bd533e8494d2e630ab9f850db44f94f954a08702af12ae85468eb20dc4d6"
+      "computedHash": "a608dd56aca33d47510b76ab2efdf17bc06e34bbb4a3057b036d52a9e614a61a"
     },
     "seo-fix-apply": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-fix-apply/SKILL.md",
-      "computedHash": "c2c22ba7768c6015b9ef0cbe27d01179fb38fb6a5496ff03f2cb644878e70afe"
+      "computedHash": "049de3ed4e400dec81742f11c68648b1d2ce45e5862bab4ae2a5a034a031a2b5"
     },
     "seo-freshness": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-freshness/SKILL.md",
-      "computedHash": "73c084607ca6523193ef1dad90e34d5be341172df2c030c9cff5cfd5696aaedf"
+      "computedHash": "fc31a18912e956a000acd5cd1e2f746e4b261db0a5bd8eff6861a2327d7e8986"
     },
     "seo-geo-answerblocks": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-geo-answerblocks/SKILL.md",
-      "computedHash": "da187f0a8b3d554fa1a791dc72f9a5af1139e067889d5d481c754cfae5d85e4d"
+      "computedHash": "a7d5a78b1d677c76532203e74e1314d89018182f09e25e6d7a4cecbd8c4cd112"
     },
     "seo-geo-factdensity": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-geo-factdensity/SKILL.md",
-      "computedHash": "f8947f04264633604005a8f398675022796f1fdf81a7956886a2fa8b6b56176e"
+      "computedHash": "3d4b363a318307916b2dd8fe40d5f13b2102ce5d6375961c70ce699e8c13ea85"
     },
     "seo-headings-structure": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-headings-structure/SKILL.md",
-      "computedHash": "f26a8877b91519b1efc7f4bc4aa84e25a299d99310ac4697acc6a1c4cc117847"
+      "computedHash": "d68f02f190200e52bc34a89f76a1999058ebfe4703c5ef381b652a7f1f633ffe"
     },
     "seo-images-media": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-images-media/SKILL.md",
-      "computedHash": "aa860107c027d5f54d72be4a1f953cb9267da531d1cdd57929722631ef211089"
+      "computedHash": "e2ac1c98b03ebd23747625522befd5ad4112deea36ec327721195c183c2d5ce7"
     },
     "seo-indexability": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-indexability/SKILL.md",
-      "computedHash": "164c921f423ab5cf94edf170c3a8dfc0004faeb5099e5b5c930b153b57d1867c"
+      "computedHash": "b76e6cb04d797ec57b42c39029aac33e323bff0cb229fd0f73e8b523f5807dd7"
     },
     "seo-internal-linking": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-internal-linking/SKILL.md",
-      "computedHash": "e8067313f379c786b544a75b5ea02a233c5820ff0ef5c95ccb289ff214ae9603"
+      "computedHash": "30e6dacd1d2b8629c386b1e4f2a8da9d1a12609cef165e1173ad7db5b454125a"
     },
     "seo-international": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-international/SKILL.md",
-      "computedHash": "52fb33b9608ad85c35b5492867f2bafa3085eb7ff76aac939e101dacc63535bd"
+      "computedHash": "0d05ec283fe84eb1c70a8f1b923ea5fef4f3e20ce6d410a76f4e1ac891e03a0b"
     },
     "seo-local": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-local/SKILL.md",
-      "computedHash": "0503fb6fe9fb7b71cde21dc2cd4cf1e814e7cc8c85fd93d9acd00950c89734a4"
+      "computedHash": "08626d54edc82bd5f6ba6ad7a93391e954bb3954b2aa140a1e0d3c2c3caba65a"
     },
     "seo-meta-onpage": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-meta-onpage/SKILL.md",
-      "computedHash": "82afbb3ee59a4de96d7601909476d91c1102e9c60d65649adda9281abae577c9"
+      "computedHash": "055b5be5aaaacdbd426f0fc2bf05d82cb8ee0284ecc6875fba57119bdf76b25f"
     },
     "seo-mobile": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-mobile/SKILL.md",
-      "computedHash": "18178dafb7d08de861c8f792fe3211fb8311feefa82610142379517154e0913b"
+      "computedHash": "bbe278af98774f70ea42bb2f311f74c11af63d952e934f2af65a9d69248998d1"
     },
     "seo-orchestrator": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-orchestrator/SKILL.md",
-      "computedHash": "f83a84834883ef6607b948ffec76f20a9be85f66e4943496469aed433345d387"
+      "computedHash": "74ac8451fb20105a5fca281b12659dfe97cf15f7b4c3286539f49ff2f854b2cc"
     },
     "seo-platform-detect": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-platform-detect/SKILL.md",
-      "computedHash": "d27f6d6fd67b8c9ca5c419007ee3cb2904a9ef5cb85d67a6168e2b26baf24385"
+      "computedHash": "6cf91dcf2c5a66d0e6e0054ffb44eea16a90f45099399c5d1d78a401b62a880c"
     },
     "seo-rendering": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-rendering/SKILL.md",
-      "computedHash": "7f75ebe99401d6ff61da29e774234e9a78bd7e5afd09b2ff68c43fa47a5dc6b1"
+      "computedHash": "a034a2f2a4ff2d842f34ba32febd5a1b9adcc28ef9a7029582e376bf1222ad94"
     },
     "seo-schema-jsonld": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-schema-jsonld/SKILL.md",
-      "computedHash": "157ed44804f4e894e1b3644782ff5ed236d71d74d46eb81f8fcc65806e246de4"
+      "computedHash": "57b847f2d02187f98e35a5c501a396bfb8c5dc01159c0b94458ba1a671707360"
     },
     "seo-score": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-score/SKILL.md",
-      "computedHash": "faa2cfc85fb82f6676782e7308df82c369760a41308b95f808b725fff285ef3b"
+      "computedHash": "179dcff6ec3939f98c7586c5c4d86139406a79513b32bcef5dab6ce33d2f3098"
     },
     "seo-sitemaps": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-sitemaps/SKILL.md",
-      "computedHash": "2ca7a46d7d8a589c061296e3c34bc2cf8b4cc5d62c57850eff288e21399af0d8"
+      "computedHash": "7ee940c9c1be778575555a3229a055377c8762a0f73dcaf3273c193f68f7af7d"
     },
     "seo-social-cards": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-social-cards/SKILL.md",
-      "computedHash": "cc19281eb4a31ec3f533baf905266a53ba3a5cd5108a3af08346665df8296ec5"
+      "computedHash": "dbc475d3c28a834dc375fdaa6edf102224702db2f68f86a3f49014fa6ca46eff"
     },
     "seo-vertical-detect": {
       "source": "Hainrixz/claude-seo-ai",
       "sourceType": "github",
       "skillPath": "skills/seo-vertical-detect/SKILL.md",
-      "computedHash": "dc6e5ffdf5ab9599ab6f896de03cac092f6f5b2336a577a802243d3a9c0d31e3"
+      "computedHash": "551b209454161c58cfcd9adb054413118379ddeda378959d397ab3ee8e7c62e5"
+    },
+    "write-swift": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/write-swift/SKILL.md",
+      "computedHash": "8e4baab8638930f60e44545f9cc2ec61b0ee18b1b9b18aafe29ebc0bdd6972b8"
     }
   }
 }

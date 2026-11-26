@@ -1,4 +1,5 @@
 ---
+seoTitle: "Taller Alpha vs alternativas: software para talleres (2026)"
 title: "Taller Alpha vs alternativas: comparativa de software para taller mecánico (2026)"
 description: "Compara Taller Alpha con AutoSoft Taller, GestionCar y Orderry en IA, recepción con fotos, flujo de trabajo, facturación, WhatsApp, app móvil, soporte y precio."
 excerpt: "Una comparación transparente de funciones, precios, operación y adaptaciones fiscales para elegir software de taller con información pública verificada."

@@ -3,7 +3,7 @@ import type { EnderezadoCopy } from "./es";
 const en: EnderezadoCopy = {
   seo: {
     title: "Auto Body Shop Management Software | Taller Alpha",
-    description: "Manage collision repair jobs from vehicle check-in and damage inspection to estimates, repair orders, parts, technicians, approvals, and invoicing with Taller Alpha.",
+    description: "Manage collision repair from vehicle check-in and damage inspection to estimates, repair orders, parts, technicians, approvals and invoicing.",
     keywords: "auto body shop management software, auto body shop software, collision repair shop software, collision repair management software, auto body repair software, body shop management software",
     ogImageAlt: "Auto body shop management software for collision repair with Taller Alpha",
     breadcrumbs: [{ name: "Home", item: "/en/" }, { name: "Auto Body Shop Software", item: "/en/auto-body-shop-software/" }],

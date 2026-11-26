@@ -5,7 +5,11 @@ import reporteDetalladoImg from "@images/Reportes/Reporte-Mecanico-Detallado-BG-
 import reporteVehiculoImg from "@images/Reportes/Reporte-Vehiculo-TallerAlpha.webp";
 import { getLocale } from "@i18n/index";
 import { getHomeSection } from "@i18n/home";
-import { localizeSolutionProps } from "@i18n/solutionPage";
+import { localizeSolutionProps, type ImageSolutionSlide, type SolutionProps } from "@i18n/solutionPage";
+
+interface Props extends SolutionProps<ImageSolutionSlide> {
+  surfaceClass?: string;
+}
 
 const slides = [
   {
@@ -28,8 +32,8 @@ const {
   titleAccent = localizedCopy.titleAccent,
   description = localizedCopy.description
 } = solutionProps;
+const surfaceClass = Astro.props.surfaceClass ?? "ta-surface-cyan-mist";
 
-const surfaceClass = solutionProps.surfaceClass ?? "ta-surface-cyan-mist";
 
 const slidesData = customSlides ?? slides.map((item, index) => ({ ...item, ...localizedCopy.slides[index] }));
 ---

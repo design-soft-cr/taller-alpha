@@ -3,7 +3,10 @@ import { Image } from "astro:assets";
 import { getLocale } from "@i18n/index";
 import { getHomeCopy } from "@i18n/home";
 
-const socialProof = getHomeCopy(getLocale(Astro.currentLocale)).hero.socialProof;
+interface Props { regionalCopy?: { lead: string; workshops: string; suffix: string } }
+const originalProof = getHomeCopy(getLocale(Astro.currentLocale)).hero.socialProof;
+const regionalCopy = Astro.props.regionalCopy;
+const socialProof = regionalCopy ? { ...originalProof, lead: regionalCopy.lead, workshops: regionalCopy.workshops, mobileSuffix: regionalCopy.suffix } : originalProof;
 import adaLogo from "@images/ClientesTA/ADA-Automotriz-Logo.png";
 import autoClinicLogo from "@images/ClientesTA/auto-clinic-logo.png";
 import autoCrLogo from "@images/ClientesTA/autocr-logo-1.png";

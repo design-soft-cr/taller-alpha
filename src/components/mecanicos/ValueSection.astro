@@ -1,7 +1,9 @@
 ---
 import { getLocale } from "@i18n/index";
+import { automotiveSoftwareLink } from "@i18n/mecanicos/es";
 import { getSolutionExtras } from "@i18n/solutionPage";
-const copy = getSolutionExtras(getLocale(Astro.currentLocale)).mechanicExtras.value;
+const locale = getLocale(Astro.currentLocale);
+const copy = getSolutionExtras(locale).mechanicExtras.value;
 const benefits = copy.benefits;
 ---
 
@@ -11,7 +13,14 @@ const benefits = copy.benefits;
       <div class="max-w-4xl">
         <p class="animate-block text-xs font-extrabold uppercase tracking-[.18em] text-slate-600" style="--base-delay: 60ms;">{copy.eyebrow}</p>
         <h2 id="mecanicos-value-title" class="ta-display-2xl mt-3 text-2xl font-extrabold leading-tight sm:text-3xl lg:text-[2.35rem]"><span class="animate-text" style="--base-delay: 120ms;">{copy.titlePrefix}</span><span class="animate-block inline-block" style="--base-delay: 440ms;">{copy.titleAccent}</span></h2>
-        <p class="animate-block mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base" style="--base-delay: 240ms;">{copy.description}</p>
+        <p class="animate-block mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base" style="--base-delay: 240ms;">
+          {copy.description}
+          {locale === "es" && (
+            <Fragment>
+              {" "}{automotiveSoftwareLink.intro}{" "}<a href="/" class="ta-surface-link font-semibold underline focus-visible:outline-2 focus-visible:outline-offset-2" data-astro-prefetch>{automotiveSoftwareLink.label}</a>.
+            </Fragment>
+          )}
+        </p>
       </div>
 
       <div class="mt-9 grid border-y border-slate-200 md:grid-cols-3">

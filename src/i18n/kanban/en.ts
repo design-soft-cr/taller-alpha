@@ -5,7 +5,7 @@ const en: KanbanCopy = {
     seo: {
       title: "Kanban Board for Auto Repair Shops | Taller Alpha",
       metaTitle: "Kanban Workflow Board for Auto Repair Shops | Taller Alpha",
-      description: "Kanban workflow software for auto repair and collision shops. Track repairs in real time, assign tasks, spot bottlenecks and hit promised times with a customizable visual board.",
+      description: "Kanban software for auto repair and collision shops. Track repairs in real time, assign tasks, spot bottlenecks and hit promised delivery times.",
       keywords: "kanban board auto repair shop, shop workflow board, repair order tracking board, auto shop workflow software, collision shop workflow, visual repair tracking",
       ogImageAlt: "Kanban workflow board for auto repair shops with Taller Alpha",
       breadcrumb: "Kanban Board for Auto Shops",

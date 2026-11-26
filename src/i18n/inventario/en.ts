@@ -4,7 +4,7 @@ import type { InventarioCopy } from "./es";
 const en: InventarioCopy = {
     seo: {
       title: "Parts Inventory Software for Auto Shops | Taller Alpha",
-      description: "Parts inventory software for auto repair shops. Keep counts accurate, get low-stock alerts, and connect on-hand quantities to purchasing, repair orders and invoicing.",
+      description: "Parts inventory software for auto repair shops: accurate counts and low-stock alerts connected to purchasing, repair orders and invoicing.",
       keywords: "auto parts inventory software, shop inventory management, parts tracking software, low stock alerts auto shop, automotive inventory control, parts room software",
       ogImageAlt: "Parts inventory software for auto shops with Taller Alpha",
       breadcrumb: "Parts Inventory for Auto Shops",

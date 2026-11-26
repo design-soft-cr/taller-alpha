@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { regionalizeText } from "./regionalize";
 import { createHeroSound } from "./heroSound";
 import { translateDemoLabel } from "../i18n/home/demoLabels";
 
@@ -16,7 +17,9 @@ const setupHeroShowcase = (root) => {
   var easeBack = function(t){ var c1 = 1.55, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
   var seg = function(t, a, b){ return clamp((t - a) / (b - a), 0, 1); };
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var crc = function(n){ return "₡" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+  var regional = document.documentElement.dataset;
+  var formatRegional = function(n){ var decimals = Number(regional.moneyDecimals); return regional.moneySymbol + (n * Number(regional.moneyFactor)).toLocaleString(regional.numberLocale, {minimumFractionDigits: decimals, maximumFractionDigits: decimals}); };
+  var crc = function(n){ return regional.moneySymbol ? formatRegional(n) : "₡" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
   var km = function(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
   var SVGNS = "http://www.w3.org/2000/svg";
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
@@ -70,14 +73,15 @@ const setupHeroShowcase = (root) => {
   var chapterEls = $$(".chapter"), paneEls = $$(".pane");
 
   var english = document.documentElement.lang.toLowerCase().startsWith("en");
-  var t = function(value){ return translateDemoLabel(english ? "en" : "es", value); };
+  var regionalCopy = regional.regionalCopy ? JSON.parse(regional.regionalCopy) : null;
+  var t = function(value){ var label = translateDemoLabel(english ? "en" : "es", value); return regionalCopy ? regionalizeText(label, regionalCopy) : label; };
   var STEPS = english ? ["Select vehicle", "Select customer", "Vehicle details", "Select services", "Inspection", "Payments", "Vehicle parts", "Select photos", "Mark damage", "General notes", "Customer signature"] : ["Seleccionar vehículo", "Seleccionar cliente", "Detalles del vehículo", "Seleccionar servicios", "Inspección", "Abonos", "Partes del vehículo", "Seleccionar fotos", "Marcación de daños", "Observaciones generales", "Firma del cliente"];
   var CH_OF_STEP = [1, 1, 2, 3, 4, 3, 4, 5, 6, 7, 8];
   var CH_LABEL = english ? {1: "Steps 1 and 2 of 11: vehicle and customer", 2: "Step 3 of 11: vehicle details", 3: "Steps 4 and 6 of 11: services and payments", 4: "Steps 5 and 7 of 11: inspection and parts", 5: "Step 8 of 11: photos", 6: "Step 9 of 11: damage", 7: "Step 10 of 11: notes", 8: "Step 11 of 11: customer signature"} : {1: "Pasos 1 y 2 de 11: vehículo y cliente", 2: "Paso 3 de 11: detalles del vehículo", 3: "Pasos 4 y 6 de 11: servicios y abonos", 4: "Pasos 5 y 7 de 11: inspección y partes", 5: "Paso 8 de 11: fotos", 6: "Paso 9 de 11: marcación de daños", 7: "Paso 10 de 11: observaciones", 8: "Paso 11 de 11: firma del cliente"};
 
   var state = {
     name: "María Rodríguez", nameEdited: false,
-    plate: "BTR-482", plateEdited: false,
+    plate: regional.licensePlate || "BTR-482", plateEdited: false,
     fuel: null, miles: false,
     cart: {}, autoCart: {}, qtyOv: {}, lastAdded: null,
     parts: {}, autoParts: {}, qty: {},
@@ -106,6 +110,21 @@ const setupHeroShowcase = (root) => {
       {n: 1019, d: "02/10/2026", days: "16 días", plate: "KLM-551", brand: "NISSAN", model: "Kicks", client: "Sofía Jiménez", amt: 64900, st: "Pendiente", car: "#E9EDF3"},
       {n: 1016, d: "30/09/2026", days: "18 días", plate: "PQS-310", brand: "HYUNDAI", model: "Accent", client: "Mario Solís", amt: 27800, st: "Pendiente", car: "#2F3A4A"}]}
   ];
+  if (regional.licensePlate) {
+    var plateFormats = {
+      "es-MX": function(n){ return "PX" + String.fromCharCode(65 + n) + "-48-" + String(10 + n); },
+      "es-CO": function(n){ return "KL" + String.fromCharCode(65 + n) + "-" + String(410 + n); },
+      "es-PA": function(n){ return "AB" + String(1000 + n); },
+      "es-GT": function(n){ return "P" + String(100 + n) + "ABC"; },
+      "es-CL": function(n){ return "KJP" + String.fromCharCode(65 + n) + "-" + String(10 + n); }
+    };
+    var plateFormat = plateFormats[regional.numberLocale];
+    var plateIndex = 0;
+    COLS.forEach(function(col){ col.cards.forEach(function(card){
+      card.plate = plateFormat ? plateFormat(plateIndex++) : regional.licensePlate;
+      if (card.client === "Agro Sarapiquí") card.client = "Transportes del Norte";
+    }); });
+  }
   if (english) COLS.forEach(function(col){ col.name = t(col.name); col.cards.forEach(function(card){ card.days = card.days.replace(/(\d+) días?/, function(_, n){ return n + (n === "1" ? " day" : " days"); }); if (card.st) card.st = t(card.st); }); });
   function bcard(c, col, extra){
     return '<div class="bcard' + (extra || "") + '"><div class="bc-top"><span class="bc-n" style="background:' + col + '">' + c.n + '</span><span>' + c.d + '</span><span>' + c.days + '</span></div>' +
@@ -118,7 +137,7 @@ const setupHeroShowcase = (root) => {
     var html = "";
     COLS.forEach(function(col, i){
       html += '<div class="b-col"><div class="b-col-h" style="background:' + col.color + '"><span>' + col.name + '</span><em' + (i === 0 ? ' id="recCount"' : "") + '>' + col.count + '</em></div>';
-      if (i === 0) html += bcard({n: 1048, d: dd + "/" + mm + "/" + now.getFullYear(), days: t("Hoy"), plate: "BTR-482", brand: "TOYOTA", model: "RAV4", client: "María Rodríguez", amt: 0, st: "Nueva", isNew: 1, car: "#B8C0CC", bindPlate: 1, bindName: 1, bindTotal: 1}, col.color, " newcard");
+      if (i === 0) html += bcard({n: 1048, d: dd + "/" + mm + "/" + now.getFullYear(), days: t("Hoy"), plate: regional.licensePlate || "BTR-482", brand: "TOYOTA", model: "RAV4", client: "María Rodríguez", amt: 0, st: "Nueva", isNew: 1, car: "#B8C0CC", bindPlate: 1, bindName: 1, bindTotal: 1}, col.color, " newcard");
       col.cards.forEach(function(c){ html += bcard(c, col.color); });
       html += "</div>";
     });
@@ -192,9 +211,9 @@ const setupHeroShowcase = (root) => {
     {id: "ai2", name: "Alineado y balanceo", why: "Por la vibración a más de 80 km/h", price: 18000},
     {id: "ai3", name: "Mantenimiento de 50.000 km", why: "El auto llega con 48.250 km", price: 45000}
   ];
-  if (english) { PRODUCTS.forEach(function(product){ product.name = t(product.name); }); AI.forEach(function(item){ item.name = t(item.name); item.why = t(item.why); }); }
+  if (english || regionalCopy) { PRODUCTS.forEach(function(product){ product.name = t(product.name); }); AI.forEach(function(item){ item.name = t(item.name); item.why = t(item.why); }); }
   var USD_RATE = 454.2;
-  function crc2(n){ var c = Math.round(n * 100), ent = Math.floor(c / 100), dec = ("0" + (c % 100)).slice(-2); return "₡" + ent.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + dec; }
+  function crc2(n){ if (regional.moneySymbol) return formatRegional(n); var c = Math.round(n * 100), ent = Math.floor(c / 100), dec = ("0" + (c % 100)).slice(-2); return "₡" + ent.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + dec; }
   var IMG_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 17M15.5 9.5h.01"/></svg>';
   var EYE_I = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5C5.5 5 2 12 2 12s3.5 7 10 7 10-7 10-7-3.5-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>';
   $("#posGrid").innerHTML = '<button class="pcard new" aria-label="' + t("Crear producto") + '"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>' + t("Crear Producto") + '</button>' +
@@ -233,13 +252,13 @@ const setupHeroShowcase = (root) => {
   function renderCart(){
     var items = cartItems().slice().reverse(), el = $("#posItems");
     el.innerHTML = items.length ? items.map(function(i){
-      var n = (i.price).toFixed(2), totalPrice = (i.q * i.price).toFixed(2);
+      var n = regional.moneySymbol ? formatRegional(i.price) : (i.price).toFixed(2), totalPrice = regional.moneySymbol ? formatRegional(i.q * i.price) : (i.q * i.price).toFixed(2);
       return '<div class="pitem' + (i.id === state.lastAdded ? " hl" : "") + '" data-id="' + i.id + '"><div class="pi-top"><span class="pi-box pi-move">' + MOVE_I + '</span><span class="pi-box pi-edit">' + EDIT_I + '</span><div class="pi-name"><b><span>' + i.name + '</span><i>' + USER_I + '</i></b><small>' + t("CÓDIGO") + ' ' + i.code + '</small></div><span class="pi-box pi-chat">' + CHAT_I + '</span><button class="pi-box pi-del" data-a="del" aria-label="' + t("Quitar") + '">' + TRASH_I + '</button></div>' +
         '<div class="pi-bot"><button class="pi-btn pi-minus" data-a="minus" aria-label="' + t("Menos") + '">−</button><span class="pi-in q">' + i.q.toFixed(2) + '</span><button class="pi-btn pi-plus" data-a="plus" aria-label="' + t("Más") + '">+</button><span class="pi-in">' + n + '</span><span class="pi-in">0.00</span><span class="pi-tot">' + totalPrice + '</span><span class="pi-unit">' + i.unit + '</span></div></div>';
     }).join("") : '<div class="pos-empty">' + t("Toca un producto para agregarlo a la orden") + '</div>';
     var tot = cartTotal();
     $("#posCrc").textContent = crc2(tot);
-    $("#posUsd").textContent = "$" + (tot / USD_RATE).toFixed(2);
+    $("#posUsd").textContent = (regional.moneySymbol ? "US$" : "$") + (tot / USD_RATE).toFixed(2);
     bind();
   }
   $("#posItems").addEventListener("click", function(e){

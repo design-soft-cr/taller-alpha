@@ -40,6 +40,7 @@ const en: BlogCopy = {
 
   article: {
     tocLabel: "In this guide",
+    relatedTitle: "Related guides",
     tocAria: "Article contents",
     backToBlog: "Back to the blog",
     whatsappSupport: "Support on WhatsApp",

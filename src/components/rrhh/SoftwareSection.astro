@@ -12,12 +12,14 @@ import reportePrestamosImg from "@images/RRHH/Reporte-Prestamos.png";
 import comprobantePagoImg from "@images/RRHH/Comprobante-Pago.png";
 import { getLocale } from "@i18n/index";
 import { getRrhhCopy } from "@i18n/rrhh";
-import { localizeSolutionProps } from "@i18n/solutionPage";
+import { localizeSolutionProps, type ImageSolutionSlide, type SolutionProps } from "@i18n/solutionPage";
+
+type Props = SolutionProps<ImageSolutionSlide>;
 
 const images = [dashboardRrhhImg, dashboardPlanillaImg, reportePlanillaImg, reporteAusenciaImg, liquidacionEmpleadoImg, prestamosImg, reportePlanillaMovilImg, reporteVacacionesImg, reportePrestamosImg, comprobantePagoImg];
 const locale = getLocale(Astro.currentLocale);
 const copy = getRrhhCopy(locale).software;
-const slides = copy.slides.map((slide, index) => ({ ...slide, image: images[index]! }));
+const slides = images.map((image, index) => ({ ...copy.slides[index], image }));
 
 const solutionProps = localizeSolutionProps(locale, Astro.url.pathname, "hr", Astro.props);
 const {

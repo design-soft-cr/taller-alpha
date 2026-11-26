@@ -1,7 +1,7 @@
 ---
 title: "Best Auto Repair Shop Software: How to Compare Your Options"
 h1: "How to compare auto repair shop software before you choose"
-description: "A guide to comparing auto repair shop software: check-in, repair orders, inventory, invoicing, cloud access, AI and support — with a test you can run in every demo."
+description: "Compare auto repair shop software: check-in, repair orders, inventory, invoicing, cloud access, AI and support, with a demo checklist."
 excerpt: "Practical criteria for comparing shop management software, testing what it really does, and picking the system that fits your operation."
 pubDate: 2026-07-31
 updatedDate: 2026-08-26

@@ -39,6 +39,7 @@ const es = {
 
   article: {
     tocLabel: "En esta guía",
+    relatedTitle: "Guías relacionadas",
     tocAria: "Contenido del artículo",
     backToBlog: "Volver al blog",
     whatsappSupport: "Atención por WhatsApp",

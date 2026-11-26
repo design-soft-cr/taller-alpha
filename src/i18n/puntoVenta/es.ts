@@ -1,10 +1,10 @@
-import type { Translation } from "../index";
+import type { TranslationWithSlideTuples } from "../index";
 
 /** Textos de la página en español. Define la forma que debe cumplir el inglés. */
 const es = {
     seo: {
       title: "Punto de Venta para Talleres Mecánicos | Taller Alpha",
-      description: "Software de punto de venta para talleres mecánicos y automotrices que ayuda a cobrar servicios, repuestos y abonos con más rapidez, control comercial y conexión con facturación, inventario y reportes.",
+      description: "Punto de venta para talleres mecánicos y automotrices: cobra servicios, repuestos y abonos, conectado a facturación, inventario y reportes.",
       keywords: "punto de venta para talleres mecánicos, software pos para talleres, caja para taller automotriz, cobro de servicios y repuestos, sistema de ventas para talleres, taller alpha punto de venta",
       ogImageAlt: "Punto de venta para talleres mecánicos con Taller Alpha",
       breadcrumb: "Punto de Venta para Talleres Mecánicos",
@@ -190,6 +190,6 @@ const es = {
     }
   } as const;
 
-export type PuntoVentaCopy = Translation<typeof es>;
+export type PuntoVentaCopy = TranslationWithSlideTuples<"pos", typeof es>;
 
 export default es;

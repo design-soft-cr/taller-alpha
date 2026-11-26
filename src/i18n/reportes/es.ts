@@ -1,10 +1,10 @@
-import type { Translation } from "../index";
+import type { TranslationWithSlideTuples } from "../index";
 
 /** Textos de la página en español. Define la forma que debe cumplir el inglés. */
 const es = {
     seo: {
       title: "Sistema de Reportes para Talleres Mecánicos | Taller Alpha",
-      description: "Software de reportes para talleres mecánicos y automotrices que ayuda a medir productividad, rentabilidad, ventas, cobros e inventario desde una sola plataforma.",
+      description: "Software de reportes para talleres mecánicos y automotrices: mide productividad, rentabilidad, ventas, cobros e inventario en un solo lugar.",
       keywords: "sistema de reportes para talleres mecánicos, software de reportes para talleres, reportes para taller automotriz, kpis para talleres, reportes de productividad para talleres, rentabilidad por orden, taller alpha reportes",
       ogImageAlt: "Sistema de reportes para talleres mecánicos con Taller Alpha",
       breadcrumb: "Sistema de Reportes para Talleres Mecánicos",
@@ -212,6 +212,6 @@ const es = {
     }
   } as const;
 
-export type ReportesCopy = Translation<typeof es>;
+export type ReportesCopy = TranslationWithSlideTuples<"pos", typeof es>;
 
 export default es;

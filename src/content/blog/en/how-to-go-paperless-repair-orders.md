@@ -1,7 +1,7 @@
 ---
 title: "How to Go Paperless With Repair Orders in Your Shop"
 h1: "How to move your shop's repair orders off paper, step by step"
-description: "Learn how to go paperless with repair orders: prep the process, migrate off paper or spreadsheets, and improve tracking on every vehicle without stopping the shop."
+description: "How to go paperless with repair orders: prepare the process, migrate off paper or spreadsheets and track every vehicle without stopping work."
 excerpt: "A practical guide to moving from paper ROs, spreadsheets and scattered texts to a clear digital process your whole team will actually use."
 pubDate: 2026-08-27
 updatedDate: 2026-08-27

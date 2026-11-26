@@ -1,3 +1,7 @@
+/* Poppins en WOFF2 por subconjuntos (font-display: swap). */
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
 @import "tailwindcss";
 @import "./animation.css";
 @import "./home-surfaces.css";
@@ -26,26 +30,5 @@
 body {
   font-family: "Poppins", "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
-@font-face {
-  font-family: "Poppins";
-  src: url("../assets/fonts/Poppins-Regular.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-}
 
-@font-face {
-  font-family: "Poppins";
-  src: url("../assets/fonts/Poppins-Medium.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 500;
-  font-display: block;
-}
 
-@font-face {
-  font-family: "Poppins";
-  src: url("../assets/fonts/Poppins-SemiBold.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 600;
-  font-display: block;
-}

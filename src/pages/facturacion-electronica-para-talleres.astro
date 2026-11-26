@@ -7,6 +7,7 @@ import InventarioSection from "@components/facturacion/InventarioSection.astro";
 import PuntoVentaSection from "@components/facturacion/PuntoVentaSection.astro";
 import ReportesSection from "@components/facturacion/ReportesSection.astro";
 import TributarioSection from "@components/facturacion/TributarioSection.astro";
+import PaisesSection from "@components/facturacion/PaisesSection.astro";
 import MainLayout from "@layouts/MainLayout.astro";
 import heroBg from "@images/Entradas/FacturacionElectronica/Facturar-Web.png";
 import { getLocale, localeMetadata, translatePath } from "@i18n/index";
@@ -62,6 +63,7 @@ const facturacionPageSchema = {
   structuredData={facturacionPageSchema}
 >
   <Hero />
+  {locale === "es" && <PaisesSection />}
   <TributarioSection />
   <PuntoVentaSection />
   <InventarioSection />

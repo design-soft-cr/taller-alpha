@@ -6,7 +6,12 @@ import epDesktopVideo from "@videos/Recepcion-Facturacion-Enderezado-Pintura.mp4
 import epMobileVideo from "@videos/Enderezado-Pintura-Talleralpha-movil.mp4";
 import { getLocale } from "@i18n/index";
 import { getHomeSection } from "@i18n/home";
-import { localizeSolutionProps } from "@i18n/solutionPage";
+import { localizeSolutionProps, type MediaSolutionSlide, type SolutionProps } from "@i18n/solutionPage";
+
+interface Props extends SolutionProps<MediaSolutionSlide> {
+  surfaceClass?: string;
+  surfaceTextClass?: string;
+}
 
 const slides = [
   {
@@ -27,10 +32,12 @@ const solutionProps = localizeSolutionProps(locale, Astro.url.pathname, "body", 
 const {
   slides: customSlides,
   titlePrefix = localizedCopy.titlePrefix,
-  titleAccent = localizedCopy.titleAccent,
+  titleAccent = localizedCopy.titleAccent
+} = solutionProps;
+const {
   surfaceClass = "ta-surface-apple-gray",
   surfaceTextClass = "ta-surface-light"
-} = solutionProps;
+} = Astro.props;
 
 const slidesData = customSlides ?? slides.map((item, index) => ({ ...item, ...localizedCopy.slides[index] }));
 ---

@@ -443,7 +443,16 @@ const pageCopy = copy.page;
   import { initRevealAnimations } from "../../utils/animations";
   import { initPricingToggle } from "../../utils/pricingToggle";
 
-  const getYoutubeEmbedUrl = (url) => {
+  declare global {
+    interface Window {
+      __pricingPlansTooltipRegistered?: boolean;
+      __pricingPlansVideoEscRegistered?: boolean;
+      __pricingPlansRegistered?: boolean;
+      __pricingPlansRun?: () => void;
+    }
+  }
+
+  const getYoutubeEmbedUrl = (url: string) => {
     try {
       const parsed = new URL(url);
       const videoId =
@@ -458,7 +467,7 @@ const pageCopy = copy.page;
     }
   };
 
-  const escapeTooltipHtml = (value) =>
+  const escapeTooltipHtml = (value: string) =>
     value
       .replaceAll("&", "&amp;")
       .replaceAll("<", "&lt;")
@@ -467,15 +476,15 @@ const pageCopy = copy.page;
       .replaceAll("'", "&#039;");
 
   const initPricingTooltipPortal = () => {
-    let tooltip = document.getElementById("tooltip-element-alpha");
+    const existingTooltip = document.querySelector<HTMLDivElement>("div#tooltip-element-alpha");
+    const tooltip = existingTooltip ?? document.createElement("div");
 
-    if (!(tooltip instanceof HTMLDivElement)) {
-      tooltip = document.createElement("div");
+    if (!existingTooltip) {
       tooltip.id = "tooltip-element-alpha";
       document.body.appendChild(tooltip);
     }
 
-    const positionTooltip = (trigger) => {
+    const positionTooltip = (trigger: HTMLButtonElement) => {
       const triggerRect = trigger.getBoundingClientRect();
       const tooltipWidth = tooltip.offsetWidth;
       const tooltipHeight = tooltip.offsetHeight;
@@ -497,7 +506,7 @@ const pageCopy = copy.page;
       tooltip.style.top = `${top}px`;
     };
 
-    const showTooltip = (trigger) => {
+    const showTooltip = (trigger: HTMLButtonElement) => {
       const message = trigger.dataset.tooltipContent?.trim();
       if (!message) return;
 
@@ -521,7 +530,7 @@ const pageCopy = copy.page;
       }, 300);
     };
 
-    const resolveTrigger = (eventTarget) => {
+    const resolveTrigger = (eventTarget: EventTarget | null) => {
       if (!(eventTarget instanceof Element)) return null;
       const trigger = eventTarget.closest("[data-pricing-tooltip-trigger]");
       return trigger instanceof HTMLButtonElement ? trigger : null;
@@ -579,11 +588,11 @@ const pageCopy = copy.page;
   };
 
   const initPricingVideoModal = () => {
-    const modal = document.querySelector("[data-pricing-video-modal]");
-    const frame = modal?.querySelector("[data-pricing-video-frame]");
-    const title = document.getElementById("pricing-video-modal-title");
+    const modal = document.querySelector<HTMLDivElement>("[data-pricing-video-modal]");
+    const frame = modal?.querySelector<HTMLIFrameElement>("[data-pricing-video-frame]");
+    const title = document.querySelector<HTMLParagraphElement>("#pricing-video-modal-title");
 
-    if (!(modal instanceof HTMLDivElement) || !(frame instanceof HTMLIFrameElement) || !(title instanceof HTMLElement)) {
+    if (!modal || !frame || !title) {
       return;
     }
 
@@ -594,7 +603,7 @@ const pageCopy = copy.page;
       frame.src = "";
     };
 
-    const openModal = (videoUrl, videoLabel) => {
+    const openModal = (videoUrl: string, videoLabel: string) => {
       const embedUrl = getYoutubeEmbedUrl(videoUrl);
       if (!embedUrl) return;
 
@@ -605,8 +614,8 @@ const pageCopy = copy.page;
       document.body.style.overflow = "hidden";
     };
 
-    document.querySelectorAll("[data-pricing-video-trigger]").forEach((trigger) => {
-      if (!(trigger instanceof HTMLButtonElement) || trigger.dataset.videoReady === "true") return;
+    document.querySelectorAll<HTMLButtonElement>("[data-pricing-video-trigger]").forEach((trigger) => {
+      if (trigger.dataset.videoReady === "true") return;
       trigger.dataset.videoReady = "true";
 
       trigger.addEventListener("click", () => {
@@ -614,8 +623,8 @@ const pageCopy = copy.page;
       });
     });
 
-    modal.querySelectorAll("[data-pricing-video-close]").forEach((control) => {
-      if (!(control instanceof HTMLElement) || control.dataset.videoCloseReady === "true") return;
+    modal.querySelectorAll<HTMLElement>("[data-pricing-video-close]").forEach((control) => {
+      if (control.dataset.videoCloseReady === "true") return;
       control.dataset.videoCloseReady = "true";
       control.addEventListener("click", closeModal);
     });
@@ -624,14 +633,14 @@ const pageCopy = copy.page;
       window.__pricingPlansVideoEscRegistered = true;
 
       document.addEventListener("keydown", (event) => {
-        const activeModal = document.querySelector("[data-pricing-video-modal][aria-hidden='false']");
-        const activeFrame = activeModal?.querySelector("[data-pricing-video-frame]");
+        const activeModal = document.querySelector<HTMLDivElement>("[data-pricing-video-modal][aria-hidden='false']");
+        const activeFrame = activeModal?.querySelector<HTMLIFrameElement>("[data-pricing-video-frame]");
 
-        if (event.key === "Escape" && activeModal instanceof HTMLDivElement) {
+        if (event.key === "Escape" && activeModal) {
           activeModal.hidden = true;
           activeModal.setAttribute("aria-hidden", "true");
           document.body.style.removeProperty("overflow");
-          if (activeFrame instanceof HTMLIFrameElement) {
+          if (activeFrame) {
             activeFrame.src = "";
           }
         }

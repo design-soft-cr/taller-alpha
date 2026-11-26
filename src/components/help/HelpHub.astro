@@ -225,19 +225,19 @@ const sanitizeVideo = (video: VideoItem) => {
   };
 };
 
-const sanitizedNovedades = novedadesVideos.map(sanitizeVideo).filter(Boolean);
+const sanitizedNovedades = novedadesVideos.map(sanitizeVideo).filter((video) => video !== null);
 const sanitizedAppCategories = appCategories
   .map((category) => ({
     ...category,
     title: translate(category.title),
-    videos: category.videos.map(sanitizeVideo).filter(Boolean)
+    videos: category.videos.map(sanitizeVideo).filter((video) => video !== null)
   }))
   .filter((category) => category.videos.length > 0);
 const sanitizedWebCategories = webCategories
   .map((category) => ({
     ...category,
     title: translate(category.title),
-    videos: category.videos.map(sanitizeVideo).filter(Boolean)
+    videos: category.videos.map(sanitizeVideo).filter((video) => video !== null)
   }))
   .filter((category) => category.videos.length > 0);
 
@@ -978,24 +978,25 @@ const localizedContactCards = contactCards.map((card, index) =>
 
 <script>
   const initHelpHub = () => {
-    const root = document.querySelector("[data-help-root]");
+    const root = document.querySelector<HTMLDivElement>("[data-help-root]");
     if (!root || root.dataset.initialized === "true") return;
     root.dataset.initialized = "true";
 
-    const tabs = Array.from(root.querySelectorAll("[data-help-tab]"));
-    const panels = Array.from(root.querySelectorAll("[data-help-panel]"));
-    const search = root.querySelector("[data-help-search]");
-    const clearSearch = root.querySelector("[data-help-clear]");
-    const status = root.querySelector("[data-help-status]");
-    const modal = document.querySelector("[data-help-modal]");
-    const iframe = modal?.querySelector("[data-help-iframe]");
-    const closeBtn = modal?.querySelector("[data-help-close]");
-    let activeTab = "web";
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-help-tab]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-help-panel]"));
+    const search = root.querySelector<HTMLInputElement>("[data-help-search]");
+    const clearSearch = root.querySelector<HTMLButtonElement>("[data-help-clear]");
+    const status = root.querySelector<HTMLParagraphElement>("[data-help-status]");
+    const modal = document.querySelector<HTMLDivElement>("[data-help-modal]");
+    const iframe = modal?.querySelector<HTMLIFrameElement>("[data-help-iframe]");
+    const closeBtn = modal?.querySelector<HTMLButtonElement>("[data-help-close]");
 
     const isEnglish = document.documentElement.lang.startsWith("en");
     const tabLabels = isEnglish
       ? { novedades: "Updates", app: "Mobile App Tutorials", web: "Web Platform Tutorials" }
       : { novedades: "Novedades", app: "Tutoriales App Móvil", web: "Tutoriales Plataforma Web" };
+
+    let activeTab: keyof typeof tabLabels = "web";
 
     const animateVisibleCards = () => {
       const visiblePanels = panels.filter((panel) => !panel.hidden);
@@ -1012,7 +1013,7 @@ const localizedContactCards = contactCards.map((card, index) =>
           }
         );
 
-        const cards = Array.from(panel.querySelectorAll("[data-help-card]:not([hidden])"));
+        const cards = Array.from(panel.querySelectorAll<HTMLButtonElement>("[data-help-card]:not([hidden])"));
         cards.forEach((card, index) => {
           card.animate(
             [
@@ -1031,13 +1032,13 @@ const localizedContactCards = contactCards.map((card, index) =>
     };
 
     const resetVisibility = () => {
-      root.querySelectorAll("[data-help-card]").forEach((card) => {
+      root.querySelectorAll<HTMLButtonElement>("[data-help-card]").forEach((card) => {
         card.hidden = false;
       });
-      root.querySelectorAll("[data-help-group]").forEach((group) => {
+      root.querySelectorAll<HTMLDivElement>("[data-help-group]").forEach((group) => {
         group.hidden = false;
       });
-      root.querySelectorAll("[data-help-category-title]").forEach((title) => {
+      root.querySelectorAll<HTMLDivElement>("[data-help-category-title]").forEach((title) => {
         title.hidden = false;
       });
     };
@@ -1078,9 +1079,9 @@ const localizedContactCards = contactCards.map((card, index) =>
 
       panels.forEach((panel) => {
         let panelHasVisibleCards = false;
-        const groups = Array.from(panel.querySelectorAll("[data-help-group]"));
+        const groups = Array.from(panel.querySelectorAll<HTMLDivElement>("[data-help-group]"));
 
-        panel.querySelectorAll("[data-help-card]").forEach((card) => {
+        panel.querySelectorAll<HTMLButtonElement>("[data-help-card]").forEach((card) => {
           const haystack = card.getAttribute("data-search-text") ?? "";
           const matches = haystack.includes(term);
           card.hidden = !matches;
@@ -1091,15 +1092,15 @@ const localizedContactCards = contactCards.map((card, index) =>
         });
 
         groups.forEach((group) => {
-          const visibleCards = group.querySelectorAll("[data-help-card]:not([hidden])");
-          const title = group.querySelector("[data-help-category-title]");
+          const visibleCards = group.querySelectorAll<HTMLButtonElement>("[data-help-card]:not([hidden])");
+          const title = group.querySelector<HTMLDivElement>("[data-help-category-title]");
           const hasVisibleCards = visibleCards.length > 0;
           group.hidden = !hasVisibleCards;
           if (title) title.hidden = !hasVisibleCards;
         });
 
         const visibleStandaloneCards = panel.matches("[data-help-panel='novedades']")
-          ? panel.querySelectorAll("[data-help-card]:not([hidden])").length
+          ? panel.querySelectorAll<HTMLButtonElement>("[data-help-card]:not([hidden])").length
           : 0;
 
         if (!panelHasVisibleCards && visibleStandaloneCards === 0) {
@@ -1125,7 +1126,8 @@ const localizedContactCards = contactCards.map((card, index) =>
 
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        activeTab = tab.getAttribute("data-help-tab") ?? "web";
+        const tabName = tab.dataset.helpTab;
+        activeTab = tabName === "novedades" || tabName === "app" ? tabName : "web";
         syncPanels();
       });
     });

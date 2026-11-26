@@ -11,7 +11,7 @@ const en: HomeCopy = {
   seo: {
     title: "Auto Repair Shop Management Software | Taller Alpha",
     description:
-      "Run your auto repair shop from one connected platform. Manage appointments, repair orders, estimates, parts, invoicing, payments, and customer communication with Taller Alpha.",
+      "Run your auto repair shop from one platform: appointments, repair orders, estimates, parts, invoicing, payments and customer communication.",
     keywords:
       "auto repair shop management software, auto repair shop software, auto shop management software, automotive shop management software, auto repair management software, mechanic shop software, shop management system, auto repair workflow software, repair order software, auto repair estimating and invoicing software, Taller Alpha",
     ogImageAlt: "Auto repair shop management software by Taller Alpha"
@@ -102,7 +102,7 @@ const en: HomeCopy = {
 
   faq: {
     eyebrow: "Frequently asked questions",
-    title: "Questions about auto repair shop management software",
+    title: "Frequently asked questions",
     description:
       "Quick answers about appointments, vehicles, technicians, parts, sales, and reporting in Taller Alpha.",
     items: [

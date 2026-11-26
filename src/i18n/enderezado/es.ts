@@ -2,8 +2,8 @@ import type { Translation } from "../index";
 
 const es = {
   seo: {
-    title: "Software de Enderezado y Pintura para Talleres de Colisión | Taller Alpha",
-    description: "Software de enderezado y pintura para talleres de colisión, chapa y pintura y negocios automotrices que necesitan cotizar daños, administrar precios, controlar el avance de la reparación y facturar desde una sola plataforma.",
+    title: "Software de Enderezado y Pintura para Talleres de Colisión",
+    description: "Software de enderezado y pintura para talleres de colisión: cotiza daños, administra precios, controla el avance de cada reparación y factura.",
     keywords: "software de enderezado y pintura, software para taller de colisión, software para chapa y pintura, sistema para taller de enderezado, software automotriz para colisión, software de cotización para enderezado y pintura, gestión de precios para talleres, taller alpha enderezado y pintura",
     ogImageAlt: "Software de enderezado y pintura para talleres de colisión con Taller Alpha",
     breadcrumbs: [{ name: "Inicio", item: "/" }, { name: "Software de Enderezado y Pintura", item: "/software-enderezado-pintura/" }],

@@ -1,11 +1,11 @@
-import type { Translation } from "../index";
+import type { TranslationWithSlideTuples } from "../index";
 
 /** Textos de la página en español. Define la forma que debe cumplir el inglés. */
 const es = {
     seo: {
       title: "Tablero Kanban para Talleres | Taller Alpha",
       metaTitle: "Tablero Kanban para Talleres Automotrices | Taller Alpha",
-      description: "Software Kanban para talleres automotrices y de colisión que ayuda a controlar reparaciones en tiempo real, asignar tareas, detectar cuellos de botella y asegurar entregas a tiempo con un tablero visual personalizable.",
+      description: "Software Kanban para talleres automotrices y de colisión: controla reparaciones en tiempo real, asigna tareas y cumple las entregas.",
       keywords: "tablero kanban para talleres, software kanban para talleres automotrices, sistema kanban para taller mecánico, tablero de trabajo para taller de colisión, control de reparaciones en tiempo real, taller alpha kanban",
       ogImageAlt: "Tablero Kanban para talleres automotrices con Taller Alpha",
       breadcrumb: "Módulo Kanban para Talleres",
@@ -236,6 +236,6 @@ const es = {
     }
   } as const;
 
-export type KanbanCopy = Translation<typeof es>;
+export type KanbanCopy = TranslationWithSlideTuples<"pos", typeof es>;
 
 export default es;

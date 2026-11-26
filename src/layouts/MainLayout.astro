@@ -1,10 +1,13 @@
 ---
 import "../styles/global.css";
+import poppinsRegular from "@fontsource/poppins/files/poppins-latin-400-normal.woff2?url";
+import poppinsSemiBold from "@fontsource/poppins/files/poppins-latin-600-normal.woff2?url";
 import { ClientRouter } from "astro:transitions";
 import Navbar from "@components/layout/Navbar.astro";
 import Footer from "@components/layout/Footer.astro";
-import LanguageSwitcher from "@components/i18n/LanguageSwitcher.astro";
 import WhatsappFloating from "@components/ui/WhatsappFloating.astro";
+import { markets, type MarketSlug } from "@i18n/markets";
+import { regions } from "@i18n/regions";
 import { getAlternates, getCanonicalPath, getLocale, localeMetadata } from "@i18n/index";
 
 interface BreadcrumbItem {
@@ -23,7 +26,7 @@ interface Props {
   robotsDirective?: string;
   lang?: string;
   appendSiteName?: boolean;
-  breadcrumbs?: BreadcrumbItem[];
+  breadcrumbs?: readonly BreadcrumbItem[];
   structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
   alternates?: Array<{ hrefLang: string; href: string }>;
   isHomePage?: boolean;
@@ -120,7 +123,9 @@ const normalizedDescription = normalizeMetaText(description);
 const normalizedKeywords = normalizeMetaText(keywords);
 const normalizedOgImageAlt = normalizeMetaText(ogImageAlt);
 const titleHasBrand = normalizedTitle.toLowerCase().includes(siteName.toLowerCase());
-const pageTitle = appendSiteName && !titleHasBrand ? `${normalizedTitle} | ${siteName}` : normalizedTitle;
+const brandedTitle = `${normalizedTitle} | ${siteName}`;
+// La marca solo se agrega si el titulo sigue cabiendo en el resultado de busqueda.
+const pageTitle = appendSiteName && !titleHasBrand && brandedTitle.length <= 65 ? brandedTitle : normalizedTitle;
 const pageName = pageTitle.replace(new RegExp(`\\s*\\|\\s*${siteName}$`, "i"), "").trim();
 const canonicalUrl = hasSite ? new URL(canonical, site).toString() : canonical;
 const ogUrl = hasSite ? canonicalUrl : currentUrl.pathname;
@@ -233,8 +238,20 @@ const siteStructuredData = [
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} {...(() => {
+  const match = currentUrl.pathname.match(/^\/(mx|co|pa|gt|cl)\/?$/);
+  if (!match) return {};
+  const market = markets[match[1] as MarketSlug];
+  const demo = market.demo;
+  const region = regions.find(item => item.slug === match[1]);
+  return { "data-regional-copy": JSON.stringify({ demo, vocabulary: market.vocabulary, name: region?.name, currency: region?.currency }), "data-money-symbol": demo.moneySymbol, "data-money-factor": String(demo.moneyFactor), "data-money-decimals": String(demo.moneyDecimals), "data-number-locale": demo.numberLocale, "data-license-plate": demo.licensePlate };
+})()}>
   <head>
+    <!-- Si el servidor entrega `/mx` sin redirigir, se corrige a `/mx/`. Solo actúa cuando
+         la canonical es exactamente la ruta actual más la barra: no puede crear bucles. -->
+    <script is:inline define:vars={{ canonicalPath: new URL(canonicalUrl, "https://talleralpha.com").pathname }}>
+      if (location.pathname + "/" === canonicalPath) location.replace(canonicalPath + location.search + location.hash);
+    </script>
     <ClientRouter />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -250,6 +267,8 @@ const siteStructuredData = [
     <meta name="apple-mobile-web-app-title" content={siteName} />
 
     <title>{pageTitle}</title>
+    <link rel="preload" as="font" type="font/woff2" href={poppinsRegular} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={poppinsSemiBold} crossorigin />
     <link rel="canonical" href={canonicalUrl} />
     {hreflangAlternates.map((alternate) => (
       <link rel="alternate" hreflang={alternate.hrefLang} href={hasSite ? new URL(alternate.href, site).toString() : alternate.href} />
@@ -303,7 +322,6 @@ const siteStructuredData = [
       <slot />
     </main>
     <Footer />
-    <LanguageSwitcher />
     <WhatsappFloating />
 
     {shouldAutoLoadGtag && <script is:inline set:html={gtagLazyLoadScript} />}

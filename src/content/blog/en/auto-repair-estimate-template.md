@@ -1,7 +1,7 @@
 ---
 title: "Auto Repair Estimate: What to Include and How to Write One"
 h1: "How to write a clear auto repair estimate"
-description: "Learn what belongs on an auto repair estimate, how it differs from a repair order and an invoice, how to handle authorization, and how to update it when scope changes."
+description: "Learn what belongs on an auto repair estimate, how it differs from a repair order and invoice, and how to handle authorization and scope changes."
 excerpt: "A practical guide to writing clear estimates, breaking out labor and parts, setting conditions, and making approval easy before a repair starts."
 pubDate: 2026-08-28
 updatedDate: 2026-08-28

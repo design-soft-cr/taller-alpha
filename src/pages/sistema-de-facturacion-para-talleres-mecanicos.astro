@@ -1,6 +1,7 @@
 ---
 import Hero from "@components/facturacion/Hero.astro";
 import TributarioSection from "@components/facturacion/TributarioSection.astro";
+import PaisesSection from "@components/facturacion/PaisesSection.astro";
 import PuntoVentaSection from "@components/facturacion/PuntoVentaSection.astro";
 import InventarioSection from "@components/facturacion/InventarioSection.astro";
 import EnderezadoPinturaSection from "@components/facturacion/EnderezadoPinturaSection.astro";
@@ -11,7 +12,7 @@ import heroBg from "@images/Entradas/FacturacionElectronica/Facturar-Web.png";
 
 const breadcrumbs = [
   { name: "Inicio", item: "/" },
-  { name: "Sistema de Facturación para Talleres Mecánicos", item: "/sistema-de-facturacion-para-talleres-mecanicos/" }
+  { name: "Sistema de Facturación para Talleres Mecánicos", item: "/facturacion-electronica-para-talleres/" }
 ];
 
 const pageSchema = {
@@ -21,7 +22,7 @@ const pageSchema = {
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "Sistema de facturación para talleres mecánicos y automotrices",
   operatingSystem: "Web",
-  url: "https://talleralpha.com/sistema-de-facturacion-para-talleres-mecanicos/",
+  url: "https://talleralpha.com/facturacion-electronica-para-talleres/",
   provider: {
     "@type": "Organization",
     name: "Taller Alpha",
@@ -32,7 +33,7 @@ const pageSchema = {
     url: "https://talleralpha.com/precios/"
   },
   featureList: [
-    "Control tributario automatizado",
+    "Control tributario automatizado en Costa Rica",
     "Punto de venta para talleres",
     "Inventario conectado a facturación",
     "Enderezado y pintura integrado",
@@ -40,21 +41,22 @@ const pageSchema = {
     "App móvil para cobros y seguimiento"
   ],
   description:
-    "Sistema de facturación para talleres mecánicos y automotrices con control tributario automatizado, punto de venta, inventario, enderezado y pintura, reportes y app móvil desde una sola plataforma."
+    "Sistema de facturación para talleres mecánicos y automotrices con control tributario automatizado en Costa Rica, punto de venta, inventario, enderezado y pintura, reportes y app móvil desde una sola plataforma."
 };
 ---
 
 <MainLayout
   title="Sistema de Facturación para Talleres Mecánicos | Taller Alpha"
-  description="Sistema de facturación para talleres mecánicos y automotrices con control tributario automatizado, punto de venta, inventario, enderezado y pintura, reportes y app móvil desde una sola plataforma."
+  description="Facturación para talleres con punto de venta, inventario y reportes. Control tributario automatizado en Costa Rica."
   keywords="sistema de facturación para talleres mecánicos, software de facturación para taller mecánico, facturación electrónica para talleres, punto de venta para talleres, inventario para taller mecánico, taller alpha facturación"
-  canonical="/sistema-de-facturacion-para-talleres-mecanicos/"
+  canonical="/facturacion-electronica-para-talleres/"
   ogImage={heroBg.src}
   ogImageAlt="Sistema de facturación para talleres mecánicos con Taller Alpha"
   breadcrumbs={breadcrumbs}
   structuredData={pageSchema}
 >
   <Hero />
+  <PaisesSection />
   <TributarioSection />
   <PuntoVentaSection />
   <InventarioSection />

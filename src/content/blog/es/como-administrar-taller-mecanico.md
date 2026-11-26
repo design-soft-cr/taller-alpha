@@ -1,4 +1,5 @@
 ---
+seoTitle: "Cómo administrar un taller mecánico: 10 pasos clave"
 title: "Cómo administrar un taller mecánico: 10 pasos para tener más control y rentabilidad"
 description: "Aprende cómo administrar un taller mecánico con un proceso claro para órdenes, técnicos, repuestos, clientes, facturación e indicadores."
 excerpt: "Diez pasos prácticos para organizar la operación, reducir retrabajos y tomar decisiones con información real en un taller mecánico."

@@ -1,6 +1,6 @@
 ---
 title: "Taller Alpha vs Alternatives: How to Run the Comparison (2026)"
-description: "A framework for comparing Taller Alpha against other shop management software: AI, photo check-in, workflow boards, invoicing, messaging, mobile apps, support and price."
+description: "A framework to compare Taller Alpha with other shop management software: AI, photo check-in, workflow boards, invoicing, apps, support and price."
 excerpt: "A transparent comparison method plus a verified vendor table, so you can evaluate shop software with evidence instead of sales decks."
 pubDate: 2026-07-31T12:00:00-06:00
 updatedDate: 2026-07-31T12:00:00-06:00

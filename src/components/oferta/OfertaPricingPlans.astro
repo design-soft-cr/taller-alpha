@@ -392,7 +392,7 @@ const offerPlans = [
 </section>
 
 <script>
-  const updateOfferCheckoutUrl = (baseHref, period) => {
+  const updateOfferCheckoutUrl = (baseHref: string, period: string) => {
     const url = new URL(baseHref, window.location.origin);
     url.searchParams.set("period", period);
     return `${url.pathname}${url.search}${url.hash}`;
@@ -403,7 +403,8 @@ const offerPlans = [
     if (!(root instanceof HTMLElement) || root.dataset.offerPricingReady === "true") return;
     root.dataset.offerPricingReady = "true";
 
-    const options = Array.from(root.querySelectorAll("[data-offer-billing-option]"));
+    const options = Array.from(root.querySelectorAll("[data-offer-billing-option]"))
+      .filter((option): option is HTMLButtonElement => option instanceof HTMLButtonElement);
     const indicator = root.querySelector("[data-offer-billing-indicator]");
     const validUntil = root.querySelector("[data-offer-valid-until]");
     const mobileSubmit = root.querySelector("[data-offer-mobile-submit]");
@@ -416,17 +417,16 @@ const offerPlans = [
       validUntil.textContent = `31 de Julio ${year}`;
     }
 
-    const setIndicator = (activeOption) => {
-      if (!(indicator instanceof HTMLElement) || !(activeOption instanceof HTMLElement)) return;
+    const setIndicator = (activeOption: HTMLButtonElement) => {
+      if (!(indicator instanceof HTMLElement)) return;
       indicator.style.width = `${activeOption.offsetWidth}px`;
       indicator.style.transform = `translateX(${activeOption.offsetLeft}px)`;
     };
 
-    const applyPeriod = (period) => {
+    const applyPeriod = (period: string) => {
       root.dataset.offerPeriod = period;
 
       options.forEach((option) => {
-        if (!(option instanceof HTMLButtonElement)) return;
         const isActive = option.dataset.offerBillingOption === period;
         option.setAttribute("aria-pressed", isActive ? "true" : "false");
         option.classList.toggle("is-active", isActive);
@@ -504,7 +504,6 @@ const offerPlans = [
     };
 
     options.forEach((option) => {
-      if (!(option instanceof HTMLButtonElement)) return;
       option.addEventListener("click", () => {
         applyPeriod(option.dataset.offerBillingOption ?? "mensual");
       });
@@ -526,8 +525,8 @@ const offerPlans = [
     });
 
     window.addEventListener("resize", () => {
-      const active = options.find((option) => option instanceof HTMLButtonElement && option.classList.contains("is-active"));
-      if (active instanceof HTMLElement) setIndicator(active);
+      const active = options.find((option) => option.classList.contains("is-active"));
+      if (active) setIndicator(active);
     });
 
     applyPeriod(root.dataset.offerPeriod ?? "mensual");
