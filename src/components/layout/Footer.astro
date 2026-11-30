@@ -3,7 +3,7 @@ import { Picture } from "astro:assets";
 import appStoreImg from "@images/download-on-the-apple-app-store.webp";
 import googlePlayImg from "@images/download-on-the-google-play-store.webp";
 import logoImg from "@images/logo/talleralpha_bg.webp";
-import { footerGroups, footerQuickLinks, primaryLinks } from "./footer";
+import { footerGroups, footerQuickLinks, primaryLinks, spanishIntegrationLink } from "./footer";
 import { getLocale, localeMetadata, translatePath } from "@i18n/index";
 import { getCommonCopy } from "@i18n/common";
 import { publishedHomes, homePath } from "@i18n/regions";
@@ -32,10 +32,13 @@ const navigationLinks = baseNavigationLinks.map((link) => ({
   label: common.footer.links[link.href]
 }));
 
-const resourceLinks = baseResourceLinks.map((link) => ({
-  href: translatePath(link.href, locale),
-  label: common.footer.links[link.href]
-}));
+const resourceLinks = [
+  ...baseResourceLinks.map((link) => ({
+    href: translatePath(link.href, locale),
+    label: common.footer.links[link.href]
+  })),
+  ...(locale === "es" ? [spanishIntegrationLink] : [])
+];
 
 const localizedPrimaryLinks = primaryLinks.map((link) => ({
   href: translatePath(link.href, locale),

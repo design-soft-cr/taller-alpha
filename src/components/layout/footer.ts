@@ -19,6 +19,8 @@ export interface NavigationGroup {
   links: NavigationLink[];
 }
 
+export const spanishIntegrationLink = { href: "/integraciones/", label: "Integraciones" } as const;
+
 /** Enlaces legales del pie. */
 export const primaryLinks: NavigationLink[] = [
   { href: "/terminos-condiciones/" },

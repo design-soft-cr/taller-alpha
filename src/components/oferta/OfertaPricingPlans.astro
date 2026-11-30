@@ -124,6 +124,13 @@ const offerPlans = [
   }
 ];
 
+
+interface Props {
+  /** Fecha de vencimiento fija; sin ella, la sección conserva su fecha automática. */
+  fixedValidUntil?: string;
+}
+
+const { fixedValidUntil } = Astro.props;
 ---
 
 <section
@@ -145,7 +152,7 @@ const offerPlans = [
       <div class="mt-3 flex justify-center">
         <p class="inline-flex max-w-full items-center justify-center rounded-2xl border border-emerald-300/20 bg-emerald-400/10 px-5 py-3 text-sm font-extrabold text-emerald-100 sm:text-base">
           <span>Válido hasta el&nbsp;</span>
-          <span data-offer-valid-until class="text-white">31 de Julio 2026</span>
+          <span data-offer-valid-until data-offer-valid-fixed={fixedValidUntil} class="text-white">{fixedValidUntil ?? "31 de Julio 2026"}</span>
         </p>
       </div>
 
@@ -409,7 +416,7 @@ const offerPlans = [
     const validUntil = root.querySelector("[data-offer-valid-until]");
     const mobileSubmit = root.querySelector("[data-offer-mobile-submit]");
 
-    if (validUntil instanceof HTMLElement) {
+    if (validUntil instanceof HTMLElement && !validUntil.dataset.offerValidFixed) {
       const now = new Date();
       let year = now.getFullYear();
       const deadline = new Date(year, 6, 31, 23, 59, 59);

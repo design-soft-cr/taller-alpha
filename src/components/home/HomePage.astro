@@ -2,8 +2,10 @@
 import { markets, type MarketSlug } from "@i18n/markets";
 import { regionalizeText } from "@utils/regionalize";
 import { getPlanOffers } from "@utils/structuredData";
+import NavidadBanner from "./NavidadBanner.astro";
 import Hero from "@components/sections/Hero.astro";
 import ErpComienzo from "@components/sections/ErpComienzo.astro";
+import LoQueViene from "@components/integraciones/LoQueViene.astro";
 import MarcasTA from "@components/sections/MarcasTA.astro";
 import RecepcionXml from "@components/sections/RecepcionXmlLaptop.astro";
 import ErpModulos from "@components/sections/ErpModulos.astro";
@@ -22,6 +24,8 @@ interface Props {
 
 const { home } = Astro.props;
 const isEnglish = home.slug === "en";
+// Cambiar a false al terminar la temporada navideña.
+const showNavidadBanner = true;
 const market = home.slug in markets ? markets[home.slug as MarketSlug] : undefined;
 const sections = market?.sections;
 const copy = getHomeCopy(isEnglish ? "en" : "es");
@@ -104,8 +108,10 @@ const localizedHomeFaqSchema = {
   isHomePage={true}
   structuredData={[localizedHomeSoftwareSchema, localizedHomeFaqSchema]}
 >
+  {showNavidadBanner && !isEnglish && <NavidadBanner />}
   <Hero h1={home.hero.h1} description={home.hero.description} chapters={sections?.chapters} />
   <ErpComienzo regionalCopy={sections?.agent} />
+  {!isEnglish && <LoQueViene variant="compacta" />}
   <MarcasTA regionalCopy={sections?.brands} />
   {home.showXmlReception && <RecepcionXml />}
   {home.showErpModules && <ErpModulos regionalCopy={sections?.modules} />}

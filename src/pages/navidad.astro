@@ -53,7 +53,8 @@ const navidadSchema = {
     badgePrefix="Navidad"
     titleHtml='Regala orden a tu taller esta <span>Navidad</span>'
     subtitle="Cierra el año con un taller mas organizado: recepcion vehicular, inventario, facturacion, reportes y app movil conectados en Taller Alpha."
-    timerTitle="Tiempo restante para activar tu oferta de Navidad:"
+    timerTitle="Oferta válida hasta el 31 de diciembre"
+    countdownEnd="2026-12-31T23:59:59-06:00"
     whatsappText="Hola, vengo de la oferta de Navidad de Taller Alpha y quiero agendar una demo gratis."
     trustText="Oferta navidena por tiempo limitado. Implementacion acompanada por Taller Alpha."
     plansHref="#oferta2026"
@@ -73,7 +74,7 @@ const navidadSchema = {
   <BestSoftwareVideoSection />
   <FeatureLibrarySection />
   <PremiumModulesSection />
-  <OfertaPricingPlans />
+  <OfertaPricingPlans fixedValidUntil="31 de Diciembre 2026" />
   <RRHHHighlightSection />
   <ControlAsistencia
     titlePrefix="Ordena tu equipo con"
