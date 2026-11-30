@@ -292,8 +292,21 @@ Un lote en paralelo (2 Codex con builds, Astro Check e imagen) congeló la Mac e
   de Costa Rica.
 - Respaldo previo: `refs/backup/antes-tarea-05`.
 
+## Tarea 10 — Bloque 2 internacional (2026-11-30, sin build ni commit)
+- `/pe/`, `/ar/`, `/ec/` y `/sv/` programadas y publicadas en el código (aprobadas solo a nivel de
+  código). La lista de países ya no se repite: `findPublishedRegionByPath` en `regions.ts`
+  (en `astro.config.mjs` el chunk de sitemap sigue listando los códigos).
+- Confirmado por el usuario: venta en los cinco países, mismos planes en US$ con impuestos
+  incluidos, **soporte siempre desde Costa Rica**; factura electrónica ya emitida en PE (SUNAT),
+  AR (ARCA), EC (SRI) y SV (DTE). **España: no confirmada** (ni Verifactu): no afirmarla.
+- No publicar fechas ni porcentajes de impuestos. Terminología de PE y SV: criterio propio.
+- `regionalize` reemplaza «Costa Rica» en texto sin `data-no-localize`.
+- **España pendiente:** dos intentos de `terra` sin entregar; las demos compartidas, el layout y
+  la navegación tienen ~93 menciones de facturación en la HOME. El usuario decidió (2026-11-30)
+  dejarla pendiente: no retomarla sin que lo pida ni sin resolver facturación/Verifactu.
+
 ## Mercados pendientes (no generar ni activar; fuera de sitemaps, selector y hreflang)
-- **Bloque 2:** Perú, Argentina, España, Ecuador y El Salvador.
+- **Bloque 2:** España.
 - **Bloque 3:** Honduras, República Dominicana y Nicaragua.
 
 ## Diseño y correcciones — 2026-11-26 (sin build, commit ni despliegue)

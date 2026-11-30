@@ -7,6 +7,10 @@ import colombia from "@icons/flag-colombia.svg?raw";
 import panama from "@icons/flag-panama.svg?raw";
 import guatemala from "@icons/flag-guatemala.svg?raw";
 import chile from "@icons/flag-chile.svg?raw";
+import peru from "@icons/flag-peru.svg?raw";
+import argentina from "@icons/flag-argentina.svg?raw";
+import ecuador from "@icons/flag-ecuador.svg?raw";
+import elSalvador from "@icons/flag-el-salvador.svg?raw";
 import unitedStates from "@icons/flag-united-states.svg?raw";
 
 interface Props { placement: "nav" | "footer" | "mobile" }
@@ -15,7 +19,7 @@ const locale = getLocale(Astro.currentLocale);
 const path = normalizePathname(Astro.url.pathname);
 const countries = publishedHomes.filter((home) => home.slug !== "en");
 const currentCountry = countries.find((home) => homePath(home) === path);
-const flags: Record<string, string> = { "": costaRica, mx: mexico, co: colombia, pa: panama, gt: guatemala, cl: chile };
+const flags: Record<string, string> = { "": costaRica, mx: mexico, co: colombia, pa: panama, gt: guatemala, cl: chile, pe: peru, ar: argentina, ec: ecuador, sv: elSalvador };
 const countryName = currentCountry?.name ?? (locale === "en" ? "United States" : "Costa Rica");
 const countryFlag = locale === "en" && !currentCountry ? unitedStates : flags[currentCountry?.slug ?? ""];
 const spanishPath = currentCountry ? homePath(currentCountry) : getLocalizedPath(path, "es") ?? "/";

@@ -7,7 +7,7 @@ import Navbar from "@components/layout/Navbar.astro";
 import Footer from "@components/layout/Footer.astro";
 import WhatsappFloating from "@components/ui/WhatsappFloating.astro";
 import { markets, type MarketSlug } from "@i18n/markets";
-import { regions, publishedRegions } from "@i18n/regions";
+import { findPublishedRegionByPath, publishedRegions } from "@i18n/regions";
 import { designSoftOrganization, normalizeStructuredData } from "@utils/structuredData";
 import { getAlternates, getCanonicalPath, getLocale, localeMetadata } from "@i18n/index";
 
@@ -245,11 +245,10 @@ const siteStructuredData = [
 
 <!doctype html>
 <html lang={lang} {...(() => {
-  const match = currentUrl.pathname.match(/^\/(mx|co|pa|gt|cl)\/?$/);
-  if (!match) return {};
-  const market = markets[match[1] as MarketSlug];
+  const region = findPublishedRegionByPath(currentUrl.pathname);
+  if (!region) return {};
+  const market = markets[region.slug as MarketSlug];
   const demo = market.demo;
-  const region = regions.find(item => item.slug === match[1]);
   return { "data-regional-copy": JSON.stringify({ demo, vocabulary: market.vocabulary, name: region?.name, currency: region?.currency }), "data-money-symbol": demo.moneySymbol, "data-money-factor": String(demo.moneyFactor), "data-money-decimals": String(demo.moneyDecimals), "data-number-locale": demo.numberLocale, "data-license-plate": demo.licensePlate };
 })()}>
   <head>

@@ -7,7 +7,7 @@
  * de demostración (montos, placas, ciudades) son ficticios.
  */
 
-export type MarketSlug = "mx" | "co" | "pa" | "gt" | "cl";
+export type MarketSlug = "mx" | "co" | "pa" | "gt" | "cl" | "pe" | "ar" | "ec" | "sv";
 
 interface SectionCopy { titlePrefix: string; titleAccent: string; description: string }
 interface MarketSections {
@@ -250,5 +250,113 @@ export const markets: Record<MarketSlug, MarketContent> = {
       ["enderezado y pintura", "desabolladura y pintura"],
       ["las llantas", "los neumáticos"], ["una llanta", "un neumático"], ["llantas", "neumáticos"], ["llanta", "neumático"]
     ]
+  },
+  pe: {
+    sections: {
+      agent: { title: "Consultas del taller por WhatsApp", accent: "con apoyo de IA", description: "Atiende preguntas y agenda citas con información de las órdenes y los repuestos del taller." },
+      brands: { lead: "Más de", workshops: "5.000 talleres", suffix: "confían en Taller Alpha" },
+      modules: { title: "Organiza tu taller automotriz", accent: "desde la recepción", tail: "", bodywork: "Planchado y pintura", parts: "repuestos", estimates: "Proformas", sales: "Facturación" },
+      flow: { titlePrefix: "De la placa a la entrega", titleAccent: "con una orden de trabajo", description: "Registra el vehículo, los servicios y responsables; consulta el avance de cada reparación." },
+      inventory: { titlePrefix: "Repuestos y mano de obra", titleAccent: "en cada proforma", description: "Consulta existencias y costos y relaciona las piezas con el trabajo o la venta correspondiente." },
+      reports: { titlePrefix: "Revisa la operación", titleAccent: "por vehículo y técnico", description: "Consulta ventas, cobros y trabajos para entender el movimiento diario del taller." },
+      download: { titlePrefix: "El taller en tu celular", titleAccent: "y en la web", description: "Consulta órdenes e inventario desde la web o la app para iOS y Android." },
+      chapters: { plate: "Encuentra al cliente por la placa.", estimate: "Prepara la proforma con repuestos.", estimateBody: "Añade mano de obra y piezas, consulta existencias y registra el abono en la orden.", inspection: "Documenta el estado del vehículo al recibirlo." },
+      audience: "Talleres automotrices, de planchado y pintura, llanterías y tiendas de repuestos"
+    },
+    seo: { title: "Software para Taller Automotriz en Perú | Taller Alpha", description: "Gestiona tu taller en Perú: proformas, órdenes de trabajo, repuestos y comprobantes electrónicos desde una plataforma.", keywords: "software para taller automotriz en Perú, sistema para taller mecánico, proformas, repuestos, comprobantes electrónicos SUNAT, planchado y pintura" },
+    hero: { h1: "Software para Taller Automotriz en Perú", description: "Conecta la placa del vehículo con su proforma, orden de trabajo, repuestos y comprobantes electrónicos. Taller Alpha ayuda a seguir cada reparación y sus cobros." },
+    faq: { eyebrow: "Preguntas frecuentes", title: "Tu taller en Perú, organizado", description: "Respuestas sobre proformas, reparaciones y comprobantes electrónicos.", items: [
+      ["¿Cómo relaciono una proforma con el trabajo?", "Registra servicios, repuestos y mano de obra para seguir el trabajo mediante su orden y consultar el avance del vehículo."],
+      ["¿Puedo consultar un vehículo por placa?", "Sí. La recepción permite buscar la placa y consultar los datos registrados del vehículo y su cliente."],
+      ["¿Sirve para planchado y pintura?", "Sí. Permite registrar daños con fotos, preparar una cotización y seguir las etapas de la reparación."],
+      ["¿Cómo controlo los repuestos?", "El inventario reúne existencias, costos y movimientos, y permite relacionar piezas con órdenes o ventas."],
+      ["¿Emite comprobantes electrónicos en Perú?", "Sí. Taller Alpha emite comprobantes electrónicos en Perú para SUNAT desde la plataforma del taller."],
+      ["¿Desde dónde se brinda el soporte?", "El soporte de Taller Alpha se brinda desde Costa Rica."],
+      ["¿Cuáles son los planes?", "Con impuestos incluidos: Básico US$50 al mes o US$500 al año para 1 usuario; PRO US$70 al mes o US$700 al año para 5 usuarios; Premium US$99 al mes o US$990 al año con usuarios ilimitados; Enterprise se cotiza. Recursos humanos, contabilidad, tienda en línea y control de asistencia cuestan extra en los tres primeros y se incluyen en Enterprise."]
+    ] },
+    terminology: { licensePlate: "placa", parts: "repuestos" },
+    demo: { moneySymbol: "S/ ", moneyFactor: 0.007, moneyDecimals: 2, numberLocale: "es-PE", licensePlate: "ABC-482", city: "Villa Sol", bankTransfer: "transferencia", taxLabel: "IGV" },
+    vocabulary: [["enderezado y pintura", "planchado y pintura"]]
+  },
+  ar: {
+    sections: {
+      agent: { title: "Turnos y consultas", accent: "por WhatsApp con IA", description: "Responde a clientes y agenda citas con los datos de órdenes y repuestos del taller." },
+      brands: { lead: "Más de", workshops: "5.000 talleres", suffix: "eligen Taller Alpha" },
+      modules: { title: "Un sistema para tu taller mecánico", accent: "y sus distintas áreas", tail: "", bodywork: "Chapa y pintura", parts: "repuestos", estimates: "Presupuestos", sales: "Facturación" },
+      flow: { titlePrefix: "Del presupuesto al trabajo", titleAccent: "siguiendo cada patente", description: "Organiza servicios y responsables en la orden y consulta el estado de cada vehículo." },
+      inventory: { titlePrefix: "Repuestos disponibles", titleAccent: "para cada reparación", description: "Revisa stock y movimientos y vincula las piezas utilizadas a una orden o venta." },
+      reports: { titlePrefix: "Ventas y trabajos", titleAccent: "con datos para decidir", description: "Consulta cobros, cuentas y actividad por técnico o vehículo en los reportes." },
+      download: { titlePrefix: "El avance de tu taller", titleAccent: "desde la web o la app", description: "Consulta órdenes, repuestos y reportes en la web y en iOS o Android." },
+      chapters: { plate: "Busca la patente para identificar el vehículo.", estimate: "Arma un presupuesto con tu stock.", estimateBody: "Suma repuestos y mano de obra, revisa disponibilidad y registra el anticipo del cliente.", inspection: "Registra el estado de ingreso del vehículo." },
+      audience: "Talleres mecánicos, de chapa y pintura, gomerías y lubricentros"
+    },
+    seo: { title: "Sistema para Taller Mecánico en Argentina | Taller Alpha", description: "Gestiona patentes, presupuestos, repuestos y órdenes de trabajo con un sistema para talleres mecánicos en Argentina.", keywords: "sistema para taller mecánico en Argentina, software taller, patente, presupuesto, repuestos, chapa y pintura, factura electrónica ARCA" },
+    hero: { h1: "Sistema para Taller Mecánico en Argentina", description: "Desde la patente hasta la entrega, reúne presupuestos, órdenes de trabajo, repuestos y cobros. Taller Alpha también emite factura electrónica para tu taller." },
+    faq: { eyebrow: "Preguntas frecuentes", title: "Gestión del taller en Argentina", description: "Conoce cómo organizar presupuestos, trabajos y repuestos.", items: [
+      ["¿Puedo buscar el historial por patente?", "Sí. La recepción permite identificar el vehículo por su patente y consultar la información registrada."],
+      ["¿Cómo preparo un presupuesto?", "Añade servicios, mano de obra y repuestos para organizar el trabajo y consultar sus costos."],
+      ["¿Sirve para chapa y pintura?", "Sí. Puedes documentar daños con fotos, presupuestar y seguir cada etapa de la reparación."],
+      ["¿Puedo usarlo en una gomería o lubricentro?", "Sí. Puedes organizar servicios, existencias, ventas y órdenes de trabajo para estas actividades."],
+      ["¿Emite factura electrónica en Argentina?", "Sí. Taller Alpha emite factura electrónica en Argentina para ARCA desde el sistema del taller."],
+      ["¿Dónde se brinda el soporte?", "El soporte se brinda desde Costa Rica."],
+      ["¿Qué precios tienen los planes?", "Con impuestos incluidos: Básico US$50 al mes o US$500 al año para 1 usuario; PRO US$70 al mes o US$700 al año para 5 usuarios; Premium US$99 al mes o US$990 al año con usuarios ilimitados; Enterprise se cotiza. Recursos humanos, contabilidad, tienda en línea y control de asistencia son extra en Básico, PRO y Premium e incluidos en Enterprise."]
+    ] },
+    terminology: { licensePlate: "patente", parts: "repuestos" },
+    demo: { moneySymbol: "ARS $", moneyFactor: 2, moneyDecimals: 2, numberLocale: "es-AR", licensePlate: "AE 482 QZ", city: "Villa del Sol", bankTransfer: "transferencia", taxLabel: "IVA" },
+    vocabulary: [["placas", "patentes"], ["placa", "patente"], ["enderezado y pintura", "chapa y pintura"], ["cotizaciones", "presupuestos"], ["cotización", "presupuesto"], ["Llantas y Rines", "Gomas y Ruedas"], ["Taller de Llantas", "Gomería"], ["las llantas", "los neumáticos"], ["llantas", "neumáticos"], ["llanta", "neumático"], ["carros", "autos"], ["carro", "auto"]]
+  },
+  ec: {
+    sections: {
+      agent: { title: "Atención y citas", accent: "con IA por WhatsApp", description: "Responde consultas y agenda citas con la información de los trabajos y repuestos registrados." },
+      brands: { lead: "Más de", workshops: "5.000 talleres", suffix: "trabajan con Taller Alpha" },
+      modules: { title: "Tu taller automotriz conectado", accent: "de principio a fin", tail: "", bodywork: "Enderezada y pintura", parts: "repuestos", estimates: "Proformas", sales: "Facturación" },
+      flow: { titlePrefix: "Proformas y órdenes", titleAccent: "con seguimiento por vehículo", description: "Registra servicios y responsables y revisa el estado del trabajo desde el ingreso hasta la entrega." },
+      inventory: { titlePrefix: "Controla tus repuestos", titleAccent: "junto a las órdenes", description: "Consulta costos, existencias y movimientos al preparar un trabajo o registrar una venta." },
+      reports: { titlePrefix: "El movimiento del taller", titleAccent: "en reportes", description: "Revisa ventas, cuentas por cobrar y actividad por técnico y vehículo." },
+      download: { titlePrefix: "Consulta tu operación", titleAccent: "en web y celular", description: "Accede a órdenes y reportes desde la web o desde la app para iOS y Android." },
+      chapters: { plate: "Identifica el vehículo por su placa.", estimate: "Prepara una proforma para el cliente.", estimateBody: "Selecciona repuestos y servicios, comprueba existencias y registra el abono.", inspection: "Guarda evidencias al recibir el vehículo." },
+      audience: "Talleres automotrices, de enderezada y pintura y negocios de repuestos"
+    },
+    seo: { title: "Software para Taller Automotriz en Ecuador | Taller Alpha", description: "Ordena proformas, repuestos, reparaciones y factura electrónica con software para talleres automotrices en Ecuador.", keywords: "software para taller automotriz en Ecuador, sistema taller mecánico, proforma, repuestos, enderezada y pintura, factura electrónica SRI" },
+    hero: { h1: "Software para Taller Automotriz en Ecuador", description: "Gestiona proformas, órdenes, repuestos y cobros desde una plataforma. Taller Alpha conecta el seguimiento del vehículo con la factura electrónica del taller." },
+    faq: { eyebrow: "Preguntas frecuentes", title: "Preguntas de talleres en Ecuador", description: "Detalles para gestionar el ingreso, la reparación y los cobros.", items: [
+      ["¿Cómo registro una reparación?", "Crea una orden con cliente, vehículo, servicios y repuestos; después consulta su estado y responsable."],
+      ["¿Puedo preparar una proforma?", "Sí. Puedes reunir servicios, mano de obra y repuestos para cotizar el trabajo del vehículo."],
+      ["¿Sirve para enderezada y pintura?", "Sí. Registra daños con evidencias, prepara la cotización y sigue el avance de la reparación."],
+      ["¿Cómo se relaciona el inventario con el taller?", "Los repuestos tienen existencias y movimientos que se pueden asociar con una orden o venta."],
+      ["¿Taller Alpha emite factura electrónica en Ecuador?", "Sí. Taller Alpha emite factura electrónica en Ecuador para el SRI desde la plataforma."],
+      ["¿Desde dónde se ofrece soporte?", "El soporte se brinda desde Costa Rica."],
+      ["¿Cuánto cuestan los planes?", "Con impuestos incluidos: Básico US$50 al mes o US$500 al año para 1 usuario; PRO US$70 al mes o US$700 al año para 5 usuarios; Premium US$99 al mes o US$990 al año con usuarios ilimitados; Enterprise se cotiza. Recursos humanos, contabilidad, tienda en línea y control de asistencia son adicionales en los tres primeros y están incluidos en Enterprise."]
+    ] },
+    terminology: { licensePlate: "placa", parts: "repuestos" },
+    demo: { moneySymbol: "US$", moneyFactor: 0.002, moneyDecimals: 2, numberLocale: "es-EC", licensePlate: "PBA-4821", city: "Villa Andina", bankTransfer: "transferencia", taxLabel: "IVA" },
+    vocabulary: [["enderezado y pintura", "enderezada y pintura"]]
+  },
+  sv: {
+    sections: {
+      agent: { title: "WhatsApp para tu taller", accent: "con un agente de IA", description: "Atiende consultas y agenda citas usando la información de órdenes y repuestos." },
+      brands: { lead: "Más de", workshops: "5.000 talleres", suffix: "confían en Taller Alpha" },
+      modules: { title: "Gestiona tu taller en equipo", accent: "desde una plataforma", tail: "", bodywork: "Enderezado y pintura", parts: "repuestos", estimates: "Cotizaciones", sales: "Facturación" },
+      flow: { titlePrefix: "Cada orden de trabajo", titleAccent: "desde el ingreso", description: "Documenta servicios, responsables y avance para consultar qué necesita cada vehículo." },
+      inventory: { titlePrefix: "Repuestos bajo control", titleAccent: "para trabajos y ventas", description: "Registra movimientos y consulta costos y existencias antes de asignar piezas a una orden." },
+      reports: { titlePrefix: "Cobros y productividad", titleAccent: "en un mismo lugar", description: "Consulta ventas, saldos y trabajos por técnico o vehículo para seguir la operación." },
+      download: { titlePrefix: "Tu taller te acompaña", titleAccent: "en la web y la app", description: "Revisa órdenes, inventario y reportes desde la web o la app para iOS y Android." },
+      chapters: { plate: "Localiza el vehículo por su placa.", estimate: "Cotiza piezas y servicios.", estimateBody: "Agrega repuestos y mano de obra, revisa el inventario y registra el anticipo.", inspection: "Anota daños y evidencias en la recepción." },
+      audience: "Talleres mecánicos, de enderezado y pintura y comercios de repuestos"
+    },
+    seo: { title: "Software para Taller Mecánico en El Salvador | Taller Alpha", description: "Controla órdenes, repuestos, cobros y DTE con software para tu taller mecánico en El Salvador.", keywords: "software para taller mecánico en El Salvador, sistema taller automotriz, órdenes de trabajo, repuestos, enderezado y pintura, DTE" },
+    hero: { h1: "Software para Taller Mecánico en El Salvador", description: "Organiza la recepción por placa, las cotizaciones, órdenes de trabajo y repuestos. Taller Alpha conecta los cobros del taller con la emisión de DTE." },
+    faq: { eyebrow: "Preguntas frecuentes", title: "Tu taller en El Salvador", description: "Respuestas para organizar trabajos, inventario y documentos electrónicos.", items: [
+      ["¿Qué datos puedo registrar al recibir un vehículo?", "Puedes registrar cliente, placa, servicios, daños, fotos y firma en la recepción digital."],
+      ["¿Cómo doy seguimiento a una orden?", "Registra los servicios y responsables y consulta el estado del vehículo durante el trabajo."],
+      ["¿Se puede gestionar enderezado y pintura?", "Sí. Puedes documentar daños, cotizar y seguir las etapas de reparación en el taller."],
+      ["¿Cómo se controlan las piezas usadas?", "El inventario permite revisar existencias y movimientos y relacionar repuestos con una orden o venta."],
+      ["¿Taller Alpha emite DTE en El Salvador?", "Sí. Taller Alpha emite documentos tributarios electrónicos (DTE) en El Salvador para el Ministerio de Hacienda."],
+      ["¿Desde dónde se brinda el soporte?", "El soporte de Taller Alpha se brinda desde Costa Rica."],
+      ["¿Qué planes puedo elegir?", "Con impuestos incluidos: Básico US$50 al mes o US$500 al año para 1 usuario; PRO US$70 al mes o US$700 al año para 5 usuarios; Premium US$99 al mes o US$990 al año con usuarios ilimitados; Enterprise se cotiza. Recursos humanos, contabilidad, tienda en línea y control de asistencia tienen costo extra en los tres primeros y están incluidos en Enterprise."]
+    ] },
+    terminology: { licensePlate: "placa", parts: "repuestos" },
+    demo: { moneySymbol: "US$", moneyFactor: 0.002, moneyDecimals: 2, numberLocale: "es-SV", licensePlate: "P 482-731", city: "Villa Nueva del Sol", bankTransfer: "transferencia", taxLabel: "IVA" },
+    vocabulary: []
   }
 };

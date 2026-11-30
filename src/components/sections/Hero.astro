@@ -4,7 +4,7 @@ import { getHomeCopy } from "@i18n/home";
 import { translateDemoLabel } from "@i18n/home/demoLabels";
 import { getHomeExperience } from "@i18n/home/experience";
 import { getLocale } from "@i18n/index";
-import { markets, type MarketSlug } from "@i18n/markets";
+import { findPublishedRegionByPath } from "@i18n/regions";
 import whatsappIcon from "@icons/whatsapp.svg?raw";
 import receptionPhoto1 from "@images/Hero/reception/recepcion-foto-1.webp";
 import receptionPhoto10 from "@images/Hero/reception/recepcion-foto-10.webp";
@@ -19,6 +19,7 @@ import receptionPhoto6 from "@images/Hero/reception/recepcion-foto-6.webp";
 import { getImage } from "astro:assets";
 
 const locale = getLocale(Astro.currentLocale);
+const regionalHome = findPublishedRegionByPath(Astro.url.pathname);
 // La plantilla de la HOME puede sustituir H1 y descripción según el mercado.
 const overrides = Astro.props as { h1?: string; description?: string; chapters?: { plate: string; estimate: string; estimateBody: string; inspection: string } };
 const baseHeroCopy = getHomeCopy(locale).hero.showcase;
@@ -200,7 +201,7 @@ const optimizedReceptionPhotos = await Promise.all(
                         <div class="vc">
                           <div class="card reveal" id="vcard">
                             <span class="found"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>{translateDemoLabel(locale, "Vehículo encontrado")}</span>
-                            <div class="plate"><div class="plate-band">COSTA RICA</div><label class="sr-only" for="plateInput">{translateDemoLabel(locale, "Placa")}</label><input id="plateInput" type="text" value={Astro.url.pathname.match(/^\/(mx|co|pa|gt|cl)\/?$/) ? markets[Astro.url.pathname.split("/")[1] as MarketSlug].demo.licensePlate : "BTR-482"} maxlength={Astro.url.pathname.match(/^\/(mx|co|pa|gt|cl)\/?$/) ? 12 : 8} autocomplete="off" spellcheck="false"></div>
+                            <div class="plate"><div class="plate-band">{regionalHome?.name.toLocaleUpperCase("es") ?? "COSTA RICA"}</div><label class="sr-only" for="plateInput">{translateDemoLabel(locale, "Placa")}</label><input id="plateInput" type="text" value={regionalHome?.demo.licensePlate ?? "BTR-482"} maxlength={regionalHome ? 12 : 8} autocomplete="off" spellcheck="false"></div>
                             <div class="car-line"><b>Toyota RAV4</b> 2021, gris plata</div>
                           </div>
                           <div class="card reveal" id="ccard">

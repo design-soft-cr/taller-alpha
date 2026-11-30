@@ -87,7 +87,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => !excludedFromSitemap.has(new URL(page).pathname),
       chunks: {
-        regiones: (item) => /^\/(?:en|mx|co|pa|gt|cl)?\/?$/.test(new URL(item.url).pathname) ? item : undefined,
+        regiones: (item) => /^\/(?:en|mx|co|pa|gt|cl|pe|ar|ec|sv)?\/?$/.test(new URL(item.url).pathname) ? item : undefined,
         blog: (item) => /^\/(?:en\/)?blog(?:\/|$)/.test(new URL(item.url).pathname) ? item : undefined
       }
     })

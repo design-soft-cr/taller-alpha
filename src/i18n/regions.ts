@@ -139,7 +139,9 @@ function publish(slug: MarketSlug, name: string, currency: Currency): PublishedR
     terminology: content.terminology,
     demo: { currency, licensePlate: content.demo.licensePlate },
     integrations: ["WhatsApp"],
-    features: ["Facturación electrónica", ...costaRica.features.filter(feature => !/4\.4|CABYS|XML/i.test(feature))],
+    features: ["Facturación electrónica", ...costaRica.features.filter(feature => !/4\.4|CABYS|XML/i.test(feature))
+      // «Marcadas» es un término de Costa Rica.
+      .map(feature => feature.replace("Control de asistencia y marcadas", "Control de asistencia").replace("y marcadas", "y asistencia"))],
     showErpModules: true,
     showXmlReception: false,
     eInvoicing: { status: "validada", details: "Emisión de factura electrónica confirmada por el titular; sin versión ni certificación declaradas." },
@@ -155,11 +157,11 @@ export const regions: readonly (CostaRica | PublishedRegion | DraftMarket)[] = [
   publish("pa", "Panamá", "PAB"),
   publish("gt", "Guatemala", "GTQ"),
   publish("cl", "Chile", "CLP"),
-  draft("pe", "Perú", "PEN"),
-  draft("ar", "Argentina", "ARS"),
+  publish("pe", "Perú", "PEN"),
+  publish("ar", "Argentina", "ARS"),
   draft("es", "España", "EUR"),
-  draft("ec", "Ecuador", "USD"),
-  draft("sv", "El Salvador", "USD"),
+  publish("ec", "Ecuador", "USD"),
+  publish("sv", "El Salvador", "USD"),
   draft("hn", "Honduras", "HNL"),
   draft("do", "República Dominicana", "DOP"),
   draft("ni", "Nicaragua", "NIO")
@@ -167,6 +169,10 @@ export const regions: readonly (CostaRica | PublishedRegion | DraftMarket)[] = [
 
 export const publishedRegions = regions.filter((region) => region.published);
 export const homePath = (home: PublishedHome) => home.slug ? `/${home.slug}/` : "/";
+/** Resuelve únicamente las HOME regionales publicadas, con o sin barra final. */
+export const findPublishedRegionByPath = (path: string) => publishedRegions.find(
+  (region) => region.slug && (path === `/${region.slug}` || path === `/${region.slug}/`)
+);
 export const publishedHomes = [...publishedRegions, englishHome];
 export const homeAlternates = [
   ...publishedHomes.map((home) => ({ hrefLang: home.hreflang, href: homePath(home) })),
