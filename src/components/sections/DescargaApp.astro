@@ -12,6 +12,7 @@ import edgeIcon from "@icons/edge.svg?url&no-inline";
 import firefoxIcon from "@icons/firefox.svg?url&no-inline";
 import safariIcon from "@icons/safari.svg?url&no-inline";
 import { getLocale } from "@i18n/index";
+import { findPublishedRegionByPath } from "@i18n/regions";
 import { getHomeCopy, getHomeSection } from "@i18n/home";
 import { localizeSolutionProps, type ImageSolutionSlide, type SolutionProps } from "@i18n/solutionPage";
 
@@ -62,7 +63,7 @@ const {
 } = solutionProps;
 const surfaceClass = Astro.props.surfaceClass ?? "ta-surface-accounting-cyan";
 
-const isHome = /^\/(?:(?:en|mx|co|pa|gt|cl)\/?)?$/.test(Astro.url.pathname);
+const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "/en" || Astro.url.pathname === "/en/" || Boolean(findPublishedRegionByPath(Astro.url.pathname));
 
 const slidesData = customSlides ?? downloadSlides.map((item, index) => ({ ...item, ...localizedCopy.slides[index] }));
 ---

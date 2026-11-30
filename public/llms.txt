@@ -60,11 +60,19 @@ Recursos humanos, contabilidad, tienda en línea y marcadas (control de asistenc
 | Panamá | https://talleralpha.com/pa/ | es-PA; emite factura electrónica; XML de proveedores no confirmado. |
 | Guatemala | https://talleralpha.com/gt/ | es-GT; emite factura electrónica; XML de proveedores no confirmado. |
 | Chile | https://talleralpha.com/cl/ | es-CL; emite factura electrónica; XML de proveedores no confirmado. |
+| Perú | https://talleralpha.com/pe/ | es-PE; emite comprobantes electrónicos para SUNAT; XML de proveedores no confirmado. |
+| Argentina | https://talleralpha.com/ar/ | es-AR; emite factura electrónica para ARCA; XML de proveedores no confirmado. |
+| Ecuador | https://talleralpha.com/ec/ | es-EC; emite factura electrónica para el SRI; XML de proveedores no confirmado. |
+| El Salvador | https://talleralpha.com/sv/ | es-SV; emite DTE para el Ministerio de Hacienda; XML de proveedores no confirmado. |
 | Inglés | https://talleralpha.com/en/ | en-US; página en inglés, no es un mercado fiscal. |
 
 ## Start here
 
 - [Software para taller automotriz](https://talleralpha.com/): Página principal en español. Incluye recepción vehicular, agente de IA para WhatsApp, recepción de facturas XML de proveedores en Costa Rica, módulos, app móvil y preguntas frecuentes.
+- [Taller Alpha en Perú](https://talleralpha.com/pe/): Proformas, órdenes, repuestos y comprobantes electrónicos.
+- [Taller Alpha en Argentina](https://talleralpha.com/ar/): Presupuestos, patentes, repuestos y factura electrónica.
+- [Taller Alpha en Ecuador](https://talleralpha.com/ec/): Proformas, reparaciones y factura electrónica.
+- [Taller Alpha en El Salvador](https://talleralpha.com/sv/): Órdenes, repuestos y DTE.
 - [Automotive workshop management software](https://talleralpha.com/en/): English home page. Product overview, core workflow, modules, mobile app, and businesses served.
 - [Software para talleres mecánicos](https://talleralpha.com/software-para-talleres-mecanicos/): Flujo completo para talleres mecánicos: recepción vehicular, diagnóstico, órdenes de trabajo, repuestos, facturación, reportes y tableros.
 - [Auto repair shop management software](https://talleralpha.com/en/auto-repair-shop-software/): English-language page for the mechanical workshop workflow.

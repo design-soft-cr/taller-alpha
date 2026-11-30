@@ -155,11 +155,11 @@ export const regions: readonly (CostaRica | PublishedRegion | DraftMarket)[] = [
   publish("pa", "Panamá", "PAB"),
   publish("gt", "Guatemala", "GTQ"),
   publish("cl", "Chile", "CLP"),
-  draft("pe", "Perú", "PEN"),
-  draft("ar", "Argentina", "ARS"),
+  publish("pe", "Perú", "PEN"),
+  publish("ar", "Argentina", "ARS"),
   draft("es", "España", "EUR"),
-  draft("ec", "Ecuador", "USD"),
-  draft("sv", "El Salvador", "USD"),
+  publish("ec", "Ecuador", "USD"),
+  publish("sv", "El Salvador", "USD"),
   draft("hn", "Honduras", "HNL"),
   draft("do", "República Dominicana", "DOP"),
   draft("ni", "Nicaragua", "NIO")
@@ -167,6 +167,10 @@ export const regions: readonly (CostaRica | PublishedRegion | DraftMarket)[] = [
 
 export const publishedRegions = regions.filter((region) => region.published);
 export const homePath = (home: PublishedHome) => home.slug ? `/${home.slug}/` : "/";
+/** Resuelve únicamente las HOME regionales publicadas, con o sin barra final. */
+export const findPublishedRegionByPath = (path: string) => publishedRegions.find(
+  (region) => region.slug && (path === `/${region.slug}` || path === `/${region.slug}/`)
+);
 export const publishedHomes = [...publishedRegions, englishHome];
 export const homeAlternates = [
   ...publishedHomes.map((home) => ({ hrefLang: home.hreflang, href: homePath(home) })),
