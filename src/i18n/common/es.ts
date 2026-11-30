@@ -124,6 +124,7 @@ const es = {
     googlePlayAlt: "Disponible en Google Play",
     appStoreAlt: "Descargar en App Store",
     rights: "Todos los derechos reservados.",
+    developedBy: "Desarrollado por",
     management: "Software de gestión para talleres.",
 
     /** Etiquetas de enlace del footer, indexadas por `href`. */

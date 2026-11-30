@@ -6,7 +6,9 @@ import colombiaFlag from "@icons/flag-colombia.svg";
 import { getLocale } from "@i18n/index";
 import { getSolutionExtras } from "@i18n/solutionPage";
 
-const copy = getSolutionExtras(getLocale(Astro.currentLocale)).mechanicExtras.latam;
+const locale = getLocale(Astro.currentLocale);
+const copy = getSolutionExtras(locale).mechanicExtras.latam;
+const countryLinks: Record<string, string> = { "México": "/mx/", "Chile": "/cl/", "Colombia": "/co/" };
 const flags = [mexicoFlag, chileFlag, argentinaFlag, colombiaFlag];
 const countries = copy.countries.map((country, index) => ({ ...country, flag: flags[index]! }));
 ---
@@ -35,7 +37,7 @@ const countries = copy.countries.map((country, index) => ({ ...country, flag: fl
               <span class="inline-flex h-9 w-9 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-white" aria-hidden="true">
                 <img class="h-full w-full object-cover" src={country.flag.src} alt={country.flagAlt} width="36" height="36" loading="lazy" decoding="async" />
               </span>
-              <h3 class="text-xl font-extrabold text-slate-950">{country.name}</h3>
+              <h3 class="text-xl font-extrabold text-slate-950">{locale === "es" && countryLinks[country.name] ? <a href={countryLinks[country.name]} aria-label={`Taller Alpha para talleres en ${country.name}`} class="transition hover:text-slate-600">{country.name} <span aria-hidden="true">→</span></a> : country.name}</h3>
             </div>
             <p class="mt-3 flex-1 text-sm leading-6 text-slate-600">{country.text}</p>
             <ul class="mt-5 flex list-none flex-wrap gap-2" aria-label={`${copy.featureLabel} ${country.name}`}>
@@ -48,7 +50,7 @@ const countries = copy.countries.map((country, index) => ({ ...country, flag: fl
       </div>
 
       <p class="mt-6 max-w-4xl text-xs leading-5 text-slate-500">
-        {copy.note}
+        {copy.note}{locale === "es" && <> Conoce el <a href="/" class="font-bold text-slate-700 hover:text-slate-950">software para taller automotriz en Costa Rica</a> y Taller Alpha en <a href="/pa/" class="font-bold text-slate-700 hover:text-slate-950">Panamá</a> y <a href="/gt/" class="font-bold text-slate-700 hover:text-slate-950">Guatemala</a>.</>}
       </p>
     </div>
   </div>

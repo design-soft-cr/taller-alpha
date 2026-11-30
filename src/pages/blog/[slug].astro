@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from "astro:content";
 import BlogLayouts from "@layouts/BlogLayouts.astro";
 import { getBlogCopy } from "@i18n/blog";
 import { getPostAlternates, getPosts, postPath, postSlug } from "@lib/blog";
+import { getVisibleFaqs } from "@utils/visibleFaqs";
 
 export async function getStaticPaths() {
   const posts = await getPosts("es");
@@ -21,7 +22,7 @@ const formatDate = (date: Date) =>
   date.toLocaleDateString(copy.dateLocale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const publishedLabel = formatDate(post.data.pubDate);
 const updatedLabel = post.data.updatedDate ? formatDate(post.data.updatedDate) : undefined;
-const faqItems = post.data.faqs;
+const faqItems = getVisibleFaqs(post.body);
 const articleStructuredData = { "@context": "https://schema.org", "@type": "BlogPosting", headline: articleHeading, description: post.data.description, datePublished: post.data.pubDate.toISOString(), dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(), author: { "@type": "Organization", name: post.data.author, url: "https://talleralpha.com/" }, publisher: { "@id": "https://talleralpha.com/#organization" }, mainEntityOfPage: `https://talleralpha.com${canonical}`, articleSection: post.data.category, inLanguage: "es" };
 const faqStructuredData = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqItems.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) };
 const breadcrumbs = [{ name: copy.index.breadcrumbHome, item: "/" }, { name: copy.index.breadcrumbBlog, item: "/blog/" }, { name: articleHeading, item: canonical }];
@@ -43,3 +44,70 @@ const breadcrumbs = [{ name: copy.index.breadcrumbHome, item: "/" }, { name: cop
 >
   <Content />
 </BlogLayouts>
+
+<script>
+  import { calculate, parseAmount } from "../../utils/calculadoraManoObra";
+  import { trackEvent } from "../../utils/analytics";
+
+  const initializeLaborCalculator = () => {
+    document.querySelectorAll<HTMLFormElement>("[data-labor-calculator]").forEach((form) => {
+      if (form.dataset.initialized) return;
+      form.dataset.initialized = "true";
+      const names = ["expenses", "hours", "margin", "service"] as const;
+      const inputs = Object.fromEntries(names.map((name) => [name, form.elements.namedItem(name)])) as Record<(typeof names)[number], HTMLInputElement>;
+      const result = form.querySelector<HTMLElement>(".labor-calculator__result");
+      if (!result || names.some((name) => !inputs[name])) return;
+      const format = new Intl.NumberFormat("es-CR", { maximumFractionDigits: 2 });
+      const validate = (name: (typeof names)[number]): number | null => {
+        const input = inputs[name];
+        const value = parseAmount(input.value);
+        const optionalEmpty = name === "service" && !input.value.trim();
+        const valid = optionalEmpty || (value !== null && (name === "margin" ? value >= 0 && value < 100 : value > 0));
+        const error = document.getElementById(`${input.id}-error`);
+        input.setAttribute("aria-invalid", String(!valid));
+        if (error) error.textContent = valid ? "" : name === "margin" ? "Introduce un número desde 0 hasta menos de 100." : "Introduce un número válido mayor que 0.";
+        return valid ? value : null;
+      };
+      names.forEach((name) => {
+        const input = inputs[name];
+        let edited = false;
+        input.addEventListener("input", () => {
+          edited = true;
+          result.hidden = true;
+          input.removeAttribute("aria-invalid");
+          const error = document.getElementById(`${input.id}-error`);
+          if (error) error.textContent = "";
+        });
+        input.addEventListener("blur", () => { if (edited) validate(name); });
+      });
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        result.hidden = true;
+        const expenses = validate("expenses");
+        const hours = validate("hours");
+        const margin = validate("margin");
+        const service = validate("service");
+        const invalid = names.map((name) => inputs[name]).find((input) => input.getAttribute("aria-invalid") === "true");
+        if (invalid) { invalid.focus(); return; }
+        if (expenses === null || hours === null || margin === null) return;
+        const calculated = calculate(expenses, hours, margin, service ?? undefined);
+        if (!calculated) {
+          result.textContent = "No es posible calcular con esos valores. Prueba con cantidades más pequeñas.";
+          result.hidden = false;
+          return;
+        }
+        const lines = [
+          `Costo por hora: ${format.format(expenses)} ÷ ${format.format(hours)} = ${format.format(calculated.cost)}`,
+          `Precio de referencia por hora: ${format.format(calculated.cost)} ÷ (1 − ${format.format(margin)} %) = ${format.format(calculated.price)}`,
+        ];
+        if (service !== null && calculated.service !== undefined) lines.push(`Mano de obra del servicio: ${format.format(calculated.price)} × ${format.format(service)} = ${format.format(calculated.service)}`);
+        lines.push("Valores mostrados redondeados a un máximo de 2 decimales. Es una referencia que no incluye repuestos ni impuestos.");
+        result.replaceChildren(...lines.map((line) => { const p = document.createElement("p"); p.textContent = line; return p; }));
+        result.hidden = false;
+        trackEvent("use_labor_calculator");
+      });
+      form.hidden = false;
+    });
+  };
+  document.addEventListener("astro:page-load", initializeLaborCalculator);
+</script>

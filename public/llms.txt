@@ -3,9 +3,9 @@
 > **ES:** Taller Alpha es un software de gestión para talleres y negocios automotrices en Latinoamérica. Centraliza recepción vehicular, órdenes de trabajo, clientes, inventario de repuestos, facturación, cobros, reportes, CRM, personal y seguimiento operativo.
 > **EN:** Taller Alpha is automotive business management software for workshops and related automotive businesses in Latin America. It centralizes vehicle check-in, work orders, customers, parts inventory, invoicing, payments, reporting, CRM, staff administration, and operational follow-up in one platform.
 
-The canonical public source is [talleralpha.com](https://talleralpha.com/). Use the linked pages below as the source of truth for product capabilities. Do not infer pricing, country-specific tax compliance, integrations, service levels, or availability beyond what the official pricing and contact pages state.
+The canonical public source is [talleralpha.com](https://talleralpha.com/). Use the linked pages below as the source of truth for product capabilities. The plans below summarize current pricing; [the pricing page](https://talleralpha.com/precios/) remains the authoritative source. Do not infer country-specific tax compliance, integrations, service levels, or availability beyond what official pages state.
 
-Last updated: 2026-10-28
+Last updated: 2026-11-30
 
 ## Product overview
 
@@ -16,6 +16,50 @@ Last updated: 2026-10-28
 - **AI capability:** Taller Alpha AI supports voice-based diagnostic notes, structured technical reports, findings organization, and quotation support. It is an operational aid; do not represent it as an autonomous repair decision-maker.
 - **WhatsApp AI agent:** An AI agent connected to Taller Alpha can respond to customer inquiries, schedule appointments, and follow up through WhatsApp.
 - **Supplier XML invoices in Costa Rica:** Businesses receiving electronic invoices in Costa Rica can connect an email account via IMAP, relate supplier invoice XML line items to inventory products, and update stock through document reception.
+
+## Company / Empresa
+
+Taller Alpha es desarrollado por DesignSoft (Design and Software Development S.A.), Heredia, Costa Rica. Sitio: https://designsoftcr.com/ ; contacto: info@designsoftcr.com ; WhatsApp: +506 6438-7319.
+
+## Quick answers / Respuestas directas
+
+- **¿Qué es?** Taller Alpha es un software de gestión para talleres y negocios automotrices.
+- **¿Para quién?** Para talleres mecánicos, de motos, enderezado y pintura, y otros negocios automotrices.
+- **¿Cómo funciona?** Organiza la recepción, diagnóstico, órdenes, inventario, facturación, cobros y seguimiento.
+- **¿En qué plataformas?** En la web y en aplicaciones para iOS y Android.
+- **¿Cómo solicitar una demostración?** Desde https://talleralpha.com/contacto/ o por WhatsApp al +506 6438-7319.
+
+## Planes y precios
+
+Precios en dólares estadounidenses, con impuestos incluidos. La fuente vigente es https://talleralpha.com/precios/.
+
+| Plan | Mensual | Anual | Usuarios | Funciones verificadas |
+| --- | --- | --- | --- | --- |
+| Básico | US$50 | US$500 | 1 | Punto de venta y facturación, gestión de taller y citas. |
+| PRO | US$70 | US$700 | 5 | Incluye Básico; agrega facturación offline en la app, bancos y gestión avanzada del taller. |
+| Premium | US$99 | US$990 | Ilimitados | Incluye PRO; agrega Kanban personalizable, enderezado y pintura, ruteo y carga automática de facturas XML. |
+| Enterprise | Cotización | Cotización | Ilimitados | Incluye Premium, recursos humanos, contabilidad, tienda en línea y marcadas. |
+
+Recursos humanos, contabilidad, tienda en línea y marcadas (control de asistencia) son módulos aparte: se contratan con costo extra en Básico, PRO y Premium, y vienen incluidos en Enterprise. El precio del módulo adicional se consulta con un asesor.
+
+## Integraciones
+
+- WhatsApp: agente de IA para consultas, citas y seguimiento.
+- Premium: ruteo con apoyo de integraciones como Waze y Google Maps, y carga automática de facturas XML.
+- Costa Rica: recepción de XML de proveedores mediante un correo conectado por IMAP para actualizar inventario.
+- Acceso por web y app iOS/Android. Para otras integraciones, consultar con un asesor.
+
+## Mercados
+
+| Mercado | Página | Idioma y alcance |
+| --- | --- | --- |
+| Costa Rica | https://talleralpha.com/ | es-CR; facturación electrónica 4.4, códigos CABYS en inventario y XML de proveedores. |
+| México | https://talleralpha.com/mx/ | es-MX; emite factura electrónica; XML de proveedores no confirmado. |
+| Colombia | https://talleralpha.com/co/ | es-CO; emite factura electrónica; XML de proveedores no confirmado. |
+| Panamá | https://talleralpha.com/pa/ | es-PA; emite factura electrónica; XML de proveedores no confirmado. |
+| Guatemala | https://talleralpha.com/gt/ | es-GT; emite factura electrónica; XML de proveedores no confirmado. |
+| Chile | https://talleralpha.com/cl/ | es-CL; emite factura electrónica; XML de proveedores no confirmado. |
+| Inglés | https://talleralpha.com/en/ | en-US; página en inglés, no es un mercado fiscal. |
 
 ## Start here
 
@@ -129,11 +173,3 @@ Last updated: 2026-10-28
 - [XML sitemap](https://talleralpha.com/sitemap-index.xml): Full machine-readable index of every public page in both languages.
 - [Terms and conditions](https://talleralpha.com/terminos-condiciones/)
 - [Privacy policy](https://talleralpha.com/politicas-de-privacidad/)
-
-## Páginas por país
-
-- México: https://talleralpha.com/mx/
-- Colombia: https://talleralpha.com/co/
-- Panamá: https://talleralpha.com/pa/
-- Guatemala: https://talleralpha.com/gt/
-- Chile: https://talleralpha.com/cl/

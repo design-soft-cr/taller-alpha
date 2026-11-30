@@ -125,8 +125,7 @@ export const localizedRoutes = [
   { es: "/oferta/", en: "/en/offer/" },
   { es: "/navidad/", en: "/en/christmas/" },
   { es: "/blackfriday/", en: "/en/blackfriday/" },
-  { es: "/gracias/", en: "/en/thanks/" },
-  { es: "/404/", en: "/en/404/" }
+  { es: "/gracias/", en: "/en/thanks/" }
 ] as const satisfies readonly Record<Locale, string>[];
 
 /** Normaliza a la forma canónica con barra final: "/precios" -> "/precios/". */

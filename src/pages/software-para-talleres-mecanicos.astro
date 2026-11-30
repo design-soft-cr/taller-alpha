@@ -3,7 +3,6 @@ import DashboardSection from "@components/mecanicos/DashboardSection.astro";
 import DescargaAppSection from "@components/mecanicos/DescargaAppSection.astro";
 import FlujoOperativoSection from "@components/mecanicos/FlujoOperativoSection.astro";
 import Hero from "@components/mecanicos/Hero.astro";
-import ValueSection from "@components/mecanicos/ValueSection.astro";
 import InventarioSection from "@components/mecanicos/InventarioSection.astro";
 import PersonalizaFlujoSection from "@components/mecanicos/PersonalizaFlujoSection.astro";
 import PuntoVentaSection from "@components/mecanicos/PuntoVentaSection.astro";
@@ -38,30 +37,29 @@ const mecanicosPageSchema = {
     "programa para taller mecánico",
     "sistema para talleres mecánicos",
     "software para talleres mecánicos",
-    "sistema de gestión para talleres"
+    "órdenes de trabajo y reparación"
   ],
   provider: {
     "@id": "https://talleralpha.com/#organization"
   },
   featureList: [
-    "Programa para taller mecánico con IA",
-    "Sistema para administrar taller mecánico",
+    "Asistente Alpha IA para sugerencias de servicios y repuestos",
     "Diagnóstico y flujo de trabajo",
     "Recepción vehicular digital",
-    "Órdenes de trabajo con evidencias",
-    "Punto de venta",
+    "Órdenes de trabajo con evidencias y envío por WhatsApp",
+    "Punto de venta y facturación electrónica en países compatibles",
     "Control de inventario",
     "Reportes operativos",
     "Dashboard y app móvil"
   ],
   description:
-    "Software para talleres mecánicos que conecta recepción, órdenes de trabajo, inventario, facturación y reportes en una plataforma."
+    "Programa para talleres mecánicos que conecta recepción vehicular, órdenes de trabajo, inventario, facturación, reportes y asistencia con inteligencia artificial."
 };
 
 const faqs = [
   {
     question: "¿Qué es un software para taller mecánico?",
-    answer: "Es una plataforma que conecta la recepción del vehículo, el diagnóstico, las órdenes de trabajo, los responsables, los repuestos, la facturación y el seguimiento. Así, la información permanece dentro del mismo proceso desde el ingreso hasta la entrega."
+    answer: "Es un software para taller automotriz enfocado en la reparación mecánica: una plataforma que conecta la recepción del vehículo, el diagnóstico, las órdenes de trabajo, los responsables, los repuestos, la facturación y el seguimiento. Así, la información permanece dentro del mismo proceso desde el ingreso hasta la entrega."
   },
   {
     question: "¿Qué incluye Taller Alpha para talleres mecánicos?",
@@ -73,7 +71,7 @@ const faqs = [
   },
   {
     question: "¿El software incluye órdenes de trabajo y recepción vehicular?",
-    answer: "Sí. Permite registrar clientes y vehículos, documentar daños y fotografías, crear diagnósticos, preparar presupuestos, asignar responsables y conservar el historial de la orden."
+    answer: "Sí, incluye recepción vehicular y órdenes de trabajo para registrar clientes y vehículos, documentar daños y fotografías, crear diagnósticos, preparar presupuestos, asignar responsables y conservar el historial. La orden de reparación es la misma orden de trabajo: reúne la información de la reparación."
   },
   {
     question: "¿Inventario y facturación están conectados con la reparación?",
@@ -81,11 +79,11 @@ const faqs = [
   },
   {
     question: "¿Puedo consultar el taller desde el teléfono?",
-    answer: "Sí. Taller Alpha dispone de acceso web y aplicaciones para iOS y Android, con funciones disponibles según los permisos configurados para cada usuario."
+    answer: "Sí, puedes consultar el taller desde el teléfono con las aplicaciones para iOS y Android o el acceso web, con funciones disponibles según los permisos configurados para cada usuario."
   },
   {
     question: "¿Puedo controlar las diferentes etapas del vehículo?",
-    answer: "Sí. Taller Alpha permite seguir el vehículo desde la recepción y el diagnóstico hasta la aprobación, reparación, control de calidad, entrega y facturación. Cada etapa conserva responsables, estados e información relacionada con la orden."
+    answer: "Sí, puedes seguir cada etapa del vehículo desde la recepción y el diagnóstico hasta la aprobación, reparación, control de calidad, entrega y facturación. Cada etapa conserva responsables, estados e información relacionada con la orden."
   },
   {
     question: "¿Qué reportes ofrece Taller Alpha?",
@@ -106,6 +104,22 @@ const faqs = [
   {
     question: "¿Cómo puedo solicitar una demostración?",
     answer: "Puedes solicitar una demostración por WhatsApp desde los botones de esta página. El equipo de Taller Alpha puede revisar contigo el flujo que utiliza actualmente tu taller."
+  },
+  {
+    question: "¿Cómo usa Taller Alpha la inteligencia artificial?",
+    answer: "El Asistente Alpha IA interpreta el diagnóstico del mecánico y sugiere servicios, repuestos y combos. El mecánico revisa las sugerencias y decide cuáles utilizar."
+  },
+  {
+    question: "¿Puedo enviar la orden de trabajo por WhatsApp?",
+    answer: "Sí, puedes compartir la orden de trabajo por WhatsApp o correo para que el cliente consulte la información y el seguimiento."
+  },
+  {
+    question: "¿En qué países emite factura electrónica?",
+    answer: "Taller Alpha emite factura electrónica en Costa Rica, México, Colombia, Panamá, Guatemala y Chile. Para otros países, la disponibilidad se confirma durante la demostración."
+  },
+  {
+    question: "¿Cuánto cuesta Taller Alpha?",
+    answer: "Básico cuesta US$50 al mes o US$500 al año para 1 usuario; PRO, US$70 al mes o US$700 al año para 5 usuarios; y Premium, US$99 al mes o US$990 al año con usuarios ilimitados. Enterprise se ofrece con cotización. Los precios incluyen impuestos."
   }
 ] as const;
 
@@ -121,8 +135,8 @@ const faqSchema = {
 ---
 
 <MainLayout
-  title="Software para Taller Mecánico | Taller Alpha"
-  description="Software para taller mecánico con órdenes de trabajo, recepción vehicular, técnicos, inventario, facturación, cobros y reportes en una sola plataforma."
+  title="Software y programa para taller mecánico | Taller Alpha"
+  description="Programa para taller mecánico con órdenes de trabajo, recepción, inventario, IA, WhatsApp y facturación. Conoce Taller Alpha y pide una demo."
   keywords="software para taller mecánico, programa para taller mecánico, sistema para talleres mecánicos, sistema de gestión para talleres, órdenes de trabajo taller mecánico, taller alpha"
   canonical="/software-para-talleres-mecanicos/"
   ogImage={heroBg.src}
@@ -131,7 +145,6 @@ const faqSchema = {
   structuredData={[mecanicosPageSchema, faqSchema]}
 >
   <Hero />
-  <ValueSection />
   <LatamSection />
   <FlujoOperativoSection />
   <PersonalizaFlujoSection />

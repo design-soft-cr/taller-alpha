@@ -127,7 +127,8 @@ const es = {
         items: [
           { label: "Módulo de Recursos Humanos", tooltip: "Disponible como módulo adicional con costo extra." },
           { label: "Módulo de Contabilidad", tooltip: "Disponible como módulo adicional con costo extra." },
-          { label: "Módulo de tienda en línea", tooltip: "Disponible como módulo adicional con costo extra." }
+          { label: "Módulo de tienda en línea", tooltip: "Disponible como módulo adicional con costo extra." },
+          { label: "Módulo de Marcadas", tooltip: "Disponible como módulo adicional con costo extra." }
         ]
       }
     ],
@@ -175,7 +176,8 @@ const es = {
         items: [
           { label: "Módulo de Recursos Humanos", tooltip: "Disponible como módulo adicional con costo extra." },
           { label: "Módulo de Contabilidad", tooltip: "Disponible como módulo adicional con costo extra." },
-          { label: "Módulo de tienda en línea", tooltip: "Disponible como módulo adicional con costo extra." }
+          { label: "Módulo de tienda en línea", tooltip: "Disponible como módulo adicional con costo extra." },
+          { label: "Módulo de Marcadas", tooltip: "Disponible como módulo adicional con costo extra." }
         ]
       }
     ],
@@ -224,7 +226,8 @@ const es = {
         items: [
           { label: "Módulo de Recursos Humanos", tooltip: "Disponible como módulo adicional con costo extra." },
           { label: "Módulo de Contabilidad", tooltip: "Disponible como módulo adicional con costo extra." },
-          { label: "Módulo de tienda en línea", tooltip: "Disponible como módulo adicional con costo extra." }
+          { label: "Módulo de tienda en línea", tooltip: "Disponible como módulo adicional con costo extra." },
+          { label: "Módulo de Marcadas", tooltip: "Disponible como módulo adicional con costo extra." }
         ]
       }
     ],

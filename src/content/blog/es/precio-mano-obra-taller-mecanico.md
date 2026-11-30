@@ -1,10 +1,10 @@
 ---
-title: "Cómo calcular el precio de mano de obra en un taller mecánico"
+title: "Mano de obra en taller mecánico: cómo calcularla + calculadora"
 h1: "Cómo definir precios y mano de obra sin cotizar a ciegas"
-description: "Aprende a calcular el precio de mano de obra de un taller mecánico, considerar costos, tiempos, repuestos y márgenes sin usar tarifas universales."
+description: "Calcula tu precio de mano de obra por hora con tus propios gastos, horas y margen. Calculadora gratis y guía para armar tu lista de precios."
 excerpt: "Una guía práctica para convertir costos, tiempo y especialización en una lista de precios que puedas revisar y explicar con claridad."
 pubDate: 2026-08-28T19:00:00-06:00
-updatedDate: 2026-08-28T19:00:00-06:00
+updatedDate: 2026-11-30T12:00:00-06:00
 author: "Equipo Taller Alpha"
 category: "Gestión del taller"
 translationKey: "labor-rate"
@@ -29,7 +29,7 @@ draft: false
 
 Definir el **precio de mano de obra de un taller mecánico** no consiste en copiar la tarifa de otro negocio ni en sumar un número al azar al final de una reparación. Para cobrar con criterio necesitas entender qué cuesta mantener la operación, cuánto tiempo toma cada servicio, qué parte corresponde a repuestos y qué margen necesita el taller para ser sostenible.
 
-Esta guía no propone una tarifa universal ni precios por país. Los importes dependen de salarios, gastos, impuestos aplicables, especialización, mercado y capacidad de cada taller. Su objetivo es darte un método sencillo para dejar de cotizar a ciegas.
+Esta guía no propone una tarifa universal ni precios por país. Los importes dependen de salarios, gastos, impuestos aplicables, especialización, mercado y capacidad de cada taller. Su objetivo es darte un método sencillo para dejar de cotizar a ciegas. También puedes usar la [calculadora de mano de obra](#calculadora-de-mano-de-obra-para-taller-mecánico) con los datos de tu taller.
 
 ## Diferencia entre costo y precio
 
@@ -56,6 +56,39 @@ Si el taller quiere trabajar con un margen de referencia del 30 %, una forma de 
 > **Precio de referencia = costo ÷ (1 − margen deseado)**
 
 En el ejemplo: **20 ÷ (1 − 0.30) = 28.57**. Es un ejemplo ficticio para entender la fórmula, no una recomendación de tarifa.
+
+## Calculadora de mano de obra para taller mecánico
+
+Introduce los gastos y las horas productivas del mismo período, junto con el margen deseado. El resultado es una referencia que no incluye repuestos ni impuestos.
+
+<form class="labor-calculator" data-labor-calculator hidden novalidate>
+<div class="labor-calculator__field">
+<label for="labor-expenses">Gastos operativos del período</label>
+<span id="labor-expenses-help">Usa los gastos que deseas recuperar mediante la mano de obra.</span>
+<input id="labor-expenses" name="expenses" type="text" inputmode="decimal" aria-describedby="labor-expenses-help labor-expenses-error" required>
+<span id="labor-expenses-error" class="labor-calculator__error"></span>
+</div>
+<div class="labor-calculator__field">
+<label for="labor-hours">Horas productivas del período</label>
+<span id="labor-hours-help">Considera las horas que puedes vender durante el mismo período.</span>
+<input id="labor-hours" name="hours" type="text" inputmode="decimal" aria-describedby="labor-hours-help labor-hours-error" required>
+<span id="labor-hours-error" class="labor-calculator__error"></span>
+</div>
+<div class="labor-calculator__field">
+<label for="labor-margin">Margen deseado (%)</label>
+<span id="labor-margin-help">Introduce un porcentaje desde 0 hasta menos de 100.</span>
+<input id="labor-margin" name="margin" type="text" inputmode="decimal" aria-describedby="labor-margin-help labor-margin-error" required>
+<span id="labor-margin-error" class="labor-calculator__error"></span>
+</div>
+<div class="labor-calculator__field">
+<label for="labor-service">Horas estimadas del servicio (opcional)</label>
+<span id="labor-service-help">Añádelas si también deseas calcular la mano de obra de un servicio.</span>
+<input id="labor-service" name="service" type="text" inputmode="decimal" aria-describedby="labor-service-help labor-service-error">
+<span id="labor-service-error" class="labor-calculator__error"></span>
+</div>
+<button type="submit">Calcular</button>
+<div class="labor-calculator__result" role="status" aria-live="polite" hidden></div>
+</form>
 
 ## Qué gastos operativos debes considerar
 

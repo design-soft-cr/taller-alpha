@@ -7,43 +7,28 @@ import PricingPlans from "@components/sections/PricingPlans.astro";
 import PricingSupportCta from "@components/sections/PricingSupportCta.astro";
 import PricingVideoTutorial from "@components/sections/PricingVideoTutorial.astro";
 import MainLayout from "@layouts/MainLayout.astro";
+import { getPlanOffers } from "@utils/structuredData";
 
-const pricingSchema = {
-  "@context": "https://schema.org",
-  "@type": "OfferCatalog",
-  name: "Taller Alpha Pricing Plans",
-  description:
-    "Auto repair shop management software pricing with Basic, PRO, Premium, and Enterprise plans.",
-  itemListElement: [
-    {
-      "@type": "Offer",
-      name: "Taller Alpha Basic Plan",
-      price: "50",
-      priceCurrency: "USD",
-      category: "Auto repair shop management software"
-    },
-    {
-      "@type": "Offer",
-      name: "Taller Alpha PRO Plan",
-      price: "70",
-      priceCurrency: "USD",
-      category: "Auto repair shop management software"
-    },
-    {
-      "@type": "Offer",
-      name: "Taller Alpha Premium Plan",
-      price: "99",
-      priceCurrency: "USD",
-      category: "Auto repair shop management software"
-    },
-    {
-      "@type": "Offer",
-      name: "Taller Alpha Enterprise Plan",
-      category: "Auto repair shop management software",
-      description: "A tailored Taller Alpha plan with unlimited users, dedicated support, and a custom scope."
-    }
-  ]
-};
+const planOffers = getPlanOffers("en");
+const pricingSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Taller Alpha",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web, iOS, Android",
+    description: "Auto repair shop management software pricing with Basic, PRO, Premium, and Enterprise plans.",
+    offers: planOffers.priced
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    "@id": "https://talleralpha.com/en/pricing/#plans",
+    name: "Taller Alpha Pricing Plans",
+    description: "Auto repair shop management software pricing with Basic, PRO, Premium, and Enterprise plans.",
+    itemListElement: [...planOffers.priced, planOffers.enterprise]
+  }
+];
 ---
 
 <MainLayout

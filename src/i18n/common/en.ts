@@ -116,6 +116,7 @@ const en: CommonCopy = {
     googlePlayAlt: "Get it on Google Play",
     appStoreAlt: "Download on the App Store",
     rights: "All rights reserved.",
+    developedBy: "Developed by",
     management: "Management software for repair shops.",
 
     links: {

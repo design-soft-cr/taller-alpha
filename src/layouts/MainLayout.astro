@@ -7,7 +7,8 @@ import Navbar from "@components/layout/Navbar.astro";
 import Footer from "@components/layout/Footer.astro";
 import WhatsappFloating from "@components/ui/WhatsappFloating.astro";
 import { markets, type MarketSlug } from "@i18n/markets";
-import { regions } from "@i18n/regions";
+import { regions, publishedRegions } from "@i18n/regions";
+import { designSoftOrganization, normalizeStructuredData } from "@utils/structuredData";
 import { getAlternates, getCanonicalPath, getLocale, localeMetadata } from "@i18n/index";
 
 interface BreadcrumbItem {
@@ -141,8 +142,8 @@ const sitemapUrl = hasSite ? new URL("/sitemap-index.xml", site).toString() : "/
 const isEnglish = lang.toLowerCase().startsWith("en");
 const ogLocale = lang.replace("-", "_");
 const organizationDescription = isEnglish
-  ? "Taller Alpha develops management software for auto repair shops and automotive service businesses."
-  : "Taller Alpha desarrolla software de gestión para talleres automotrices y negocios de servicio vehicular.";
+  ? "Taller Alpha offers management software for auto repair shops and automotive service businesses."
+  : "Taller Alpha ofrece software de gestión para talleres automotrices y negocios de servicio vehicular.";
 const organizationImageUrl = hasSite
   ? new URL(defaultOgImagePath, site).toString()
   : defaultOgImagePath;
@@ -177,11 +178,12 @@ const breadcrumbSchema = effectiveBreadcrumbs.length
       })
     }
   : null;
-const normalizedStructuredData = Array.isArray(structuredData)
-  ? structuredData
-  : structuredData
-    ? [structuredData]
-    : [];
+const normalizedStructuredData = normalizeStructuredData(
+  Array.isArray(structuredData) ? structuredData : structuredData ? [structuredData] : [],
+  canonicalUrl, lang, organizationId
+);
+const softwareNodes = normalizedStructuredData.filter((node) => node["@type"] === "SoftwareApplication");
+const softwareId = softwareNodes.length === 1 ? softwareNodes[0]["@id"] : undefined;
 const siteStructuredData = [
   {
     "@context": "https://schema.org",
@@ -192,8 +194,10 @@ const siteStructuredData = [
     publisher: {
       "@id": organizationId
     },
+    creator: { "@id": designSoftOrganization["@id"] },
     inLanguage: lang
   },
+  designSoftOrganization,
   {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -209,8 +213,11 @@ const siteStructuredData = [
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+50664387319",
-      contactType: "sales"
-    }
+      contactType: "sales",
+      email: "info@designsoftcr.com",
+      availableLanguage: ["es", "en"]
+    },
+    areaServed: publishedRegions.map((region) => ({ "@type": "Country", name: region.name }))
   },
   {
     "@context": "https://schema.org",
@@ -222,9 +229,8 @@ const siteStructuredData = [
     url: canonicalUrl,
     inLanguage: lang,
     primaryImageOfPage: ogImageUrl,
-    about: {
-      "@id": organizationId
-    },
+    about: { "@id": softwareId ?? organizationId },
+    ...(softwareId ? { mainEntity: { "@id": softwareId } } : {}),
     publisher: {
       "@id": organizationId
     },

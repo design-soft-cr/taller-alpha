@@ -7,43 +7,28 @@ import PricingPlans from "@components/sections/PricingPlans.astro";
 import PricingSupportCta from "@components/sections/PricingSupportCta.astro";
 import PricingVideoTutorial from "@components/sections/PricingVideoTutorial.astro";
 import MainLayout from "@layouts/MainLayout.astro";
+import { getPlanOffers } from "@utils/structuredData";
 
-const pricingSchema = {
-  "@context": "https://schema.org",
-  "@type": "OfferCatalog",
-  name: "Planes Taller Alpha",
-  description:
-    "Planes de software para taller mecánico y automotriz con opciones Básico, PRO, Premium y Empresarial.",
-  itemListElement: [
-    {
-      "@type": "Offer",
-      name: "Plan Básico Taller Alpha",
-      price: "50",
-      priceCurrency: "USD",
-      category: "Software para taller mecánico"
-    },
-    {
-      "@type": "Offer",
-      name: "Plan PRO Taller Alpha",
-      price: "70",
-      priceCurrency: "USD",
-      category: "Software para taller automotriz"
-    },
-    {
-      "@type": "Offer",
-      name: "Plan Premium Taller Alpha",
-      price: "99",
-      priceCurrency: "USD",
-      category: "Software para taller automotriz"
-    },
-    {
-      "@type": "Offer",
-      name: "Plan Enterprise Taller Alpha",
-      category: "Software para taller automotriz",
-      description: "Plan empresarial de Taller Alpha con usuarios ilimitados, soporte dedicado y alcance a medida."
-    }
-  ]
-};
+const planOffers = getPlanOffers("es");
+const pricingSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Taller Alpha",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web, iOS, Android",
+    description: "Planes de software para taller mecánico y automotriz con opciones Básico, PRO, Premium y Enterprise.",
+    offers: planOffers.priced
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    "@id": "https://talleralpha.com/precios/#plans",
+    name: "Planes Taller Alpha",
+    description: "Planes de software para taller mecánico y automotriz con opciones Básico, PRO, Premium y Enterprise.",
+    itemListElement: [...planOffers.priced, planOffers.enterprise]
+  }
+];
 ---
 
 <MainLayout

@@ -3,7 +3,24 @@ interface Faq { question: string; answer: string; }
 const { faqs = [] } = Astro.props as { faqs: Faq[] };
 import { getSolutionExtras } from "@i18n/solutionPage";
 import { getLocale } from "@i18n/index";
-const copy = getSolutionExtras(getLocale(Astro.currentLocale)).mechanicExtras.faq;
+const locale = getLocale(Astro.currentLocale);
+const copy = getSolutionExtras(locale).mechanicExtras.faq;
+const moduleLinks = [
+  { href: "/software-para-recepcion-vehicular/", label: "Software para recepción vehicular" },
+  { href: "/sistema-de-inventario-para-talleres/", label: "Inventario de repuestos para talleres" },
+  { href: "/facturacion-electronica-para-talleres/", label: "Facturación electrónica para talleres" },
+  { href: "/punto-venta-talleres-mecanicos/", label: "Punto de venta para talleres mecánicos" },
+  { href: "/crm-para-talleres/", label: "CRM para talleres" },
+  { href: "/modulo-kanban-para-talleres/", label: "Tablero Kanban para talleres" },
+  { href: "/sistema-de-reportes-para-talleres-mecanicos/", label: "Reportes para talleres mecánicos" },
+  { href: "/taller-alpha-ia/", label: "Asistente Taller Alpha IA" },
+  { href: "/precios/", label: "Planes y precios de Taller Alpha" }
+];
+const resourceLinks = [
+  { href: "/blog/orden-trabajo-taller-mecanico/", label: "Plantilla de orden de trabajo y reparación en PDF y Excel" },
+  { href: "/blog/precio-mano-obra-taller-mecanico/", label: "Calculadora de mano de obra para taller mecánico" },
+  { href: "/blog/kpis-taller-mecanico/", label: "Indicadores clave para talleres mecánicos" }
+];
 ---
 
 <section id="preguntas-frecuentes" class="ta-surface-apple-gray relative isolate overflow-hidden px-4 py-14 text-slate-950 sm:px-6 sm:py-16 lg:px-12" aria-labelledby="mecanicos-faq-title">
@@ -31,6 +48,16 @@ const copy = getSolutionExtras(getLocale(Astro.currentLocale)).mechanicExtras.fa
       <div class="mt-4 flex flex-col items-start gap-3 text-sm font-bold">
         {copy.links.map((link) => <a class="group inline-flex items-center gap-2 text-slate-700 transition hover:text-slate-950" href={link.href}>{link.label}<span class="text-slate-500 transition group-hover:translate-x-1">→</span></a>)}
       </div>
+      {locale === "es" && <div class="mt-6 grid gap-6 sm:grid-cols-2">
+        {[{ label: "Módulos y precios", links: moduleLinks }, { label: "Recursos gratuitos", links: resourceLinks }].map((group) => (
+          <div>
+            <p class="text-xs font-black uppercase tracking-[.14em] text-slate-600">{group.label}</p>
+            <div class="mt-4 flex flex-col items-start gap-3 text-sm font-bold">
+              {group.links.map((link) => <a class="group inline-flex items-center gap-2 text-slate-700 transition hover:text-slate-950" href={link.href}>{link.label}<span class="text-slate-500 transition group-hover:translate-x-1" aria-hidden="true">→</span></a>)}
+            </div>
+          </div>
+        ))}
+      </div>}
     </nav>
   </div>
 </section>

@@ -1,10 +1,10 @@
 ---
 title: "Orden de trabajo para taller mecánico: formato, campos y ejemplo"
 h1: "Cómo hacer una orden de trabajo para un taller mecánico: guía, formato y ejemplo"
-description: "Aprende qué es una orden de trabajo para taller mecánico, qué campos debe incluir y revisa un ejemplo visible con diagnóstico, repuestos, aprobación y cierre."
+description: "Descarga una plantilla de orden de trabajo para taller mecánico en PDF y Excel y conoce sus campos con una guía y un ejemplo."
 excerpt: "Una guía práctica para documentar cada reparación, evitar malentendidos y llevar la orden de trabajo desde el ingreso hasta la entrega del vehículo."
 pubDate: 2026-08-04
-updatedDate: 2026-08-27
+updatedDate: 2026-11-30
 author: "Equipo Taller Alpha"
 category: "Gestión del taller"
 translationKey: "repair-order"
@@ -30,6 +30,17 @@ draft: false
 Una orden bien hecha permite saber qué ingresó al taller, qué se diagnosticó, qué autorizó el cliente, quién realizó el trabajo y cómo se entregó el vehículo. No es solo un papel para cobrar: es el hilo que conecta recepción, mecánica, repuestos, comunicación y cierre.
 
 Esta guía explica cómo crear una orden de trabajo para un taller mecánico paso a paso y cómo llevarla a un flujo digital.
+
+## Formato de orden de trabajo para taller mecánico en PDF y Excel
+
+Descarga la plantilla en blanco, gratis y sin registro, para registrar los datos del taller, cliente y vehículo, las baterías, las líneas con mecánico y duración, los totales, abonos y la firma del cliente. La orden de trabajo y la orden de reparación son el mismo documento.
+
+<aside class="article-inline-cta" aria-label="Descargar la plantilla de orden de trabajo">
+  <div class="article-inline-cta__actions">
+    <a href="/documents/formato-orden-de-trabajo-taller-mecanico.pdf" download data-analytics-event="download_order_work_template" data-analytics-location="blog_order_work_template_pdf">Descargar plantilla en PDF</a>
+    <a href="/documents/formato-orden-de-trabajo-taller-mecanico.xlsx" download data-analytics-event="download_order_work_template" data-analytics-location="blog_order_work_template_excel">Descargar plantilla en Excel</a>
+  </div>
+</aside>
 
 <aside class="article-inline-cta" aria-label="Ver un ejemplo de orden de trabajo">
   <div class="article-inline-cta__copy">

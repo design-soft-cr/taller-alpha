@@ -9,7 +9,8 @@ const locale = getLocale(Astro.currentLocale);
 const copy = getNotFoundCopy(locale);
 const homeHref = translatePath("/", locale);
 const contactHref = translatePath("/contacto/", locale);
-const canonical = locale === "en" ? "/en/404/" : "/404/";
+// La 404 en español se genera como archivo 404.html: no existe la carpeta /404/.
+const canonical = locale === "en" ? "/en/404/" : "/404.html";
 ---
 
 <MainLayout title={copy.seo.title} description={copy.seo.description} canonical={canonical} noindex={true}>

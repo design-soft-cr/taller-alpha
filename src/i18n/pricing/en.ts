@@ -114,7 +114,8 @@ const en: PricingCopy = {
         items: [
           { label: "Human resources module", tooltip: "Available as an add-on module at an additional cost." },
           { label: "Accounting module", tooltip: "Available as an add-on module at an additional cost." },
-          { label: "Online store module", tooltip: "Available as an add-on module at an additional cost." }
+          { label: "Online store module", tooltip: "Available as an add-on module at an additional cost." },
+          { label: "Time and attendance module", tooltip: "Available as an add-on module at an additional cost." }
         ]
       }
     ],
@@ -162,7 +163,8 @@ const en: PricingCopy = {
         items: [
           { label: "Human resources module", tooltip: "Available as an add-on module at an additional cost." },
           { label: "Accounting module", tooltip: "Available as an add-on module at an additional cost." },
-          { label: "Online store module", tooltip: "Available as an add-on module at an additional cost." }
+          { label: "Online store module", tooltip: "Available as an add-on module at an additional cost." },
+          { label: "Time and attendance module", tooltip: "Available as an add-on module at an additional cost." }
         ]
       }
     ],
@@ -211,7 +213,8 @@ const en: PricingCopy = {
         items: [
           { label: "Human resources module", tooltip: "Available as an add-on module at an additional cost." },
           { label: "Accounting module", tooltip: "Available as an add-on module at an additional cost." },
-          { label: "Online store module", tooltip: "Available as an add-on module at an additional cost." }
+          { label: "Online store module", tooltip: "Available as an add-on module at an additional cost." },
+          { label: "Time and attendance module", tooltip: "Available as an add-on module at an additional cost." }
         ]
       }
     ],

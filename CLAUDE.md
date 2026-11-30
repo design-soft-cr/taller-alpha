@@ -312,3 +312,34 @@ Un lote en paralelo (2 Codex con builds, Astro Check e imagen) congeló la Mac e
 - Visto a 320 px: el botón del menú se ve estrecho (no se comprobó si es anterior).
 - `dist/` quedó compilado para subir (no está en Git).
 
+
+## Bloque 09.2 GEO/AEO — hecho el 2026-11-30 (sin build, commit ni despliegue)
+- `src/utils/structuredData.ts`: nodo DesignSoft, planes (única fuente del schema; si cambian
+  precios, actualizar también página de precios, FAQ de HOME, `markets.ts` y `llms.txt`) y
+  normalización central de `SoftwareApplication` (provider, creator, `@id`, sin `Offer` vacíos).
+- Footer: «Desarrollado por DesignSoft» (https://designsoftcr.com/), pedido del usuario. Las
+  páginas legales siguen reemplazando el nombre de la empresa; no se tocaron.
+- FAQ de `/` y `/en/`: precios e integraciones. Corregido: contabilidad, RR. HH. y tienda en
+  línea son costo extra en Básico, PRO y Premium; incluidos en Enterprise.
+- `llms.txt`: empresa, respuestas directas, planes, integraciones y mercados.
+  `/register/llms.txt` quedó como resumen público.
+- `robots.txt` sin cambios: en producción, `/`, `robots.txt`, `llms.txt` y `/precios/` dieron
+  200 con user-agents simulados de IA y buscadores (no prueba bloqueos por IP).
+- Verificado: Astro Check 0 errores; JSON-LD en 7 páginas con servidor local.
+- Respaldo previo: `refs/backup/antes-tarea-09-2`.
+
+## Validación final acumulada — 2026-11-30 (autorizada; sin commit ni despliegue)
+- Módulos (confirmado por el usuario): RR. HH., contabilidad, tienda en línea y marcadas son
+  aparte, con costo extra en Básico, PRO y Premium; Enterprise los incluye. Actualizado en
+  tarjetas y tabla de precios (es/en), FAQ de `/` y `/en/` y `llms.txt`. Precio del extra: no publicado.
+- Astro Check 0 errores; build 104 páginas. Sitemaps 90 URL sin duplicadas ni canonicals
+  distintas. Sin recursos ni anclas rotas, hreflang recíproco, JSON-LD válido.
+- Navegador (vista previa): precios es/en, 7 HOME, motos, mecánicos, calculadora y descargas.
+  No probado: envío de formularios, checkout, dispositivos reales, otros navegadores ni rendimiento.
+- FAQ del blog (corregido, aprobado por el usuario): `FAQPage` se genera desde la sección
+  visible «Preguntas frecuentes» / «Frequently asked questions» (`src/utils/visibleFaqs.ts`,
+  preguntas en `###`). 18 artículos, 88 preguntas y respuestas coinciden con la página; los 6
+  sin sección no declaran `FAQPage`. El campo `faqs` del frontmatter ya no se usa.
+- Menores: `/en/404/` enlaza a `/404/` (no existe como carpeta). Git guarda
+  `src/assets/images/Hero/` y los imports usan `hero/`: fallaría en un sistema que distinga mayúsculas.
+- `dist/` quedó compilado con estos cambios.

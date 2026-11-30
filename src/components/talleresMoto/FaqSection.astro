@@ -1,0 +1,62 @@
+---
+interface Faq { question: string; answer: string; }
+interface Props { faqs: readonly Faq[]; }
+const { faqs } = Astro.props;
+const moduleLinks = [
+  { href: "/software-para-recepcion-vehicular/", label: "Recepción vehicular" },
+  { href: "/sistema-de-inventario-para-talleres/", label: "Inventario de repuestos" },
+  { href: "/facturacion-electronica-para-talleres/", label: "Facturación electrónica" },
+  { href: "/punto-venta-talleres-mecanicos/", label: "Punto de venta" },
+  { href: "/crm-para-talleres/", label: "CRM para talleres" },
+  { href: "/modulo-kanban-para-talleres/", label: "Tablero Kanban" },
+  { href: "/precios/", label: "Planes y precios" },
+  { href: "/software-para-talleres-mecanicos/", label: "Software para talleres mecánicos" }
+];
+const resourceLinks = [
+  { href: "/blog/orden-trabajo-taller-mecanico/", label: "Plantilla de orden de trabajo y reparación en PDF y Excel" },
+  { href: "/blog/precio-mano-obra-taller-mecanico/", label: "Calculadora de mano de obra para taller mecánico" }
+];
+---
+
+<section id="preguntas-frecuentes" class="ta-surface-apple-gray relative isolate overflow-hidden px-4 py-14 text-slate-950 sm:px-6 sm:py-16 lg:px-12" aria-labelledby="motos-faq-title">
+  <div class="mx-auto max-w-5xl">
+    <div class="max-w-3xl">
+      <p class="animate-block text-xs font-extrabold uppercase tracking-[.18em] text-slate-600" style="--base-delay: 60ms;">Resuelve tus dudas</p>
+      <h2 id="motos-faq-title" class="ta-display-2xl mt-3 text-2xl font-extrabold leading-tight sm:text-3xl lg:text-[2.35rem]"><span class="animate-text" style="--base-delay: 120ms;">Preguntas frecuentes </span><span class="animate-block inline-block" style="--base-delay: 400ms;">para talleres de motos</span></h2>
+      <p class="animate-block mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base" style="--base-delay: 240ms;">Conoce cómo Taller Alpha ayuda a organizar el trabajo y la atención al cliente.</p>
+    </div>
+
+    <div class="mt-8 space-y-3">
+      {faqs.map((faq, index) => (
+        <details class="animate-block group rounded-2xl border border-slate-200 bg-white/85" style={`--base-delay: ${100 + index * 60}ms;`} open={index === 0}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-4 font-extrabold text-slate-950">
+            <span>{faq.question}</span>
+            <span class="relative h-4 w-4 shrink-0 before:absolute before:left-0 before:top-1/2 before:h-0.5 before:w-4 before:-translate-y-1/2 before:rounded-full before:bg-slate-500 after:absolute after:left-1/2 after:top-0 after:h-4 after:w-0.5 after:-translate-x-1/2 after:rounded-full after:bg-slate-500 after:transition-transform group-open:after:rotate-90" aria-hidden="true"></span>
+          </summary>
+          <p class="px-5 pb-5 pr-12 text-sm leading-7 text-slate-600">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+
+    <nav class="animate-block mt-8 border-t border-slate-200 pt-6" style="--base-delay: 340ms;" aria-label="Módulos y recursos relacionados">
+      <div class="grid gap-6 sm:grid-cols-2">
+        {[{ label: "Módulos y precios", links: moduleLinks }, { label: "Recursos gratuitos", links: resourceLinks }].map((group) => (
+          <div>
+            <p class="text-xs font-black uppercase tracking-[.14em] text-slate-600">{group.label}</p>
+            <div class="mt-4 flex flex-col items-start gap-3 text-sm font-bold">
+              {group.links.map((link) => <a class="group inline-flex items-center gap-2 text-slate-700 no-underline transition hover:text-slate-950" href={link.href}>{link.label}<span class="text-slate-500 transition group-hover:translate-x-1" aria-hidden="true">→</span></a>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </nav>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  const initMotosFaq = () => initRevealAnimations();
+  document.addEventListener("astro:page-load", initMotosFaq);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initMotosFaq, { once: true });
+  else initMotosFaq();
+</script>

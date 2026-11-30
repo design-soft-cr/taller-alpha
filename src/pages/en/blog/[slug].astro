@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from "astro:content";
 import BlogLayouts from "@layouts/BlogLayouts.astro";
 import { getBlogCopy } from "@i18n/blog";
 import { getPostAlternates, getPosts, postPath, postSlug } from "@lib/blog";
+import { getVisibleFaqs } from "@utils/visibleFaqs";
 
 export async function getStaticPaths() {
   const posts = await getPosts("en");
@@ -21,7 +22,7 @@ const formatDate = (date: Date) =>
   date.toLocaleDateString(copy.dateLocale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const publishedLabel = formatDate(post.data.pubDate);
 const updatedLabel = post.data.updatedDate ? formatDate(post.data.updatedDate) : undefined;
-const faqItems = post.data.faqs;
+const faqItems = getVisibleFaqs(post.body);
 const articleStructuredData = { "@context": "https://schema.org", "@type": "BlogPosting", headline: articleHeading, description: post.data.description, datePublished: post.data.pubDate.toISOString(), dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(), author: { "@type": "Organization", name: post.data.author, url: "https://talleralpha.com/" }, publisher: { "@id": "https://talleralpha.com/#organization" }, mainEntityOfPage: `https://talleralpha.com${canonical}`, articleSection: post.data.category, inLanguage: "en-US" };
 const faqStructuredData = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqItems.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) };
 const breadcrumbs = [{ name: copy.index.breadcrumbHome, item: "/en/" }, { name: copy.index.breadcrumbBlog, item: "/en/blog/" }, { name: articleHeading, item: canonical }];

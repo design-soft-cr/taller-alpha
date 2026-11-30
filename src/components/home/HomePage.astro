@@ -1,6 +1,7 @@
 ---
 import { markets, type MarketSlug } from "@i18n/markets";
 import { regionalizeText } from "@utils/regionalize";
+import { getPlanOffers } from "@utils/structuredData";
 import Hero from "@components/sections/Hero.astro";
 import ErpComienzo from "@components/sections/ErpComienzo.astro";
 import MarcasTA from "@components/sections/MarcasTA.astro";
@@ -38,6 +39,8 @@ const localizedHomeSoftwareSchema = {
   applicationSubCategory: sections ? home.hero.h1 : isEnglish ? "Auto repair shop management software" : "Software para taller automotriz",
   applicationSuite: "Taller Alpha",
   operatingSystem: "Web, iOS, Android",
+  offers: getPlanOffers(isEnglish ? "en" : "es").priced,
+  installUrl: ["https://apps.apple.com/cr/app/taller-alpha/id1466265703", "https://play.google.com/store/apps/details?id=com.designsoftcr.talleralpha"],
   keywords: home.seo.keywords.split(", "),
   audience: {
     "@type": "BusinessAudience",

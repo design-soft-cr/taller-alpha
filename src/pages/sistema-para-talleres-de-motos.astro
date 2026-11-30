@@ -1,4 +1,6 @@
 ---
+import FaqSection from "@components/talleresMoto/FaqSection.astro";
+import { motosFaqs } from "@i18n/talleresMoto/es";
 import ContabilidadSection from "@components/talleresMoto/ContabilidadSection.astro";
 import ControlAsistenciaSection from "@components/talleresMoto/ControlAsistenciaSection.astro";
 import CRMSection from "@components/talleresMoto/CRMSection.astro";
@@ -40,26 +42,37 @@ const motosPageSchema = {
   },
   featureList: [
     "Recepción de motos",
-    "Flujo operativo automatizado",
+    "Órdenes de trabajo para motos",
     "Flujo de trabajo personalizable",
     "Punto de venta",
     "Inventario para motos",
-    "CRM, RRHH y reportes"
+    "CRM y seguimiento por WhatsApp y correo",
+    "Facturación, recursos humanos y reportes"
   ],
   description:
-    "Sistema para talleres de motos: recepción, órdenes, facturación, punto de venta, inventario, CRM, reportes y app móvil en una plataforma."
+    "Sistema para talleres de motos con recepción, órdenes de trabajo, repuestos, facturación, CRM y seguimiento por WhatsApp y correo."
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: motosFaqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer }
+  }))
 };
 ---
 
 <MainLayout
-  title="Sistema para Talleres de Motos | Taller Alpha"
-  description="Sistema para talleres de motos: recepción, órdenes, facturación, punto de venta, inventario, CRM, reportes y app móvil en una plataforma."
+  title="Sistema y programa para talleres de motos | Taller Alpha"
+  description="Sistema para talleres de motos con órdenes, recepción, repuestos, WhatsApp y facturación. Solicita una demo."
   keywords="sistema para talleres de motos, software para taller de motos, recepcion de motos, inventario para motos, facturacion para taller de motos, taller alpha motos"
   canonical="/sistema-para-talleres-de-motos/"
   ogImage={heroBg.src}
   ogImageAlt="Sistema para talleres de motos con Taller Alpha"
   breadcrumbs={motosBreadcrumbs}
-  structuredData={motosPageSchema}
+  structuredData={[motosPageSchema, faqSchema]}
 >
   <Hero />
   <FlujoOperativoSection />
@@ -75,4 +88,5 @@ const motosPageSchema = {
   <ContabilidadSection />
   <ReportesSection />
   <DescargaAppSection />
+  <FaqSection faqs={motosFaqs} />
 </MainLayout>

@@ -72,10 +72,10 @@ const spanishGroups: ComparisonGroup[] = [
   {
     title: "Módulos Especiales",
     rows: [
-      { feature: "Recursos Humanos", values: { basico: "dash", pro: "dash", premium: "dash", enterprise: "check" } },
-      { feature: "Control de asistencia y marcadas", values: { basico: "dash", pro: "dash", premium: "dash", enterprise: "check" } },
-      { feature: "Contabilidad", values: { basico: "dash", pro: "dash", premium: "dash", enterprise: "check" } },
-      { feature: "Tienda en línea", values: { basico: "dash", pro: "dash", premium: "dash", enterprise: "check" } }
+      { feature: "Recursos Humanos", values: { basico: "Costo extra", pro: "Costo extra", premium: "Costo extra", enterprise: "check" } },
+      { feature: "Control de asistencia y marcadas", values: { basico: "Costo extra", pro: "Costo extra", premium: "Costo extra", enterprise: "check" } },
+      { feature: "Contabilidad", values: { basico: "Costo extra", pro: "Costo extra", premium: "Costo extra", enterprise: "check" } },
+      { feature: "Tienda en línea", values: { basico: "Costo extra", pro: "Costo extra", premium: "Costo extra", enterprise: "check" } }
     ]
   }
 ];
@@ -87,7 +87,7 @@ const translations: Record<string, string> = {
   "Gestión Operativa del Taller": "Shop Operations", "Control de citas y órdenes online": "Appointment management and online repair orders", "Seguimiento por WhatsApp y correo": "WhatsApp and email follow-up", "Control y pago de mano de obra": "Labor tracking and payment", "Islas de trabajo dinámicas": "Dynamic work bays", "Tablero Kanban avanzado": "Advanced Kanban board", "Módulo de enderezado y pintura": "Collision and paint module",
   "Administración y Finanzas": "Administration and Finance", "Compras, gastos y contactos": "Purchases, expenses, and contacts", "Bancos e importar CXC/CXP": "Banking and A/R-A/P imports", "Lista de cobros": "Collections list", "Compras externas y despacho de bodega": "External purchases and warehouse dispatch",
   "Fidelización y Análisis": "Customer Retention and Analysis", "Recordatorios de mantenimientos": "Maintenance reminders", "Encuestas y fidelidad de clientes": "Surveys and customer loyalty", "Marketing, ruteo y membresías": "Marketing, routing, and memberships", "Reportes por cada área": "Reports for each area", "A medida": "Custom",
-  "Módulos Especiales": "Special Modules", "Recursos Humanos": "Human Resources", "Control de asistencia y marcadas": "Time and attendance", "Contabilidad": "Accounting", "Tienda en línea": "Online store"
+  "Módulos Especiales": "Special Modules", "Recursos Humanos": "Human Resources", "Control de asistencia y marcadas": "Time and attendance", "Contabilidad": "Accounting", "Tienda en línea": "Online store", "Costo extra": "Extra cost"
 };
 const translate = (value: string) => isEnglish ? translations[value] ?? value : value;
 const plans = spanishPlans.map((plan) => ({ ...plan, label: translate(plan.label), subtitle: translate(plan.subtitle) }));

@@ -173,6 +173,20 @@ const showGuideProgress = post.data.translationKey === "shop-kpis";
   .article-body :global(h2) { margin:3.5rem 0 1.25rem; scroll-margin-top:7rem; color:#fff; font-size:clamp(1.75rem,4vw,2.35rem); font-weight:900; line-height:1.15; } .article-body :global(h3) { margin:2.25rem 0 .75rem; color:#f8fafc; font-size:1.3rem; font-weight:800; }
   .article-body :global(a) { color:#7dd3fc; font-weight:700; text-decoration:underline; } .article-body :global(ul),.article-body :global(ol) { margin:1.25rem 0; padding-left:1.4rem; } .article-body :global(ul) { list-style:disc; } .article-body :global(ol) { list-style:decimal; } .article-body :global(li) { margin:.65rem 0; }
   .article-body :global(img) { width:100%; margin:2.5rem 0; border-radius:1.25rem; } .article-body :global(table) { display:block; overflow-x:auto; min-width:42rem; border:1px solid rgba(255,255,255,.1); border-radius:1rem; } .article-body :global(th),.article-body :global(td) { padding:.9rem 1rem; text-align:left; vertical-align:top; }
+  .article-body :global(.labor-calculator[hidden]), .article-body :global(.labor-calculator [hidden]) { display:none; }
+  .article-body :global(.labor-calculator:not([hidden])) { display:grid; gap:1.25rem; margin:1.5rem 0 2rem; padding:1.5rem; border:1px solid rgba(125,211,252,.25); border-radius:1rem; background:#0f172a; }
+  .article-body :global(.labor-calculator__field) { display:grid; gap:.4rem; }
+  .article-body :global(.labor-calculator label) { color:#f8fafc; font-weight:700; }
+  .article-body :global(.labor-calculator__field span) { color:#cbd5e1; font-size:.9rem; line-height:1.5; }
+  .article-body :global(.labor-calculator input) { width:100%; min-height:48px; padding:.65rem .8rem; border:1px solid #94a3b8; border-radius:.5rem; background:#020617; color:#fff; font-size:16px; }
+  .article-body :global(.labor-calculator input[aria-invalid="true"]) { border-color:#fda4af; }
+  .article-body :global(.labor-calculator .labor-calculator__error) { color:#fda4af; }
+  .article-body :global(.labor-calculator__error:empty) { display:none; }
+  .article-body :global(.labor-calculator button) { min-height:48px; justify-self:start; padding:.7rem 1.4rem; border:0; border-radius:.65rem; background:#0369a1; color:#fff; font-size:1rem; font-weight:800; cursor:pointer; }
+  .article-body :global(.labor-calculator button:hover) { background:#075985; }
+  .article-body :global(.labor-calculator input:focus-visible), .article-body :global(.labor-calculator button:focus-visible) { outline:3px solid #7dd3fc; outline-offset:3px; }
+  .article-body :global(.labor-calculator__result:not([hidden])) { padding:1rem; border-radius:.65rem; background:#082f49; color:#fff; line-height:1.7; overflow-wrap:anywhere; }
+  .article-body :global(.labor-calculator__result p) { margin:.35rem 0; color:#fff; font-size:1rem; line-height:1.6; }
   .article-body :global(.article-inline-cta) { display:grid; gap:1rem; margin:2rem 0 1.25rem; padding:1.25rem; border:1px solid rgba(125,211,252,.2); border-radius:1.25rem; background:linear-gradient(135deg,rgba(14,165,233,.11),rgba(30,64,175,.08)); }
   .article-body :global(.article-inline-cta__copy strong),.article-body :global(.article-inline-cta__copy span) { display:block; }
   .article-body :global(.article-inline-cta__copy strong) { color:#fff; font-size:1.05rem; }
