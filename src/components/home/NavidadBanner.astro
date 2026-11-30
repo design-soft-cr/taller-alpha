@@ -75,10 +75,30 @@ const flakes = [
             if (Date.now() > Date.parse(banner.getAttribute('data-navidad-end'))) banner.remove();
           });
         };
+        // Pinta el contador mientras se lee el HTML: astro:page-load espera a que cargue toda la página.
+        const paintCountdown = (root) => {
+          root.querySelectorAll('[data-navidad-end]').forEach((banner) => {
+            const seconds = Math.ceil((Date.parse(banner.getAttribute('data-navidad-end')) - Date.now()) / 1000);
+            const countdown = banner.querySelector('[data-countdown]');
+            const deadline = banner.querySelector('[data-deadline]');
+            if (!(seconds > 0) || !countdown || !deadline) return;
+            const values = { days: Math.floor(seconds / 86400), hours: Math.floor(seconds / 3600) % 24, minutes: Math.floor(seconds / 60) % 60, seconds: seconds % 60 };
+            Object.entries(values).forEach(([name, value]) => {
+              const field = banner.querySelector(`[data-${name}]`);
+              if (field) field.textContent = String(value).padStart(2, '0');
+            });
+            deadline.hidden = true;
+            countdown.hidden = false;
+          });
+        };
         removeExpired(document);
+        paintCountdown(document);
         if (!window.__navidadExpiryListener) {
           window.__navidadExpiryListener = true;
-          document.addEventListener('astro:before-swap', (event) => removeExpired(event.newDocument));
+          document.addEventListener('astro:before-swap', (event) => {
+            removeExpired(event.newDocument);
+            paintCountdown(event.newDocument);
+          });
         }
       })();
     </script>
@@ -181,11 +201,11 @@ const flakes = [
   .countdown b { font-size: .8125rem; line-height: 1; font-weight: 600; }
   .countdown small { color: #ffdfa5; font-size: .625rem; }
   .countdown i { color: #e9c991; font-size: .75rem; font-style: normal; }
-  .offer-link { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 3px; padding: 0 4px 0 8px; border: 1px solid #ffe6a4; border-radius: 999px; background: linear-gradient(180deg, #a16a10, #8c5a0a); box-shadow: 0 4px 12px #29050d70, inset 0 1px #c6a363; color: #fff; font-size: .875rem; font-weight: 700; letter-spacing: -.035em; line-height: 1; text-decoration: none; white-space: nowrap; transition: transform 160ms ease-out, box-shadow 160ms ease-out; }
+  .offer-link { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 3px; padding: 0 4px 0 8px; border: 1px solid #ffe6a4; border-radius: 999px; background: linear-gradient(180deg, #f4cf75, #d7a943); box-shadow: 0 4px 12px #29050d70, inset 0 1px #fff5cb; color: #fff; text-shadow: 0 1px 2px #3c0915, 0 0 4px #3c0915b3; font-size: .875rem; font-weight: 700; letter-spacing: -.035em; line-height: 1; text-decoration: none; white-space: nowrap; transition: transform 160ms ease-out, box-shadow 160ms ease-out; }
   .offer-link::before { content: ""; position: absolute; z-index: -1; inset: -50% auto -50% -35%; width: 25%; background: #fff8d9; opacity: 0; transform: translateX(0) skewX(-20deg); animation: offer-shine 850ms ease-out 500ms 1; }
-  .offer-icon { display: grid; width: 21px; height: 21px; flex: none; place-items: center; border-radius: 50%; background: #ffdfa5; color: #3c0915; }
+  .offer-icon { display: grid; width: 21px; height: 21px; flex: none; place-items: center; border-radius: 50%; background: #68420e; color: #fff5d4; }
   .offer-arrow { width: 14px; height: 14px; transition: transform 160ms ease-out; }
-  @keyframes offer-shine { 0% { opacity: 0; transform: translateX(0) skewX(-20deg); } 25% { opacity: .08; } 100% { opacity: 0; transform: translateX(700%) skewX(-20deg); } }
+  @keyframes offer-shine { 0% { opacity: 0; transform: translateX(0) skewX(-20deg); } 25% { opacity: .55; } 100% { opacity: 0; transform: translateX(700%) skewX(-20deg); } }
   .offer-link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   .offer-link:active { transform: scale(.97); }
   .pine-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
@@ -194,7 +214,7 @@ const flakes = [
   .pine-right { right: 0; transform: scaleX(-1); }
   @media (hover: hover) and (pointer: fine) {
     .navidad:hover .snow-track, .navidad:hover .snow-flake, .navidad:hover .snow-dot { animation-play-state: paused; }
-    .offer-link:hover { box-shadow: 0 6px 16px #29050d80, inset 0 1px #c6a363; }
+    .offer-link:hover { box-shadow: 0 6px 16px #29050d80, inset 0 1px #fff5cb; }
     .offer-link:hover::before { animation: offer-shine 850ms ease-out 1; }
     .offer-link:hover .offer-arrow { transform: translateX(2px); }
   }
