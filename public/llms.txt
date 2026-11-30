@@ -44,6 +44,7 @@ Recursos humanos, contabilidad, tienda en línea y marcadas (control de asistenc
 
 ## Integraciones
 
+- Página de integraciones: https://talleralpha.com/integraciones/
 - WhatsApp: agente de IA para consultas, citas y seguimiento.
 - Premium: ruteo con apoyo de integraciones como Waze y Google Maps, y carga automática de facturas XML.
 - Costa Rica: recepción de XML de proveedores mediante un correo conectado por IMAP para actualizar inventario.

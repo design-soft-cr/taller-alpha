@@ -149,12 +149,13 @@ Claude elige modelo y esfuerzo en cada encargo, sin preguntar:
 |---|---|---|
 | Búsquedas y exploración (solo lectura) | `gpt-6-luna` | `low` |
 | Textos y cambios mecánicos | `gpt-6-luna` (o los hace Claude) | `low` / `medium` |
-| Programación (**por defecto**) y consultas MCP | `gpt-6.1-terra` | `medium`; `high` si es delicada |
-| Diseño, animaciones muy elaboradas o lo que `terra` `high` no resuelva | `gpt-6.2-sol` | `medium` / `high` |
+| Programación, **diseño**, animaciones, correcciones y consultas MCP (**por defecto**) | `gpt-6.1-terra` | `high` |
+| Solo tareas **muy difíciles** que `terra` `high` ya intentó sin lograrlo | `gpt-6.2-sol` | `medium` / `high` |
 | `gpt-6.2-astra` | solo con aviso previo al usuario | |
 
-**Regla:** toda corrección va **primero a `terra`**. `sol` solo si `terra` en `high` ya lo intentó y
-no pudo (decirlo en el reporte), o si es diseño.
+**Regla (usuario, 2026-11-30):** se programa con `terra` en `high`, también el diseño. `sol` no se
+usa por el tipo de tarea: solo si es muy difícil y `terra` en `high` ya lo intentó y no pudo;
+avisar antes y decirlo en el reporte.
 
 Pedido del usuario (2026-11-26). Encargos acotados: pocos archivos, sin leer enteros los
 componentes grandes (`RecepcionXmlLaptop`, `ErpComienzo`, `Hero`: 120–235 KB) ni `dist/`.

@@ -1,0 +1,238 @@
+---
+const navidadEnd = "2026-12-31T23:59:59-06:00";
+const showOffer = Date.now() <= new Date(navidadEnd).getTime();
+const flakes = [
+  [3, 0, 0], [10, 1, 1], [17, 2, 2], [24, 0, 3], [31, 1, 4], [38, 2, 5],
+  [45, 0, 6], [52, 1, 7], [59, 2, 8], [66, 0, 9], [73, 1, 10], [80, 2, 11],
+  [87, 0, 12], [94, 1, 13], [7, 2, 14], [21, 0, 15], [42, 2, 16], [48, 2, 17],
+  [55, 2, 18], [62, 2, 19], [68, 2, 20], [77, 0, 21], [89, 1, 22], [97, 0, 23],
+];
+---
+
+{showOffer && (
+  <>
+    <aside class="navidad relative isolate" aria-label="Ofertas de Navidad" data-no-localize data-navidad-end={navidadEnd}>
+      <div class="snow" aria-hidden="true">
+        <svg class="snow-defs" xmlns="http://www.w3.org/2000/svg">
+          <symbol id="navidad-flake-a" viewBox="0 0 24 24"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M3.6 10.8l4.1-1.1L6.6 5.6m13.8 12.8-4.1-1.1 1.1-4.1M6.6 18.4l1.1-4.1-4.1-1.1M17.4 5.6l-1.1 4.1 4.1 1.1" /></symbol>
+          <symbol id="navidad-flake-b" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14m0-14.14L4.93 19.07M9.5 4.5 12 7l2.5-2.5m-5 15L12 17l2.5 2.5M4.5 9.5 7 12l-2.5 2.5m15-5L17 12l2.5 2.5" /></symbol>
+        </svg>
+        {flakes.map(([left, layer, index]) => (
+          <span class:list={["snow-track", `layer-${layer}`, { "snow-extra": index >= 16, "snow-free": index >= 16 && index <= 20 }]} style={`--left:${left}%;--duration:${[16, 21, 27, 19, 24, 29][index % 6]}s;--delay:-${[3, 12, 7, 18, 5, 15, 9, 21, 2, 14, 6, 19, 11, 4, 17, 8, 22, 13, 1, 16, 10, 20, 5, 12][index]}s;--still:${[12, 43, 74, 27, 62, 88][index % 6]}%;--drift:${index % 2 ? 12 : -12}px`}>
+            {index % 3 === 0 ? <span class="snow-dot"></span> : <svg class="snow-flake" viewBox="0 0 24 24"><use href={index % 2 ? "#navidad-flake-a" : "#navidad-flake-b"} /></svg>}
+          </span>
+        ))}
+      </div>
+      <div class="banner-content mx-auto grid max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+        <div class="offer-block">
+          <div class="offer-names">
+            <p class="plan">Plan Premium</p>
+            <p class="price-label">Precio de oferta</p>
+          </div>
+          <div class="price-line">
+            <strong class="price">US$693<span class="period">/año</span></strong>
+            <span class="old-price"><span class="sr-only">Antes </span><s>US$990</s></span>
+          </div>
+        </div>
+        <p class="sr-only">Oferta válida hasta el 31 de diciembre</p>
+        <div class="countdown-slot" aria-hidden="true">
+          <span class="deadline" data-deadline>Hasta el 31 de diciembre</span>
+          <span class="countdown" data-countdown hidden>
+            <span><b data-days></b><small>d</small></span><i>:</i>
+            <span><b data-hours></b><small>h</small></span><i>:</i>
+            <span><b data-minutes></b><small>m</small></span><i>:</i>
+            <span><b data-seconds></b><small>s</small></span>
+          </span>
+        </div>
+        <a class="offer-link" href="/navidad/"><span>Quiero la oferta</span><span class="offer-icon"><svg class="offer-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></a>
+      </div>
+      <svg class="pine-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="navidad-pine" viewBox="0 0 100 100">
+          <!-- Las siluetas y sus nervios forman una rama con volumen, recortada en el borde. -->
+          <path d="M-9 8C15 4 35 10 58 27 41 22 22 22 4 29 21 27 42 32 62 42 43 39 23 42 5 51 24 46 44 48 61 55 45 55 30 62 16 71 37 62 55 63 72 67 55 72 44 82 36 92 56 79 73 75 91 74 63 68 40 53 20 37 9 28 0 20-9 16Z" fill="#0b352a" />
+          <path d="M-5 2C18 6 39 17 58 32M2 24C20 25 40 31 63 43M3 45C23 43 43 47 68 57M17 67C35 59 54 61 77 68" fill="none" stroke="#4d7650" stroke-width="2" stroke-linecap="round" />
+          <path d="M6 4 11 17 20 6 20 20 30 11 29 24 40 17 39 28 50 24M7 24 15 34 20 25 26 37 31 28 37 40 42 32 48 43 53 36M7 46 18 52 20 44 29 54 32 47 40 57 44 50 52 60 56 54M20 66 31 69 31 62 41 70 44 63 53 72 57 65 66 73" fill="none" stroke="#75946a" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M62 42v15M82 66v9" fill="none" stroke="#d8b46e" stroke-width="1" />
+          <path d="M59 56h6v3h-6zM79 74h6v3h-6z" fill="#e5c681" />
+          <circle cx="62" cy="67" r="9" fill="#a66c27" />
+          <circle cx="60" cy="65" r="7" fill="#e9c77e" />
+          <path d="M56 64c.5-2.5 2-4 4-4" fill="none" stroke="#fff1bf" stroke-width="1.5" stroke-linecap="round" />
+          <circle cx="82" cy="84" r="7" fill="#ad762f" />
+          <circle cx="80.5" cy="82.5" r="5.5" fill="#e5c17a" />
+          <path d="M78 81c.4-1.6 1.4-2.5 2.8-2.7" fill="none" stroke="#fff1bf" stroke-linecap="round" />
+        </symbol>
+      </svg>
+      <svg class="pine pine-left" aria-hidden="true" viewBox="0 0 100 100"><use href="#navidad-pine" /></svg>
+      <svg class="pine pine-right" aria-hidden="true" viewBox="0 0 100 100"><use href="#navidad-pine" /></svg>
+    </aside>
+    <script is:inline>
+      (() => {
+        const removeExpired = (root) => {
+          root.querySelectorAll('[data-navidad-end]').forEach((banner) => {
+            if (Date.now() > Date.parse(banner.getAttribute('data-navidad-end'))) banner.remove();
+          });
+        };
+        removeExpired(document);
+        if (!window.__navidadExpiryListener) {
+          window.__navidadExpiryListener = true;
+          document.addEventListener('astro:before-swap', (event) => removeExpired(event.newDocument));
+        }
+      })();
+    </script>
+  </>
+)}
+
+<script>
+  let cleanup: (() => void) | undefined;
+
+  function initializeBanner() {
+    cleanup?.();
+    const banner = document.querySelector<HTMLElement>('[data-navidad-end]');
+    if (!banner) return;
+    const end = Date.parse(banner.dataset.navidadEnd ?? '');
+    const countdown = banner.querySelector<HTMLElement>('[data-countdown]');
+    const deadline = banner.querySelector<HTMLElement>('[data-deadline]');
+    const fields = ['days', 'hours', 'minutes', 'seconds'].map((name) => banner.querySelector<HTMLElement>(`[data-${name}]`));
+    if (!Number.isFinite(end) || !countdown || !deadline || fields.some((field) => !field)) return;
+
+    let timer: number | undefined;
+    let observer: IntersectionObserver | undefined;
+    let visible = false;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateSnow = () => {
+      banner.classList.toggle('snow-running', visible && !motion.matches);
+    };
+    const tick = () => {
+      const remaining = end - Date.now();
+      if (remaining <= 0) {
+        if (timer !== undefined) window.clearInterval(timer);
+        observer?.disconnect();
+        banner.remove();
+        return;
+      }
+      const seconds = Math.ceil(remaining / 1000);
+      const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
+      fields.forEach((field, index) => { if (field) field.textContent = String(values[index]).padStart(2, '0'); });
+      deadline.hidden = true;
+      countdown.hidden = false;
+    };
+    tick();
+    if (!banner.isConnected) return;
+    timer = window.setInterval(tick, 1000);
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver((entries) => {
+        visible = entries.some((entry) => entry.isIntersecting);
+        updateSnow();
+      });
+      observer.observe(banner);
+    } else {
+      visible = true;
+    }
+    motion.addEventListener('change', updateSnow);
+    updateSnow();
+    cleanup = () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      observer?.disconnect();
+      motion.removeEventListener('change', updateSnow);
+      banner.classList.remove('snow-running');
+    };
+  }
+
+  document.addEventListener('astro:page-load', initializeBanner);
+  document.addEventListener('astro:before-swap', () => { cleanup?.(); cleanup = undefined; });
+</script>
+
+<style>
+  .navidad { container: navidad / inline-size; overflow: hidden; background: radial-gradient(ellipse at 22% 48%, #8a4038 0%, transparent 43%), radial-gradient(ellipse at center, #751a28 25%, #3c0915 100%); border-top: 1px solid #c6a363; color: #fff9ef; font-family: Poppins, sans-serif; }
+  .snow { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .snow-defs { position: absolute; width: 0; height: 0; }
+  .snow-track { position: absolute; top: -16px; left: var(--left); width: 12px; height: calc(100% + 32px); animation: snowfall var(--duration) linear var(--delay) infinite paused; }
+  .snow-running .snow-track, .snow-running .snow-flake, .snow-running .snow-dot { animation-play-state: running; }
+  .navidad:focus-within .snow-track, .navidad:focus-within .snow-flake, .navidad:focus-within .snow-dot { animation-play-state: paused; }
+  .snow-flake, .snow-dot { display: block; width: var(--size); height: var(--size); opacity: var(--opacity); animation: snow-drift var(--duration) linear var(--delay) infinite paused; }
+  .snow-flake { fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .snow-dot { border-radius: 50%; background: #fff5d9; transform: scale(.4); }
+  .layer-0 { --size: 7px; --opacity: .32; }
+  .layer-1 { --size: 11px; --opacity: .32; }
+  .layer-2 { --size: 15px; --opacity: .25; }
+  .snow-free { --size: 18px; --opacity: .3; filter: blur(2px); }
+  @keyframes snowfall { from { transform: translateY(0); } to { transform: translateY(100%); } }
+  @keyframes snow-drift { from { transform: translateX(0) rotate(-12deg); } to { transform: translateX(var(--drift)) rotate(12deg); } }
+  .banner-content { position: relative; z-index: 1; grid-template-columns: minmax(0, 1fr) auto; gap: 9px 8px; padding-block: 12px; padding-right: 40px; line-height: 1.15; }
+  .offer-block { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; width: max-content; max-width: 100%; white-space: nowrap; }
+  .offer-names { display: grid; gap: 4px; }
+  .plan, .price-label { margin: 0; }
+  .plan { font-size: .875rem; font-weight: 700; }
+  .price-label { color: #ffdfa5; font-size: .6875rem; font-weight: 500; }
+  .price-line { display: flex; align-items: baseline; gap: 6px; }
+  .price { font-size: 1.375rem; line-height: 1; letter-spacing: -.035em; }
+  .period { margin-left: 2px; font-size: .48em; letter-spacing: 0; }
+  .old-price { color: #f5e5df; font-size: .6875rem; }
+  .countdown-slot { min-width: 0; white-space: nowrap; }
+  .deadline { font-size: .65rem; }
+  .countdown { display: flex; align-items: baseline; gap: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .countdown[hidden], .deadline[hidden] { display: none; }
+  .countdown > span { display: inline-flex; align-items: baseline; gap: 1px; }
+  .countdown b { font-size: .8125rem; line-height: 1; font-weight: 600; }
+  .countdown small { color: #ffdfa5; font-size: .625rem; }
+  .countdown i { color: #e9c991; font-size: .75rem; font-style: normal; }
+  .offer-link { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 3px; padding: 0 4px 0 8px; border: 1px solid #ffe6a4; border-radius: 999px; background: linear-gradient(180deg, #f4cf75, #d7a943); box-shadow: 0 4px 12px #29050d70, inset 0 1px #fff5cb; color: #30200a; font-size: .875rem; font-weight: 700; letter-spacing: -.035em; line-height: 1; text-decoration: none; white-space: nowrap; transition: transform 160ms ease-out, box-shadow 160ms ease-out; }
+  .offer-link::before { content: ""; position: absolute; z-index: -1; inset: -50% auto -50% -35%; width: 25%; background: #fff8d9; opacity: 0; transform: translateX(0) skewX(-20deg); animation: offer-shine 850ms ease-out 500ms 1; }
+  .offer-icon { display: grid; width: 21px; height: 21px; flex: none; place-items: center; border-radius: 50%; background: #68420e; color: #fff5d4; }
+  .offer-arrow { width: 14px; height: 14px; transition: transform 160ms ease-out; }
+  @keyframes offer-shine { 0% { opacity: 0; transform: translateX(0) skewX(-20deg); } 25% { opacity: .55; } 100% { opacity: 0; transform: translateX(700%) skewX(-20deg); } }
+  .offer-link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .offer-link:active { transform: scale(.97); }
+  .pine-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
+  .pine { position: absolute; z-index: 0; top: 0; width: 32px; height: 32px; pointer-events: none; }
+  .pine-left { left: 0; display: none; }
+  .pine-right { right: 0; transform: scaleX(-1); }
+  @media (hover: hover) and (pointer: fine) {
+    .navidad:hover .snow-track, .navidad:hover .snow-flake, .navidad:hover .snow-dot { animation-play-state: paused; }
+    .offer-link:hover { box-shadow: 0 6px 16px #29050d80, inset 0 1px #fff5cb; }
+    .offer-link:hover::before { animation: offer-shine 850ms ease-out 1; }
+    .offer-link:hover .offer-arrow { transform: translateX(2px); }
+  }
+  @container navidad (max-width: 22rem) {
+    /* En 320 px el contador y el botón comparten 264 px. */
+    .banner-content { column-gap: 4px; }
+    .offer-link { padding: 0 3px 0 7px; font-size: .8125rem; }
+    .offer-icon { width: 18px; height: 18px; }
+  }
+  @container navidad (min-width: 40rem) {
+    .banner-content { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 24px; padding-block: 14px; padding-right: 64px; }
+    .offer-block { grid-column: 1; grid-row: 1 / 3; gap: 18px; }
+    .countdown-slot { grid-column: 2; grid-row: 1; justify-self: end; }
+    .offer-link { grid-column: 2; grid-row: 2; }
+    .plan { font-size: 1.05rem; }
+    .price { font-size: 1.75rem; }
+    .countdown b { font-size: .95rem; }
+    .offer-link { padding-inline: 16px 6px; font-size: 1rem; }
+    .pine { width: 56px; height: 56px; }
+  }
+  @container navidad (min-width: 56rem) {
+    .banner-content { min-height: 96px; grid-template-columns: minmax(0, 1fr) auto auto; gap: clamp(24px, 3vw, 48px); padding-inline: 64px; }
+    .pine-left { display: block; }
+    .offer-block, .countdown-slot, .offer-link { grid-column: auto; grid-row: auto; }
+    .offer-block { gap: 22px; }
+    .plan { font-size: 1.2rem; }
+    .price-label { font-size: .75rem; }
+    .price { font-size: 2.1rem; }
+    .old-price { font-size: .75rem; }
+    .countdown { gap: 6px; }
+    .countdown b { font-size: 1.15rem; }
+    .countdown small { font-size: .7rem; }
+    .offer-link { min-height: 48px; padding-inline: 19px 7px; font-size: 1rem; }
+  }
+  @container navidad (min-width: 88rem) {
+    .banner-content { padding-inline: 32px; }
+    .pine { width: 72px; height: 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .snow-track { animation: none; transform: translateY(var(--still)); }
+    .snow-flake, .snow-dot { animation: none; }
+    .offer-link, .offer-arrow { transition: none; }
+    .offer-link::before, .offer-link:hover::before { animation: none; }
+    .offer-link:hover .offer-arrow, .offer-link:active { transform: none; }
+  }
+</style>

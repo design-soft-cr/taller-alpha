@@ -13,6 +13,13 @@ const CONTACT_ENDPOINT =
   "";
 const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || import.meta.env.TURNSTILE_SITE_KEY || "";
 
+interface Props {
+  [key: string]: unknown;
+  countdownEnd?: string;
+  timerTitle?: string;
+}
+
+const { countdownEnd, timerTitle = "Tiempo restante" } = Astro.props;
 const sectionId = "oferta-hero";
 const title = "Activa Taller Alpha con una oferta especial para tu taller";
 const subtitle =
@@ -46,8 +53,8 @@ const messageIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
       <p class="offer-hero-eyebrow">Oferta especial Taller Alpha</p>
       <h1 id="offer-hero-title">{title}</h1>
       <p class="offer-hero-subtitle">{subtitle}</p>
-      <div class="offer-hero-countdown" aria-label="Tiempo restante de la oferta">
-        <p>Tiempo restante</p>
+      <div class="offer-hero-countdown" aria-label="Tiempo restante de la oferta" data-countdown-end={countdownEnd}>
+        <p>{countdownEnd ? timerTitle : "Tiempo restante"}</p>
         <div>
           <span><strong data-offer-hero-days>00</strong><small>Dias</small></span>
           <span><strong data-offer-hero-hours>00</strong><small>Horas</small></span>
@@ -176,7 +183,8 @@ const messageIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
     if (daysEl && hoursEl && minutesEl && secondsEl) {
       const updateCountdown = () => {
         const now = new Date();
-        const endDate = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+        const endValue = document.querySelector("[data-countdown-end]")?.getAttribute("data-countdown-end");
+        const endDate = endValue ? new Date(endValue) : new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
         const distance = Math.max(0, endDate.getTime() - now.getTime());
 
         daysEl.textContent = pad(Math.floor(distance / (1000 * 60 * 60 * 24)));
