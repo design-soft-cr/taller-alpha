@@ -38,10 +38,13 @@ const flakes = [
         <div class="countdown-slot" aria-hidden="true">
           <span class="deadline" data-deadline>Hasta el 31 de diciembre</span>
           <span class="countdown" data-countdown hidden>
-            <span><b data-days></b><small>d</small></span><i>:</i>
-            <span><b data-hours></b><small>h</small></span><i>:</i>
-            <span><b data-minutes></b><small>m</small></span><i>:</i>
-            <span><b data-seconds></b><small>s</small></span>
+            <span class="countdown-label">Tiempo restante</span>
+            <span class="countdown-values">
+              <span><b data-days></b><small>d</small></span><i>:</i>
+              <span><b data-hours></b><small>h</small></span><i>:</i>
+              <span><b data-minutes></b><small>m</small></span><i>:</i>
+              <span><b data-seconds></b><small>s</small></span>
+            </span>
           </span>
         </div>
         <a class="offer-link" href="/navidad/"><span>Quiero la oferta</span><span class="offer-icon"><svg class="offer-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></a>
@@ -72,10 +75,30 @@ const flakes = [
             if (Date.now() > Date.parse(banner.getAttribute('data-navidad-end'))) banner.remove();
           });
         };
+        // Pinta el contador mientras se lee el HTML: astro:page-load espera a que cargue toda la página.
+        const paintCountdown = (root) => {
+          root.querySelectorAll('[data-navidad-end]').forEach((banner) => {
+            const seconds = Math.ceil((Date.parse(banner.getAttribute('data-navidad-end')) - Date.now()) / 1000);
+            const countdown = banner.querySelector('[data-countdown]');
+            const deadline = banner.querySelector('[data-deadline]');
+            if (!(seconds > 0) || !countdown || !deadline) return;
+            const values = { days: Math.floor(seconds / 86400), hours: Math.floor(seconds / 3600) % 24, minutes: Math.floor(seconds / 60) % 60, seconds: seconds % 60 };
+            Object.entries(values).forEach(([name, value]) => {
+              const field = banner.querySelector(`[data-${name}]`);
+              if (field) field.textContent = String(value).padStart(2, '0');
+            });
+            deadline.hidden = true;
+            countdown.hidden = false;
+          });
+        };
         removeExpired(document);
+        paintCountdown(document);
         if (!window.__navidadExpiryListener) {
           window.__navidadExpiryListener = true;
-          document.addEventListener('astro:before-swap', (event) => removeExpired(event.newDocument));
+          document.addEventListener('astro:before-swap', (event) => {
+            removeExpired(event.newDocument);
+            paintCountdown(event.newDocument);
+          });
         }
       })();
     </script>
@@ -168,15 +191,17 @@ const flakes = [
   .price { font-size: 1.375rem; line-height: 1; letter-spacing: -.035em; }
   .period { margin-left: 2px; font-size: .48em; letter-spacing: 0; }
   .old-price { color: #f5e5df; font-size: .6875rem; }
-  .countdown-slot { min-width: 0; white-space: nowrap; }
-  .deadline { font-size: .65rem; }
-  .countdown { display: flex; align-items: baseline; gap: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .countdown-slot { display: flex; min-width: 0; min-height: 44px; align-items: center; justify-content: center; padding: 4px 6px; border: 1px solid #c6a363; border-radius: 10px; background: #3c0915; text-align: center; }
+  .deadline { font-size: .625rem; line-height: 1.2; }
+  .countdown { display: grid; justify-items: center; gap: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .countdown-label { color: #ffdfa5; font-size: .625rem; font-weight: 600; }
+  .countdown-values { display: flex; align-items: baseline; gap: 3px; }
   .countdown[hidden], .deadline[hidden] { display: none; }
-  .countdown > span { display: inline-flex; align-items: baseline; gap: 1px; }
+  .countdown-values > span { display: inline-flex; align-items: baseline; gap: 1px; }
   .countdown b { font-size: .8125rem; line-height: 1; font-weight: 600; }
   .countdown small { color: #ffdfa5; font-size: .625rem; }
   .countdown i { color: #e9c991; font-size: .75rem; font-style: normal; }
-  .offer-link { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 3px; padding: 0 4px 0 8px; border: 1px solid #ffe6a4; border-radius: 999px; background: linear-gradient(180deg, #f4cf75, #d7a943); box-shadow: 0 4px 12px #29050d70, inset 0 1px #fff5cb; color: #30200a; font-size: .875rem; font-weight: 700; letter-spacing: -.035em; line-height: 1; text-decoration: none; white-space: nowrap; transition: transform 160ms ease-out, box-shadow 160ms ease-out; }
+  .offer-link { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 3px; padding: 0 4px 0 8px; border: 1px solid #ffe6a4; border-radius: 999px; background: linear-gradient(180deg, #f4cf75, #d7a943); box-shadow: 0 4px 12px #29050d70, inset 0 1px #fff5cb; color: #fff; text-shadow: 0 1px 2px #3c0915, 0 0 4px #3c0915b3; font-size: .875rem; font-weight: 700; letter-spacing: -.035em; line-height: 1; text-decoration: none; white-space: nowrap; transition: transform 160ms ease-out, box-shadow 160ms ease-out; }
   .offer-link::before { content: ""; position: absolute; z-index: -1; inset: -50% auto -50% -35%; width: 25%; background: #fff8d9; opacity: 0; transform: translateX(0) skewX(-20deg); animation: offer-shine 850ms ease-out 500ms 1; }
   .offer-icon { display: grid; width: 21px; height: 21px; flex: none; place-items: center; border-radius: 50%; background: #68420e; color: #fff5d4; }
   .offer-arrow { width: 14px; height: 14px; transition: transform 160ms ease-out; }
@@ -202,7 +227,7 @@ const flakes = [
   @container navidad (min-width: 40rem) {
     .banner-content { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 24px; padding-block: 14px; padding-right: 64px; }
     .offer-block { grid-column: 1; grid-row: 1 / 3; gap: 18px; }
-    .countdown-slot { grid-column: 2; grid-row: 1; justify-self: end; }
+    .countdown-slot { grid-column: 2; grid-row: 1; justify-self: stretch; }
     .offer-link { grid-column: 2; grid-row: 2; }
     .plan { font-size: 1.05rem; }
     .price { font-size: 1.75rem; }
@@ -219,7 +244,8 @@ const flakes = [
     .price-label { font-size: .75rem; }
     .price { font-size: 2.1rem; }
     .old-price { font-size: .75rem; }
-    .countdown { gap: 6px; }
+    .countdown-slot { min-height: 48px; padding-inline: 12px; }
+    .countdown-values { gap: 6px; }
     .countdown b { font-size: 1.15rem; }
     .countdown small { font-size: .7rem; }
     .offer-link { min-height: 48px; padding-inline: 19px 7px; font-size: 1rem; }
