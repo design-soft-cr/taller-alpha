@@ -272,7 +272,7 @@ export const markets: Record<MarketSlug, MarketContent> = {
       ["¿Cómo controlo los repuestos?", "El inventario reúne existencias, costos y movimientos, y permite relacionar piezas con órdenes o ventas."],
       ["¿Emite comprobantes electrónicos en Perú?", "Sí. Taller Alpha emite comprobantes electrónicos en Perú para SUNAT desde la plataforma del taller."],
       ["¿Desde dónde se brinda el soporte?", "El soporte de Taller Alpha se brinda desde Costa Rica."],
-      ["¿Cuáles son los planes?", "Con impuestos incluidos: Básico US$50 al mes o US$500 al año para 1 usuario; PRO US$70 al mes o US$700 al año para 5 usuarios; Premium US$99 al mes o US$990 al año con usuarios ilimitados; Enterprise se cotiza. Recursos humanos, contabilidad, tienda en línea y marcadas cuestan extra en los tres primeros y se incluyen en Enterprise."]
+      ["¿Cuáles son los planes?", "Con impuestos incluidos: Básico US$50 al mes o US$500 al año para 1 usuario; PRO US$70 al mes o US$700 al año para 5 usuarios; Premium US$99 al mes o US$990 al año con usuarios ilimitados; Enterprise se cotiza. Recursos humanos, contabilidad, tienda en línea y control de asistencia cuestan extra en los tres primeros y se incluyen en Enterprise."]
     ] },
     terminology: { licensePlate: "placa", parts: "repuestos" },
     demo: { moneySymbol: "S/ ", moneyFactor: 0.007, moneyDecimals: 2, numberLocale: "es-PE", licensePlate: "ABC-482", city: "Villa Sol", bankTransfer: "transferencia", taxLabel: "IGV" },
@@ -299,11 +299,11 @@ export const markets: Record<MarketSlug, MarketContent> = {
       ["¿Puedo usarlo en una gomería o lubricentro?", "Sí. Puedes organizar servicios, existencias, ventas y órdenes de trabajo para estas actividades."],
       ["¿Emite factura electrónica en Argentina?", "Sí. Taller Alpha emite factura electrónica en Argentina para ARCA desde el sistema del taller."],
       ["¿Dónde se brinda el soporte?", "El soporte se brinda desde Costa Rica."],
-      ["¿Qué precios tienen los planes?", "Con impuestos incluidos: Básico US$50 al mes o US$500 al año para 1 usuario; PRO US$70 al mes o US$700 al año para 5 usuarios; Premium US$99 al mes o US$990 al año con usuarios ilimitados; Enterprise se cotiza. Recursos humanos, contabilidad, tienda en línea y marcadas son extra en Básico, PRO y Premium e incluidos en Enterprise."]
+      ["¿Qué precios tienen los planes?", "Con impuestos incluidos: Básico US$50 al mes o US$500 al año para 1 usuario; PRO US$70 al mes o US$700 al año para 5 usuarios; Premium US$99 al mes o US$990 al año con usuarios ilimitados; Enterprise se cotiza. Recursos humanos, contabilidad, tienda en línea y control de asistencia son extra en Básico, PRO y Premium e incluidos en Enterprise."]
     ] },
     terminology: { licensePlate: "patente", parts: "repuestos" },
     demo: { moneySymbol: "ARS $", moneyFactor: 2, moneyDecimals: 2, numberLocale: "es-AR", licensePlate: "AE 482 QZ", city: "Villa del Sol", bankTransfer: "transferencia", taxLabel: "IVA" },
-    vocabulary: [["placas", "patentes"], ["placa", "patente"], ["enderezado y pintura", "chapa y pintura"], ["cotizaciones", "presupuestos"], ["cotización", "presupuesto"]]
+    vocabulary: [["placas", "patentes"], ["placa", "patente"], ["enderezado y pintura", "chapa y pintura"], ["cotizaciones", "presupuestos"], ["cotización", "presupuesto"], ["Llantas y Rines", "Gomas y Ruedas"], ["Taller de Llantas", "Gomería"], ["las llantas", "los neumáticos"], ["llantas", "neumáticos"], ["llanta", "neumático"], ["carros", "autos"], ["carro", "auto"]]
   },
   ec: {
     sections: {
@@ -326,7 +326,7 @@ export const markets: Record<MarketSlug, MarketContent> = {
       ["¿Cómo se relaciona el inventario con el taller?", "Los repuestos tienen existencias y movimientos que se pueden asociar con una orden o venta."],
       ["¿Taller Alpha emite factura electrónica en Ecuador?", "Sí. Taller Alpha emite factura electrónica en Ecuador para el SRI desde la plataforma."],
       ["¿Desde dónde se ofrece soporte?", "El soporte se brinda desde Costa Rica."],
-      ["¿Cuánto cuestan los planes?", "Con impuestos incluidos: Básico US$50 al mes o US$500 al año para 1 usuario; PRO US$70 al mes o US$700 al año para 5 usuarios; Premium US$99 al mes o US$990 al año con usuarios ilimitados; Enterprise se cotiza. Recursos humanos, contabilidad, tienda en línea y marcadas son adicionales en los tres primeros y están incluidos en Enterprise."]
+      ["¿Cuánto cuestan los planes?", "Con impuestos incluidos: Básico US$50 al mes o US$500 al año para 1 usuario; PRO US$70 al mes o US$700 al año para 5 usuarios; Premium US$99 al mes o US$990 al año con usuarios ilimitados; Enterprise se cotiza. Recursos humanos, contabilidad, tienda en línea y control de asistencia son adicionales en los tres primeros y están incluidos en Enterprise."]
     ] },
     terminology: { licensePlate: "placa", parts: "repuestos" },
     demo: { moneySymbol: "US$", moneyFactor: 0.002, moneyDecimals: 2, numberLocale: "es-EC", licensePlate: "PBA-4821", city: "Villa Andina", bankTransfer: "transferencia", taxLabel: "IVA" },
@@ -353,7 +353,7 @@ export const markets: Record<MarketSlug, MarketContent> = {
       ["¿Cómo se controlan las piezas usadas?", "El inventario permite revisar existencias y movimientos y relacionar repuestos con una orden o venta."],
       ["¿Taller Alpha emite DTE en El Salvador?", "Sí. Taller Alpha emite documentos tributarios electrónicos (DTE) en El Salvador para el Ministerio de Hacienda."],
       ["¿Desde dónde se brinda el soporte?", "El soporte de Taller Alpha se brinda desde Costa Rica."],
-      ["¿Qué planes puedo elegir?", "Con impuestos incluidos: Básico US$50 al mes o US$500 al año para 1 usuario; PRO US$70 al mes o US$700 al año para 5 usuarios; Premium US$99 al mes o US$990 al año con usuarios ilimitados; Enterprise se cotiza. Recursos humanos, contabilidad, tienda en línea y marcadas tienen costo extra en los tres primeros y están incluidos en Enterprise."]
+      ["¿Qué planes puedo elegir?", "Con impuestos incluidos: Básico US$50 al mes o US$500 al año para 1 usuario; PRO US$70 al mes o US$700 al año para 5 usuarios; Premium US$99 al mes o US$990 al año con usuarios ilimitados; Enterprise se cotiza. Recursos humanos, contabilidad, tienda en línea y control de asistencia tienen costo extra en los tres primeros y están incluidos en Enterprise."]
     ] },
     terminology: { licensePlate: "placa", parts: "repuestos" },
     demo: { moneySymbol: "US$", moneyFactor: 0.002, moneyDecimals: 2, numberLocale: "es-SV", licensePlate: "P 482-731", city: "Villa Nueva del Sol", bankTransfer: "transferencia", taxLabel: "IVA" },

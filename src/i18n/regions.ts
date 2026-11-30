@@ -139,7 +139,9 @@ function publish(slug: MarketSlug, name: string, currency: Currency): PublishedR
     terminology: content.terminology,
     demo: { currency, licensePlate: content.demo.licensePlate },
     integrations: ["WhatsApp"],
-    features: ["Facturación electrónica", ...costaRica.features.filter(feature => !/4\.4|CABYS|XML/i.test(feature))],
+    features: ["Facturación electrónica", ...costaRica.features.filter(feature => !/4\.4|CABYS|XML/i.test(feature))
+      // «Marcadas» es un término de Costa Rica.
+      .map(feature => feature.replace("Control de asistencia y marcadas", "Control de asistencia").replace("y marcadas", "y asistencia"))],
     showErpModules: true,
     showXmlReception: false,
     eInvoicing: { status: "validada", details: "Emisión de factura electrónica confirmada por el titular; sin versión ni certificación declaradas." },
