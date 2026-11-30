@@ -1,27 +1,24 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
-import LoQueViene from "@components/integraciones/LoQueViene.astro";
 
 const disponibles = ["WhatsApp con agente de IA", "Waze", "Google Maps", "Facturas XML", "XML por IMAP"];
-const desarrollo = ["ChatGPT", "Claude", "Gemini", "DeepSeek", "WhatsApp Business", "Google Calendar", "Meet", "Zoom"];
 const preguntas = [
-  { pregunta: "¿Qué hace el agente disponible en WhatsApp?", respuesta: "Atiende consultas, citas y seguimiento. La posibilidad de pedirle tareas sin abrir la computadora está en desarrollo." },
+  { pregunta: "¿Qué hace el agente disponible en WhatsApp?", respuesta: "Atiende consultas, citas y seguimiento." },
   { pregunta: "¿Qué integraciones están incluidas en Premium?", respuesta: "El plan Premium incluye ruteo con apoyo de integraciones como Waze y Google Maps y carga automática de facturas XML." },
   { pregunta: "¿Dónde está disponible la recepción de XML de proveedores?", respuesta: "En Costa Rica, mediante un correo conectado por IMAP para actualizar inventario." },
   { pregunta: "¿Cómo consulto por otras integraciones?", respuesta: "Puedes consultar con un asesor." }
 ];
 ---
 
-<MainLayout title="Integraciones para talleres | Taller Alpha" description="Conoce las integraciones disponibles de Taller Alpha para WhatsApp, rutas y facturas XML, y las funciones que estamos desarrollando." canonical="/integraciones/" alternates={[]} appendSiteName={false}>
+<MainLayout title="Integraciones para talleres | Taller Alpha" description="Conoce las integraciones disponibles de Taller Alpha para WhatsApp, rutas y facturas XML." canonical="/integraciones/" alternates={[]} appendSiteName={false}>
   <section class="connections-hero ta-surface-cyan-edge-right">
     <div class="page-width">
       <div class="hero-copy"><h1>Integraciones de Taller Alpha</h1><p>Hoy Taller Alpha conecta WhatsApp con un agente de IA para consultas, citas y seguimiento. En Premium, incluye ruteo con apoyo de Waze y Google Maps y carga automática de facturas XML. En Costa Rica, también recibe XML de proveedores mediante un correo conectado por IMAP para actualizar inventario.</p></div>
       <div class="connection-map" aria-label="Mapa de conexiones de Taller Alpha">
-        <div class="map-head"><strong>Un taller conectado</strong><div class="legend"><span><i></i> Disponible hoy</span><span><i></i> En desarrollo</span></div></div>
+        <div class="map-head"><strong>Un taller conectado</strong></div>
         <div class="map-layout">
-          <div class="map-group map-live"><h2>Disponible hoy</h2><ul>{disponibles.map((nombre) => <li><span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 12h8M12 8v8M5 5h14v14H5z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>{nombre}</li>)}</ul></div>
+          <div class="map-group"><h2>Disponible hoy</h2><ul>{disponibles.map((nombre) => <li><span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 12h8M12 8v8M5 5h14v14H5z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>{nombre}</li>)}</ul></div>
           <div class="map-center"><span class="center-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 25 16 6l10 19M10 18h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span><strong>Taller Alpha</strong></div>
-          <div class="map-group map-future"><h2>En desarrollo</h2><ul>{desarrollo.map((nombre) => <li><span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.6" /><path d="M9 12h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></span>{nombre}</li>)}</ul></div>
         </div>
       </div>
     </div>
@@ -38,8 +35,6 @@ const preguntas = [
     </div>
   </section>
 
-  <LoQueViene titulo="En desarrollo" />
-
   <section class="faq ta-surface-silver" aria-labelledby="preguntas-frecuentes"><div class="page-width faq-layout"><h2 id="preguntas-frecuentes">Preguntas frecuentes</h2><div class="faq-list">{preguntas.map(({ pregunta, respuesta }) => <details><summary>{pregunta}<span aria-hidden="true"></span></summary><p>{respuesta}</p></details>)}</div></div></section>
   <section class="cta-band"><div class="page-width cta-inner"><div><h2>Conversemos sobre tu taller</h2><p>Consulta con un asesor o conoce Taller Alpha en la demo.</p></div><div class="cta-actions"><a href="/contacto/">Consultar con un asesor</a><a href="https://demo.talleralpha.com/">Ver demo</a></div></div></section>
 </MainLayout>
@@ -54,20 +49,14 @@ const preguntas = [
   .connection-map { margin-top: 3rem; padding: clamp(1.2rem, 3vw, 2.5rem); border: 1px solid #b9d4e5; border-radius: 1.5rem; background: #f8fcff; box-shadow: 0 20px 50px #163c5714; }
   .map-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
   .map-head > strong { font-size: 1.2rem; }
-  .legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .75rem; color: #34546a; }
-  .legend span { display: flex; align-items: center; gap: .4rem; }
-  .legend i { display: block; width: 1.5rem; border-top: 2px solid #1478b4; }
-  .legend span:last-child i { border-top: 2px dashed #718fa3; }
   .map-layout { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
   .map-center { order: -1; display: flex; align-items: center; gap: .8rem; width: fit-content; padding: .8rem 1rem; border-radius: 1rem; color: white; background: #103e68; }
   .center-symbol { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 50%; background: #237fb4; }
   .center-symbol svg { width: 1.5rem; }
   .map-group { border-left: 2px solid #1478b4; padding-left: 1rem; }
-  .map-future { border-left-style: dashed; border-left-color: #718fa3; }
   .map-group h2 { font-size: .9rem; font-weight: 600; }
   .map-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: .75rem 0 0; padding: 0; list-style: none; }
-  .map-group li { position: relative; display: flex; align-items: center; gap: .5rem; min-width: 0; padding: .6rem; border: 1px solid #b8d4e5; border-radius: .7rem; background: white; font-size: .72rem; line-height: 1.35; }
-  .map-future li { border-style: dashed; border-color: #9db5c5; color: #34546a; background: #edf4f8; }
+  .map-group li { display: flex; align-items: center; gap: .5rem; min-width: 0; padding: .6rem; border: 1px solid #b8d4e5; border-radius: .7rem; background: white; font-size: .72rem; line-height: 1.35; }
   .node-icon { display: grid; width: 1.5rem; height: 1.5rem; flex: none; place-items: center; color: #146a9c; }
   .node-icon svg { width: 100%; }
   .available, .faq { padding: clamp(4rem, 7vw, 6rem) 0; color: #102a43; }
@@ -99,17 +88,9 @@ const preguntas = [
   .cta-actions a + a { color: white; background: transparent; }
   .cta-actions a:focus-visible { outline-color: white; }
   @media (min-width: 768px) {
-    .map-layout { position: relative; display: grid; grid-template-columns: 1fr 10rem 1fr; align-items: center; gap: 2rem; }
-    .map-center { order: 0; position: relative; z-index: 1; justify-self: center; flex-direction: column; text-align: center; }
-    .map-group { position: relative; border: 0; padding: 0; }
-    .map-live { padding-right: 1rem; } .map-future { padding-left: 1rem; }
-    .map-group ul { grid-template-columns: 1fr; }
-    .map-group::before { content: ""; position: absolute; top: 3rem; bottom: 1rem; border-right: 2px solid #1478b4; }
-    .map-live::before { right: 0; } .map-future::before { left: 0; border-right: 2px dashed #718fa3; }
-    .map-group li::after { content: ""; position: absolute; top: 50%; width: 1rem; border-top: 2px solid #1478b4; }
-    .map-live li::after { left: 100%; } .map-future li::after { right: 100%; border-top: 2px dashed #718fa3; }
-    .map-group::after { content: ""; position: absolute; top: 55%; width: 2rem; border-top: 2px solid #1478b4; }
-    .map-live::after { left: 100%; } .map-future::after { right: 100%; border-top: 2px dashed #718fa3; }
+    .map-layout { display: grid; grid-template-columns: minmax(10rem, .65fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); max-width: 50rem; margin-inline: auto; }
+    .map-center { order: -1; justify-self: center; flex-direction: column; text-align: center; }
+    .map-group ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .available-layout, .faq-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 5rem; }
     .available-list article { grid-template-columns: 2.75rem minmax(0, 1fr) auto; align-items: start; }
     .condition { grid-column: 3; }
