@@ -26,7 +26,6 @@ pnpm-debug.log*
 
 # Herramientas de agentes y editor (solo locales)
 .claude/
-.claude 3/
 .agents/
 .codex/
 .vscode/

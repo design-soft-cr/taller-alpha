@@ -23,11 +23,17 @@ Consult these guides before working on related tasks:
 
 ## Estándar de desarrollo
 
-La guía de trabajo es el kit de `.claude 3/` (reglas en `.claude 3/rules/`, agentes en
-`.claude 3/agents/`, comandos en `.claude 3/commands/`). Como la carpeta no se llama `.claude/`,
-sus hooks, permisos, comandos y agentes **no se cargan solos**: leer la regla que aplique antes
-de tocar código. Donde el kit diga `.claude/`, leer `.claude 3/`. Las excepciones de abajo
-tienen prioridad.
+La guía de trabajo es el kit de `.claude/` (reglas, agentes, comandos, skills y hooks), que
+Claude Code carga solo. Las excepciones de abajo tienen prioridad. El 2026-11-30 se fusionaron
+las antiguas `.claude/` y `.claude 3/` (respaldo en `../respaldo-claude-2026-11-30/`). En las
+notas anteriores a esa fecha, `.claude 3/` equivale a `.claude/`.
+
+- **Git:** el `push` y el `merge` los hace el usuario; Claude no los ejecuta ni los ofrece. El
+  hook `guardia-comandos` bloquea además los commits directos en `master` o `main`: crear antes
+  una rama de trabajo. No esquivar un bloqueo; informarlo.
+- **Permisos:** no se activaron los `allow`, plugins ni servidores MCP que traía el kit; quedaron
+  en `.claude/permisos-sugeridos.json` (no se carga). Solo el usuario decide activarlos.
+- `.claude/` está ignorada por Git: sus cambios no quedan en el repositorio.
 
 ## Perfil del proyecto
 
@@ -89,7 +95,7 @@ más reciente; la de `Codex.app`, 0.142.5, no admite los modelos nuevos):
 `~/.vscode/extensions/openai.chatgpt-*/bin/macos-aarch64/codex`.
 
 1. Claude entiende el pedido, planifica y lee la regla del kit que aplique. Claude elige solo el
-   comando de `.claude 3/commands/` que corresponda (el usuario no tiene que nombrarlo), dice en
+   comando de `.claude/commands/` que corresponda (el usuario no tiene que nombrarlo), dice en
    una línea cuál usa y respeta sus aprobaciones.
 2. Antes de que Codex edite, revisar `git status` para distinguir sus cambios de los previos. Si
    hay trabajo sin commit en los archivos a tocar, avisar y proponer un respaldo.
@@ -98,10 +104,35 @@ más reciente; la de `Codex.app`, 0.142.5, no admite los modelos nuevos):
    Nunca usar `danger-full-access` ni `--dangerously-bypass-*`.
 4. El encargo siempre indica: responder en español; no leer `.env`; no instalar paquetes; no
    hacer commit, push ni merge; tocar solo el alcance pedido.
-5. Claude revisa el diff y valida el código (sin build ni navegador; ver «Builds y pruebas»)
-   y, si la tarea lo justifica, usa agentes de revisión. Las correcciones vuelven a Codex.
-6. Claude reporta el resultado real. Cambios triviales los puede hacer Claude directamente.
-   Si Codex falla o no está disponible, avisar antes de programar sin él.
+5. **Revisión de Claude:** lee el diff completo y lo compara con el encargo, las reglas de
+   `.claude/rules/` y las prácticas actuales (skill `modern-web-guidance` y `astro-docs` cuando
+   apliquen). Valida sin build ni navegador (ver «Builds y pruebas») y, si la tarea lo
+   justifica, usa agentes de revisión.
+6. **Aprueba o devuelve:** si no cumple, vuelve a Codex con los hallazgos concretos
+   (archivo:línea, regla y resultado esperado) y se revisa otra vez. No se aprueba código que no
+   cumpla ni que no se haya podido validar; lo no validado se dice.
+7. Claude reporta el resultado real: quién programó, modelos usados, devoluciones y pendientes.
+
+### Reparto del trabajo (pedido del usuario, 2026-11-30)
+| Claude | Codex |
+|---|---|
+| Entender, planificar y repartir | Programar y corregir |
+| Revisar, aprobar o devolver | Explorar el código que va a tocar |
+| Validar en secuencia y reportar | Consultas MCP de GSC y Bing |
+| Investigación web y redacción del informe | Búsquedas delegadas en el repo |
+
+- **Claude programa solo si Codex de verdad no puede:** después de `terra` en `high` y de `sol`
+  sin lograr un resultado aprobable. Decir qué falló antes de tomar el código.
+- Excepción: cambios triviales (una línea, un texto) los puede hacer Claude directamente.
+- Si Codex falla o no está disponible, avisar antes de programar sin él.
+
+### Búsquedas con modelos baratos (ambos lados)
+- **Claude:** una consulta puntual la hace directo. Las búsquedas amplias (barrer muchos
+  archivos o páginas) van a un subagente con `model: haiku` (`Explore` en el repo, `web-fetch`
+  para leer páginas). El usuario autoriza estos subagentes para buscar.
+- **Codex:** buscar y explorar con `gpt-6-luna` en `low`, con `-s read-only`.
+- El modelo barato solo recopila: lo que sostenga un cambio o una conclusión importante lo
+  verifica Claude. Respeta «un solo proceso pesado a la vez».
 
 ### MCP de Codex (GSC y Bing)
 - Las consultas de Google Search Console y Bing Webmaster se delegan a Codex
@@ -116,6 +147,7 @@ Claude elige modelo y esfuerzo en cada encargo, sin preguntar:
 
 | Tarea | Modelo | Esfuerzo |
 |---|---|---|
+| Búsquedas y exploración (solo lectura) | `gpt-6-luna` | `low` |
 | Textos y cambios mecánicos | `gpt-6-luna` (o los hace Claude) | `low` / `medium` |
 | Programación (**por defecto**) y consultas MCP | `gpt-6.1-terra` | `medium`; `high` si es delicada |
 | Diseño, animaciones muy elaboradas o lo que `terra` `high` no resuelva | `gpt-6.2-sol` | `medium` / `high` |

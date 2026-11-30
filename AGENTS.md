@@ -24,7 +24,7 @@ Consult these guides before working on related tasks:
 ## Contexto del proyecto
 
 - Taller Alpha es un sitio multipágina Astro estático con blog; `https://talleralpha.com` es la URL pública. Se usa `pnpm` y el despliegue es manual: no desplegar automáticamente.
-- El kit de trabajo está en `.claude 3/`: sus reglas, comandos, agentes y skills no se cargan automáticamente. Leer los archivos aplicables; cuando el kit diga `.claude/`, usar `.claude 3/` para ese kit. Respetar las excepciones documentadas en `CLAUDE.md`.
+- El kit de trabajo está en `.claude/`. Codex no lo carga solo: leer los archivos aplicables y respetar las excepciones documentadas en `CLAUDE.md`.
 - El layout y SEO comunes están en `src/layouts/MainLayout.astro`; secciones en `src/components/`, textos en `src/i18n/` y utilidades en `src/utils/`. No reorganizar ni duplicar componentes.
 - No leer ni copiar valores de `.env`, instalar paquetes, hacer commit, push o publicar sin autorización. GSC y Bing son solo de consulta; no enviar sitemaps ni solicitar indexación sin autorización.
 - Conservar el diseño, animaciones, URLs y la imagen OG original `/og/ThumnailTA.png`. No recrear `/software-para-talleres-automotrices/`. Proteger el reparto SEO entre HOME y la landing de talleres mecánicos.
