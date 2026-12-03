@@ -14,20 +14,6 @@ const es = {
         { number: "03", title: "La administración puede medir", text: "Inventario, facturación, productividad y reportes convierten la actividad diaria en información para decidir.", href: "/sistema-de-reportes-para-talleres-mecanicos/", linkLabel: "Explorar reportes" }
       ]
     },
-    latam: {
-      eyebrow: "Gestión para talleres en Latinoamérica",
-      titlePrefix: "Talleres mecánicos ",
-      titleAccent: "en Latinoamérica",
-      description: "Taller Alpha conecta recepción, órdenes de trabajo, inventario y facturación para talleres mecánicos en Latinoamérica.",
-      featureLabel: "Funciones destacadas para",
-      note: "La disponibilidad de facturación electrónica, condiciones comerciales y canales de soporte puede variar por país. El equipo de Taller Alpha confirma el alcance durante la demostración.",
-      countries: [
-        { flagAlt: "Bandera de México", name: "México", label: "Operación conectada", text: "Gestiona talleres mecánicos con órdenes, inventario, clientes y seguimiento desde una sola plataforma.", features: ["Órdenes", "Inventario"] },
-        { flagAlt: "Bandera de Chile", name: "Chile", label: "Control del proceso", text: "Organiza el sistema de trabajo del taller con recepción, responsables, estados, repuestos y reportes conectados.", features: ["Recepción", "Estados"] },
-        { flagAlt: "Bandera de Argentina", name: "Argentina", label: "Gestión centralizada", text: "Centraliza la gestión del taller, desde el ingreso del vehículo y el presupuesto hasta el cobro y el historial.", features: ["Presupuestos", "Historial"] },
-        { flagAlt: "Bandera de Colombia", name: "Colombia", label: "Trazabilidad completa", text: "Controla la operación del taller mecánico con trazabilidad para vehículos, técnicos, servicios y repuestos.", features: ["Técnicos", "Repuestos"] }
-      ]
-    },
     faq: {
       eyebrow: "Preguntas frecuentes", titlePrefix: "Software para ", titleAccent: "taller mecánico", description: "Respuestas sobre el sistema, sus procesos y la forma de conocer Taller Alpha antes de implementarlo.", relatedLabel: "También puede interesarte", relatedAria: "Contenido relacionado con software para talleres mecánicos", links: [{ href: "/blog/mejor-software-taller-mecanico/", label: "Cómo elegir software para un taller" }, { href: "/software-gestion-taller/", label: "Software de gestión para talleres" }]
     },

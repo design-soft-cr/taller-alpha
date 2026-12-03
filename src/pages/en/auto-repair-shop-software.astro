@@ -11,7 +11,6 @@ import RecepcionVehicularSection from "@components/mecanicos/RecepcionVehicularS
 import ReportesSection from "@components/mecanicos/ReportesSection.astro";
 import CommercialCta from "@components/mecanicos/CommercialCta.astro";
 import FaqSection from "@components/mecanicos/FaqSection.astro";
-import LatamSection from "@components/mecanicos/LatamSection.astro";
 import MarcasTA from "@components/mecanicos/MarcasTA.astro";
 import MainLayout from "@layouts/MainLayout.astro";
 import heroBg from "@images/Entradas/Mecanicos/Diagnostico.png";
@@ -33,5 +32,5 @@ const structuredData = {
 ---
 
 <MainLayout title="Auto Repair Shop Software | Taller Alpha" description="Auto repair shop software for repair orders, technicians, customers, parts inventory, invoicing, and reports in one platform." keywords="auto repair shop software, automotive repair shop software, mechanic shop management software, repair order software" canonical="/en/auto-repair-shop-software/" ogImage={heroBg.src} ogImageAlt="Auto repair shop software by Taller Alpha" breadcrumbs={[{ name: "Home", item: "/en/" }, { name: "Auto Repair Shop Software", item: "/en/auto-repair-shop-software/" }]} structuredData={structuredData}>
-  <Hero /><ValueSection /><LatamSection /><FlujoOperativoSection /><PersonalizaFlujoSection /><RecepcionVehicularSection /><PuntoVentaSection /><InventarioSection /><ReportesSection /><DashboardSection /><DescargaAppSection /><MarcasTA /><CommercialCta /><FaqSection faqs={faqs} />
+  <Hero /><ValueSection /><FlujoOperativoSection /><PersonalizaFlujoSection /><RecepcionVehicularSection /><PuntoVentaSection /><InventarioSection /><ReportesSection /><DashboardSection /><DescargaAppSection /><MarcasTA /><CommercialCta /><FaqSection faqs={faqs} />
 </MainLayout>
